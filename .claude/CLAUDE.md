@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 ## Overview
 
-Flutter monorepo of **Solvo**, a numerical analysis project: **1 app**, **3
+Flutter monorepo of **Solvo**, a numerical analysis project: **1 app**, **4
 shared packages** and the `solvo_ui` showcase app, managed with **Dart
 workspaces** and **Melos**, hosted on GitHub.
 
@@ -24,7 +24,7 @@ open them when the task calls for it rather than guessing.
 **Map of the repo** — generated from the pubspecs and project sources:
 
 - [docs/apps.md](docs/apps.md) — the app: purpose, platforms, entry point
-- [docs/packages.md](docs/packages.md) — all 3 packages: one-line purpose,
+- [docs/packages.md](docs/packages.md) — all 4 packages: one-line purpose,
   layer, workspace dependencies
 - [docs/dependency-graph.md](docs/dependency-graph.md) — actual dependency
   edges
@@ -68,7 +68,11 @@ solvo_app               → material_ui, firebase_core (external)
 solvo_ui_example        → solvo_ui
 solvo_ui                → material_ui, flutter_svg (external)
 solvo_equations_painter → material_ui, equatable (external)
+solvo_test_utils        → flutter_test (external)
 ```
+
+`solvo_ui` and `solvo_equations_painter` use `solvo_test_utils` as a
+`dev_dependency` only.
 
 - **`solvo_ui`** — design system: theme (Nunito font), tokens (colors,
   spacing, radii, durations), shared widgets, and the logo SVG exposed through
@@ -79,6 +83,11 @@ solvo_equations_painter → material_ui, equatable (external)
   of `test/` so their paths resolve under `solvo_test_optimizer`.
 - **`solvo_test_optimizer`** — concatenates every `*_test.dart` under
   `test/` into one generated entry point so CI finishes faster.
+- **`solvo_test_utils`** — shared test helpers, used only as a
+  `dev_dependency`. Its `TolerantGoldenFileComparator` lets goldens pass when
+  at most 32 pixels differ, because the CI runner anti-aliases slightly
+  differently from developer machines. A package with goldens enables it with
+  `useTolerantGoldens()` in `test/flutter_test_config.dart`.
 
 ## Key patterns
 

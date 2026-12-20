@@ -17,3 +17,5 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  solvo_test_utils:
+    path: ../solvo_test_utils

@@ -1,0 +1,16 @@
+name: solvo_test_utils
+description: "Shared test helpers for the Solvo workspace"
+version: 1.0.0
+publish_to: "none"
+
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ^3.50.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter

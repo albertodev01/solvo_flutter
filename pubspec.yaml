@@ -7,6 +7,7 @@ workspace:
   - apps/solvo_app
   - packages/solvo_equations_painter
   - packages/solvo_test_optimizer
+  - packages/solvo_test_utils
   - packages/solvo_ui
   - packages/solvo_ui/example
 
@@ -38,6 +39,7 @@ melos:
         scope:
           - "solvo_equations_painter"
           - "solvo_test_optimizer"
+          - "solvo_test_utils"
           - "solvo_ui"
 
     upgrade-deps:

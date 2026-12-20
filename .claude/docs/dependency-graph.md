@@ -11,6 +11,9 @@ Dependencies flow strictly downward:
 ```
 solvo_app        ─> (no workspace packages yet)
 solvo_ui_example ─> solvo_ui
+
+solvo_ui                ┄> solvo_test_utils   (dev only)
+solvo_equations_painter ┄> solvo_test_utils   (dev only)
 ```
 
 ## App → packages
@@ -23,9 +26,10 @@ solvo_ui_example ─> solvo_ui
 
 | Package | Workspace dependencies |
 |---------|------------------------|
-| `solvo_ui` | *(none — external `material_ui`, `flutter_svg` and `equatable` only)* |
-| `solvo_equations_painter` | *(none — external `material_ui` and `equatable` only)* |
+| `solvo_ui` | `solvo_test_utils` (dev only) |
+| `solvo_equations_painter` | `solvo_test_utils` (dev only) |
 | `solvo_test_optimizer` | *(none)* |
+| `solvo_test_utils` | *(none — external `flutter_test` only)* |
 
 ## Example app
 
