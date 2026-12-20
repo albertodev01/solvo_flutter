@@ -3,7 +3,14 @@ import 'dart:io';
 import 'package:solvo_test_optimizer/solvo_test_optimizer.dart' as lib;
 
 Future<void> main(List<String> args) async {
-  await _flushThenExit(await program(args));
+  final code = await program(args);
+
+  // Flushes the stdout and stderr streams before exiting
+  await Future.wait<void>([
+    stdout.close(),
+    stderr.close(),
+  ]);
+  exit(code);
 }
 
 /// Generates the merged test entrypoint, runs `flutter test` against it with
@@ -38,13 +45,4 @@ Future<int> program(List<String> args) async {
       }
     }
   }
-}
-
-/// Flushes the stdout and stderr streams, then exits the program with
-/// the given status code.
-Future<void> _flushThenExit(int status) {
-  return Future.wait<void>([
-    stdout.close(),
-    stderr.close(),
-  ]).then<void>((_) => exit(status));
 }

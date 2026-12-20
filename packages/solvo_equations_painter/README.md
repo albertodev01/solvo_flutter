@@ -27,8 +27,10 @@ Both axes share one scale. `range` is the distance from the middle of the graph 
 For example:
 
 ```dart
+// In the state class
 final controller = EquationsGraphController();
 
+// Inside your widget tree
 EquationsGraph(controller: controller, functions: functions);
 
 controller.value = const GraphViewport(center: Offset(3, 4), range: 2);

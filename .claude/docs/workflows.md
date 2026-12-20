@@ -50,7 +50,7 @@ GitHub Actions, three workflows in `.github/workflows/`:
 |----------|---------|----------------|
 | `solvo_apps_ci.yaml` | Pull requests | `solvo_app` |
 | `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_test_optimizer`, `solvo_ui`, `solvo_ui_example` |
-| `flutter_web_showcase_deploy.yaml` | Push to `main` (when `packages/solvo_ui/**` changes) | Builds and deploys the showcase app to GitHub Pages |
+| `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds and deploys the showcase app to GitHub Pages |
 
 Gates every member must pass:
 

@@ -9,7 +9,7 @@ after a large refactor.
 Dependencies flow strictly downward:
 
 ```
-app (solvo_app) ─> material_ui (external)
+solvo_app        ─> (no workspace packages yet)
 solvo_ui_example ─> solvo_ui
 ```
 
@@ -17,13 +17,13 @@ solvo_ui_example ─> solvo_ui
 
 | App | Workspace dependencies |
 |-----|------------------------|
-| `solvo_app` | *(none — uses external `material_ui` only)* |
+| `solvo_app` | *(none — external `material_ui` and `firebase_core` only)* |
 
 ## Package → package
 
 | Package | Workspace dependencies |
 |---------|------------------------|
-| `solvo_ui` | *(none)* |
+| `solvo_ui` | *(none — external `material_ui`, `flutter_svg` and `equatable` only)* |
 | `solvo_equations_painter` | *(none — external `material_ui` and `equatable` only)* |
 | `solvo_test_optimizer` | *(none)* |
 
