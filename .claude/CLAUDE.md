@@ -1,0 +1,97 @@
+# CLAUDE.md
+
+Guidance for Claude Code (claude.ai/code) when working in this repository.
+
+## Overview
+
+Flutter monorepo for a **hyper-casual game**: **1 app** and **3 shared
+packages**, managed with **Dart workspaces** and **Melos**, hosted on GitHub.
+
+## Where things are
+
+```
+.claude/
+  CLAUDE.md    this file — always in context
+  rules/       coding conventions — always in context
+  examples/    canonical code to copy — read on demand
+  docs/        map of the repo — read on demand
+```
+
+`rules/` and this file are always loaded; `examples/` and `docs/` are not, so
+open them when the task calls for it rather than guessing.
+
+**Map of the repo** — generated from the pubspecs and project sources:
+
+- [docs/apps.md](docs/apps.md) — the app: purpose, entry point
+- [docs/packages.md](docs/packages.md) — all 3 packages: one-line purpose,
+  layer, workspace dependencies
+- [docs/dependency-graph.md](docs/dependency-graph.md) — actual dependency
+  edges
+- [docs/workflows.md](docs/workflows.md) — melos scripts, CI gates,
+  coverage thresholds, adding a package
+
+**Conventions** — [rules/](rules/): `dart-practices.md`, `documentation.md`,
+`flutter-style.md`, `flutter-widgets.md`, `state-management-bloc.md`,
+`writing-tests.md`.
+
+**Code to copy** — [examples/tests.md](examples/tests.md) before writing a
+test file, [examples/bloc.md](examples/bloc.md) before writing bloc events or
+state.
+
+## Quick commands
+
+```bash
+# Setup (one-time)
+fvm use && dart pub global activate melos && melos bootstrap
+
+# Always prefix flutter/dart with fvm
+fvm flutter run
+fvm dart analyze
+fvm dart format .
+
+# Tests
+melos run test-all                    # app + packages
+fvm flutter test --no-pub             # single package, from its directory
+fvm flutter test --no-pub test/path/file.dart
+```
+
+Flutter version is pinned in `.fvmrc`. Melos scripts and the workspace member
+list both live in the root `pubspec.yaml`.
+
+## Architecture
+
+Dependencies flow strictly downward:
+
+```
+app (solvo_app) → material_ui (external)
+solvo_ui_example → solvo_ui
+```
+
+- **`solvo_ui`** — design system: theme, tokens (colors, spacing,
+  radii, durations), and shared widgets. Has a showcase example app under
+  `example/`, deployed to GitHub Pages.
+- **`solvo_equations_painter`** — interactive Cartesian plane that plots
+  functions (`EquationsGraph`). Goldens must stay in a test file at the root
+  of `test/` so their paths resolve under `solvo_test_optimizer`.
+- **`solvo_test_optimizer`** — concatenates every `*_test.dart` under
+  `test/` into one generated entry point so CI finishes faster.
+
+## Key patterns
+
+Conventions are in [rules/](rules/) and are not repeated here. What the rules
+don't cover:
+
+- **Routing** — `go_router`.
+- **Test tooling** — `mocktail`, `bloc_test`, `fake_async`.
+- **State management** — `flutter_bloc`, with the scoping and modelling rules
+  in `rules/state-management-bloc.md`.
+
+## Lint rules
+
+Strict analysis (`strict-casts`, `strict-inference`, `strict-raw-types`).
+Notable rules: `prefer_single_quotes`, `require_trailing_commas`,
+`prefer_const_constructors`, `public_member_api_docs`,
+`lines_longer_than_80_chars`, `always_use_package_imports`, `avoid_print`.
+Full config in the root `analysis_options.yaml`; package-level
+`analysis_options.yaml` files contain only
+`include: ../../analysis_options.yaml`.

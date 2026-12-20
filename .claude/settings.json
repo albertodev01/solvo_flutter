@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(fvm dart *)",
+      "Bash(fvm flutter *)",
+      "Bash(fvm --version)",
+      "Bash(melos bootstrap)",
+      "Bash(melos run test-all)",
+      "Bash(melos run test-apps)",
+      "Bash(melos run test-packages)",
+      "Bash(melos run generate-l10n)",
+      "Bash(melos run workspace-checks)",
+      "WebFetch(domain:pub.dev)"
+    ]
+  }
+}

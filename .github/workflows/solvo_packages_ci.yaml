@@ -1,0 +1,65 @@
+name: solvo_packages_ci
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+
+jobs:
+  verify_packages:
+    strategy:
+      matrix:
+        include:
+          - name: "solvo_equations_painter"
+            folder: packages/solvo_equations_painter
+          - name: "solvo_test_optimizer"
+            folder: packages/solvo_test_optimizer
+          - name: "solvo_ui"
+            folder: packages/solvo_ui
+          - name: "solvo_ui_example"
+            folder: packages/solvo_ui/example
+      fail-fast: true
+    name: "Packages CI - ${{ matrix.name }}"
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: kuhnroyal/flutter-fvm-config-action@v3
+        id: fvm-config-action
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm-config-action.outputs.FLUTTER_VERSION }}
+          channel: ${{ steps.fvm-config-action.outputs.FLUTTER_CHANNEL }}
+          cache: true
+          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
+          cache-path: "${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:"
+          pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Installing dependencies
+        working-directory: ${{ matrix.folder }}
+        run: |
+          flutter pub get
+          dart pub global activate coverde
+
+      - name: Format
+        working-directory: ${{ matrix.folder }}
+        run: dart format --set-exit-if-changed .
+
+      - name: Analyzer
+        working-directory: ${{ matrix.folder }}
+        run: flutter analyze --fatal-infos --fatal-warnings .
+
+      - name: Tests with coverage
+        working-directory: ${{ matrix.folder }}
+        run: dart run solvo_test_optimizer:test --no-pub --no-track-widget-creation --fail-fast --coverage
+
+      - name: Making sure that code coverage is 100
+        working-directory: ${{ matrix.folder }}
+        run: |
+          brew install lcov
+          lcov --remove coverage/lcov.info '**/*.g.dart' '**/*.gr.dart' '**/*.gen.dart' '**/l10n/*.dart' 'lib/gen/*' --ignore-errors unused,empty --rc function_coverage=0 -o coverage/lcov.info
+          coverde check 100 -i coverage/lcov.info

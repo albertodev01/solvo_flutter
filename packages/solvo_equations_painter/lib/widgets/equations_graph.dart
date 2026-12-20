@@ -1,0 +1,253 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:solvo_equations_painter/models/models.dart';
+import 'package:solvo_equations_painter/painting/painting.dart';
+import 'package:solvo_equations_painter/sampling/sampling.dart';
+import 'package:solvo_equations_painter/widgets/equations_graph_controller.dart';
+import 'package:solvo_equations_painter/widgets/equations_graph_controls.dart';
+
+/// {@template equations_graph}
+/// Plots [functions] on an interactive Cartesian plane.
+///
+/// Users pan by dragging and zoom by pinching, with the mouse wheel, or with
+/// the buttons along the bottom. Zooming keeps the point under the fingers or
+/// the mouse where it is.
+///
+/// ```dart
+/// double parabola(double x) => 2 * x * x - 6 * x + 1;
+/// double line(double x) => x - 2;
+///
+/// EquationsGraph(
+///   functions: const [
+///     GraphFunction(evaluator: parabola, color: Colors.blue),
+///     GraphFunction(evaluator: line, color: Colors.orange),
+///   ],
+/// )
+/// ```
+///
+/// The graph fills the space it is given. Where that space is unbounded, as in
+/// a `Column` or a `ListView`, it is at most [fallbackSize] in that direction.
+/// {@endtemplate}
+class EquationsGraph extends StatefulWidget {
+  /// {@macro equations_graph}
+  const new({
+    this.functions = const [],
+    this.controller,
+    this.range = 10,
+    this.style,
+    this.sampler = const FunctionSampler(),
+    this.onEvaluationError,
+    this.showZoomControls = true,
+    this.showResetButton = true,
+    this.semanticsLabel,
+    super.key,
+  }) : assert(
+         range >= GraphViewport.minRange && range <= GraphViewport.maxRange,
+         'range must be between GraphViewport.minRange and maxRange',
+       );
+
+  /// The functions to plot, painted in order.
+  ///
+  /// When empty, only the plane is drawn.
+  final List<GraphFunction> functions;
+
+  /// {@macro equations_graph_controller}
+  ///
+  /// When null, the graph creates its own, starting at [range].
+  final EquationsGraphController? controller;
+
+  /// The initial distance, in logical units, from the middle of the graph to
+  /// its nearest edge.
+  ///
+  /// Only used when [controller] is null.
+  final double range;
+
+  /// {@macro equations_graph_style}
+  ///
+  /// When null, the style follows the ambient [Theme].
+  final EquationsGraphStyle? style;
+
+  /// {@macro function_sampler}
+  final FunctionSampler sampler;
+
+  /// {@macro curves_painter}
+  final GraphFunctionErrorCallback? onEvaluationError;
+
+  /// Whether to show the zoom in and zoom out buttons.
+  final bool showZoomControls;
+
+  /// Whether to show the button that resets panning and zooming.
+  final bool showResetButton;
+
+  /// What screen readers announce for the graph.
+  ///
+  /// Defaults to the number of functions, such as "Graph of 2 functions".
+  final String? semanticsLabel;
+
+  /// The largest width or height of the graph when the available space in
+  /// that direction is unbounded.
+  static const fallbackSize = 300.0;
+
+  /// How much one logical pixel of mouse wheel scrolling zooms.
+  static const scrollZoomBase = 1.002;
+
+  @override
+  State<EquationsGraph> createState() => _EquationsGraphState();
+}
+
+class _EquationsGraphState extends State<EquationsGraph> {
+  final _labelCache = AxisLabelCache();
+  late EquationsGraphController _controller;
+  EquationsGraphController? _ownedController;
+  var _lastScale = 1.0;
+
+  Size get _size => context.size ?? Size.zero;
+
+  String get _semanticsLabel {
+    final count = widget.functions.length;
+    return widget.semanticsLabel ??
+        'Graph of $count ${count == 1 ? 'function' : 'functions'}';
+  }
+
+  void _attachController() {
+    _controller =
+        widget.controller ??
+        (_ownedController ??= EquationsGraphController(
+          initialViewport: GraphViewport(range: widget.range),
+        ));
+  }
+
+  void _handleScaleStart(ScaleStartDetails details) => _lastScale = 1;
+
+  void _handleScaleUpdate(ScaleUpdateDetails details) {
+    final size = _size;
+    final factor = details.scale / _lastScale;
+    _lastScale = details.scale;
+
+    var viewport = _controller.value.panBy(details.focalPointDelta, size);
+    if (factor.isFinite && factor > 0 && factor != 1) {
+      viewport = viewport.zoomAt(details.localFocalPoint, factor, size);
+    }
+    _controller.value = viewport;
+  }
+
+  void _handlePointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent || event.scrollDelta.dy == 0) {
+      return;
+    }
+
+    GestureBinding.instance.pointerSignalResolver.register(event, (_) {
+      final factor = math.pow(
+        EquationsGraph.scrollZoomBase,
+        -event.scrollDelta.dy,
+      );
+      _controller.value = _controller.value.zoomAt(
+        event.localPosition,
+        factor.toDouble(),
+        _size,
+      );
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _attachController();
+  }
+
+  @override
+  void didUpdateWidget(EquationsGraph oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.controller != oldWidget.controller) {
+      if (widget.controller != null) {
+        _ownedController?.dispose();
+        _ownedController = null;
+      }
+      _attachController();
+    }
+
+    final owned = _ownedController;
+    if (owned != null && widget.range != oldWidget.range) {
+      owned
+        ..initialViewport = GraphViewport(range: widget.range)
+        ..value = owned.value.copyWith(range: widget.range);
+    }
+  }
+
+  @override
+  void dispose() {
+    _ownedController?.dispose();
+    _labelCache.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style =
+        widget.style ??
+        EquationsGraphStyle.fromTheme(
+          Theme.of(context),
+        );
+    final showControls = widget.showZoomControls || widget.showResetButton;
+
+    return LimitedBox(
+      maxWidth: EquationsGraph.fallbackSize,
+      maxHeight: EquationsGraph.fallbackSize,
+      child: SizedBox.expand(
+        child: Listener(
+          onPointerSignal: _handlePointerSignal,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onScaleStart: _handleScaleStart,
+            onScaleUpdate: _handleScaleUpdate,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Semantics(
+                  label: _semanticsLabel,
+                  image: true,
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: GridPainter(
+                        viewport: _controller,
+                        style: style,
+                        labelCache: _labelCache,
+                        textScaler: MediaQuery.textScalerOf(context),
+                      ),
+                      foregroundPainter: CurvesPainter(
+                        viewport: _controller,
+                        functions: widget.functions,
+                        sampler: widget.sampler,
+                        onError: widget.onEvaluationError,
+                      ),
+                    ),
+                  ),
+                ),
+                if (showControls)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: EquationsGraphControls(
+                      onZoomIn: widget.showZoomControls
+                          ? _controller.zoomIn
+                          : null,
+                      onZoomOut: widget.showZoomControls
+                          ? _controller.zoomOut
+                          : null,
+                      onReset: widget.showResetButton
+                          ? _controller.reset
+                          : null,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

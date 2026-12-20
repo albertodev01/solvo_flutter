@@ -1,0 +1,133 @@
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+
+// Kept at the root of test/ so golden paths resolve the same way whether the
+// file runs alone or through solvo_test_optimizer's single entry point.
+
+double _parabola(double x) => 2 * x * x - 6 * x + 1;
+double _line(double x) => x - 2;
+double _falling(double x) => 5 - x;
+double _tan(double x) => math.tan(x);
+double _steep(double x) => 100 * (x - 3);
+
+void main() {
+  Future<void> pumpGraph(
+    WidgetTester tester,
+    EquationsGraph graph, {
+    ThemeData? theme,
+  }) {
+    return tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: theme,
+        home: Scaffold(body: graph),
+      ),
+    );
+  }
+
+  group('EquationsGraph goldens', () {
+    testWidgets('empty plane with controls', (tester) async {
+      await pumpGraph(tester, const EquationsGraph());
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_empty.png'),
+      );
+    });
+
+    testWidgets('a parabola and a line', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          functions: [
+            GraphFunction(evaluator: _parabola, color: Colors.blue),
+            GraphFunction(evaluator: _line, color: Colors.orange),
+          ],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_two_functions.png'),
+      );
+    });
+
+    testWidgets('tan(x) breaks at its asymptotes', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          functions: [GraphFunction(evaluator: _tan, color: Colors.red)],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_discontinuity.png'),
+      );
+    });
+
+    testWidgets('a steep line is drawn in full', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          functions: [GraphFunction(evaluator: _steep, color: Colors.purple)],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_steep_line.png'),
+      );
+    });
+
+    testWidgets('labels stay on the edges when panned away', (tester) async {
+      final controller = EquationsGraphController(
+        initialViewport: const GraphViewport(center: Offset(30, -25)),
+      );
+      addTearDown(controller.dispose);
+
+      await pumpGraph(
+        tester,
+        EquationsGraph(
+          controller: controller,
+          functions: const [
+            GraphFunction(evaluator: _falling, color: Colors.orange),
+          ],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_pinned_labels.png'),
+      );
+    });
+
+    testWidgets('dark theme', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          functions: [
+            GraphFunction(evaluator: _parabola, color: Colors.lightBlue),
+          ],
+        ),
+        theme: ThemeData(brightness: Brightness.dark),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_dark.png'),
+      );
+    });
+  });
+}

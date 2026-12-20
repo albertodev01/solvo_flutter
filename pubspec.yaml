@@ -1,0 +1,48 @@
+name: solvo_workspace
+description: "Flutter monorepo of the Solvo project"
+publish_to: none
+version: 1.0.0
+
+workspace:
+  - apps/solvo_app
+  - packages/solvo_equations_painter
+  - packages/solvo_test_optimizer
+  - packages/solvo_ui
+  - packages/solvo_ui/example
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  melos: ^8.11.1
+
+melos:
+  sdkPath: .fvm/flutter_sdk
+  scripts:
+    test-all:
+      description: "Runs flutter test across the entire workspace"
+      run: melos run test-apps --no-select && melos run test-packages --no-select
+
+    test-apps:
+      description: "Runs flutter test on all apps in the monorepo"
+      run: melos exec -- dart run solvo_test_optimizer:test --no-pub --no-track-widget-creation
+      packageFilters:
+        scope:
+          - "solvo_app"
+          - "solvo_ui_example"
+
+    test-packages:
+      description: "Runs flutter test on all projects in the packages/ folder"
+      run: melos exec -- dart run solvo_test_optimizer:test --no-pub --no-track-widget-creation
+      packageFilters:
+        scope:
+          - "solvo_equations_painter"
+          - "solvo_test_optimizer"
+          - "solvo_ui"
+
+    upgrade-deps:
+      description: "Upgrades all workspace dependencies to their latest resolvable versions and updates the pubspec.yaml constraints"
+      run: |
+        cd $MELOS_ROOT_PATH
+        dart pub upgrade --major-versions
+        dart pub upgrade --tighten

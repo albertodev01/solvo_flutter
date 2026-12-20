@@ -1,0 +1,53 @@
+# solvo_equations_painter
+
+An interactive Cartesian plane that plots functions. User pan by dragging and zoom by pinching, with the mouse wheel, or with the buttons along the bottom. Zooming keeps the point under the fingers or the mouse where it is.
+
+```dart
+double parabola(double x) => 2 * x * x - 6 * x + 1;
+double line(double x) => x - 2;
+
+EquationsGraph(
+  functions: const [
+    GraphFunction(evaluator: parabola, color: Colors.blue),
+    GraphFunction(evaluator: line, color: Colors.orange, strokeWidth: 3),
+  ],
+)
+```
+
+## Undefined points and discontinuities
+
+Return `double.nan` (or throw) where a function is undefined, and the graph leaves a gap there. Asymptotes such as those of `tan(x)` or `1 / x`, and jumps such as those of `floor(x)`, are detected and not joined by a line, while steep continuous curves such as `y = 1000x` are drawn in full.
+
+Errors thrown by an evaluator are reported once per function, through `onEvaluationError` or, when it is null, `FlutterError.reportError`.
+
+## Controlling the view
+
+Both axes share one scale. `range` is the distance from the middle of the graph to its nearest edge, so a 400×800 graph with a range of 10 shows x from -10 to 10 and y from -20 to 20. Pass an `EquationsGraphController` to move the view from code or to listen to the player's panning and zooming.
+
+For example:
+
+```dart
+final controller = EquationsGraphController();
+
+EquationsGraph(controller: controller, functions: functions);
+
+controller.value = const GraphViewport(center: Offset(3, 4), range: 2);
+controller.zoomIn();
+controller.reset();
+```
+
+The graph repaints when the controller changes without rebuilding any widget.
+
+## Layout and style
+
+The graph fills the space it is given. Where that space is unbounded, as in a `Column` or a `ListView`, it is at most `EquationsGraph.fallbackSize` (300) in that direction. By default the axes, grid and labels follow the ambient `Theme`. Pass a `style` to change them:
+
+```dart
+EquationsGraph(
+  style: EquationsGraphStyle.fromTheme(Theme.of(context)).copyWith(
+    gridColor: Colors.transparent,
+  ),
+)
+```
+
+Labels scale with the user's text size setting. `showZoomControls` and `showResetButton` hide the buttons.

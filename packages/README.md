@@ -1,0 +1,9 @@
+# packages
+
+This folder contains a series of Dart and Flutter packages that are independent and shared by applications or other packages. For more information about what each package is for, check their README files.
+
+| Name | Type | Description |
+|------|------|-------------|
+| `solvo_equations_painter` | Flutter package | Interactive Cartesian plane that plots functions |
+| `solvo_test_optimizer` | Dart package | A Dart program that optimizes tests execution time |
+| `solvo_ui` | Flutter package | Component library for the Solvo monorepo |
