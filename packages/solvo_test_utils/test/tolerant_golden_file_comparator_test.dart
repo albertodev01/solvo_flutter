@@ -104,7 +104,7 @@ void main() {
     });
   });
 
-  group('useTolerantGoldens', () {
+  group('TolerantGoldenFileComparator.use', () {
     late GoldenFileComparator original;
 
     setUp(() {
@@ -119,7 +119,7 @@ void main() {
       final local = LocalFileComparator(Uri.file('/project/test/a_test.dart'));
       goldenFileComparator = local;
 
-      useTolerantGoldens(maxDifferentPixels: 5);
+      TolerantGoldenFileComparator.use(maxDifferentPixels: 5);
 
       expect(
         goldenFileComparator,
@@ -134,7 +134,7 @@ void main() {
         Uri.file('/project/test/a_test.dart'),
       );
 
-      useTolerantGoldens();
+      TolerantGoldenFileComparator.use();
 
       expect(
         goldenFileComparator,
@@ -150,7 +150,7 @@ void main() {
       final other = _FakeGoldenFileComparator();
       goldenFileComparator = other;
 
-      useTolerantGoldens();
+      TolerantGoldenFileComparator.use();
 
       expect(goldenFileComparator, same(other));
     });

@@ -26,6 +26,39 @@ class TolerantGoldenFileComparator extends LocalFileComparator {
   /// The largest number of pixels that may differ for a golden to pass.
   final int maxDifferentPixels;
 
+  /// Makes golden tests in the current test file use a
+  /// [TolerantGoldenFileComparator].
+  ///
+  /// Call it from `testExecutable` in a package's `test/flutter_test_config.dart`
+  /// so every test under `test/` picks it up:
+  ///
+  /// ```dart
+  /// Future<void> testExecutable(FutureOr<void> Function() testMain) async {
+  ///   useTolerantGoldens();
+  ///   await testMain();
+  /// }
+  /// ```
+  ///
+  /// Golden paths keep resolving from the folder `flutter test` chose, so they
+  /// work the same when a file runs alone and through `solvo_test_optimizer`.
+  /// If [goldenFileComparator] is not a [LocalFileComparator], for example on
+  /// the web, it is left unchanged because there are no local files to compare.
+  static void use({
+    int maxDifferentPixels =
+        TolerantGoldenFileComparator.defaultMaxDifferentPixels,
+  }) {
+    final comparator = goldenFileComparator;
+
+    if (comparator is! LocalFileComparator) {
+      return;
+    }
+
+    goldenFileComparator = TolerantGoldenFileComparator(
+      comparator.basedir.resolve('flutter_test_config.dart'),
+      maxDifferentPixels: maxDifferentPixels,
+    );
+  }
+
   /// Returns how many pixels differ in [result], or `null` when the images
   /// could not be compared pixel by pixel (for example, different sizes).
   int? _differentPixels(ComparisonResult result) {
@@ -58,37 +91,4 @@ class TolerantGoldenFileComparator extends LocalFileComparator {
 
     throw FlutterError(error);
   }
-}
-
-/// Makes golden tests in the current test file use a
-/// [TolerantGoldenFileComparator].
-///
-/// Call it from `testExecutable` in a package's `test/flutter_test_config.dart`
-/// so every test under `test/` picks it up:
-///
-/// ```dart
-/// Future<void> testExecutable(FutureOr<void> Function() testMain) async {
-///   useTolerantGoldens();
-///   await testMain();
-/// }
-/// ```
-///
-/// Golden paths keep resolving from the folder `flutter test` chose, so they
-/// work the same when a file runs alone and through `solvo_test_optimizer`.
-/// If [goldenFileComparator] is not a [LocalFileComparator], for example on
-/// the web, it is left unchanged because there are no local files to compare.
-void useTolerantGoldens({
-  int maxDifferentPixels =
-      TolerantGoldenFileComparator.defaultMaxDifferentPixels,
-}) {
-  final comparator = goldenFileComparator;
-
-  if (comparator is! LocalFileComparator) {
-    return;
-  }
-
-  goldenFileComparator = TolerantGoldenFileComparator(
-    comparator.basedir.resolve('flutter_test_config.dart'),
-    maxDifferentPixels: maxDifferentPixels,
-  );
 }
