@@ -17,6 +17,8 @@ jobs:
             folder: packages/solvo_equations_painter
           - name: "solvo_test_optimizer"
             folder: packages/solvo_test_optimizer
+          - name: "solvo_test_utils"
+            folder: packages/solvo_test_utils
           - name: "solvo_ui"
             folder: packages/solvo_ui
           - name: "solvo_ui_example"

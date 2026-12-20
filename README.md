@@ -38,7 +38,7 @@ We pin to a specific Flutter version to mitigate any issues that might arise fro
 
  1. After cloning the repo, install `fvm`. You can either install it globally or as a Dart dependency; either approach works the same way. Follow the installation guide in the official [documentation](https://fvm.app/documentation/getting-started/installation).
  2. Run `fvm use` to configure the Flutter version used by this project.
- 3. Ready! Make sure to **always** use the `fvm` prefix in front of Dart and Flutter commands. For example, use `fvm flutter test` instead of `flutter test`, or `fvm dart analyze` instead of `dart analyze`.
+ 3. Ready! Make sure to always use the `fvm` prefix in front of Dart and Flutter commands. For example, use `fvm flutter test` instead of `flutter test`, or `fvm dart analyze` instead of `dart analyze`.
 
 Using `fvm` doesn't affect the Flutter or Dart version installed on your machine because everything is self-contained within the project folder and scoped to this repository.
 

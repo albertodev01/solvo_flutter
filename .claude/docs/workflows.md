@@ -49,8 +49,8 @@ GitHub Actions, three workflows in `.github/workflows/`:
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
 | `solvo_apps_ci.yaml` | Pull requests | `solvo_app` |
-| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_test_optimizer`, `solvo_ui`, `solvo_ui_example` |
-| `flutter_web_showcase_deploy.yaml` | Push to `main` (when `packages/solvo_ui/**` changes) | Builds and deploys the showcase app to GitHub Pages |
+| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_test_optimizer`, `solvo_test_utils`, `solvo_ui`, `solvo_ui_example` |
+| `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds and deploys the showcase app to GitHub Pages |
 
 Gates every member must pass:
 
@@ -71,3 +71,6 @@ excluded from coverage.
    `include: ../../analysis_options.yaml`
 4. Set `version: 1.0.0`
 5. Write tests to 100% coverage
+6. Add it to the matrix in `.github/workflows/solvo_packages_ci.yaml`
+7. If it has golden tests, add `solvo_test_utils` under `dev_dependencies`
+   and call `useTolerantGoldens()` from `test/flutter_test_config.dart`

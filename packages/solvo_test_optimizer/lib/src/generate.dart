@@ -1,8 +1,8 @@
 import 'dart:io';
 
 /// Generates `test/.test_optimizer.dart`, a single entrypoint that groups
-/// every `*_test.dart` file under `test/` so they can run once and share
-/// the setup.
+/// every `*_test.dart` file under `test/` so they can run once and share the
+/// setup.
 ///
 /// Returns the path of the generated file.
 Future<String> generate() async {
@@ -48,7 +48,6 @@ Future<String> generate() async {
   }
 
   buffer.writeln('}');
-
   final outputFile = File('test/.test_optimizer.dart')
     ..writeAsStringSync(buffer.toString());
 

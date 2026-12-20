@@ -6,7 +6,7 @@ import 'package:solvo_ui/tokens/solvo_radius.dart';
 import 'package:solvo_ui/tokens/solvo_spacing.dart';
 
 /// {@template solvo_button_variant}
-/// The visual styles of a [SolvoButton], from loudest to quietest.
+/// The visual styles of a [SolvoButton].
 /// {@endtemplate}
 enum SolvoButtonVariant {
   /// The action that should draw the eye.
@@ -18,7 +18,7 @@ enum SolvoButtonVariant {
   /// A quieter action on a muted fill.
   secondary,
 
-  /// The quietest action: an outline with no fill.
+  /// An outline with no fill.
   outline,
 }
 

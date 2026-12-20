@@ -1,10 +1,10 @@
 {
     "name": "Solvo UI - Design System Showcase",
-    "short_name": "Solvo UI - DS Showcase",
+    "short_name": "Solvo UI",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FAF8F0",
-    "theme_color": "#F58E5A",
+    "theme_color": "#3F342B",
     "description": "Showcase of the Solvo UI design system.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
