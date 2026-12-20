@@ -25,31 +25,22 @@ void main() {
     testWidgets('shows success banner text', (tester) async {
       await pumpShowcase(tester);
 
-      expect(find.text('Progress saved'), findsOneWidget);
-      expect(
-        find.text('Your best score of 732 is stored on this device.'),
-        findsOneWidget,
-      );
+      expect(find.text('Success'), findsOneWidget);
+      expect(find.text('All is good'), findsOneWidget);
     });
 
     testWidgets('shows warning banner text', (tester) async {
       await pumpShowcase(tester);
 
-      expect(find.text('One life left'), findsOneWidget);
-      expect(
-        find.text('Hit another wall and the run ends.'),
-        findsOneWidget,
-      );
+      expect(find.text('Warning'), findsOneWidget);
+      expect(find.text('Something is not quite ok'), findsOneWidget);
     });
 
     testWidgets('shows error banner text', (tester) async {
       await pumpShowcase(tester);
 
-      expect(find.text("Couldn't load the leaderboard"), findsOneWidget);
-      expect(
-        find.text('Check your connection, then pull down to try again.'),
-        findsOneWidget,
-      );
+      expect(find.text('Error'), findsOneWidget);
+      expect(find.text('There is something wrong'), findsOneWidget);
     });
   });
 }
