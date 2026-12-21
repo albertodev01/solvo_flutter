@@ -14,6 +14,28 @@ EquationsGraph(
 )
 ```
 
+## Points
+
+Mark points on the plane, such as roots or initial guesses, with `points`. A point is either a solid circle (`GraphPointStyle.filled`, the default) or a ring around a hollow middle (`GraphPointStyle.outlined`), and can carry a `label` drawn in a rounded box above it:
+
+```dart
+EquationsGraph(
+  functions: functions,
+  points: const [
+    GraphPoint(x: 2, y: 3, color: Colors.orange, label: 'x₀ = 2'),
+    GraphPoint(
+      x: 0.739085,
+      y: 0,
+      color: Colors.orange,
+      style: GraphPointStyle.outlined,
+      label: 'root ≈ 0.739085',
+    ),
+  ],
+)
+```
+
+Points are painted above every curve, and labels above every point. A label moves below its point when there is no room above it, and stays inside the left and right edges of the graph. Points with a non-finite coordinate are not drawn. The label colors, the label text style and the fill inside outlined points come from `EquationsGraphStyle`.
+
 ## Undefined points and discontinuities
 
 Return `double.nan` (or throw) where a function is undefined, and the graph leaves a gap there. Asymptotes such as those of `tan(x)` or `1 / x`, and jumps such as those of `floor(x)`, are detected and not joined by a line, while steep continuous curves such as `y = 1000x` are drawn in full.

@@ -6,7 +6,8 @@ import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template equations_page}
 /// The only screen of the example: the [EquationsPanel] on the left and the
-/// [EquationsGraph] that plots its equations on the right.
+/// [EquationsGraph] that plots its equations, and their notable points, on
+/// the right.
 /// {@endtemplate}
 class EquationsPage extends StatefulWidget {
   /// {@macro equations_page}
@@ -43,6 +44,7 @@ class EquationsPage extends StatefulWidget {
 class _EquationsPageState extends State<EquationsPage> {
   final _equations = <PlottedEquation>[];
   var _seeded = false;
+  var _showPoints = true;
 
   List<EquationPreset> get _available {
     final plotted = _equations.map((equation) => equation.preset).toSet();
@@ -78,6 +80,10 @@ class _EquationsPageState extends State<EquationsPage> {
     });
   }
 
+  void _setShowPoints(bool value) {
+    setState(() => _showPoints = value);
+  }
+
   void _remove(PlottedEquation equation) {
     setState(
       () => _equations.remove(equation),
@@ -108,6 +114,9 @@ class _EquationsPageState extends State<EquationsPage> {
     final functions = _equations
         .map((equation) => equation.toGraphFunction())
         .toList();
+    final points = _showPoints
+        ? _equations.expand((equation) => equation.toGraphPoints()).toList()
+        : const <GraphPoint>[];
 
     return Scaffold(
       appBar: AppBar(
@@ -131,11 +140,14 @@ class _EquationsPageState extends State<EquationsPage> {
                 available: _available,
                 onAdd: _add,
                 onRemove: _remove,
+                showPoints: _showPoints,
+                onShowPointsChanged: _setShowPoints,
               ),
             ),
             Expanded(
               child: _GraphFrame(
                 functions: functions,
+                points: points,
               ),
             ),
           ],
@@ -147,9 +159,10 @@ class _EquationsPageState extends State<EquationsPage> {
 
 /// The rounded, bordered area the graph is drawn in.
 class _GraphFrame extends StatelessWidget {
-  const new({required this.functions});
+  const new({required this.functions, required this.points});
 
   final List<GraphFunction> functions;
+  final List<GraphPoint> points;
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +174,7 @@ class _GraphFrame extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: SolvoBorderRadius.r16,
-        child: EquationsGraph(functions: functions),
+        child: EquationsGraph(functions: functions, points: points),
       ),
     );
   }

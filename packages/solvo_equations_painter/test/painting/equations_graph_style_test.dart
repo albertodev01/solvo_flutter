@@ -15,6 +15,9 @@ void main() {
       gridColor: black,
       labelStyle: TextStyle(fontSize: 10),
       labelBackgroundColor: white,
+      pointLabelStyle: TextStyle(fontSize: 12),
+      pointLabelBackgroundColor: black,
+      outlinedPointFillColor: white,
     );
   }
 
@@ -29,6 +32,9 @@ void main() {
         black,
         black,
         TextStyle(fontSize: 10),
+        white,
+        TextStyle(fontSize: 12),
+        black,
         white,
         2.0,
         1.0,
@@ -46,6 +52,9 @@ void main() {
         gridColor: white,
         labelStyle: TextStyle(fontSize: 12),
         labelBackgroundColor: black,
+        pointLabelStyle: TextStyle(fontSize: 14),
+        pointLabelBackgroundColor: white,
+        outlinedPointFillColor: black,
         axisStrokeWidth: 3,
         gridStrokeWidth: 0.5,
         minGridSpacing: 40,
@@ -58,6 +67,9 @@ void main() {
           gridColor: white,
           labelStyle: TextStyle(fontSize: 12),
           labelBackgroundColor: black,
+          pointLabelStyle: TextStyle(fontSize: 14),
+          pointLabelBackgroundColor: white,
+          outlinedPointFillColor: black,
           axisStrokeWidth: 3,
           gridStrokeWidth: 0.5,
           minGridSpacing: 40,
@@ -74,6 +86,16 @@ void main() {
       expect(style.labelStyle.color, theme.colorScheme.onSurfaceVariant);
       expect(style.labelStyle.fontSize, 10);
       expect(style.labelBackgroundColor, theme.colorScheme.surface);
+      expect(
+        style.pointLabelStyle.color,
+        theme.colorScheme.onInverseSurface,
+      );
+      expect(style.pointLabelStyle.fontWeight, FontWeight.w700);
+      expect(
+        style.pointLabelBackgroundColor,
+        theme.colorScheme.inverseSurface,
+      );
+      expect(style.outlinedPointFillColor, theme.colorScheme.surface);
     });
 
     test('asserts a positive grid spacing', () {

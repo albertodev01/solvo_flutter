@@ -22,6 +22,10 @@ void main() {
     return tester.widget<EquationsGraph>(find.byType(EquationsGraph)).functions;
   }
 
+  List<GraphPoint> marked(WidgetTester tester) {
+    return tester.widget<EquationsGraph>(find.byType(EquationsGraph)).points;
+  }
+
   EquationsPanel panel(WidgetTester tester) {
     return tester.widget<EquationsPanel>(find.byType(EquationsPanel));
   }
@@ -49,6 +53,53 @@ void main() {
         palette[0],
         palette[1],
       ]);
+    });
+
+    testWidgets('marks the points of every plotted equation', (tester) async {
+      await pumpPage(tester);
+
+      final expected = panel(
+        tester,
+      ).equations.expand((equation) => equation.toGraphPoints()).toList();
+
+      expect(panel(tester).showPoints, isTrue);
+      expect(marked(tester), isNotEmpty);
+      expect(marked(tester), expected);
+    });
+
+    testWidgets('the points toggle hides and shows the points', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      final points = marked(tester);
+
+      await tester.tap(find.byType(SolvoToggle));
+      await tester.pump();
+
+      expect(panel(tester).showPoints, isFalse);
+      expect(marked(tester), isEmpty);
+
+      await tester.tap(find.byType(SolvoToggle));
+      await tester.pump();
+
+      expect(marked(tester), points);
+    });
+
+    testWidgets('removing an equation takes its points off the graph', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(find.byTooltip('Remove cos(x)'));
+      await tester.pump();
+
+      expect(
+        marked(tester),
+        PlottedEquation(
+          preset: EquationsPage.initialEquations.first,
+          color: palette[0],
+        ).toGraphPoints(),
+      );
     });
 
     testWidgets('only offers presets that are not plotted', (tester) async {
