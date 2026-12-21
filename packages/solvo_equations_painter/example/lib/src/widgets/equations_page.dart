@@ -1,0 +1,168 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_equations_painter_example/src/models/models.dart';
+import 'package:solvo_equations_painter_example/src/widgets/equations_panel.dart';
+import 'package:solvo_ui/solvo_ui.dart';
+
+/// {@template equations_page}
+/// The only screen of the example: the [EquationsPanel] on the left and the
+/// [EquationsGraph] that plots its equations on the right.
+/// {@endtemplate}
+class EquationsPage extends StatefulWidget {
+  /// {@macro equations_page}
+  const new({super.key});
+
+  /// The width of the [EquationsPanel].
+  static const panelWidth = 280.0;
+
+  /// The equations on the graph when the page opens.
+  static final List<EquationPreset> initialEquations = [
+    EquationPreset.all.firstWhere((preset) => preset.label == 'x^2'),
+    EquationPreset.all.firstWhere((preset) => preset.label == 'cos(x)'),
+  ];
+
+  /// The colors new curves are drawn in, tried in order.
+  ///
+  /// They come from the theme's color roles so the curves match the rest of
+  /// the design system.
+  static List<Color> curveColorsOf(SolvoColors colors) {
+    return [
+      colors.accent,
+      colors.primary,
+      colors.success,
+      colors.warning,
+      colors.error,
+      colors.secondary,
+    ];
+  }
+
+  @override
+  State<EquationsPage> createState() => _EquationsPageState();
+}
+
+class _EquationsPageState extends State<EquationsPage> {
+  final _equations = <PlottedEquation>[];
+  var _seeded = false;
+
+  List<EquationPreset> get _available {
+    final plotted = _equations.map((equation) => equation.preset).toSet();
+
+    return EquationPreset.all
+        .where((preset) => !plotted.contains(preset))
+        .toList();
+  }
+
+  /// The first curve color no plotted equation uses, so that curves on the
+  /// graph stay distinguishable. Once every color is taken, they repeat.
+  Color _nextColor() {
+    final palette = EquationsPage.curveColorsOf(context.colors);
+    final used = _equations.map((equation) => equation.color).toSet();
+
+    for (final color in palette) {
+      if (!used.contains(color)) {
+        return color;
+      }
+    }
+
+    return palette[_equations.length % palette.length];
+  }
+
+  void _add(EquationPreset preset) {
+    setState(() {
+      _equations.add(
+        PlottedEquation(
+          preset: preset,
+          color: _nextColor(),
+        ),
+      );
+    });
+  }
+
+  void _remove(PlottedEquation equation) {
+    setState(
+      () => _equations.remove(equation),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (_seeded) {
+      return;
+    }
+    _seeded = true;
+
+    for (final preset in EquationsPage.initialEquations) {
+      _equations.add(
+        PlottedEquation(
+          preset: preset,
+          color: _nextColor(),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final functions = _equations
+        .map((equation) => equation.toGraphFunction())
+        .toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('solvo_equations_painter'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          SolvoSpacing.s16,
+          0,
+          SolvoSpacing.s16,
+          SolvoSpacing.s16,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: SolvoSpacing.s16,
+          children: [
+            SizedBox(
+              width: EquationsPage.panelWidth,
+              child: EquationsPanel(
+                equations: _equations,
+                available: _available,
+                onAdd: _add,
+                onRemove: _remove,
+              ),
+            ),
+            Expanded(
+              child: _GraphFrame(
+                functions: functions,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The rounded, bordered area the graph is drawn in.
+class _GraphFrame extends StatelessWidget {
+  const new({required this.functions});
+
+  final List<GraphFunction> functions;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: SolvoBorderRadius.r16,
+        border: Border.all(color: context.colors.border, width: 2),
+      ),
+      child: ClipRRect(
+        borderRadius: SolvoBorderRadius.r16,
+        child: EquationsGraph(functions: functions),
+      ),
+    );
+  }
+}

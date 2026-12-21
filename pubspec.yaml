@@ -6,6 +6,7 @@ version: 1.0.0
 workspace:
   - apps/solvo_app
   - packages/solvo_equations_painter
+  - packages/solvo_equations_painter/example
   - packages/solvo_test_optimizer
   - packages/solvo_test_utils
   - packages/solvo_ui
