@@ -1,0 +1,141 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_equations_painter_example/src/models/models.dart';
+import 'package:solvo_equations_painter_example/src/widgets/widgets.dart';
+import 'package:solvo_ui/solvo_ui.dart';
+
+void main() {
+  const colors = SolvoColors.light();
+  final palette = EquationsPage.curveColorsOf(colors);
+
+  Future<void> pumpPage(WidgetTester tester) {
+    return tester.pumpWidget(
+      MaterialApp(
+        theme: const SolvoTheme().toThemeData(),
+        home: const EquationsPage(),
+      ),
+    );
+  }
+
+  List<GraphFunction> plotted(WidgetTester tester) {
+    return tester.widget<EquationsGraph>(find.byType(EquationsGraph)).functions;
+  }
+
+  EquationsPanel panel(WidgetTester tester) {
+    return tester.widget<EquationsPanel>(find.byType(EquationsPanel));
+  }
+
+  group('EquationsPage', () {
+    test('curve colors come from the theme roles', () {
+      expect(palette, [
+        colors.accent,
+        colors.primary,
+        colors.success,
+        colors.warning,
+        colors.error,
+        colors.secondary,
+      ]);
+    });
+
+    testWidgets('starts with the initial equations plotted', (tester) async {
+      await pumpPage(tester);
+
+      expect(
+        panel(tester).equations.map((equation) => equation.preset),
+        EquationsPage.initialEquations,
+      );
+      expect(plotted(tester).map((function) => function.color), [
+        palette[0],
+        palette[1],
+      ]);
+    });
+
+    testWidgets('only offers presets that are not plotted', (tester) async {
+      await pumpPage(tester);
+
+      expect(
+        panel(tester).available,
+        isNot(containsAll(EquationsPage.initialEquations)),
+      );
+      expect(
+        panel(tester).available,
+        hasLength(
+          EquationPreset.all.length - EquationsPage.initialEquations.length,
+        ),
+      );
+    });
+
+    testWidgets('adding a preset plots it in the next free color', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(find.text('Add equation'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('y = sin(x)'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('y = sin(x)'), findsOneWidget);
+      expect(plotted(tester), hasLength(3));
+      expect(plotted(tester).last.color, palette[2]);
+    });
+
+    testWidgets('removing an equation takes it off the graph', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(find.byTooltip('Remove x^2'));
+      await tester.pump();
+
+      expect(find.text('y = x^2'), findsNothing);
+      expect(plotted(tester), hasLength(1));
+      expect(
+        panel(tester).available,
+        contains(EquationsPage.initialEquations.first),
+      );
+    });
+
+    testWidgets('a removed color is reused by the next equation', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(find.byTooltip('Remove x^2'));
+      await tester.pump();
+      panel(tester).onAdd(panel(tester).available.first);
+      await tester.pump();
+
+      expect(plotted(tester).last.color, palette[0]);
+    });
+
+    testWidgets('colors repeat once every one is taken', (tester) async {
+      await pumpPage(tester);
+
+      while (panel(tester).available.isNotEmpty) {
+        panel(tester).onAdd(panel(tester).available.first);
+        await tester.pump();
+      }
+
+      final functions = plotted(tester);
+
+      expect(functions, hasLength(EquationPreset.all.length));
+      expect(functions[palette.length].color, palette[0]);
+    });
+
+    testWidgets('removing every equation leaves an empty graph', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(find.byTooltip('Remove x^2'));
+      await tester.pump();
+      await tester.tap(find.byTooltip('Remove cos(x)'));
+      await tester.pump();
+
+      expect(plotted(tester), isEmpty);
+      expect(find.text('No equations selected.'), findsOneWidget);
+    });
+  });
+}

@@ -15,6 +15,10 @@ jobs:
         include:
           - name: "solvo_app"
             folder: apps/solvo_app
+          - name: "solvo_equations_painter_example"
+            folder: packages/solvo_equations_painter/example
+          - name: "solvo_ui_example"
+            folder: packages/solvo_ui/example
       fail-fast: true
     name: "Apps CI - ${{ matrix.name }}"
     runs-on: macos-latest
@@ -53,10 +57,7 @@ jobs:
 
       - name: Making sure that code coverage is 100
         working-directory: ${{ matrix.folder }}
-        run: |
-          brew install lcov
-          lcov --remove coverage/lcov.info '**/*.g.dart' '**/*.gr.dart' '**/*.gen.dart' '**/l10n/*.dart' 'lib/gen/*' --ignore-errors unused,empty --rc function_coverage=0 -o coverage/lcov.info
-          coverde check 100 -i coverage/lcov.info
+        run: coverde check 100 -i coverage/lcov.info
 
   # Single required check for the ruleset
   apps_ci_passed:
