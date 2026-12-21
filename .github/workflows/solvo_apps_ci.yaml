@@ -46,7 +46,7 @@ jobs:
       - name: Analyzer
         working-directory: ${{ matrix.folder }}
         run: flutter analyze --fatal-infos --fatal-warnings .
-      
+
       - name: Tests with coverage
         working-directory: ${{ matrix.folder }}
         run: dart run solvo_test_optimizer:test --no-pub --no-track-widget-creation --fail-fast --coverage
@@ -57,3 +57,18 @@ jobs:
           brew install lcov
           lcov --remove coverage/lcov.info '**/*.g.dart' '**/*.gr.dart' '**/*.gen.dart' '**/l10n/*.dart' 'lib/gen/*' --ignore-errors unused,empty --rc function_coverage=0 -o coverage/lcov.info
           coverde check 100 -i coverage/lcov.info
+
+  # Single required check for the ruleset
+  apps_ci_passed:
+    name: "Apps CI passed"
+    if: always()
+    needs: verify_apps
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Making sure that every app passed
+        run: |
+          if [ "${{ needs.verify_apps.result }}" != "success" ]; then
+            echo "Apps CI result: ${{ needs.verify_apps.result }}"
+            exit 1
+          fi
