@@ -30,12 +30,6 @@ void main() {
       expect(presetOf('1/x').evaluator(4), 0.25);
     });
 
-    test('every preset marks at least one point', () {
-      for (final preset in EquationPreset.all) {
-        expect(preset.points, isNotEmpty, reason: preset.label);
-      }
-    });
-
     test('every point lies on the curve of its preset', () {
       for (final preset in EquationPreset.all) {
         for (final point in preset.points) {

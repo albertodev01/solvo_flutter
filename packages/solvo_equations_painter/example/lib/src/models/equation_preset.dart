@@ -30,13 +30,8 @@ final class EquationPreset {
       label: 'x^2',
       evaluator: _square,
       points: [
-        EquationPoint(x: 0, y: 0),
-        EquationPoint(
-          x: 2,
-          y: 4,
-          label: '(2, 4)',
-          style: GraphPointStyle.outlined,
-        ),
+        _rootAtOrigin,
+        EquationPoint(x: 2, y: 4, label: '(2, 4)'),
       ],
     ),
     EquationPreset(
