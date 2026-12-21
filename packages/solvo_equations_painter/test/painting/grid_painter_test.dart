@@ -12,6 +12,9 @@ void main() {
     gridColor: Color(0xFF888888),
     labelStyle: TextStyle(fontSize: 10),
     labelBackgroundColor: Color(0xFFFFFFFF),
+    pointLabelStyle: TextStyle(fontSize: 12),
+    pointLabelBackgroundColor: Color(0xFF000000),
+    outlinedPointFillColor: Color(0xFFFFFFFF),
   );
 
   late ValueNotifier<GraphViewport> viewport;

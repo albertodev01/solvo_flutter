@@ -2,11 +2,11 @@ import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// {@template equations_graph_style}
-/// The colors, strokes and text style of the axes, grid and labels of an
-/// `EquationsGraph`.
+/// The colors, strokes and text styles of the axes, grid, labels and point
+/// labels of an `EquationsGraph`.
 ///
-/// Use [EquationsGraphStyle.fromTheme] to follow the app's color scheme,
-/// which is also what the graph does when no style is given:
+/// Use [EquationsGraphStyle.fromTheme] to follow the app's color scheme, which
+/// is also what the graph does when no style is given:
 ///
 /// ```dart
 /// EquationsGraph(
@@ -23,6 +23,9 @@ class EquationsGraphStyle extends Equatable {
     required this.gridColor,
     required this.labelStyle,
     required this.labelBackgroundColor,
+    required this.pointLabelStyle,
+    required this.pointLabelBackgroundColor,
+    required this.outlinedPointFillColor,
     this.axisStrokeWidth = 2,
     this.gridStrokeWidth = 1,
     this.minGridSpacing = 72,
@@ -41,6 +44,13 @@ class EquationsGraphStyle extends Equatable {
         fontSize: 10,
       ),
       labelBackgroundColor: colors.surface,
+      pointLabelStyle: (theme.textTheme.labelLarge ?? const TextStyle())
+          .copyWith(
+            color: colors.onInverseSurface,
+            fontWeight: FontWeight.w700,
+          ),
+      pointLabelBackgroundColor: colors.inverseSurface,
+      outlinedPointFillColor: colors.surface,
     );
   }
 
@@ -57,6 +67,16 @@ class EquationsGraphStyle extends Equatable {
 
   /// The color behind each label, so grid lines don't cross the numbers.
   final Color labelBackgroundColor;
+
+  /// The text style of the labels above points.
+  final TextStyle pointLabelStyle;
+
+  /// The color of the rounded box behind each point label.
+  final Color pointLabelBackgroundColor;
+
+  /// The color inside outlined points, usually the graph's background, so
+  /// curves passing through the point don't show inside the ring.
+  final Color outlinedPointFillColor;
 
   /// The width of the x and y axes, in logical pixels.
   final double axisStrokeWidth;
@@ -76,6 +96,9 @@ class EquationsGraphStyle extends Equatable {
     Color? gridColor,
     TextStyle? labelStyle,
     Color? labelBackgroundColor,
+    TextStyle? pointLabelStyle,
+    Color? pointLabelBackgroundColor,
+    Color? outlinedPointFillColor,
     double? axisStrokeWidth,
     double? gridStrokeWidth,
     double? minGridSpacing,
@@ -85,6 +108,11 @@ class EquationsGraphStyle extends Equatable {
       gridColor: gridColor ?? this.gridColor,
       labelStyle: labelStyle ?? this.labelStyle,
       labelBackgroundColor: labelBackgroundColor ?? this.labelBackgroundColor,
+      pointLabelStyle: pointLabelStyle ?? this.pointLabelStyle,
+      pointLabelBackgroundColor:
+          pointLabelBackgroundColor ?? this.pointLabelBackgroundColor,
+      outlinedPointFillColor:
+          outlinedPointFillColor ?? this.outlinedPointFillColor,
       axisStrokeWidth: axisStrokeWidth ?? this.axisStrokeWidth,
       gridStrokeWidth: gridStrokeWidth ?? this.gridStrokeWidth,
       minGridSpacing: minGridSpacing ?? this.minGridSpacing,
@@ -97,6 +125,9 @@ class EquationsGraphStyle extends Equatable {
     gridColor,
     labelStyle,
     labelBackgroundColor,
+    pointLabelStyle,
+    pointLabelBackgroundColor,
+    outlinedPointFillColor,
     axisStrokeWidth,
     gridStrokeWidth,
     minGridSpacing,

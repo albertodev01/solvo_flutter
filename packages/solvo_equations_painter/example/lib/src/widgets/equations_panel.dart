@@ -3,9 +3,10 @@ import 'package:solvo_equations_painter_example/src/models/models.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template equations_panel}
-/// The side panel that lists the plotted equations and lets the user add or
-/// remove them. The panel keeps no state: the parent owns [equations] and
-/// updates them with [onAdd] and [onRemove].
+/// The side panel that lists the plotted equations, lets the user add or
+/// remove them, and shows or hides their notable points. The panel keeps no
+/// state: the parent owns [equations] and [showPoints] and updates them with
+/// [onAdd], [onRemove] and [onShowPointsChanged].
 /// {@endtemplate}
 class EquationsPanel extends StatelessWidget {
   /// {@macro equations_panel}
@@ -14,6 +15,8 @@ class EquationsPanel extends StatelessWidget {
     required this.available,
     required this.onAdd,
     required this.onRemove,
+    required this.showPoints,
+    required this.onShowPointsChanged,
     super.key,
   });
 
@@ -28,6 +31,12 @@ class EquationsPanel extends StatelessWidget {
 
   /// Called with the equation whose remove button the user tapped.
   final ValueChanged<PlottedEquation> onRemove;
+
+  /// Whether the graph marks the notable points of each equation.
+  final bool showPoints;
+
+  /// Called with the new value when the user flips the points toggle.
+  final ValueChanged<bool> onShowPointsChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +65,10 @@ class EquationsPanel extends StatelessWidget {
             Expanded(
               child: panelContent,
             ),
+            _ShowPointsToggle(
+              value: showPoints,
+              onChanged: onShowPointsChanged,
+            ),
             _AddEquationButton(
               available: available,
               onAdd: onAdd,
@@ -67,7 +80,6 @@ class EquationsPanel extends StatelessWidget {
   }
 }
 
-/// The hint shown in place of the list when nothing is plotted.
 class _EmptyEquations extends StatelessWidget {
   const new();
 
@@ -154,7 +166,6 @@ class _EquationTile extends StatelessWidget {
   }
 }
 
-/// The dot that ties a list entry to its curve on the graph.
 class _ColorSwatch extends StatelessWidget {
   const new({required this.color});
 
@@ -167,6 +178,29 @@ class _ColorSwatch extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
+    );
+  }
+}
+
+class _ShowPointsToggle extends StatelessWidget {
+  const new({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      spacing: SolvoSpacing.s12,
+      children: [
+        Expanded(
+          child: Text(
+            'Show points',
+            style: context.textTheme.titleMedium,
+          ),
+        ),
+        SolvoToggle(value: value, onChanged: onChanged),
+      ],
     );
   }
 }

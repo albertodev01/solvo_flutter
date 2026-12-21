@@ -7,6 +7,8 @@ class RecordingCanvas implements Canvas {
   final lines = <(Offset, Offset, Paint)>[];
   final rects = <Rect>[];
   final paths = <(Path, Paint)>[];
+  final circles = <(Offset, double, Paint)>[];
+  final roundedRects = <(RRect, Paint)>[];
   final paragraphs = <Offset>[];
   final clips = <Rect>[];
   var saves = 0;
@@ -21,6 +23,13 @@ class RecordingCanvas implements Canvas {
 
   @override
   void drawPath(Path path, Paint paint) => paths.add((path, paint));
+
+  @override
+  void drawCircle(Offset c, double radius, Paint paint) =>
+      circles.add((c, radius, paint));
+
+  @override
+  void drawRRect(RRect rrect, Paint paint) => roundedRects.add((rrect, paint));
 
   @override
   void drawParagraph(Paragraph paragraph, Offset offset) =>

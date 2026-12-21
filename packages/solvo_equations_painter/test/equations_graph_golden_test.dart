@@ -113,6 +113,44 @@ void main() {
       );
     });
 
+    testWidgets('filled and outlined points with labels', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          functions: [GraphFunction(evaluator: _falling, color: Colors.orange)],
+          points: [
+            GraphPoint(
+              x: 2,
+              y: 3,
+              color: Colors.orange,
+              label: 'x₀ = 2',
+            ),
+            GraphPoint(
+              x: 5,
+              y: 0,
+              color: Colors.orange,
+              style: GraphPointStyle.outlined,
+              label: 'root ≈ 5',
+            ),
+            GraphPoint(x: -4, y: -2, color: Colors.blue),
+            GraphPoint(
+              x: 0,
+              y: 9.9,
+              color: Colors.blue,
+              label: 'Label below',
+            ),
+          ],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_points.png'),
+      );
+    });
+
     testWidgets('dark theme', (tester) async {
       await pumpGraph(
         tester,

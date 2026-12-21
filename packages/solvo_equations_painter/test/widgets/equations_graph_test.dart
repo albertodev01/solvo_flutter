@@ -11,6 +11,7 @@ double _line(double x) => x;
 double _throws(double x) => throw StateError('nope');
 
 const _line1 = GraphFunction(evaluator: _line, color: Colors.blue);
+const _point = GraphPoint(x: 1, y: 1, color: Colors.blue, label: 'A');
 
 void main() {
   final graphPaint = find.byWidgetPredicate(
@@ -32,6 +33,16 @@ void main() {
 
   GridPainter gridPainterOf(WidgetTester tester) {
     return tester.widget<CustomPaint>(graphPaint).painter! as GridPainter;
+  }
+
+  PointsPainter pointsPainterOf(WidgetTester tester) {
+    final paint = tester.widget<CustomPaint>(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is CustomPaint && widget.foregroundPainter is PointsPainter,
+      ),
+    );
+    return paint.foregroundPainter! as PointsPainter;
   }
 
   GraphViewport viewportOf(WidgetTester tester) {
@@ -434,6 +445,57 @@ void main() {
       });
     });
 
+    group('points', () {
+      testWidgets('paints the given points with the graph style', (
+        tester,
+      ) async {
+        final theme = ThemeData(brightness: Brightness.dark);
+        await pumpGraph(
+          tester,
+          const MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: EquationsGraph(functions: [_line1], points: [_point]),
+          ),
+          theme: theme,
+        );
+        final painter = pointsPainterOf(tester);
+
+        expect(painter.points, [_point]);
+        expect(painter.viewport, same(gridPainterOf(tester).viewport));
+        expect(painter.style, gridPainterOf(tester).style);
+        expect(
+          painter.style.pointLabelBackgroundColor,
+          theme.colorScheme.inverseSurface,
+        );
+        expect(painter.textScaler, const TextScaler.linear(2));
+        expect(painter.labelCache, isNot(gridPainterOf(tester).labelCache));
+      });
+
+      testWidgets('paints points above the curves', (tester) async {
+        await pumpGraph(
+          tester,
+          const EquationsGraph(functions: [_line1], points: [_point]),
+        );
+
+        final outer = tester.widget<CustomPaint>(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is CustomPaint &&
+                widget.foregroundPainter is PointsPainter,
+          ),
+        );
+        final inner = outer.child! as CustomPaint;
+
+        expect(inner.foregroundPainter, isA<CurvesPainter>());
+      });
+
+      testWidgets('has no points by default', (tester) async {
+        await pumpGraph(tester, const EquationsGraph());
+
+        expect(pointsPainterOf(tester).points, isEmpty);
+      });
+    });
+
     group('errors', () {
       testWidgets('reports a failing function once to the callback', (
         tester,
@@ -487,6 +549,9 @@ void main() {
           gridColor: Colors.green,
           labelStyle: TextStyle(fontSize: 14),
           labelBackgroundColor: Colors.white,
+          pointLabelStyle: TextStyle(fontSize: 12),
+          pointLabelBackgroundColor: Colors.black,
+          outlinedPointFillColor: Colors.white,
         );
         await pumpGraph(tester, const EquationsGraph(style: style));
 
@@ -521,6 +586,24 @@ void main() {
           const EquationsGraph(functions: [_line1, _line1]),
         );
         expect(find.bySemanticsLabel('Graph of 2 functions'), findsOneWidget);
+
+        await pumpGraph(
+          tester,
+          const EquationsGraph(functions: [_line1], points: [_point]),
+        );
+        expect(
+          find.bySemanticsLabel('Graph of 1 function and 1 point'),
+          findsOneWidget,
+        );
+
+        await pumpGraph(
+          tester,
+          const EquationsGraph(points: [_point, _point]),
+        );
+        expect(
+          find.bySemanticsLabel('Graph of 0 functions and 2 points'),
+          findsOneWidget,
+        );
 
         await pumpGraph(
           tester,

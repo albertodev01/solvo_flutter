@@ -9,7 +9,7 @@ import 'package:solvo_equations_painter/widgets/equations_graph_controller.dart'
 import 'package:solvo_equations_painter/widgets/equations_graph_controls.dart';
 
 /// {@template equations_graph}
-/// Plots [functions] on an interactive Cartesian plane.
+/// Plots [functions] and marks [points] on an interactive Cartesian plane.
 ///
 /// Users pan by dragging and zoom by pinching, with the mouse wheel, or with
 /// the buttons along the bottom. Zooming keeps the point under the fingers or
@@ -24,6 +24,9 @@ import 'package:solvo_equations_painter/widgets/equations_graph_controls.dart';
 ///     GraphFunction(evaluator: parabola, color: Colors.blue),
 ///     GraphFunction(evaluator: line, color: Colors.orange),
 ///   ],
+///   points: const [
+///     GraphPoint(x: 2, y: 0, color: Colors.orange, label: 'x₀ = 2'),
+///   ],
 /// )
 /// ```
 ///
@@ -34,6 +37,7 @@ class EquationsGraph extends StatefulWidget {
   /// {@macro equations_graph}
   const new({
     this.functions = const [],
+    this.points = const [],
     this.controller,
     this.range = 10,
     this.style,
@@ -52,6 +56,11 @@ class EquationsGraph extends StatefulWidget {
   ///
   /// When empty, only the plane is drawn.
   final List<GraphFunction> functions;
+
+  /// The points to mark, painted in order above every function.
+  ///
+  /// Labels are painted after every point, so no point covers a label.
+  final List<GraphPoint> points;
 
   /// {@macro equations_graph_controller}
   ///
@@ -83,7 +92,8 @@ class EquationsGraph extends StatefulWidget {
 
   /// What screen readers announce for the graph.
   ///
-  /// Defaults to the number of functions, such as "Graph of 2 functions".
+  /// Defaults to the number of functions and points, such as "Graph of 2
+  /// functions" or "Graph of 1 function and 3 points".
   final String? semanticsLabel;
 
   /// The largest width or height of the graph when the available space in
@@ -99,16 +109,27 @@ class EquationsGraph extends StatefulWidget {
 
 class _EquationsGraphState extends State<EquationsGraph> {
   final _labelCache = AxisLabelCache();
+  final _pointLabelCache = AxisLabelCache(capacity: 32);
+
+  var _lastScale = 1.0;
+
   late EquationsGraphController _controller;
   EquationsGraphController? _ownedController;
-  var _lastScale = 1.0;
 
   Size get _size => context.size ?? Size.zero;
 
   String get _semanticsLabel {
-    final count = widget.functions.length;
-    return widget.semanticsLabel ??
-        'Graph of $count ${count == 1 ? 'function' : 'functions'}';
+    final functions = _countOf(widget.functions.length, 'function');
+    final points = widget.points.length;
+    final description = points == 0
+        ? functions
+        : '$functions and ${_countOf(points, 'point')}';
+
+    return widget.semanticsLabel ?? 'Graph of $description';
+  }
+
+  String _countOf(int count, String noun) {
+    return '$count ${count == 1 ? noun : '${noun}s'}';
   }
 
   void _attachController() {
@@ -181,6 +202,7 @@ class _EquationsGraphState extends State<EquationsGraph> {
   void dispose() {
     _ownedController?.dispose();
     _labelCache.dispose();
+    _pointLabelCache.dispose();
     super.dispose();
   }
 
@@ -192,6 +214,7 @@ class _EquationsGraphState extends State<EquationsGraph> {
           Theme.of(context),
         );
     final showControls = widget.showZoomControls || widget.showResetButton;
+    final textScaler = MediaQuery.textScalerOf(context);
 
     return LimitedBox(
       maxWidth: EquationsGraph.fallbackSize,
@@ -211,17 +234,26 @@ class _EquationsGraphState extends State<EquationsGraph> {
                   image: true,
                   child: RepaintBoundary(
                     child: CustomPaint(
-                      painter: GridPainter(
+                      foregroundPainter: PointsPainter(
                         viewport: _controller,
+                        points: widget.points,
                         style: style,
-                        labelCache: _labelCache,
-                        textScaler: MediaQuery.textScalerOf(context),
+                        labelCache: _pointLabelCache,
+                        textScaler: textScaler,
                       ),
-                      foregroundPainter: CurvesPainter(
-                        viewport: _controller,
-                        functions: widget.functions,
-                        sampler: widget.sampler,
-                        onError: widget.onEvaluationError,
+                      child: CustomPaint(
+                        painter: GridPainter(
+                          viewport: _controller,
+                          style: style,
+                          labelCache: _labelCache,
+                          textScaler: textScaler,
+                        ),
+                        foregroundPainter: CurvesPainter(
+                          viewport: _controller,
+                          functions: widget.functions,
+                          sampler: widget.sampler,
+                          onError: widget.onEvaluationError,
+                        ),
                       ),
                     ),
                   ),

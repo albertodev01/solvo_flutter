@@ -18,16 +18,19 @@ void main() {
 
   late List<EquationPreset> added;
   late List<PlottedEquation> removed;
+  late List<bool> showPointsChanges;
 
   setUp(() {
     added = [];
     removed = [];
+    showPointsChanges = [];
   });
 
   Future<void> pumpPanel(
     WidgetTester tester, {
     List<PlottedEquation> equations = const [],
     List<EquationPreset> available = const [],
+    bool showPoints = true,
   }) {
     return tester.pumpWidget(
       MaterialApp(
@@ -40,6 +43,8 @@ void main() {
               available: available,
               onAdd: added.add,
               onRemove: removed.add,
+              showPoints: showPoints,
+              onShowPointsChanged: showPointsChanges.add,
             ),
           ),
         ),
@@ -117,6 +122,25 @@ void main() {
 
       expect(find.text('y = sin(x)'), findsNothing);
       expect(added, isEmpty);
+    });
+
+    testWidgets('the points toggle shows whether points are visible', (
+      tester,
+    ) async {
+      await pumpPanel(tester, showPoints: false);
+
+      expect(find.text('Show points'), findsOneWidget);
+      expect(tester.widget<SolvoToggle>(find.byType(SolvoToggle)).value, false);
+    });
+
+    testWidgets('flipping the points toggle reports the new value', (
+      tester,
+    ) async {
+      await pumpPanel(tester);
+
+      await tester.tap(find.byType(SolvoToggle));
+
+      expect(showPointsChanges, [false]);
     });
 
     testWidgets('disables adding when no preset is left', (tester) async {
