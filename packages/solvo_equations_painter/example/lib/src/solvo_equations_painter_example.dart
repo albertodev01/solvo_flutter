@@ -13,6 +13,8 @@ class SolvoEquationsPainterExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Solvo Equations Painter',
+      debugShowCheckedModeBanner: false,
       theme: const SolvoTheme().toThemeData(),
       home: const EquationsPage(),
     );

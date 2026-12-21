@@ -59,13 +59,13 @@ void main() {
 
       expect(find.text('y = x^2'), findsOneWidget);
       expect(find.text('y = cos(x)'), findsOneWidget);
-      expect(find.textContaining('No equations yet'), findsNothing);
+      expect(find.text('No equations selected.'), findsNothing);
     });
 
     testWidgets('shows a hint when nothing is plotted', (tester) async {
       await pumpPanel(tester);
 
-      expect(find.textContaining('No equations yet'), findsOneWidget);
+      expect(find.text('No equations selected.'), findsOneWidget);
     });
 
     testWidgets('reports the equation whose remove button is tapped', (

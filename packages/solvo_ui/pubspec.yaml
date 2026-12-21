@@ -67,3 +67,4 @@ flutter:
         - asset: assets/fonts/Nunito-BlackItalic.ttf
           weight: 900
           style: italic
+  uses-material-design: true

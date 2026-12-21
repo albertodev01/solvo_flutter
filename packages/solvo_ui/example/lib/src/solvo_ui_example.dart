@@ -53,6 +53,7 @@ class _SolvoUiExampleState extends State<SolvoUiExample> {
     return MaterialApp(
       title: 'Solvo UI - DS Showcase',
       theme: const SolvoTheme().toThemeData(),
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         body: DefaultTabController(
           length: tabs.length,

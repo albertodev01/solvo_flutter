@@ -32,6 +32,7 @@ melos:
         scope:
           - "solvo_app"
           - "solvo_ui_example"
+          - "solvo_equations_painter_example"
 
     test-packages:
       description: "Runs flutter test on all projects in the packages/ folder"

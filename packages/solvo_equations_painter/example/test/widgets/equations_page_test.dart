@@ -135,7 +135,7 @@ void main() {
       await tester.pump();
 
       expect(plotted(tester), isEmpty);
-      expect(find.textContaining('No equations yet'), findsOneWidget);
+      expect(find.text('No equations selected.'), findsOneWidget);
     });
   });
 }
