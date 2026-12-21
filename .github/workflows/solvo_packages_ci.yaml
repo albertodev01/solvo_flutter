@@ -65,3 +65,18 @@ jobs:
           brew install lcov
           lcov --remove coverage/lcov.info '**/*.g.dart' '**/*.gr.dart' '**/*.gen.dart' '**/l10n/*.dart' 'lib/gen/*' --ignore-errors unused,empty --rc function_coverage=0 -o coverage/lcov.info
           coverde check 100 -i coverage/lcov.info
+
+  # Single required check for the ruleset
+  packages_ci_passed:
+    name: "Packages CI passed"
+    if: always()
+    needs: verify_packages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Making sure that every package passed
+        run: |
+          if [ "${{ needs.verify_packages.result }}" != "success" ]; then
+            echo "Packages CI result: ${{ needs.verify_packages.result }}"
+            exit 1
+          fi
