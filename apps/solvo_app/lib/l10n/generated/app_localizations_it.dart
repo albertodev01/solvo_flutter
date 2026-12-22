@@ -1,0 +1,162 @@
+// coverage:ignore-file
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Italian (`it`).
+class AppLocalizationsIt extends AppLocalizations {
+  AppLocalizationsIt([String locale = 'it']) : super(locale);
+
+  @override
+  String get appName => 'Solvo';
+
+  @override
+  String get comingSoonMessage => 'Stiamo ancora lavorando a questo strumento.';
+
+  @override
+  String get comingSoonTitle => 'In arrivo';
+
+  @override
+  String get destinationHome => 'Home';
+
+  @override
+  String get destinationIntegral => 'Integrali';
+
+  @override
+  String get destinationIntegralShort => 'Integrali';
+
+  @override
+  String get destinationMatrix => 'Matrici';
+
+  @override
+  String get destinationMatrixShort => 'Matrici';
+
+  @override
+  String get destinationNonlinear => 'Non lineari';
+
+  @override
+  String get destinationNonlinearShort => 'Radici';
+
+  @override
+  String get destinationPlot => 'Grafico di funzioni';
+
+  @override
+  String get destinationPlotShort => 'Grafico';
+
+  @override
+  String get destinationPolynomial => 'Polinomi';
+
+  @override
+  String get destinationPolynomialShort => 'Polinomi';
+
+  @override
+  String get destinationSystem => 'Sistemi lineari';
+
+  @override
+  String get destinationSystemShort => 'Sistemi';
+
+  @override
+  String get errorPageAction => 'Vai alla Home';
+
+  @override
+  String get errorPageMessage =>
+      'Il link potrebbe essere errato o la pagina potrebbe essere stata spostata.';
+
+  @override
+  String get errorPageTitle => 'Pagina non trovata';
+
+  @override
+  String get groupExplore => 'Esplora';
+
+  @override
+  String get groupOverview => 'Panoramica';
+
+  @override
+  String get groupSolve => 'Risolvi';
+
+  @override
+  String get homeEyebrow => 'Laboratorio di analisi numerica';
+
+  @override
+  String get homeSubtitle =>
+      'Risolvi equazioni e sistemi, disegna funzioni, analizza matrici o calcola integrali.';
+
+  @override
+  String get homeTitle => 'Cosa vuoi esplorare?';
+
+  @override
+  String get homeToolsTitle => 'Strumenti';
+
+  @override
+  String get integralDescription =>
+      'Regole di Simpson, del punto medio, del trapezio e adattiva.';
+
+  @override
+  String get integralDescriptionShort => '4 regole di quadratura';
+
+  @override
+  String get integralTitle => 'Integrali definiti';
+
+  @override
+  String get matrixDescription =>
+      'Rango, determinante, autovalori, LU, QR, SVD.';
+
+  @override
+  String get matrixDescriptionShort => 'Autovalori, SVD, LU';
+
+  @override
+  String get matrixTitle => 'Analisi di matrici';
+
+  @override
+  String get nonlinearDescription =>
+      'Newton, Brent, bisezione, secante e altri quattro.';
+
+  @override
+  String get nonlinearDescriptionShort => '8 metodi';
+
+  @override
+  String get nonlinearTitle => 'Equazioni non lineari';
+
+  @override
+  String get plotDescription =>
+      'Disegna, esplora e confronta quante curve vuoi.';
+
+  @override
+  String get plotDescriptionShort => 'Esplora le curve';
+
+  @override
+  String get plotTitle => 'Grafico di funzioni';
+
+  @override
+  String get polynomialDescription =>
+      'Radici di qualsiasi grado, con coefficienti reali o complessi.';
+
+  @override
+  String get polynomialDescriptionShort => 'Qualsiasi grado';
+
+  @override
+  String get polynomialTitle => 'Equazioni polinomiali';
+
+  @override
+  String get solverTabNonlinear => 'Non lineari';
+
+  @override
+  String get solverTabPolynomial => 'Polinomi';
+
+  @override
+  String get solverTabSystem => 'Sistemi';
+
+  @override
+  String get systemDescription =>
+      'Gauss, LU, Cholesky, Jacobi, Gauss–Seidel, SOR.';
+
+  @override
+  String get systemDescriptionShort => 'Diretti, iterativi';
+
+  @override
+  String get systemTitle => 'Sistemi di equazioni';
+}

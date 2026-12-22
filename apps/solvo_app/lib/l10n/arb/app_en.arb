@@ -1,0 +1,191 @@
+{
+  "@@locale": "en",
+  "appName": "Solvo",
+  "@appName": {
+    "description": "The name of the app"
+  },
+  "comingSoonMessage": "We're still working on this tool.",
+  "@comingSoonMessage": {
+    "description": "Shown on the page of a tool that is not available yet"
+  },
+  "comingSoonTitle": "Coming soon",
+  "@comingSoonTitle": {
+    "description": "Title shown on the page of a tool that is not available yet"
+  },
+  "destinationHome": "Home",
+  "@destinationHome": {
+    "description": "Name of the home page in the navigation"
+  },
+  "destinationIntegral": "Integrals",
+  "@destinationIntegral": {
+    "description": "Name of the definite integrals tool in the navigation and on its home card"
+  },
+  "destinationIntegralShort": "Integral",
+  "@destinationIntegralShort": {
+    "description": "Name of the definite integrals tool where space is tight, at most about 9 characters"
+  },
+  "destinationMatrix": "Matrices",
+  "@destinationMatrix": {
+    "description": "Name of the matrix analysis tool in the navigation and on its home card"
+  },
+  "destinationMatrixShort": "Matrix",
+  "@destinationMatrixShort": {
+    "description": "Name of the matrix analysis tool where space is tight, at most about 9 characters"
+  },
+  "destinationNonlinear": "Nonlinear",
+  "@destinationNonlinear": {
+    "description": "Name of the nonlinear equations tool in the navigation and on its home card"
+  },
+  "destinationNonlinearShort": "Roots",
+  "@destinationNonlinearShort": {
+    "description": "Name of the nonlinear equations tool where space is tight, at most about 9 characters"
+  },
+  "destinationPlot": "Function plot",
+  "@destinationPlot": {
+    "description": "Name of the function plot tool in the navigation and on its home card"
+  },
+  "destinationPlotShort": "Plot",
+  "@destinationPlotShort": {
+    "description": "Name of the function plot tool where space is tight, at most about 9 characters"
+  },
+  "destinationPolynomial": "Polynomials",
+  "@destinationPolynomial": {
+    "description": "Name of the polynomial equations tool in the navigation and on its home card"
+  },
+  "destinationPolynomialShort": "Poly",
+  "@destinationPolynomialShort": {
+    "description": "Name of the polynomial equations tool where space is tight, at most about 9 characters"
+  },
+  "destinationSystem": "Linear systems",
+  "@destinationSystem": {
+    "description": "Name of the systems of equations tool in the navigation and on its home card"
+  },
+  "destinationSystemShort": "Systems",
+  "@destinationSystemShort": {
+    "description": "Name of the systems of equations tool where space is tight, at most about 9 characters"
+  },
+  "errorPageAction": "Go to Home",
+  "@errorPageAction": {
+    "description": "Button that leaves the page shown for an unknown link"
+  },
+  "errorPageMessage": "The link may be wrong, or the page may have moved.",
+  "@errorPageMessage": {
+    "description": "Explanation on the page shown for an unknown link"
+  },
+  "errorPageTitle": "Page not found",
+  "@errorPageTitle": {
+    "description": "Title of the page shown for an unknown link"
+  },
+  "groupExplore": "Explore",
+  "@groupExplore": {
+    "description": "Group of the tools that plot functions, analyse matrices and evaluate integrals"
+  },
+  "groupOverview": "Overview",
+  "@groupOverview": {
+    "description": "Group of the home page in the navigation"
+  },
+  "groupSolve": "Solve",
+  "@groupSolve": {
+    "description": "Group of the tools that solve equations; also the name of their tab on phones"
+  },
+  "homeEyebrow": "Numerical analysis workbench",
+  "@homeEyebrow": {
+    "description": "Short line above the title of the home page"
+  },
+  "homeSubtitle": "Solve equations and systems, plot functions, analyse matrices or evaluate integrals.",
+  "@homeSubtitle": {
+    "description": "Short description of the app below the title of the home page"
+  },
+  "homeTitle": "What would you like to explore?",
+  "@homeTitle": {
+    "description": "Title of the home page"
+  },
+  "homeToolsTitle": "Tools",
+  "@homeToolsTitle": {
+    "description": "Heading above the cards of the tools on the home page"
+  },
+  "integralDescription": "Simpson, midpoint, trapezoid and adaptive rules.",
+  "@integralDescription": {
+    "description": "Description of the integrals tool on its home card"
+  },
+  "integralDescriptionShort": "4 quadrature rules",
+  "@integralDescriptionShort": {
+    "description": "Description of the integrals tool on its home card, on phones"
+  },
+  "integralTitle": "Definite integrals",
+  "@integralTitle": {
+    "description": "Title of the integrals page"
+  },
+  "matrixDescription": "Rank, determinant, eigenvalues, LU, QR, SVD.",
+  "@matrixDescription": {
+    "description": "Description of the matrices tool on its home card"
+  },
+  "matrixDescriptionShort": "Eigen, SVD, LU",
+  "@matrixDescriptionShort": {
+    "description": "Description of the matrices tool on its home card, on phones"
+  },
+  "matrixTitle": "Matrix analysis",
+  "@matrixTitle": {
+    "description": "Title of the matrices page"
+  },
+  "nonlinearDescription": "Newton, Brent, bisection, secant and four more.",
+  "@nonlinearDescription": {
+    "description": "Description of the nonlinear equations tool on its home card"
+  },
+  "nonlinearDescriptionShort": "8 root finders",
+  "@nonlinearDescriptionShort": {
+    "description": "Description of the nonlinear equations tool on its home card, on phones"
+  },
+  "nonlinearTitle": "Nonlinear equations",
+  "@nonlinearTitle": {
+    "description": "Title of the nonlinear equations page"
+  },
+  "plotDescription": "Plot, trace and compare any number of curves.",
+  "@plotDescription": {
+    "description": "Description of the function plot tool on its home card"
+  },
+  "plotDescriptionShort": "Trace curves",
+  "@plotDescriptionShort": {
+    "description": "Description of the function plot tool on its home card, on phones"
+  },
+  "plotTitle": "Function plot",
+  "@plotTitle": {
+    "description": "Title of the function plot page"
+  },
+  "polynomialDescription": "Roots of any degree, real or complex coefficients.",
+  "@polynomialDescription": {
+    "description": "Description of the polynomials tool on its home card"
+  },
+  "polynomialDescriptionShort": "Any degree",
+  "@polynomialDescriptionShort": {
+    "description": "Description of the polynomials tool on its home card, on phones"
+  },
+  "polynomialTitle": "Polynomial equations",
+  "@polynomialTitle": {
+    "description": "Title of the polynomials page"
+  },
+  "solverTabNonlinear": "Nonlinear",
+  "@solverTabNonlinear": {
+    "description": "Tab of the nonlinear equations tool on phones"
+  },
+  "solverTabPolynomial": "Polynomial",
+  "@solverTabPolynomial": {
+    "description": "Tab of the polynomials tool on phones"
+  },
+  "solverTabSystem": "System",
+  "@solverTabSystem": {
+    "description": "Tab of the systems of equations tool on phones"
+  },
+  "systemDescription": "Gauss, LU, Cholesky, Jacobi, Gauss–Seidel, SOR.",
+  "@systemDescription": {
+    "description": "Description of the systems of equations tool on its home card"
+  },
+  "systemDescriptionShort": "Direct, iterative",
+  "@systemDescriptionShort": {
+    "description": "Description of the systems of equations tool on its home card, on phones"
+  },
+  "systemTitle": "Systems of equations",
+  "@systemTitle": {
+    "description": "Title of the systems of equations page"
+  }
+}

@@ -14,7 +14,7 @@ Layers, from the bottom up:
 
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
-| `solvo_ui` | design system | Theme (`SolvoTheme`, `SolvoColors`, Nunito font bundled in `assets/fonts/`), design tokens (`SolvoPalette`, `SolvoSpacing`, `SolvoRadius`, `SolvoBorderRadius`, `SolvoDurations`, `SolvoCurves`), `BuildContext` theme extensions, shared widgets (`SolvoButton`, `SolvoChip`, `SolvoFeedback`, `SolvoLoadingIndicator`, `SolvoSectionCard`, `SolvoSegmentedControl`, `SolvoTextField`, `SolvoToggle`, `SolvoValueTile`), and `SolvoIcons`, which renders the SVGs in `assets/` (logo, tool and navigation icons) through `flutter_svg`. Has a showcase example app under `example/`, deployed to GitHub Pages. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
+| `solvo_ui` | design system | Theme (`SolvoTheme`, `SolvoColors`, Nunito font bundled in `assets/fonts/`), design tokens (`SolvoPalette`, `SolvoSpacing`, `SolvoRadius`, `SolvoBorderRadius`, `SolvoDurations`, `SolvoCurves`), `BuildContext` theme extensions, shared widgets (`SolvoButton`, `SolvoChip`, `SolvoFeedback`, `SolvoLoadingIndicator`, `SolvoSectionCard`, `SolvoSegmentedControl`, `SolvoTextField`, `SolvoToggle`, `SolvoValueTile`), and `SolvoIcons`, which renders the SVGs in `assets/svg/` (logo, tool and navigation icons) through `flutter_svg`. Has a showcase example app under `example/`, deployed to GitHub Pages. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
 
 ## Feature UI
 
