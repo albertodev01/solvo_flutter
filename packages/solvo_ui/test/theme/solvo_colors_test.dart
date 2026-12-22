@@ -45,86 +45,106 @@ void main() {
     });
   });
 
-  group('SolvoColors.light contrast', () {
-    // WCAG 2 thresholds: 4.5:1 for body text, 3:1 for large or bold text.
-    const bodyText = 4.5;
-    const largeText = 3.0;
+  for (final (themeName, colors) in [
+    ('light', light),
+    ('dark', const SolvoColors.dark()),
+  ]) {
+    group('SolvoColors.$themeName contrast', () {
+      // WCAG 2 thresholds
+      const bodyText = 4.5;
+      const largeText = 3.0;
 
-    final pairs = <String, (Color, Color, double)>{
-      'textHeading on background': (
-        light.background,
-        light.textHeading,
-        bodyText,
-      ),
-      'textHeading on surfaceMuted': (
-        light.surfaceMuted,
-        light.textHeading,
-        bodyText,
-      ),
-      'onInverseSurface on inverseSurface': (
-        light.inverseSurface,
-        light.onInverseSurface,
-        bodyText,
-      ),
-      'onInverseSurfaceMuted on inverseSurface': (
-        light.inverseSurface,
-        light.onInverseSurfaceMuted,
-        bodyText,
-      ),
-      'textPrimary on background': (
-        light.background,
-        light.textPrimary,
-        bodyText,
-      ),
-      'textPrimary on surfaceMuted': (
-        light.surfaceMuted,
-        light.textPrimary,
-        bodyText,
-      ),
-      'textSecondary on background': (
-        light.background,
-        light.textSecondary,
-        largeText,
-      ),
-      'onPrimary on primary': (light.primary, light.onPrimary, largeText),
-      'onSecondary on secondary': (
-        light.secondary,
-        light.onSecondary,
-        bodyText,
-      ),
-      'onAccent on accent': (light.accent, light.onAccent, bodyText),
-      'onAccentMuted on accentMuted': (
-        light.accentMuted,
-        light.onAccentMuted,
-        bodyText,
-      ),
-      'onSuccess on success': (light.success, light.onSuccess, bodyText),
-      'onSuccessContainer on successContainer': (
-        light.successContainer,
-        light.onSuccessContainer,
-        bodyText,
-      ),
-      'onWarning on warning': (light.warning, light.onWarning, bodyText),
-      'onWarningContainer on warningContainer': (
-        light.warningContainer,
-        light.onWarningContainer,
-        bodyText,
-      ),
-      'onError on error': (light.error, light.onError, largeText),
-      'onErrorContainer on errorContainer': (
-        light.errorContainer,
-        light.onErrorContainer,
-        bodyText,
-      ),
-    };
+      final pairs = <String, (Color, Color, double)>{
+        'textHeading on background': (
+          colors.background,
+          colors.textHeading,
+          bodyText,
+        ),
+        'textHeading on surfaceMuted': (
+          colors.surfaceMuted,
+          colors.textHeading,
+          bodyText,
+        ),
+        'onInverseSurface on inverseSurface': (
+          colors.inverseSurface,
+          colors.onInverseSurface,
+          bodyText,
+        ),
+        'onInverseSurfaceMuted on inverseSurface': (
+          colors.inverseSurface,
+          colors.onInverseSurfaceMuted,
+          bodyText,
+        ),
+        'textPrimary on background': (
+          colors.background,
+          colors.textPrimary,
+          bodyText,
+        ),
+        'textPrimary on surfaceMuted': (
+          colors.surfaceMuted,
+          colors.textPrimary,
+          bodyText,
+        ),
+        'textPrimary on surface': (
+          colors.surface,
+          colors.textPrimary,
+          bodyText,
+        ),
+        'textSecondary on surface': (
+          colors.surface,
+          colors.textSecondary,
+          largeText,
+        ),
+        'textHeading on accentMuted': (
+          colors.accentMuted,
+          colors.textHeading,
+          bodyText,
+        ),
+        'textSecondary on background': (
+          colors.background,
+          colors.textSecondary,
+          largeText,
+        ),
+        'onPrimary on primary': (colors.primary, colors.onPrimary, largeText),
+        'onSecondary on secondary': (
+          colors.secondary,
+          colors.onSecondary,
+          bodyText,
+        ),
+        'onAccent on accent': (colors.accent, colors.onAccent, bodyText),
+        'onAccentMuted on accentMuted': (
+          colors.accentMuted,
+          colors.onAccentMuted,
+          bodyText,
+        ),
+        'onSuccess on success': (colors.success, colors.onSuccess, bodyText),
+        'onSuccessContainer on successContainer': (
+          colors.successContainer,
+          colors.onSuccessContainer,
+          bodyText,
+        ),
+        'onWarning on warning': (colors.warning, colors.onWarning, bodyText),
+        'onWarningContainer on warningContainer': (
+          colors.warningContainer,
+          colors.onWarningContainer,
+          bodyText,
+        ),
+        'onError on error': (colors.error, colors.onError, largeText),
+        'onErrorContainer on errorContainer': (
+          colors.errorContainer,
+          colors.onErrorContainer,
+          bodyText,
+        ),
+      };
 
-    for (final MapEntry(key: name, value: (fill, text, minimum))
-        in pairs.entries) {
-      test('$name reaches $minimum:1', () {
-        expect(_contrast(fill, text), greaterThanOrEqualTo(minimum));
-      });
-    }
-  });
+      for (final MapEntry(key: name, value: (fill, text, minimum))
+          in pairs.entries) {
+        test('$name reaches $minimum:1', () {
+          expect(_contrast(fill, text), greaterThanOrEqualTo(minimum));
+        });
+      }
+    });
+  }
 }
 
 double _contrast(Color a, Color b) {

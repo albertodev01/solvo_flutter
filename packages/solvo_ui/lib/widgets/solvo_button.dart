@@ -103,7 +103,7 @@ class _SolvoButtonState extends State<SolvoButton> {
     final boxShadow = look.raised
         ? [
             BoxShadow(
-              color: colors.textPrimary.withValues(alpha: 0.18),
+              color: colors.shadow.withValues(alpha: 0.18),
               offset: const Offset(0, SolvoSpacing.s2),
             ),
           ]

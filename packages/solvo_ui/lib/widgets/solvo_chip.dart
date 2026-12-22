@@ -39,6 +39,9 @@ class SolvoChip extends StatelessWidget {
 
   static const _minHeight = 36.0;
 
+  /// Softens the focus color of a selected chip.
+  static const _selectedFocusOpacity = 0.4;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -65,7 +68,9 @@ class SolvoChip extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onPressed,
-            focusColor: colors.accentMuted,
+            focusColor: highlighted
+                ? colors.accentMuted.withValues(alpha: _selectedFocusOpacity)
+                : colors.accentMuted,
             child: Container(
               constraints: const BoxConstraints(minHeight: _minHeight),
               padding: const EdgeInsets.symmetric(

@@ -8,10 +8,14 @@ import 'package:solvo_ui/widgets/solvo_text_field.dart';
 void main() {
   const colors = SolvoColors.light();
 
-  Future<void> pumpField(WidgetTester tester, SolvoTextField child) {
+  Future<void> pumpField(
+    WidgetTester tester,
+    SolvoTextField child, {
+    SolvoTheme theme = const SolvoTheme(),
+  }) {
     return tester.pumpWidget(
       MaterialApp(
-        theme: const SolvoTheme().toThemeData(),
+        theme: theme.toThemeData(),
         home: Scaffold(body: Center(child: child)),
       ),
     );
@@ -97,6 +101,22 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(fill(tester), SolvoPalette.white);
+    });
+
+    testWidgets('turns darker while focused in the dark theme', (tester) async {
+      const dark = SolvoColors.dark();
+      await pumpField(
+        tester,
+        const SolvoTextField(label: 'Equation'),
+        theme: const SolvoTheme.dark(),
+      );
+
+      expect(fill(tester), dark.background);
+
+      await tester.tap(find.byType(TextField));
+      await tester.pumpAndSettle();
+
+      expect(fill(tester), dark.surfaceFocused);
     });
 
     testWidgets('shows the error with the error border', (tester) async {

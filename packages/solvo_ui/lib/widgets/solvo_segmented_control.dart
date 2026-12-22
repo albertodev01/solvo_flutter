@@ -163,7 +163,7 @@ class _Segment extends StatelessWidget {
           boxShadow: [
             if (selected)
               BoxShadow(
-                color: colors.textHeading.withValues(alpha: 0.12),
+                color: colors.shadow.withValues(alpha: 0.12),
                 offset: const Offset(0, 1),
               ),
           ],

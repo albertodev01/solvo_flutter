@@ -8,12 +8,24 @@ import 'package:solvo_ui/solvo_ui.dart';
 void main() {
   const colors = SolvoColors.light();
   final palette = EquationsPage.curveColorsOf(colors);
+  late ValueNotifier<ThemeMode> themeMode;
+
+  setUp(() => themeMode = ValueNotifier(ThemeMode.light));
+  tearDown(() => themeMode.dispose());
+
+  // The equations panel has icon buttons too, so look only in the app bar.
+  final themeButton = find.descendant(
+    of: find.byType(AppBar),
+    matching: find.byType(IconButton),
+  );
 
   Future<void> pumpPage(WidgetTester tester) {
     return tester.pumpWidget(
       MaterialApp(
         theme: const SolvoTheme().toThemeData(),
-        home: const EquationsPage(),
+        home: EquationsPage(
+          themeMode: themeMode,
+        ),
       ),
     );
   }
@@ -28,6 +40,21 @@ void main() {
 
   EquationsPanel panel(WidgetTester tester) {
     return tester.widget<EquationsPanel>(find.byType(EquationsPanel));
+  }
+
+  /// The icon the theme button shows, or is fading to.
+  IconData? themeIcon(WidgetTester tester) {
+    final fade = tester.widget<AnimatedCrossFade>(
+      find.descendant(
+        of: themeButton,
+        matching: find.byType(AnimatedCrossFade),
+      ),
+    );
+    final icon = fade.crossFadeState == CrossFadeState.showFirst
+        ? fade.firstChild
+        : fade.secondChild;
+
+    return (icon as Icon).icon;
   }
 
   group('EquationsPage', () {
@@ -187,6 +214,35 @@ void main() {
 
       expect(plotted(tester), isEmpty);
       expect(find.text('No equations selected.'), findsOneWidget);
+    });
+
+    testWidgets('the theme button switches between light and dark', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(themeButton);
+      await tester.pumpAndSettle();
+
+      expect(themeMode.value, ThemeMode.dark);
+
+      await tester.tap(themeButton);
+      await tester.pumpAndSettle();
+
+      expect(themeMode.value, ThemeMode.light);
+    });
+
+    testWidgets('the theme button shows the mode it switches to', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      expect(themeIcon(tester), Icons.dark_mode);
+
+      themeMode.value = ThemeMode.dark;
+      await tester.pumpAndSettle();
+
+      expect(themeIcon(tester), Icons.light_mode);
     });
   });
 }

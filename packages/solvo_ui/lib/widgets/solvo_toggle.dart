@@ -138,7 +138,7 @@ class _ToggleThumb extends StatelessWidget {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: context.colors.textPrimary.withValues(alpha: 0.3),
+              color: context.colors.shadow.withValues(alpha: 0.3),
               offset: const Offset(0, 1),
               blurRadius: SolvoSpacing.s2,
             ),

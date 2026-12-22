@@ -6,12 +6,13 @@ import 'package:solvo_ui/tokens/solvo_spacing.dart';
 
 /// {@template solvo_theme}
 /// Builds the [ThemeData] object that can be shared by every application
-/// that wants to adopt this design system. Pass it to `MaterialApp.theme` once
-/// at the root of the app:
+/// that wants to adopt this design system. Pass the light and dark themes to
+/// `MaterialApp` once at the root of the app:
 ///
 /// ```dart
 /// MaterialApp(
 ///   theme: const SolvoTheme().toThemeData(),
+///   darkTheme: const SolvoTheme.dark().toThemeData(),
 ///   home: const MyHome()
 /// ),
 /// ```
@@ -26,7 +27,12 @@ final class SolvoTheme {
   /// {@macro solvo_theme}
   const new({
     this.colors = const SolvoColors.light(),
-  });
+  }) : brightness = Brightness.light;
+
+  /// The dark version of the theme, for `MaterialApp.darkTheme`.
+  const new dark({
+    this.colors = const SolvoColors.dark(),
+  }) : brightness = Brightness.dark;
 
   /// The name of the bundled font family.
   static const fontFamily = 'Nunito';
@@ -39,6 +45,9 @@ final class SolvoTheme {
 
   /// The color roles the theme is built from.
   final SolvoColors colors;
+
+  /// Whether Material widgets should treat the theme as light or dark.
+  final Brightness brightness;
 
   /// Converts this theme into the [ThemeData] that `MaterialApp` expects.
   ThemeData toThemeData() {
@@ -70,7 +79,7 @@ final class SolvoTheme {
   }
 
   ColorScheme _colorScheme() => ColorScheme(
-    brightness: Brightness.light,
+    brightness: brightness,
     primary: colors.primary,
     onPrimary: colors.onPrimary,
     primaryContainer: colors.surfaceMuted,
@@ -81,8 +90,8 @@ final class SolvoTheme {
     onSecondaryContainer: colors.textPrimary,
     tertiary: colors.accent,
     onTertiary: colors.onAccent,
-    tertiaryContainer: SolvoPalette.cream,
-    onTertiaryContainer: SolvoPalette.stone800,
+    tertiaryContainer: colors.accentMuted,
+    onTertiaryContainer: colors.onAccentMuted,
     error: colors.error,
     onError: colors.onError,
     errorContainer: colors.errorContainer,
@@ -90,14 +99,14 @@ final class SolvoTheme {
     surface: colors.background,
     onSurface: colors.textPrimary,
     onSurfaceVariant: colors.textSecondary,
-    surfaceContainerLowest: SolvoPalette.white,
+    surfaceContainerLowest: colors.surfaceFocused,
     surfaceContainerLow: colors.background,
     surfaceContainer: colors.surface,
     surfaceContainerHigh: colors.surfaceMuted,
     surfaceContainerHighest: colors.border,
     outline: colors.secondary,
     outlineVariant: colors.border,
-    shadow: colors.textPrimary,
+    shadow: colors.shadow,
     surfaceTint: Colors.transparent,
     inverseSurface: colors.textPrimary,
     onInverseSurface: colors.background,
