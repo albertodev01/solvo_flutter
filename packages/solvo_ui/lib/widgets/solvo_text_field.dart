@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/extensions/build_context_theme.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
 import 'package:solvo_ui/tokens/solvo_radius.dart';
 import 'package:solvo_ui/tokens/solvo_spacing.dart';
 
@@ -136,7 +135,7 @@ class SolvoTextField extends StatelessWidget {
       filled: true,
       fillColor: WidgetStateColor.resolveWith(
         (states) => states.contains(WidgetState.focused)
-            ? SolvoPalette.white
+            ? colors.surfaceFocused
             : colors.background,
       ),
       hoverColor: Colors.transparent,

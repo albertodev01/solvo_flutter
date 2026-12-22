@@ -95,6 +95,40 @@ void main() {
     });
   });
 
+  group('SolvoTheme.dark', () {
+    const dark = SolvoColors.dark();
+    final darkTheme = const SolvoTheme.dark().toThemeData();
+
+    test('defaults to the dark color roles', () {
+      expect(const SolvoTheme.dark().colors, dark);
+      expect(darkTheme.extension<SolvoColors>(), dark);
+    });
+
+    test('maps the roles onto a dark Material color scheme', () {
+      final scheme = darkTheme.colorScheme;
+
+      expect(scheme.brightness, Brightness.dark);
+      expect(scheme.surface, dark.background);
+      expect(scheme.surfaceContainerLowest, dark.surfaceFocused);
+      expect(scheme.onSurface, dark.textPrimary);
+      expect(scheme.tertiaryContainer, dark.accentMuted);
+      expect(scheme.onTertiaryContainer, dark.onAccentMuted);
+      expect(scheme.shadow, dark.shadow);
+      expect(darkTheme.scaffoldBackgroundColor, dark.background);
+      expect(darkTheme.textTheme.titleLarge?.color, dark.textHeading);
+    });
+
+    test('stays dark with custom colors', () {
+      const accent = Color(0xFF123456);
+      final custom = SolvoTheme.dark(
+        colors: dark.copyWith(accent: accent),
+      ).toThemeData();
+
+      expect(custom.colorScheme.brightness, Brightness.dark);
+      expect(custom.colorScheme.tertiary, accent);
+    });
+  });
+
   group('Nunito font assets', () {
     test('bundles all 16 styles and every file loads', () async {
       final manifest = jsonDecode(

@@ -24,6 +24,8 @@ class SolvoUiExample extends StatefulWidget {
 }
 
 class _SolvoUiExampleState extends State<SolvoUiExample> {
+  final themeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
+
   late final Map<Text, Widget> tabs = {
     const Text('Tokens'): const SolvoTokensShowcase(),
     const Text('SolvoButton'): const SolvoButtonShowcase(),
@@ -37,6 +39,12 @@ class _SolvoUiExampleState extends State<SolvoUiExample> {
     const Text('SolvoToggle'): const SolvoToggleShowcase(),
     const Text('SolvoValueTile'): const SolvoValueTileShowcase(),
   };
+
+  @override
+  void dispose() {
+    themeMode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,11 +70,19 @@ class _SolvoUiExampleState extends State<SolvoUiExample> {
       },
     );
 
-    return MaterialApp(
-      title: 'Solvo UI - DS Showcase',
-      theme: const SolvoTheme().toThemeData(),
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, value, child) {
+        return MaterialApp(
+          title: 'Solvo UI - DS Showcase',
+          theme: const SolvoTheme().toThemeData(),
+          darkTheme: const SolvoTheme.dark().toThemeData(),
+          themeMode: value,
+          debugShowCheckedModeBanner: false,
+          home: child,
+        );
+      },
+      child: Scaffold(
         body: DefaultTabController(
           length: tabs.length,
           child: Column(
@@ -85,6 +101,45 @@ class _SolvoUiExampleState extends State<SolvoUiExample> {
             ],
           ),
         ),
+        floatingActionButton: _DarkModeToggle(
+          themeMode: themeMode,
+        ),
+      ),
+    );
+  }
+}
+
+class _DarkModeToggle extends StatelessWidget {
+  const new({
+    required this.themeMode,
+  });
+
+  final ValueNotifier<ThemeMode> themeMode;
+
+  void _toggleThemeMode() {
+    if (themeMode.value == ThemeMode.dark) {
+      themeMode.value = ThemeMode.light;
+    } else {
+      themeMode.value = ThemeMode.dark;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FloatingActionButton(
+      onPressed: _toggleThemeMode,
+      child: ValueListenableBuilder<ThemeMode>(
+        valueListenable: themeMode,
+        builder: (context, value, _) {
+          return AnimatedCrossFade(
+            duration: SolvoDurations.fast,
+            firstChild: const Icon(Icons.dark_mode),
+            secondChild: const Icon(Icons.light_mode),
+            crossFadeState: value == ThemeMode.dark
+                ? CrossFadeState.showSecond
+                : CrossFadeState.showFirst,
+          );
+        },
       ),
     );
   }

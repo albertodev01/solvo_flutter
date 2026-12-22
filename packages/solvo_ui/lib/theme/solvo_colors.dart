@@ -6,7 +6,8 @@ import 'package:solvo_ui/tokens/solvo_palette.dart';
 /// The semantic color roles of the Solvo UI design language.
 ///
 /// Widgets read these through `context.colors` rather than using [SolvoPalette]
-/// directly, so a palette change only touches [SolvoColors.light]. For example:
+/// directly, so a palette change only touches [SolvoColors.light] and
+/// [SolvoColors.dark]. For example:
 ///
 /// ```dart
 /// DecoratedBox(
@@ -29,6 +30,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     required this.background,
     required this.surface,
     required this.surfaceMuted,
+    required this.surfaceFocused,
     required this.border,
     required this.primary,
     required this.onPrimary,
@@ -59,14 +61,16 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     required this.inverseSurface,
     required this.onInverseSurface,
     required this.onInverseSurfaceMuted,
+    required this.shadow,
   });
 
-  /// The roles of the light theme, the only theme the games ship with.
+  /// The roles of the light theme.
   const new light()
     : this(
         background: SolvoPalette.sand50,
         surface: SolvoPalette.sand100,
         surfaceMuted: SolvoPalette.sand200,
+        surfaceFocused: SolvoPalette.white,
         border: SolvoPalette.sand300,
         primary: SolvoPalette.stone500,
         onPrimary: SolvoPalette.white,
@@ -97,6 +101,50 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         inverseSurface: SolvoPalette.stone800,
         onInverseSurface: SolvoPalette.sand50,
         onInverseSurfaceMuted: SolvoPalette.wheat,
+        shadow: SolvoPalette.stone700,
+      );
+
+  /// The roles of the dark theme.
+  ///
+  /// The loud fills, such as [primary] and [accent], match the light theme.
+  /// [accentMuted] is deeper instead, so light text stays readable on it.
+  const new dark()
+    : this(
+        background: SolvoPalette.stone950,
+        surface: SolvoPalette.stone900,
+        surfaceMuted: SolvoPalette.stone800,
+        surfaceFocused: SolvoPalette.ink,
+        border: SolvoPalette.stone750,
+        primary: SolvoPalette.stone500,
+        onPrimary: SolvoPalette.white,
+        secondary: SolvoPalette.stone300,
+        onSecondary: SolvoPalette.stone800,
+        accent: SolvoPalette.coral,
+        onAccent: SolvoPalette.stone800,
+        accentMuted: SolvoPalette.ember,
+        onAccentMuted: SolvoPalette.sand50,
+        textHeading: SolvoPalette.sand50,
+        textPrimary: SolvoPalette.sand300,
+        textSecondary: SolvoPalette.stone300,
+        textDisabled: SolvoPalette.stone600,
+        disabled: SolvoPalette.stone750,
+        onDisabled: SolvoPalette.stone500,
+        success: SolvoPalette.sage400,
+        onSuccess: SolvoPalette.stone800,
+        successContainer: SolvoPalette.sage900,
+        onSuccessContainer: SolvoPalette.sage100,
+        warning: SolvoPalette.gold400,
+        onWarning: SolvoPalette.stone800,
+        warningContainer: SolvoPalette.gold900,
+        onWarningContainer: SolvoPalette.gold100,
+        error: SolvoPalette.terracotta400,
+        onError: SolvoPalette.white,
+        errorContainer: SolvoPalette.terracotta900,
+        onErrorContainer: SolvoPalette.terracotta100,
+        inverseSurface: SolvoPalette.sand100,
+        onInverseSurface: SolvoPalette.stone800,
+        onInverseSurfaceMuted: SolvoPalette.stone700,
+        shadow: SolvoPalette.ink,
       );
 
   /// The color behind every screen.
@@ -107,6 +155,9 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
 
   /// The fill of subtle containers such as score boxes and toolbars.
   final Color surfaceMuted;
+
+  /// The fill of the control being edited, such as a focused text field.
+  final Color surfaceFocused;
 
   /// The color of outlines and dividers.
   final Color border;
@@ -193,7 +244,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of text and icons on [errorContainer].
   final Color onErrorContainer;
 
-  /// A dark fill for the most important value or the selected item.
+  /// A fill that contrasts with [background], for the most important value or
+  /// the selected item.
   final Color inverseSurface;
 
   /// Text and icons on [inverseSurface].
@@ -202,11 +254,15 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// Labels and other quieter text on [inverseSurface].
   final Color onInverseSurfaceMuted;
 
+  /// The color of shadows, before the opacity each widget applies to it.
+  final Color shadow;
+
   @override
   SolvoColors copyWith({
     Color? background,
     Color? surface,
     Color? surfaceMuted,
+    Color? surfaceFocused,
     Color? border,
     Color? primary,
     Color? onPrimary,
@@ -237,11 +293,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     Color? inverseSurface,
     Color? onInverseSurface,
     Color? onInverseSurfaceMuted,
+    Color? shadow,
   }) {
     return SolvoColors(
       background: background ?? this.background,
       surface: surface ?? this.surface,
       surfaceMuted: surfaceMuted ?? this.surfaceMuted,
+      surfaceFocused: surfaceFocused ?? this.surfaceFocused,
       border: border ?? this.border,
       primary: primary ?? this.primary,
       onPrimary: onPrimary ?? this.onPrimary,
@@ -273,6 +331,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       onInverseSurface: onInverseSurface ?? this.onInverseSurface,
       onInverseSurfaceMuted:
           onInverseSurfaceMuted ?? this.onInverseSurfaceMuted,
+      shadow: shadow ?? this.shadow,
     );
   }
 
@@ -291,6 +350,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       background: blend(background, other.background),
       surface: blend(surface, other.surface),
       surfaceMuted: blend(surfaceMuted, other.surfaceMuted),
+      surfaceFocused: blend(surfaceFocused, other.surfaceFocused),
       border: blend(border, other.border),
       primary: blend(primary, other.primary),
       onPrimary: blend(onPrimary, other.onPrimary),
@@ -324,6 +384,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         onInverseSurfaceMuted,
         other.onInverseSurfaceMuted,
       ),
+      shadow: blend(shadow, other.shadow),
     );
   }
 
@@ -333,6 +394,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     background,
     surface,
     surfaceMuted,
+    surfaceFocused,
     border,
     primary,
     onPrimary,
@@ -363,6 +425,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     inverseSurface,
     onInverseSurface,
     onInverseSurfaceMuted,
+    shadow,
   ];
 
   @override

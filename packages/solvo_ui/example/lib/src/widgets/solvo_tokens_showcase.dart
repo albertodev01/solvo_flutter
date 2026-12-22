@@ -96,7 +96,10 @@ class _PaletteSection extends StatelessWidget {
         ('stone500', SolvoPalette.stone500),
         ('stone600', SolvoPalette.stone600),
         ('stone700', SolvoPalette.stone700),
+        ('stone750', SolvoPalette.stone750),
         ('stone800', SolvoPalette.stone800),
+        ('stone900', SolvoPalette.stone900),
+        ('stone950', SolvoPalette.stone950),
       ],
     ),
     (
@@ -106,6 +109,7 @@ class _PaletteSection extends StatelessWidget {
         ('wheat', SolvoPalette.wheat),
         ('apricot', SolvoPalette.apricot),
         ('coral', SolvoPalette.coral),
+        ('ember', SolvoPalette.ember),
       ],
     ),
     (
@@ -114,6 +118,7 @@ class _PaletteSection extends StatelessWidget {
         ('sage100', SolvoPalette.sage100),
         ('sage400', SolvoPalette.sage400),
         ('sage700', SolvoPalette.sage700),
+        ('sage900', SolvoPalette.sage900),
       ],
     ),
     (
@@ -122,6 +127,7 @@ class _PaletteSection extends StatelessWidget {
         ('gold100', SolvoPalette.gold100),
         ('gold400', SolvoPalette.gold400),
         ('gold700', SolvoPalette.gold700),
+        ('gold900', SolvoPalette.gold900),
       ],
     ),
     (
@@ -130,12 +136,14 @@ class _PaletteSection extends StatelessWidget {
         ('terracotta100', SolvoPalette.terracotta100),
         ('terracotta400', SolvoPalette.terracotta400),
         ('terracotta700', SolvoPalette.terracotta700),
+        ('terracotta900', SolvoPalette.terracotta900),
       ],
     ),
     (
       'Base',
       [
         ('white', SolvoPalette.white),
+        ('ink', SolvoPalette.ink),
       ],
     ),
   ];
@@ -207,7 +215,7 @@ class _SwatchTile extends StatelessWidget {
         borderRadius: SolvoBorderRadius.r12,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: SolvoPalette.white,
+            color: context.colorScheme.surfaceContainerLowest,
             border: Border.all(color: colors.border),
             borderRadius: SolvoBorderRadius.r12,
           ),
@@ -389,7 +397,7 @@ class _RolesSection extends StatelessWidget {
               horizontal: SolvoRadius.r12,
             ),
             decoration: BoxDecoration(
-              color: SolvoPalette.white,
+              color: context.colorScheme.surfaceContainerLowest,
               border: Border.all(color: colors.border),
               borderRadius: SolvoBorderRadius.r16,
             ),
@@ -456,7 +464,7 @@ class _RoleRow extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: bg,
                   borderRadius: SolvoBorderRadius.r8,
-                  border: Border.all(color: const Color(0x0F000000)),
+                  border: Border.all(color: colors.border),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -514,7 +522,7 @@ class _TypographySection extends StatelessWidget {
           borderRadius: SolvoBorderRadius.r16,
           child: Container(
             decoration: BoxDecoration(
-              color: SolvoPalette.white,
+              color: context.colorScheme.surfaceContainerLowest,
               border: Border.all(color: colors.border),
               borderRadius: SolvoBorderRadius.r16,
             ),

@@ -11,21 +11,29 @@ void main() {
     SolvoPalette.stone500,
     SolvoPalette.stone600,
     SolvoPalette.stone700,
+    SolvoPalette.stone750,
     SolvoPalette.stone800,
+    SolvoPalette.stone900,
+    SolvoPalette.stone950,
     SolvoPalette.cream,
     SolvoPalette.wheat,
     SolvoPalette.apricot,
     SolvoPalette.coral,
+    SolvoPalette.ember,
     SolvoPalette.sage100,
     SolvoPalette.sage400,
     SolvoPalette.sage700,
+    SolvoPalette.sage900,
     SolvoPalette.gold100,
     SolvoPalette.gold400,
     SolvoPalette.gold700,
+    SolvoPalette.gold900,
     SolvoPalette.terracotta100,
     SolvoPalette.terracotta400,
     SolvoPalette.terracotta700,
+    SolvoPalette.terracotta900,
     SolvoPalette.white,
+    SolvoPalette.ink,
   ];
 
   group('SolvoPalette', () {
@@ -51,7 +59,10 @@ void main() {
         SolvoPalette.stone500,
         SolvoPalette.stone600,
         SolvoPalette.stone700,
+        SolvoPalette.stone750,
         SolvoPalette.stone800,
+        SolvoPalette.stone900,
+        SolvoPalette.stone950,
       ];
 
       for (final ramp in [sand, stone]) {

@@ -7,10 +7,14 @@ import 'package:solvo_ui/widgets/solvo_button.dart';
 void main() {
   const colors = SolvoColors.light();
 
-  Future<void> pumpButton(WidgetTester tester, SolvoButton button) {
+  Future<void> pumpButton(
+    WidgetTester tester,
+    SolvoButton button, {
+    SolvoTheme theme = const SolvoTheme(),
+  }) {
     return tester.pumpWidget(
       MaterialApp(
-        theme: const SolvoTheme().toThemeData(),
+        theme: theme.toThemeData(),
         home: Scaffold(body: Center(child: button)),
       ),
     );
@@ -167,6 +171,32 @@ void main() {
       await tester.pump();
 
       expect(scale(), 1);
+    });
+
+    testWidgets('tints its shadow with the shadow role', (tester) async {
+      for (final theme in const [SolvoTheme(), SolvoTheme.dark()]) {
+        await pumpButton(
+          tester,
+          SolvoButton(label: 'a', onPressed: () {}),
+          theme: theme,
+        );
+        await tester.pumpAndSettle();
+
+        final finder = find.descendant(
+          of: find.byType(SolvoButton),
+          matching: find.byType(DecoratedBox),
+        );
+        final shadows = tester
+            .widgetList<DecoratedBox>(finder)
+            .map((box) => box.decoration)
+            .whereType<BoxDecoration>()
+            .expand((decoration) => decoration.boxShadow ?? <BoxShadow>[]);
+
+        expect(
+          shadows.single.color,
+          theme.colors.shadow.withValues(alpha: 0.18),
+        );
+      }
     });
   });
 }

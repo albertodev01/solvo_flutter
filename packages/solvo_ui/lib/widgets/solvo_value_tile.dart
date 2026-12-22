@@ -56,7 +56,7 @@ class SolvoValueTile extends StatelessWidget {
   /// {@macro solvo_value_tile_size}
   final SolvoValueTileSize size;
 
-  /// Whether the tile is dark to stand out from the others.
+  /// Whether the tile has a contrasting fill, to stand out from the others.
   final bool highlighted;
 
   static const _lineHeight = 1.1;

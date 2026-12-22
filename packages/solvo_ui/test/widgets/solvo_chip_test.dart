@@ -7,10 +7,14 @@ import 'package:solvo_ui/widgets/solvo_chip.dart';
 void main() {
   const colors = SolvoColors.light();
 
-  Future<void> pumpChip(WidgetTester tester, SolvoChip child) {
+  Future<void> pumpChip(
+    WidgetTester tester,
+    SolvoChip child, {
+    SolvoTheme theme = const SolvoTheme(),
+  }) {
     return tester.pumpWidget(
       MaterialApp(
-        theme: const SolvoTheme().toThemeData(),
+        theme: theme.toThemeData(),
         home: Scaffold(body: Center(child: child)),
       ),
     );
@@ -59,6 +63,31 @@ void main() {
 
       expect(background(tester), colors.surfaceMuted);
       expect(dashes, findsNothing);
+    });
+
+    testWidgets('keeps its label readable while focused', (tester) async {
+      for (final theme in const [SolvoTheme(), SolvoTheme.dark()]) {
+        for (final selected in [true, false]) {
+          await pumpChip(
+            tester,
+            SolvoChip(label: 'Newton', selected: selected, onPressed: () {}),
+            theme: theme,
+          );
+          await tester.pumpAndSettle();
+
+          final focusColor = tester
+              .widget<InkWell>(find.byType(InkWell))
+              .focusColor!;
+          final fill = Color.alphaBlend(focusColor, background(tester)!);
+          final label = tester.widget<Text>(find.text('Newton')).style!.color!;
+          final luminances = [
+            fill.computeLuminance() + 0.05,
+            label.computeLuminance() + 0.05,
+          ]..sort();
+
+          expect(luminances.last / luminances.first, greaterThan(4.5));
+        }
+      }
     });
 
     testWidgets('has a dashed outline and no fill when disabled', (

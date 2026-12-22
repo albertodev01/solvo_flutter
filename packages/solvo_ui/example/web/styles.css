@@ -26,3 +26,14 @@ body {
         transform: rotate(360deg);
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1F1915;
+    }
+
+    .loader {
+        border-color: #594B3F;
+        border-bottom-color: #F58E5A;
+    }
+}

@@ -11,7 +11,10 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// {@endtemplate}
 class EquationsPage extends StatefulWidget {
   /// {@macro equations_page}
-  const new({super.key});
+  const new({required this.themeMode, super.key});
+
+  /// The [ThemeMode] configuration.
+  final ValueNotifier<ThemeMode> themeMode;
 
   /// The width of the [EquationsPanel].
   static const panelWidth = 280.0;
@@ -121,6 +124,11 @@ class _EquationsPageState extends State<EquationsPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('solvo_equations_painter'),
+        actions: [
+          _DarkModeToggle(
+            themeMode: widget.themeMode,
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -175,6 +183,47 @@ class _GraphFrame extends StatelessWidget {
       child: ClipRRect(
         borderRadius: SolvoBorderRadius.r16,
         child: EquationsGraph(functions: functions, points: points),
+      ),
+    );
+  }
+}
+
+class _DarkModeToggle extends StatelessWidget {
+  const new({
+    required this.themeMode,
+  });
+
+  final ValueNotifier<ThemeMode> themeMode;
+
+  void _toggleThemeMode() {
+    if (themeMode.value == ThemeMode.dark) {
+      themeMode.value = ThemeMode.light;
+    } else {
+      themeMode.value = ThemeMode.dark;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        right: SolvoSpacing.s16,
+      ),
+      child: IconButton(
+        onPressed: _toggleThemeMode,
+        icon: ValueListenableBuilder<ThemeMode>(
+          valueListenable: themeMode,
+          builder: (context, value, _) {
+            return AnimatedCrossFade(
+              duration: SolvoDurations.fast,
+              firstChild: const Icon(Icons.dark_mode),
+              secondChild: const Icon(Icons.light_mode),
+              crossFadeState: value == ThemeMode.dark
+                  ? CrossFadeState.showSecond
+                  : CrossFadeState.showFirst,
+            );
+          },
+        ),
       ),
     );
   }

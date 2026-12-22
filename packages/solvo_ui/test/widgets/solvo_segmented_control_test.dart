@@ -1,3 +1,6 @@
+// For equality tests
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,10 +15,14 @@ void main() {
     SolvoSegment(value: 2, label: 'Midpoint'),
   ];
 
-  Future<void> pumpControl(WidgetTester tester, Widget child) {
+  Future<void> pumpControl(
+    WidgetTester tester,
+    Widget child, {
+    SolvoTheme theme = const SolvoTheme(),
+  }) {
     return tester.pumpWidget(
       MaterialApp(
-        theme: const SolvoTheme().toThemeData(),
+        theme: theme.toThemeData(),
         home: Scaffold(body: Center(child: child)),
       ),
     );
@@ -27,8 +34,6 @@ void main() {
 
   group('SolvoSegment', () {
     test('supports value equality', () {
-      // Built at runtime, or both sides would be the same canonical instance.
-      // ignore: prefer_const_constructors
       SolvoSegment<int> build() => SolvoSegment(
         value: 1,
         label: 'Simpson',
@@ -204,6 +209,37 @@ void main() {
       );
 
       handle.dispose();
+    });
+
+    testWidgets('tints its shadow with the shadow role', (tester) async {
+      for (final theme in const [SolvoTheme(), SolvoTheme.dark()]) {
+        await pumpControl(
+          tester,
+          SolvoSegmentedControl(
+            segments: segments,
+            selected: 1,
+            onChanged: (_) {},
+          ),
+          theme: theme,
+        );
+        await tester.pumpAndSettle();
+
+        final shadows = tester
+            .widgetList<DecoratedBox>(
+              find.descendant(
+                of: find.byType(SolvoSegmentedControl<int>),
+                matching: find.byType(DecoratedBox),
+              ),
+            )
+            .map((box) => box.decoration)
+            .whereType<BoxDecoration>()
+            .expand((decoration) => decoration.boxShadow ?? <BoxShadow>[]);
+
+        expect(
+          shadows.single.color,
+          theme.colors.shadow.withValues(alpha: 0.12),
+        );
+      }
     });
   });
 }

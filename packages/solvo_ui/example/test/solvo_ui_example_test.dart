@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 import 'package:solvo_ui_example/src/solvo_ui_example.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_tokens_showcase.dart';
 
@@ -10,7 +11,27 @@ void main() {
     return tester.pumpWidget(SolvoUiExample());
   }
 
+  SolvoColors colorsOf(WidgetTester tester) {
+    return tester.element(find.byType(TabBar)).colors;
+  }
+
   group('SolvoUiExample', () {
+    testWidgets('the toggle switches between light and dark', (tester) async {
+      await pumpApp(tester);
+
+      expect(colorsOf(tester), const SolvoColors.light());
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+
+      expect(colorsOf(tester), const SolvoColors.dark());
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+
+      expect(colorsOf(tester), const SolvoColors.light());
+    });
+
     testWidgets('renders a MaterialApp with a TabBar', (tester) async {
       await pumpApp(tester);
 
