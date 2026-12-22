@@ -61,6 +61,20 @@ void main() {
       }
     });
 
+    test('sets headings darker than body text', () {
+      final headings = [
+        theme.textTheme.displayLarge,
+        theme.textTheme.headlineLarge,
+        theme.textTheme.headlineSmall,
+        theme.textTheme.titleLarge,
+      ];
+
+      for (final style in headings) {
+        expect(style?.color, colors.textHeading);
+      }
+      expect(theme.textTheme.bodyMedium?.color, colors.textPrimary);
+    });
+
     test('greys out disabled filled buttons with the disabled role', () {
       final style = theme.filledButtonTheme.style;
       const disabled = {WidgetState.disabled};

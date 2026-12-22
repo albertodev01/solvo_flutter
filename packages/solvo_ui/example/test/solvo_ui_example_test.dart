@@ -5,7 +5,9 @@ import 'package:solvo_ui_example/src/widgets/solvo_tokens_showcase.dart';
 
 void main() {
   Future<void> pumpApp(WidgetTester tester) {
-    return tester.pumpWidget(const SolvoUiExample());
+    // Built at runtime because coverage doesn't track const constructors.
+    // ignore: prefer_const_constructors
+    return tester.pumpWidget(SolvoUiExample());
   }
 
   group('SolvoUiExample', () {
@@ -17,14 +19,26 @@ void main() {
       expect(find.byType(TabBarView), findsOneWidget);
     });
 
-    testWidgets('displays all five tab labels', (tester) async {
+    testWidgets('displays every tab label', (tester) async {
       await pumpApp(tester);
 
-      expect(find.text('Tokens'), findsOneWidget);
-      expect(find.text('SolvoButton'), findsOneWidget);
-      expect(find.text('SolvoFeedback'), findsOneWidget);
-      expect(find.text('SolvoLoadingIndicator'), findsOneWidget);
-      expect(find.text('SolvoToggle'), findsOneWidget);
+      const labels = [
+        'Tokens',
+        'SolvoButton',
+        'SolvoChip',
+        'SolvoFeedback',
+        'SolvoIcons',
+        'SolvoLoadingIndicator',
+        'SolvoSectionCard',
+        'SolvoSegmentedControl',
+        'SolvoTextField',
+        'SolvoToggle',
+        'SolvoValueTile',
+      ];
+
+      for (final label in labels) {
+        expect(find.text(label), findsOneWidget);
+      }
     });
 
     testWidgets('first tab (Tokens) is shown by default', (tester) async {

@@ -1,17 +1,13 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 import 'package:solvo_ui/tokens/solvo_palette.dart';
 
-// Kept at the root of test/ so golden paths resolve the same way whether the
-// file runs alone or through solvo_test_optimizer's single entry point.
-
 void main() {
   const colors = SolvoColors.light();
   const galleryKey = Key('golden-gallery');
 
-  // Animations are disabled so every widget is captured in its final frame
-  // and the spinning loading indicator stays still.
   Future<void> pumpGallery(
     WidgetTester tester,
     List<Widget> children,
@@ -123,6 +119,195 @@ void main() {
       await expectLater(
         find.byKey(galleryKey),
         matchesGoldenFile('golden/solvo_loading_indicator.png'),
+      );
+    });
+  });
+
+  group('SolvoIcons', () {
+    testWidgets('every icon', (tester) async {
+      await pumpGallery(tester, [
+        Wrap(
+          spacing: SolvoSpacing.s12,
+          runSpacing: SolvoSpacing.s12,
+          children: SolvoIcons.values
+              .map((icon) => icon.toWidget(size: const Size.square(48)))
+              .toList(),
+        ),
+      ]);
+
+      for (final element in find.byType(SvgPicture).evaluate().toList()) {
+        final picture = element.widget as SvgPicture;
+        await tester.runAsync(() => picture.bytesLoader.loadBytes(element));
+      }
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byKey(galleryKey),
+        matchesGoldenFile('golden/solvo_icons.png'),
+      );
+    });
+  });
+
+  group('SolvoTextField', () {
+    testWidgets('empty, filled, focused, with an error and disabled', (
+      tester,
+    ) async {
+      await pumpGallery(tester, [
+        const SolvoTextField(label: 'Empty', hintText: 'x^2 - 1'),
+        SolvoTextField(
+          label: 'Filled',
+          prefix: 'f(x) =',
+          suffix: '= 0',
+          controller: TextEditingController(text: 'cos(x) - x'),
+        ),
+        SolvoTextField(
+          label: 'Focused',
+          controller: TextEditingController(text: '-5'),
+        ),
+        SolvoTextField(
+          label: 'Error',
+          errorText: 'Check the expression',
+          controller: TextEditingController(text: '2 +'),
+        ),
+        SolvoTextField(
+          label: 'Disabled',
+          prefix: 'n =',
+          enabled: false,
+          controller: TextEditingController(text: '32'),
+        ),
+      ]);
+      await tester.tap(find.byType(TextField).at(2));
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byKey(galleryKey),
+        matchesGoldenFile('golden/solvo_text_field.png'),
+      );
+    });
+  });
+
+  group('SolvoSegmentedControl', () {
+    testWidgets('compact, expanded, scrollable and disabled', (tester) async {
+      const segments = [
+        SolvoSegment(value: 0, label: 'Real'),
+        SolvoSegment(value: 1, label: 'Complex'),
+      ];
+      const degrees = [
+        SolvoSegment(value: 0, label: 'Linear'),
+        SolvoSegment(value: 1, label: 'Quadratic'),
+        SolvoSegment(value: 2, label: 'Cubic'),
+        SolvoSegment(value: 3, label: 'Quartic'),
+        SolvoSegment(value: 4, label: 'Any n'),
+      ];
+
+      await pumpGallery(tester, [
+        SolvoSegmentedControl(
+          segments: segments,
+          selected: 0,
+          onChanged: (_) {},
+        ),
+        SolvoSegmentedControl(
+          segments: segments,
+          selected: 1,
+          expanded: true,
+          onChanged: (_) {},
+        ),
+        SolvoSegmentedControl(
+          segments: degrees,
+          selected: 2,
+          onChanged: (_) {},
+        ),
+        const SolvoSegmentedControl(
+          segments: segments,
+          selected: 0,
+          onChanged: null,
+        ),
+      ]);
+
+      await expectLater(
+        find.byKey(galleryKey),
+        matchesGoldenFile('golden/solvo_segmented_control.png'),
+      );
+    });
+  });
+
+  group('SolvoChip', () {
+    testWidgets('selected, not selected, action and disabled', (tester) async {
+      await pumpGallery(tester, [
+        SolvoChip(label: 'Selected', selected: true, onPressed: () {}),
+        SolvoChip(label: 'Not selected', selected: false, onPressed: () {}),
+        SolvoChip(label: 'Action', onPressed: () {}),
+        const SolvoChip(label: 'Disabled', selected: false, onPressed: null),
+      ]);
+
+      await expectLater(
+        find.byKey(galleryKey),
+        matchesGoldenFile('golden/solvo_chip.png'),
+      );
+    });
+  });
+
+  group('SolvoValueTile', () {
+    testWidgets('every size, highlighted and too long', (tester) async {
+      const tiles = [
+        SolvoValueTile(label: 'small', value: '-2'),
+        SolvoValueTile(
+          label: 'medium',
+          value: '-2',
+          size: SolvoValueTileSize.medium,
+        ),
+        SolvoValueTile(
+          label: 'large',
+          value: '-2',
+          size: SolvoValueTileSize.large,
+        ),
+        SolvoValueTile(
+          label: 'highlighted',
+          value: '0.7390851332',
+          highlighted: true,
+        ),
+        SizedBox(
+          width: 160,
+          child: SolvoValueTile(
+            label: 'too long',
+            value: '-0.5 + 0.8660254i',
+            size: SolvoValueTileSize.large,
+          ),
+        ),
+      ];
+
+      await pumpGallery(tester, [
+        const SolvoSectionCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: SolvoSpacing.s12,
+            children: tiles,
+          ),
+        ),
+      ]);
+
+      await expectLater(
+        find.byKey(galleryKey),
+        matchesGoldenFile('golden/solvo_value_tile.png'),
+      );
+    });
+  });
+
+  group('SolvoSectionCard', () {
+    testWidgets('with a title, a trailing widget and neither', (tester) async {
+      await pumpGallery(tester, [
+        const SolvoSectionCard(title: 'Title', child: Text('Content')),
+        SolvoSectionCard(
+          title: 'Decompositions',
+          trailing: SolvoChip(label: 'Trailing', onPressed: () {}),
+          child: const Text('Content'),
+        ),
+        const SolvoSectionCard(child: Text('Content only')),
+      ]);
+
+      await expectLater(
+        find.byKey(galleryKey),
+        matchesGoldenFile('golden/solvo_section_card.png'),
       );
     });
   });

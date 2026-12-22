@@ -38,6 +38,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     required this.onAccent,
     required this.accentMuted,
     required this.onAccentMuted,
+    required this.textHeading,
     required this.textPrimary,
     required this.textSecondary,
     required this.textDisabled,
@@ -55,6 +56,9 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     required this.onError,
     required this.errorContainer,
     required this.onErrorContainer,
+    required this.inverseSurface,
+    required this.onInverseSurface,
+    required this.onInverseSurfaceMuted,
   });
 
   /// The roles of the light theme, the only theme the games ship with.
@@ -72,6 +76,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         onAccent: SolvoPalette.stone800,
         accentMuted: SolvoPalette.apricot,
         onAccentMuted: SolvoPalette.stone800,
+        textHeading: SolvoPalette.stone800,
         textPrimary: SolvoPalette.stone700,
         textSecondary: SolvoPalette.stone600,
         textDisabled: SolvoPalette.stone300,
@@ -89,6 +94,9 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         onError: SolvoPalette.white,
         errorContainer: SolvoPalette.terracotta100,
         onErrorContainer: SolvoPalette.terracotta700,
+        inverseSurface: SolvoPalette.stone800,
+        onInverseSurface: SolvoPalette.sand50,
+        onInverseSurfaceMuted: SolvoPalette.wheat,
       );
 
   /// The color behind every screen.
@@ -128,6 +136,9 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
 
   /// The color of text and icons on [accentMuted].
   final Color onAccentMuted;
+
+  /// Headings, results and other text that should stand out.
+  final Color textHeading;
 
   /// The color of headings and body text on [background] and [surface].
   final Color textPrimary;
@@ -182,6 +193,15 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of text and icons on [errorContainer].
   final Color onErrorContainer;
 
+  /// A dark fill for the most important value or the selected item.
+  final Color inverseSurface;
+
+  /// Text and icons on [inverseSurface].
+  final Color onInverseSurface;
+
+  /// Labels and other quieter text on [inverseSurface].
+  final Color onInverseSurfaceMuted;
+
   @override
   SolvoColors copyWith({
     Color? background,
@@ -196,6 +216,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     Color? onAccent,
     Color? accentMuted,
     Color? onAccentMuted,
+    Color? textHeading,
     Color? textPrimary,
     Color? textSecondary,
     Color? textDisabled,
@@ -213,6 +234,9 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     Color? onError,
     Color? errorContainer,
     Color? onErrorContainer,
+    Color? inverseSurface,
+    Color? onInverseSurface,
+    Color? onInverseSurfaceMuted,
   }) {
     return SolvoColors(
       background: background ?? this.background,
@@ -227,6 +251,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       onAccent: onAccent ?? this.onAccent,
       accentMuted: accentMuted ?? this.accentMuted,
       onAccentMuted: onAccentMuted ?? this.onAccentMuted,
+      textHeading: textHeading ?? this.textHeading,
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       textDisabled: textDisabled ?? this.textDisabled,
@@ -244,6 +269,10 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       onError: onError ?? this.onError,
       errorContainer: errorContainer ?? this.errorContainer,
       onErrorContainer: onErrorContainer ?? this.onErrorContainer,
+      inverseSurface: inverseSurface ?? this.inverseSurface,
+      onInverseSurface: onInverseSurface ?? this.onInverseSurface,
+      onInverseSurfaceMuted:
+          onInverseSurfaceMuted ?? this.onInverseSurfaceMuted,
     );
   }
 
@@ -271,6 +300,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       onAccent: blend(onAccent, other.onAccent),
       accentMuted: blend(accentMuted, other.accentMuted),
       onAccentMuted: blend(onAccentMuted, other.onAccentMuted),
+      textHeading: blend(textHeading, other.textHeading),
       textPrimary: blend(textPrimary, other.textPrimary),
       textSecondary: blend(textSecondary, other.textSecondary),
       textDisabled: blend(textDisabled, other.textDisabled),
@@ -288,6 +318,12 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       onError: blend(onError, other.onError),
       errorContainer: blend(errorContainer, other.errorContainer),
       onErrorContainer: blend(onErrorContainer, other.onErrorContainer),
+      inverseSurface: blend(inverseSurface, other.inverseSurface),
+      onInverseSurface: blend(onInverseSurface, other.onInverseSurface),
+      onInverseSurfaceMuted: blend(
+        onInverseSurfaceMuted,
+        other.onInverseSurfaceMuted,
+      ),
     );
   }
 
@@ -306,6 +342,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     onAccent,
     accentMuted,
     onAccentMuted,
+    textHeading,
     textPrimary,
     textSecondary,
     textDisabled,
@@ -323,6 +360,9 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     onError,
     errorContainer,
     onErrorContainer,
+    inverseSurface,
+    onInverseSurface,
+    onInverseSurfaceMuted,
   ];
 
   @override

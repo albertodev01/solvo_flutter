@@ -23,7 +23,7 @@ dev_dependencies:
 
 flutter:
   assets:
-    - assets/
+    - assets/svg/
   fonts:
     - family: Nunito
       fonts:

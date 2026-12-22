@@ -282,6 +282,11 @@ class _RolesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final roles = <(String, Color, Color)>[
       (
+        'background / textHeading',
+        colors.background,
+        colors.textHeading,
+      ),
+      (
         'background / textPrimary',
         colors.background,
         colors.textPrimary,
@@ -300,6 +305,16 @@ class _RolesSection extends StatelessWidget {
         'surfaceMuted / textPrimary',
         colors.surfaceMuted,
         colors.textPrimary,
+      ),
+      (
+        'inverseSurface / onInverseSurface',
+        colors.inverseSurface,
+        colors.onInverseSurface,
+      ),
+      (
+        'inverseSurface / onInverseSurfaceMuted',
+        colors.inverseSurface,
+        colors.onInverseSurfaceMuted,
       ),
       (
         'primary / onPrimary',

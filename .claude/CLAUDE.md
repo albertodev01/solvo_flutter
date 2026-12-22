@@ -75,9 +75,9 @@ solvo_test_utils        → flutter_test (external)
 `dev_dependency` only.
 
 - **`solvo_ui`** — design system: theme (Nunito font), tokens (colors,
-  spacing, radii, durations), shared widgets, and the logo SVG exposed through
-  `SolvoIcons`. Has a showcase example app under `example/`, deployed to
-  GitHub Pages.
+  spacing, radii, durations), shared widgets, and the logo and tool SVGs
+  exposed through `SolvoIcons`. Has a showcase example app under `example/`,
+  deployed to GitHub Pages.
 - **`solvo_equations_painter`** — interactive Cartesian plane that plots
   functions (`EquationsGraph`). Goldens must stay in a test file at the root
   of `test/` so their paths resolve under `solvo_test_optimizer`.

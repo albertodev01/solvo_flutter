@@ -110,7 +110,7 @@ final class SolvoTheme {
       fontFamily: fontFamily,
       package: fontPackage,
       bodyColor: colors.textPrimary,
-      displayColor: colors.textPrimary,
+      displayColor: colors.textHeading,
     );
 
     return base.copyWith(
@@ -121,8 +121,14 @@ final class SolvoTheme {
       headlineMedium: base.headlineMedium?.copyWith(
         fontWeight: FontWeight.w800,
       ),
-      headlineSmall: base.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-      titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+      headlineSmall: base.headlineSmall?.copyWith(
+        color: colors.textHeading,
+        fontWeight: FontWeight.w800,
+      ),
+      titleLarge: base.titleLarge?.copyWith(
+        color: colors.textHeading,
+        fontWeight: FontWeight.w800,
+      ),
       titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w700),
       titleSmall: base.titleSmall?.copyWith(fontWeight: FontWeight.w700),
       bodySmall: base.bodySmall?.copyWith(color: colors.textSecondary),

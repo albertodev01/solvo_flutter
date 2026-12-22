@@ -51,6 +51,26 @@ void main() {
     const largeText = 3.0;
 
     final pairs = <String, (Color, Color, double)>{
+      'textHeading on background': (
+        light.background,
+        light.textHeading,
+        bodyText,
+      ),
+      'textHeading on surfaceMuted': (
+        light.surfaceMuted,
+        light.textHeading,
+        bodyText,
+      ),
+      'onInverseSurface on inverseSurface': (
+        light.inverseSurface,
+        light.onInverseSurface,
+        bodyText,
+      ),
+      'onInverseSurfaceMuted on inverseSurface': (
+        light.inverseSurface,
+        light.onInverseSurfaceMuted,
+        bodyText,
+      ),
       'textPrimary on background': (
         light.background,
         light.textPrimary,
