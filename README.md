@@ -1,5 +1,5 @@
 <div align="center">
-<img src="packages/solvo_ui/assets/logo.svg" width="72px" height="72px" alt="Solvo logo" />
+<img src="packages/solvo_ui/assets/svg/logo.svg" width="72px" height="72px" alt="Solvo logo" />
 </div>
 <div align="center">Flutter monorepo of Solvo - a numerical analysis project.</div>
 

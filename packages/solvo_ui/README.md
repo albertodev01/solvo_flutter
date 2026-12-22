@@ -19,9 +19,9 @@ Design tokens are the primitive values that make up the visual language of the d
 
 The theme lives in `lib/theme/`:
 
-- **`SolvoColors`** — the semantic color roles (`background`, `surface`, `primary`, `accent`, `success`, `warning`, `error`, their `on*` and container variants, and so on), mapped onto `SolvoPalette` by `SolvoColors.light()`. It is a `ThemeExtension`, so a palette change only touches that mapping.
+- **`SolvoColors`** — the semantic color roles (`background`, `surface`, `textHeading`, `inverseSurface`, `primary`, `accent`, `success`, `warning`, `error`, their `on*` and container variants, and so on), mapped onto `SolvoPalette` by `SolvoColors.light()`. It is a `ThemeExtension`, so a palette change only touches that mapping.
 - **`SolvoTheme`** — maps `SolvoColors` onto a Material `ThemeData`: the `ColorScheme`, a Nunito `TextTheme`, and themes for buttons, dialogs, cards, switches, progress indicators and snack bars, so stock Material widgets match the design system without per-widget styling. Use `SolvoTheme.fontFamily` and `SolvoTheme.fontPackage` when building a `TextStyle` by hand.
-- **`SolvoIcons`** — the catalog of bundled SVG icons; call `toWidget()` to render one.
+- **`SolvoIcons`** — the catalog of bundled SVG icons (the logo, one icon per tool, and the navigation icons); call `toWidget()` to render one. Line icons follow the ambient `IconTheme` unless you pass a `color`.
 
 Pass the theme to `MaterialApp` once, at the root of the app:
 
