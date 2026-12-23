@@ -29,7 +29,7 @@ class ToolGrid extends StatelessWidget {
   static const _maxColumns = 3;
   static const _minCardWidth = 260.0;
   static const _compactMaxColumns = 2;
-  static const _compactMinCardWidth = 170.0;
+  static const _compactMinCardWidth = 150.0;
 
   int _columnsFor(double width, double gap) {
     final (maxColumns, minCardWidth) = compact

@@ -1,6 +1,7 @@
 # Apps
 
-One Flutter application lives in `apps/`. Shared UI sits in `packages/` (see
+One Flutter application lives in `apps/`. Shared UI sits in `packages/`,
+together with the example apps of the packages (see
 [packages.md](packages.md)).
 
 | App | Platforms | Purpose |
@@ -29,7 +30,9 @@ shows `ComingSoonView`.
   the storage can't be opened, for example because a second window of the
   desktop app is using it, `MemoryStorage` takes its place.
 - **Folders** — one folder per feature in `lib/features/`, each with a barrel
-  file. `app/` has the router, the shell and what the tools share.
+  file and, as needed, the `bloc/`, `model/`, `router/`, `view/` and `widget/`
+  subfolders. `app/` has the router, the shell and what the tools share;
+  `home/` has the home page.
 - **Navigation** — `AppDestination` lists every page, and the router has one
   `StatefulShellRoute` branch for each value, in the same order. Branches stay
   alive, so a tool keeps its input while another one is open.
@@ -38,8 +41,10 @@ shows `ComingSoonView`.
   phones the three solvers share one item and switch with `SolverHeader`.
 - **Theme** — `AppThemeBloc`, a hydrated bloc created by `SolvoAppView`,
   follows the device until the user flips `ThemeModeToggle`. The toggle is at
-  the bottom of `AppSidebar` and `AppNavigationRail`, and in `HomeHeader` on
+  the bottom of `AppSidebar` and `AppNavigationRail`, and in `HomeView` on
   phones.
+- **Home** — the tools, then the 10 most recent calculations in `HistoryList`.
+  Nothing saves calculations yet, so the router passes an empty history.
 - **Languages** — English (the fallback) and Italian, following the device.
   Strings are in `lib/l10n/arb/`, sorted by key, and are read with
   `context.l10n`. Run `fvm flutter gen-l10n` in the app folder after changing
@@ -48,5 +53,6 @@ shows `ComingSoonView`.
 - **Tests** — `test/utils/` has `TestMaterialApp` for a single widget and
   `pumpSolvoApp` for the whole application. Both keep the state of hydrated
   blocs in a `MemoryStorage`.
-- Depends on `solvo_ui`. `firebase_core` is declared but not used yet.
+- Depends on `solvo_ui` only. The plot tool doesn't use
+  `solvo_equations_painter` yet.
 - No flavors.

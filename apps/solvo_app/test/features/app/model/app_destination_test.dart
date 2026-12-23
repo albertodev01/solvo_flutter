@@ -52,7 +52,7 @@ void main() {
         'Integral',
       ]);
       expect(values.map((value) => value.title(l10n)), [
-        'What would you like to explore?',
+        'Solvo',
         'Polynomial equations',
         'Nonlinear equations',
         'Systems of equations',

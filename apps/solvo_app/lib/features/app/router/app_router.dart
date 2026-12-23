@@ -48,6 +48,8 @@ class AppRouter {
           path: destination.path,
           builder: (context, _) => switch (destination) {
             AppDestination.home => HomeView(
+              // Nothing saves the calculations yet.
+              history: const [],
               onToolSelected: (tool) {
                 StatefulNavigationShell.of(context).goBranch(tool.index);
               },

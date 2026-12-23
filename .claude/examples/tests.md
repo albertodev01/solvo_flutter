@@ -8,17 +8,17 @@ you need a full worked example to copy.
 
 A `pumpView` (or `pumpButton`, `pumpToggle`, etc.) function wraps the widget
 in a `MaterialApp` with the project's theme. Put it at the top of `main`,
-before the outermost `group`.
+before the outermost `group`. In `solvo_app`, wrap the widget in
+`TestMaterialApp` from `test/utils/` instead, which also has the strings and
+the theme bloc.
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/theme/solvo_theme.dart';
 import 'package:solvo_ui/widgets/solvo_toggle.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
-  const colors = SolvoColors.light();
-
   Future<void> pumpToggle(
     WidgetTester tester,
     SolvoToggle toggle,
@@ -78,6 +78,7 @@ Used for theme data, color sets, bloc state, and anything that extends
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_ui/theme/solvo_colors.dart';
+import 'package:solvo_ui/tokens/solvo_palette.dart';
 
 void main() {
   const light = SolvoColors.light();
@@ -116,7 +117,7 @@ bugs.
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/feature/bloc/feature_event.dart';
+import 'package:solvo_app/features/feature/bloc/feature_event.dart';
 
 void main() {
   group('FeatureInitialized', () {
@@ -157,7 +158,7 @@ every-field-replaced case.
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/feature/bloc/feature_state.dart';
+import 'package:solvo_app/features/feature/bloc/feature_state.dart';
 
 void main() {
   group('FeatureState', () {

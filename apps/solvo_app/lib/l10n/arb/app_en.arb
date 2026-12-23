@@ -92,9 +92,13 @@
   "@groupSolve": {
     "description": "Group of the tools that solve equations; also the name of their tab on phones"
   },
-  "homeSubtitle": "Solve equations and systems, plot functions, analyse matrices or evaluate integrals.",
-  "@homeSubtitle": {
-    "description": "Short description of the app below the title of the home page"
+  "homeHistoryEmpty": "Your latest calculations will appear here.",
+  "@homeHistoryEmpty": {
+    "description": "Shown on the home page in place of the history when there are no calculations yet"
+  },
+  "homeHistoryTitle": "History",
+  "@homeHistoryTitle": {
+    "description": "Heading above the most recent calculations on the home page"
   },
   "homeToolsTitle": "Tools",
   "@homeToolsTitle": {

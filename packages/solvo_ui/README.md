@@ -2,7 +2,7 @@
 
 This is the component library of the Solvo monorepo and implements its design system. All exported widgets are inside the `lib/widgets/` folder and the token definitions are inside `lib/tokens/`. If you want to see a preview of the current components and the design system status, visit this repository's GitHub Pages website or run the Showcase application (at `example/`) using `fvm flutter run -d chrome`.
 
-> When a Pull Request is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
+> When a Pull Request that changes `packages/solvo_ui` is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
 
 The default font for our component library is `Nunito`. We define some extensions on `BuildContext` to dynamically access the design tokens from anywhere in the widget tree.
 

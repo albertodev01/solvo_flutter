@@ -234,11 +234,17 @@ abstract class AppLocalizations {
   /// **'Solve'**
   String get groupSolve;
 
-  /// Short description of the app below the title of the home page
+  /// Shown on the home page in place of the history when there are no calculations yet
   ///
   /// In en, this message translates to:
-  /// **'Solve equations and systems, plot functions, analyse matrices or evaluate integrals.'**
-  String get homeSubtitle;
+  /// **'Your latest calculations will appear here.'**
+  String get homeHistoryEmpty;
+
+  /// Heading above the most recent calculations on the home page
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get homeHistoryTitle;
 
   /// Heading above the cards of the tools on the home page
   ///

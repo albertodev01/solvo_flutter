@@ -82,8 +82,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupSolve => 'Solve';
 
   @override
-  String get homeSubtitle =>
-      'Solve equations and systems, plot functions, analyse matrices or evaluate integrals.';
+  String get homeHistoryEmpty => 'Your latest calculations will appear here.';
+
+  @override
+  String get homeHistoryTitle => 'History';
 
   @override
   String get homeToolsTitle => 'Tools';

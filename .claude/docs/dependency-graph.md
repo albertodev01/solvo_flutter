@@ -9,8 +9,9 @@ after a large refactor.
 Dependencies flow strictly downward:
 
 ```
-solvo_app        ─> solvo_ui
-solvo_ui_example ─> solvo_ui
+solvo_app                       ─> solvo_ui
+solvo_ui_example                ─> solvo_ui
+solvo_equations_painter_example ─> solvo_equations_painter, solvo_ui
 
 solvo_ui                ┄> solvo_test_utils   (dev only)
 solvo_equations_painter ┄> solvo_test_utils   (dev only)
@@ -31,8 +32,9 @@ solvo_equations_painter ┄> solvo_test_utils   (dev only)
 | `solvo_test_optimizer` | *(none)* |
 | `solvo_test_utils` | *(none — external `flutter_test` only)* |
 
-## Example app
+## Example apps
 
 | Member | Workspace dependencies |
 |--------|------------------------|
 | `solvo_ui_example` | `solvo_ui` |
+| `solvo_equations_painter_example` | `solvo_equations_painter`, `solvo_ui` |

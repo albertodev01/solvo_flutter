@@ -32,14 +32,14 @@ void main() {
     });
 
     testWidgets('reads the strings of the current language', (tester) async {
-      Future<String> homeTitleIn(String languageCode) async {
+      Future<String> toolsTitleIn(String languageCode) async {
         late String title;
         await tester.pumpWidget(
           TestMaterialApp(
             locale: Locale(languageCode),
             child: Builder(
               builder: (context) {
-                title = context.l10n.homeTitle;
+                title = context.l10n.homeToolsTitle;
                 return const SizedBox.shrink();
               },
             ),
@@ -50,8 +50,8 @@ void main() {
         return title;
       }
 
-      expect(await homeTitleIn('en'), 'What would you like to explore?');
-      expect(await homeTitleIn('it'), 'Cosa vuoi esplorare?');
+      expect(await toolsTitleIn('en'), 'Tools');
+      expect(await toolsTitleIn('it'), 'Strumenti');
     });
   });
 }

@@ -28,13 +28,13 @@ void main() {
     testWidgets('follows the language of the device', (tester) async {
       await pumpWithDeviceLocale(tester, const Locale('it', 'IT'));
 
-      expect(find.text('Cosa vuoi esplorare?'), findsOneWidget);
+      expect(find.text('Strumenti'), findsOneWidget);
     });
 
     testWidgets('falls back to English', (tester) async {
       await pumpWithDeviceLocale(tester, const Locale('de', 'DE'));
 
-      expect(find.text(tester.l10n.homeTitle), findsOneWidget);
+      expect(find.text(tester.l10n.homeToolsTitle), findsOneWidget);
     });
 
     testWidgets('follows the theme of the device until one is picked', (

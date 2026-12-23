@@ -25,6 +25,9 @@ class AppNavigationRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    const edgePadding = EdgeInsets.symmetric(
+      vertical: SolvoSpacing.s20,
+    );
 
     return Material(
       color: context.colors.surface,
@@ -35,52 +38,61 @@ class AppNavigationRail extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Padding(
+                padding: edgePadding,
+                child: SolvoIcons.logo.toWidget(
+                  size: const Size.square(SolvoSpacing.s40),
+                ),
+              ),
+              const _Divider(),
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: SolvoSpacing.s8,
-                    vertical: SolvoSpacing.s20,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: SolvoSpacing.s8,
-                    children: [
-                      Center(
-                        child: SolvoIcons.logo.toWidget(
-                          size: const Size.square(SolvoSpacing.s40),
-                        ),
-                      ),
-                      const SizedBox(height: SolvoSpacing.s8),
-                      ...AppDestination.values.map(
-                        (destination) => NavigationPill(
-                          icon: destination.icon,
-                          label: destination.shortLabel(l10n),
-                          selected: destination == selected,
-                          onTap: () => onSelected(destination),
-                        ),
-                      ),
-                    ],
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: SolvoSpacing.s8,
+                      vertical: SolvoSpacing.s20,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: SolvoSpacing.s8,
+                      children: AppDestination.values.map(
+                        (destination) {
+                          return NavigationPill(
+                            icon: destination.icon,
+                            label: destination.shortLabel(l10n),
+                            selected: destination == selected,
+                            onTap: () => onSelected(destination),
+                          );
+                        },
+                      ).toList(),
+                    ),
                   ),
                 ),
               ),
+              const _Divider(),
               const Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: SolvoSpacing.s16,
-                ),
-                child: Divider(
-                  height: 1,
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(
-                  top: SolvoSpacing.s12,
-                  bottom: SolvoSpacing.s20,
-                ),
+                padding: edgePadding,
                 child: Center(child: ThemeModeToggle()),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _Divider extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: SolvoSpacing.s16,
+      ),
+      child: Divider(
+        height: 1,
       ),
     );
   }

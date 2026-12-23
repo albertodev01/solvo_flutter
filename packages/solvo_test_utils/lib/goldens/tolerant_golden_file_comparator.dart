@@ -34,7 +34,7 @@ class TolerantGoldenFileComparator extends LocalFileComparator {
   ///
   /// ```dart
   /// Future<void> testExecutable(FutureOr<void> Function() testMain) async {
-  ///   useTolerantGoldens();
+  ///   TolerantGoldenFileComparator.use();
   ///   await testMain();
   /// }
   /// ```

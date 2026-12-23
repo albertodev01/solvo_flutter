@@ -25,6 +25,10 @@ class AppSidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const edgePadding = EdgeInsets.symmetric(
+      vertical: SolvoSpacing.s20,
+    );
+
     return SizedBox(
       width: _width,
       child: Material(
@@ -34,38 +38,34 @@ class AppSidebar extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const _Brand(),
+            const _Divider(),
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SolvoSpacing.s16,
-                  vertical: SolvoSpacing.s20,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: SolvoSpacing.s24,
-                  children: [
-                    const _Brand(),
-                    ...DestinationGroup.values.map(
-                      (group) => _SidebarSection(
-                        group: group,
-                        selected: selected,
-                        onSelected: onSelected,
-                      ),
-                    ),
-                  ],
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: SolvoSpacing.s16,
+                    vertical: SolvoSpacing.s20,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: SolvoSpacing.s32,
+                    children: DestinationGroup.values.map(
+                      (group) {
+                        return _SidebarSection(
+                          group: group,
+                          selected: selected,
+                          onSelected: onSelected,
+                        );
+                      },
+                    ).toList(),
+                  ),
                 ),
               ),
             ),
+            const _Divider(),
             const Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: SolvoSpacing.s16,
-              ),
-              child: Divider(
-                height: 1,
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.all(SolvoSpacing.s12),
+              padding: edgePadding,
               child: Center(
                 child: ThemeModeToggle(),
               ),
@@ -85,12 +85,18 @@ class _Brand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: SolvoSpacing.s8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: SolvoSpacing.s16,
+        vertical: SolvoSpacing.s16,
+      ),
       child: Row(
         spacing: SolvoSpacing.s12,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SolvoIcons.logo.toWidget(size: const Size.square(_logoSize)),
-          Expanded(
+          SolvoIcons.logo.toWidget(
+            size: const Size.square(_logoSize),
+          ),
+          Flexible(
             child: Text(
               context.l10n.appName,
               style: context.textTheme.headlineSmall?.copyWith(
@@ -198,6 +204,22 @@ class _SidebarItem extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _Divider extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: SolvoSpacing.s16,
+      ),
+      child: Divider(
+        height: 1,
       ),
     );
   }

@@ -1,7 +1,7 @@
 # Packages
 
-4 workspace packages in `packages/`. For the full edge list see
-[dependency-graph.md](dependency-graph.md).
+4 workspace packages in `packages/`, two of which have an example app. For
+the full edge list see [dependency-graph.md](dependency-graph.md).
 
 Layers, from the bottom up:
 
@@ -20,17 +20,21 @@ Layers, from the bottom up:
 
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
-| `solvo_equations_painter` | feature UI | Interactive Cartesian plane that plots functions (`EquationsGraph`, `EquationsGraphControls`, `EquationsGraphController`, `GraphFunction`, `GraphViewport`, `FunctionSampler`, `EquationsGraphStyle`). Pan, pinch and wheel zoom; detects discontinuities; repaints through a `ValueListenable` without rebuilding. Goldens live in `test/golden/` and their test file stays at the root of `test/` so paths resolve under `solvo_test_optimizer`. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
+| `solvo_equations_painter` | feature UI | Interactive Cartesian plane that plots functions and marks points (`EquationsGraph`, `EquationsGraphControls`, `EquationsGraphController`, `GraphFunction`, `GraphPoint`, `GraphViewport`, `FunctionSampler`, `EquationsGraphStyle`). Pan, pinch and wheel zoom; detects discontinuities; repaints through a `ValueListenable` without rebuilding. Has an example app under `example/`. Goldens live in `test/golden/` and their test file stays at the root of `test/` so paths resolve under `solvo_test_optimizer`. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
 
 ## Tooling
 
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
 | `solvo_test_optimizer` | tooling | Concatenates every `*_test.dart` under `test/` into one generated entry point so CI runners finish faster. This is what `melos run test-*` invokes. | — |
-| `solvo_test_utils` | tooling | Shared test helpers, added only under `dev_dependencies`. `TolerantGoldenFileComparator` passes a golden when at most `maxDifferentPixels` pixels differ (32 by default), so anti-aliasing differences between developer machines and the CI runner don't fail goldens; `useTolerantGoldens()` enables it from a package's `test/flutter_test_config.dart`. | — |
+| `solvo_test_utils` | tooling | Shared test helpers, added only under `dev_dependencies`. `TolerantGoldenFileComparator` passes a golden when at most `maxDifferentPixels` pixels differ (32 by default), so anti-aliasing differences between developer machines and the CI runner don't fail goldens; `TolerantGoldenFileComparator.use()` enables it from a package's `test/flutter_test_config.dart`. | — |
 
-## Notes
+## Example apps
 
-- `packages/solvo_ui/example` (`solvo_ui_example`) is a separate workspace
-  member (showcase app), not a shared package. Its web icons and favicon are
-  rendered from `packages/solvo_ui/assets/svg/logo.svg`.
+Separate workspace members, not shared packages. CI and melos treat them as
+apps.
+
+| App | Folder | Platforms | Purpose |
+|-----|--------|-----------|---------|
+| `solvo_ui_example` | `packages/solvo_ui/example` | Web | Showcase of the tokens and widgets, with one `*_showcase.dart` per component in `lib/src/widgets/`. Deployed to GitHub Pages. Its web icons and favicon are rendered from `packages/solvo_ui/assets/svg/logo.svg`. |
+| `solvo_equations_painter_example` | `packages/solvo_equations_painter/example` | macOS, Web | Plots equations picked from `EquationPreset.all`, in `lib/src/models/`, because there is no expression parser. Styled with `solvo_ui`. Not deployed. |
