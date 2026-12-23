@@ -66,7 +66,7 @@ void main() {
       final toggle = find.byType(ThemeModeToggle);
 
       expect(toggle.hitTestable(), findsOneWidget);
-      expect(tester.getBottomLeft(toggle).dy, 228);
+      expect(tester.getBottomLeft(toggle).dy, 220);
     });
 
     testWidgets('scrolls in a short window', (tester) async {
