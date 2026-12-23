@@ -5,7 +5,10 @@ import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template home_view}
-/// The first page of the application, which introduces every tool.
+/// The page the user lands on at startup, which introduces every tool.
+///
+/// The layout adapts to the [WindowSize]. The navigation around the page comes
+/// from [AppShell].
 /// {@endtemplate}
 class HomeView extends StatelessWidget {
   /// {@macro home_view}
@@ -40,7 +43,10 @@ class HomeView extends StatelessWidget {
                     style: context.textTheme.titleLarge,
                   ),
                 ),
-              ToolGrid(compact: compact, onToolSelected: onToolSelected),
+              ToolGrid(
+                compact: compact,
+                onToolSelected: onToolSelected,
+              ),
             ],
           ),
         ],

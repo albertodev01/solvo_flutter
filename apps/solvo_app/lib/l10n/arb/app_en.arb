@@ -12,6 +12,10 @@
   "@comingSoonTitle": {
     "description": "Title shown on the page of a tool that is not available yet"
   },
+  "darkMode": "Dark mode",
+  "@darkMode": {
+    "description": "What screen readers announce for the toggle between the light and the dark theme"
+  },
   "destinationHome": "Home",
   "@destinationHome": {
     "description": "Name of the home page in the navigation"
@@ -88,17 +92,9 @@
   "@groupSolve": {
     "description": "Group of the tools that solve equations; also the name of their tab on phones"
   },
-  "homeEyebrow": "Numerical analysis workbench",
-  "@homeEyebrow": {
-    "description": "Short line above the title of the home page"
-  },
   "homeSubtitle": "Solve equations and systems, plot functions, analyse matrices or evaluate integrals.",
   "@homeSubtitle": {
     "description": "Short description of the app below the title of the home page"
-  },
-  "homeTitle": "What would you like to explore?",
-  "@homeTitle": {
-    "description": "Title of the home page"
   },
   "homeToolsTitle": "Tools",
   "@homeToolsTitle": {
@@ -112,7 +108,7 @@
   "@integralDescriptionShort": {
     "description": "Description of the integrals tool on its home card, on phones"
   },
-  "integralTitle": "Definite integrals",
+  "integralTitle": "Definite integral",
   "@integralTitle": {
     "description": "Title of the integrals page"
   },

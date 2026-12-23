@@ -58,7 +58,7 @@ void main() {
         'Systems of equations',
         'Function plot',
         'Matrix analysis',
-        'Definite integrals',
+        'Definite integral',
       ]);
     });
   });

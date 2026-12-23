@@ -6,7 +6,6 @@ import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
-// The tints only tell the tools apart: they have no semantic role.
 import 'package:solvo_ui/tokens/solvo_palette.dart';
 
 /// {@template tool_grid}
@@ -20,23 +19,25 @@ class ToolGrid extends StatelessWidget {
     super.key,
   });
 
-  /// Whether the page is on a phone, which always has two columns.
+  /// Whether the page is on a phone, where the cards are smaller and there are
+  /// two columns at most.
   final bool compact;
 
   /// Called with the tool of the tapped card.
   final ValueChanged<AppDestination> onToolSelected;
 
-  static const _compactColumns = 2;
   static const _maxColumns = 3;
   static const _minCardWidth = 260.0;
+  static const _compactMaxColumns = 2;
+  static const _compactMinCardWidth = 170.0;
 
   int _columnsFor(double width, double gap) {
-    if (compact) {
-      return _compactColumns;
-    }
+    final (maxColumns, minCardWidth) = compact
+        ? (_compactMaxColumns, _compactMinCardWidth)
+        : (_maxColumns, _minCardWidth);
 
-    final fitting = (width + gap) ~/ (_minCardWidth + gap);
-    return math.max(1, math.min(fitting, _maxColumns));
+    final fitting = (width + gap) ~/ (minCardWidth + gap);
+    return math.max(1, math.min(fitting, maxColumns));
   }
 
   /// Every tool with its tint, description and description for phones.

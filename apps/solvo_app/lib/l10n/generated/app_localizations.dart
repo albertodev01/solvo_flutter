@@ -114,6 +114,12 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get comingSoonTitle;
 
+  /// What screen readers announce for the toggle between the light and the dark theme
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
   /// Name of the home page in the navigation
   ///
   /// In en, this message translates to:
@@ -228,23 +234,11 @@ abstract class AppLocalizations {
   /// **'Solve'**
   String get groupSolve;
 
-  /// Short line above the title of the home page
-  ///
-  /// In en, this message translates to:
-  /// **'Numerical analysis workbench'**
-  String get homeEyebrow;
-
   /// Short description of the app below the title of the home page
   ///
   /// In en, this message translates to:
   /// **'Solve equations and systems, plot functions, analyse matrices or evaluate integrals.'**
   String get homeSubtitle;
-
-  /// Title of the home page
-  ///
-  /// In en, this message translates to:
-  /// **'What would you like to explore?'**
-  String get homeTitle;
 
   /// Heading above the cards of the tools on the home page
   ///
@@ -267,7 +261,7 @@ abstract class AppLocalizations {
   /// Title of the integrals page
   ///
   /// In en, this message translates to:
-  /// **'Definite integrals'**
+  /// **'Definite integral'**
   String get integralTitle;
 
   /// Description of the matrices tool on its home card

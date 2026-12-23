@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/theme/solvo_colors.dart';
 import 'package:solvo_ui/theme/solvo_theme.dart';
+import 'package:solvo_ui/tokens/solvo_palette.dart';
 import 'package:solvo_ui/widgets/solvo_toggle.dart';
 
 void main() {
@@ -124,6 +125,49 @@ void main() {
       );
 
       handle.dispose();
+    });
+
+    testWidgets('has the knob under the icon of the current side', (
+      tester,
+    ) async {
+      final icons = {false: Icons.light_mode, true: Icons.dark_mode};
+
+      for (final MapEntry(key: value, value: current) in icons.entries) {
+        await pumpToggle(
+          tester,
+          SolvoToggle(
+            value: value,
+            onChanged: (_) {},
+            offIcon: Icons.light_mode,
+            onIcon: Icons.dark_mode,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final knob = find.descendant(
+          of: find.byType(AnimatedAlign),
+          matching: find.byType(DecoratedBox),
+        );
+        for (final icon in icons.values) {
+          final isOnKnob =
+              tester.getCenter(find.byIcon(icon)) == tester.getCenter(knob);
+          final color = tester.widget<Icon>(find.byIcon(icon)).color;
+
+          expect(isOnKnob, icon == current);
+          expect(
+            color,
+            isOnKnob
+                ? SolvoPalette.stone800
+                : (value ? colors.onAccent : colors.textPrimary),
+          );
+        }
+      }
+    });
+
+    testWidgets('has no icons by default', (tester) async {
+      await pumpToggle(tester, SolvoToggle(value: true, onChanged: (_) {}));
+
+      expect(find.byType(Icon), findsNothing);
     });
 
     testWidgets('tints its shadow with the shadow role', (tester) async {

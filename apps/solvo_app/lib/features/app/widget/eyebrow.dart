@@ -12,18 +12,17 @@ class Eyebrow extends StatelessWidget {
   /// The text, in its normal case.
   final String text;
 
-  static const _fontSize = 13.0;
-
   @override
   Widget build(BuildContext context) {
+    const fontSize = 13.0;
+
     return Text(
       text.toUpperCase(),
-      // Screen readers may spell out words that are all in capitals.
       semanticsLabel: text,
       style: context.textTheme.labelMedium?.copyWith(
-        fontSize: _fontSize,
+        fontSize: fontSize,
         fontWeight: FontWeight.w800,
-        letterSpacing: _fontSize * 0.08,
+        letterSpacing: fontSize * 0.08,
       ),
     );
   }

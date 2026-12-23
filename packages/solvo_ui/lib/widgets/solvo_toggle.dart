@@ -12,6 +12,10 @@ import 'package:solvo_ui/tokens/solvo_spacing.dart';
 /// through [onChanged], so the parent widget's state stay the single source of
 /// truth. It is disabled when [onChanged] is null.
 ///
+/// Set [offIcon] and [onIcon] when the two sides are alternatives, such as
+/// the light and the dark theme, rather than off and on. The knob slides
+/// under the icon of the current one.
+///
 /// ```dart
 /// SolvoToggle(
 ///   value: settings.sound,
@@ -25,6 +29,8 @@ class SolvoToggle extends StatefulWidget {
   const new({
     required this.value,
     required this.onChanged,
+    this.offIcon,
+    this.onIcon,
     this.semanticsLabel,
     super.key,
   });
@@ -36,6 +42,12 @@ class SolvoToggle extends StatefulWidget {
   ///
   /// When `null`, this component is in the disabled state.
   final ValueChanged<bool>? onChanged;
+
+  /// The icon on the left side, where the knob is when [value] is false.
+  final IconData? offIcon;
+
+  /// The icon on the right side, where the knob is when [value] is true.
+  final IconData? onIcon;
 
   /// What screen readers announce, such as "Sound effects".
   ///
@@ -51,6 +63,9 @@ class _SolvoToggleState extends State<SolvoToggle> {
   static const _trackWidth = 52.0;
   static const _trackHeight = 30.0;
   static const _disabledOpacity = 0.5;
+
+  /// The knob is white in every theme, so what is on it is always dark.
+  static const Color _onThumb = SolvoPalette.stone800;
 
   var _showFocus = false;
 
@@ -107,13 +122,31 @@ class _SolvoToggleState extends State<SolvoToggle> {
                     ),
                 ],
               ),
-              child: AnimatedAlign(
-                duration: duration,
-                curve: SolvoCurves.bounce,
-                alignment: widget.value
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft,
-                child: const _ToggleThumb(),
+              child: Stack(
+                children: [
+                  AnimatedAlign(
+                    duration: duration,
+                    curve: SolvoCurves.bounce,
+                    alignment: widget.value
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: const _ToggleThumb(),
+                  ),
+                  if (widget.offIcon case final icon?)
+                    _ToggleIcon(
+                      icon: icon,
+                      alignment: Alignment.centerLeft,
+                      color: widget.value ? colors.onAccent : _onThumb,
+                      duration: duration,
+                    ),
+                  if (widget.onIcon case final icon?)
+                    _ToggleIcon(
+                      icon: icon,
+                      alignment: Alignment.centerRight,
+                      color: widget.value ? _onThumb : colors.textPrimary,
+                      duration: duration,
+                    ),
+                ],
               ),
             ),
           ),
@@ -126,12 +159,12 @@ class _SolvoToggleState extends State<SolvoToggle> {
 class _ToggleThumb extends StatelessWidget {
   const new();
 
-  static const _size = 22.0;
+  static const size = 22.0;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox.square(
-      dimension: _size,
+      dimension: size,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: SolvoPalette.white,
@@ -143,6 +176,38 @@ class _ToggleThumb extends StatelessWidget {
               blurRadius: SolvoSpacing.s2,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// An icon centered where the knob stops, on one [alignment] of the track.
+class _ToggleIcon extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.alignment,
+    required this.color,
+    required this.duration,
+  });
+
+  final IconData icon;
+  final Alignment alignment;
+  final Color color;
+  final Duration duration;
+
+  static const _size = 14.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: alignment,
+      child: SizedBox.square(
+        dimension: _ToggleThumb.size,
+        child: TweenAnimationBuilder<Color?>(
+          duration: duration,
+          tween: ColorTween(end: color),
+          builder: (_, color, _) => Icon(icon, size: _size, color: color),
         ),
       ),
     );

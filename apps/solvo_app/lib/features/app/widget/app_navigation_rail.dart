@@ -32,31 +32,53 @@ class AppNavigationRail extends StatelessWidget {
         right: false,
         child: SizedBox(
           width: _width,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: SolvoSpacing.s8,
-              vertical: SolvoSpacing.s20,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: SolvoSpacing.s8,
-              children: [
-                Center(
-                  child: SolvoIcons.logo.toWidget(
-                    size: const Size.square(SolvoSpacing.s40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: SolvoSpacing.s8,
+                    vertical: SolvoSpacing.s20,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: SolvoSpacing.s8,
+                    children: [
+                      Center(
+                        child: SolvoIcons.logo.toWidget(
+                          size: const Size.square(SolvoSpacing.s40),
+                        ),
+                      ),
+                      const SizedBox(height: SolvoSpacing.s8),
+                      ...AppDestination.values.map(
+                        (destination) => NavigationPill(
+                          icon: destination.icon,
+                          label: destination.shortLabel(l10n),
+                          selected: destination == selected,
+                          onTap: () => onSelected(destination),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: SolvoSpacing.s8),
-                ...AppDestination.values.map(
-                  (destination) => NavigationPill(
-                    icon: destination.icon,
-                    label: destination.shortLabel(l10n),
-                    selected: destination == selected,
-                    onTap: () => onSelected(destination),
-                  ),
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: SolvoSpacing.s16,
                 ),
-              ],
-            ),
+                child: Divider(
+                  height: 1,
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(
+                  top: SolvoSpacing.s12,
+                  bottom: SolvoSpacing.s20,
+                ),
+                child: Center(child: ThemeModeToggle()),
+              ),
+            ],
           ),
         ),
       ),

@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template navigation_pill}
-/// An item of the bottom bar or of the navigation rail: an icon in a pill,
-/// dark when [selected], with a short label below.
+/// An item of the bottom bar or of the navigation rail. Shows [icon] inside a
+/// pill with a short label below.
+///
+/// The background color is highlighted when [selected].
 /// {@endtemplate}
 class NavigationPill extends StatelessWidget {
   /// {@macro navigation_pill}

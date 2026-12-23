@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
@@ -28,7 +29,16 @@ extension TesterExtension on WidgetTester {
   }
 
   /// Starts the whole application at [location].
-  Future<void> pumpSolvoApp({String location = homePagePath}) async {
+  ///
+  /// Pass the same [storage] again to simulate a restart: by default, nothing
+  /// was saved before.
+  Future<void> pumpSolvoApp({
+    String location = homePagePath,
+    Storage? storage,
+  }) async {
+    HydratedBloc.storage = storage ?? MemoryStorage();
+    addTearDown(() => HydratedBloc.storage = null);
+
     await pumpWidget(
       RepositoryProvider<AppRouter>(
         create: (_) => AppRouter(initialLocation: location),

@@ -123,7 +123,7 @@ enum AppDestination {
 
   /// The localized title of the page.
   String title(AppLocalizations l10n) => switch (this) {
-    home => l10n.homeTitle,
+    home => l10n.appName,
     polynomial => l10n.polynomialTitle,
     nonlinear => l10n.nonlinearTitle,
     system => l10n.systemTitle,

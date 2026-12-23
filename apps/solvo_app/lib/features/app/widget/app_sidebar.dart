@@ -31,25 +31,46 @@ class AppSidebar extends StatelessWidget {
         color: context.colors.surface,
         borderRadius: SolvoBorderRadius.r16,
         clipBehavior: Clip.antiAlias,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: SolvoSpacing.s16,
-            vertical: SolvoSpacing.s20,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: SolvoSpacing.s24,
-            children: [
-              const _Brand(),
-              ...DestinationGroup.values.map(
-                (group) => _SidebarSection(
-                  group: group,
-                  selected: selected,
-                  onSelected: onSelected,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: SolvoSpacing.s16,
+                  vertical: SolvoSpacing.s20,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: SolvoSpacing.s24,
+                  children: [
+                    const _Brand(),
+                    ...DestinationGroup.values.map(
+                      (group) => _SidebarSection(
+                        group: group,
+                        selected: selected,
+                        onSelected: onSelected,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: SolvoSpacing.s16,
+              ),
+              child: Divider(
+                height: 1,
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.all(SolvoSpacing.s12),
+              child: Center(
+                child: ThemeModeToggle(),
+              ),
+            ),
+          ],
         ),
       ),
     );

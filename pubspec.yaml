@@ -13,7 +13,7 @@ workspace:
   - packages/solvo_ui/example
 
 environment:
-  sdk: ^3.14.0
+  sdk: ^3.14.3
 
 dev_dependencies:
   melos: ^8.11.1

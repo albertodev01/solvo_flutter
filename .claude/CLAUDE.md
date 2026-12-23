@@ -64,8 +64,9 @@ list both live in the root `pubspec.yaml`.
 Dependencies flow strictly downward:
 
 ```
-solvo_app               → solvo_ui, material_ui, flutter_bloc, go_router,
-                          firebase_core (external)
+solvo_app               → solvo_ui, material_ui, flutter_bloc,
+                          hydrated_bloc, path_provider, equatable,
+                          go_router, firebase_core (external)
 solvo_ui_example        → solvo_ui
 solvo_ui                → material_ui, flutter_svg (external)
 solvo_equations_painter → material_ui, equatable (external)

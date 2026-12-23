@@ -27,7 +27,7 @@ void main() {
     test('every string is sorted and translated', () {
       final english = keysOf('en').toList();
 
-      expect(english, [...english]..sort());
+      expect(english, english.toList()..sort());
       expect(keysOf('it'), english);
     });
 

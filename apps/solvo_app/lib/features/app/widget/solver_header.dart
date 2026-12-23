@@ -23,8 +23,7 @@ class SolverHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final title = DestinationGroup.solve.label(l10n);
+    final title = DestinationGroup.solve.label(context.l10n);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -45,15 +44,15 @@ class SolverHeader extends StatelessWidget {
             segments: [
               SolvoSegment(
                 value: AppDestination.polynomial,
-                label: l10n.solverTabPolynomial,
+                label: context.l10n.solverTabPolynomial,
               ),
               SolvoSegment(
                 value: AppDestination.nonlinear,
-                label: l10n.solverTabNonlinear,
+                label: context.l10n.solverTabNonlinear,
               ),
               SolvoSegment(
                 value: AppDestination.system,
-                label: l10n.solverTabSystem,
+                label: context.l10n.solverTabSystem,
               ),
             ],
             selected: selected,

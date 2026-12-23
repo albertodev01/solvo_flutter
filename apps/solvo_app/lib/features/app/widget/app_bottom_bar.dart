@@ -51,7 +51,6 @@ class AppBottomBar extends StatelessWidget {
 
               return Expanded(
                 child: NavigationPill(
-                  // The icon stays the same whichever solver opens.
                   icon: isSolver ? SolvoIcons.polynomial : item.icon,
                   label: isSolver
                       ? item.group.label(l10n)

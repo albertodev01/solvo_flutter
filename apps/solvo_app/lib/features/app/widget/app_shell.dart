@@ -65,8 +65,13 @@ class _AppShellState extends State<AppShell> {
           child: Column(
             children: [
               if (_isSolver)
-                SolverHeader(selected: selected, onSelected: onSelected),
-              Expanded(child: child),
+                SolverHeader(
+                  selected: selected,
+                  onSelected: onSelected,
+                ),
+              Expanded(
+                child: child,
+              ),
             ],
           ),
         ),
@@ -80,8 +85,16 @@ class _AppShellState extends State<AppShell> {
         body: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppNavigationRail(selected: selected, onSelected: onSelected),
-            Expanded(child: SafeArea(left: false, child: child)),
+            AppNavigationRail(
+              selected: selected,
+              onSelected: onSelected,
+            ),
+            Expanded(
+              child: SafeArea(
+                left: false,
+                child: child,
+              ),
+            ),
           ],
         ),
       ),
@@ -97,7 +110,10 @@ class _AppShellState extends State<AppShell> {
                   0,
                   SolvoSpacing.s16,
                 ),
-                child: AppSidebar(selected: selected, onSelected: onSelected),
+                child: AppSidebar(
+                  selected: selected,
+                  onSelected: onSelected,
+                ),
               ),
               Expanded(child: child),
             ],

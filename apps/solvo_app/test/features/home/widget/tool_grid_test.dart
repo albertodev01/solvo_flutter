@@ -60,9 +60,14 @@ void main() {
       expect(columns(tester), 3);
     });
 
-    testWidgets('has two columns when compact', (tester) async {
-      await pumpGrid(tester, 350, compact: true);
+    testWidgets('has one or two columns when compact', (tester) async {
+      await pumpGrid(tester, 311, compact: true);
+      expect(columns(tester), 1);
 
+      await pumpGrid(tester, 312, compact: true);
+      expect(columns(tester), 2);
+
+      await pumpGrid(tester, 599, compact: true);
       expect(columns(tester), 2);
     });
 

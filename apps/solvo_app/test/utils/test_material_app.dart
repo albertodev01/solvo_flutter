@@ -1,9 +1,13 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
-/// A [MaterialApp] with the theme and the strings of the real application,
-/// for testing a single page or widget.
+/// A [MaterialApp] with the theme, the strings and the [AppThemeBloc] of the
+/// real application, for testing a single page or widget.
+///
+/// It always uses the light theme, whatever the state of the bloc is.
 class TestMaterialApp extends StatelessWidget {
   /// Creates an application that shows [child].
   const new({
@@ -20,13 +24,16 @@ class TestMaterialApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      theme: const SolvoTheme().toThemeData(),
-      home: Scaffold(body: child),
+    return BlocProvider<AppThemeBloc>(
+      create: (_) => AppThemeBloc(storage: MemoryStorage()),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: const SolvoTheme().toThemeData(),
+        home: Scaffold(body: child),
+      ),
     );
   }
 }

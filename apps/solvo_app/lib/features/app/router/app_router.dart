@@ -11,7 +11,9 @@ import 'package:solvo_app/features/home/home.dart';
 /// {@endtemplate}
 class AppRouter {
   /// {@macro app_router}
-  new({this.initialLocation = homePagePath});
+  new({
+    this.initialLocation = homePagePath,
+  });
 
   /// The location opened first, unless the platform asks for another one.
   final String initialLocation;

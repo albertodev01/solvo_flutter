@@ -21,6 +21,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get comingSoonTitle => 'In arrivo';
 
   @override
+  String get darkMode => 'Modalità scura';
+
+  @override
   String get destinationHome => 'Home';
 
   @override
@@ -79,14 +82,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupSolve => 'Risolvi';
 
   @override
-  String get homeEyebrow => 'Laboratorio di analisi numerica';
-
-  @override
   String get homeSubtitle =>
       'Risolvi equazioni e sistemi, disegna funzioni, analizza matrici o calcola integrali.';
-
-  @override
-  String get homeTitle => 'Cosa vuoi esplorare?';
 
   @override
   String get homeToolsTitle => 'Strumenti';
@@ -99,7 +96,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get integralDescriptionShort => '4 regole di quadratura';
 
   @override
-  String get integralTitle => 'Integrali definiti';
+  String get integralTitle => 'Integrale definito';
 
   @override
   String get matrixDescription =>

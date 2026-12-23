@@ -53,6 +53,22 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('keeps the theme toggle at the bottom', (tester) async {
+      tester.setWindowSize(const Size(1200, 240));
+      await tester.pumpWidget(
+        TestMaterialApp(
+          child: AppSidebar(
+            selected: AppDestination.home,
+            onSelected: (_) {},
+          ),
+        ),
+      );
+      final toggle = find.byType(ThemeModeToggle);
+
+      expect(toggle.hitTestable(), findsOneWidget);
+      expect(tester.getBottomLeft(toggle).dy, 228);
+    });
+
     testWidgets('scrolls in a short window', (tester) async {
       tester.setWindowSize(const Size(1200, 240));
       await tester.pumpWidget(
