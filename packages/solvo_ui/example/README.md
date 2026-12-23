@@ -1,6 +1,6 @@
 # Showcase application
 
-A simple Flutter web application for showcasing Solvo UI's design system tokens and components. When a Pull Request is merged into `main`, a Flutter web build is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything. For adding a new showcase:
+A simple Flutter web application for showcasing Solvo UI's design system tokens and components. When a Pull Request that changes `packages/solvo_ui` is merged into `main`, a Flutter web build is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything. For adding a new showcase:
 
  1. Create a new widget inside `lib/src/widgets` and prefix it with "showcase" (such as `solvo_button_showcase.dart`)
  2. Add it to the `tabs` map inside `solvo_ui_example.dart`

@@ -7,6 +7,6 @@
 - **Const:** Use `const` constructors in widgets and in `build()` wherever possible.
 - **Override order:** Put `@override` methods at the bottom of the class, after fields and private helpers.
 - **UI components:** Use `solvo_ui` when it meets the need before building custom widgets.
-- **Assets:** Use `flutter_gen` for images; run the generator when adding or updating assets so generated code stays in sync. Never use hard-coded paths to assets.
+- **Assets:** Never use hard-coded paths to assets.
 
 Use barrel files for features and take `packages/solvo_ui/lib/tokens` as an example. See that there is a `tokens.dart` file with the same name as the feature and it has a series of `export`s for all files in the same folder.

@@ -1,26 +1,30 @@
-// Just temporary for this placeholder project
-// ignore_for_file: public_member_api_docs
-
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:solvo_app/bootstrap.dart';
+import 'package:solvo_app/features/app/app.dart';
 
 // coverage:ignore-start
-void main() {
-  runApp(const MyApp());
+/// The entry point of the Solvo application.
+Future<void> main() {
+  return bootstrap(
+    openStorage: _openStorage,
+    child: const SolvoAppView(),
+  );
+}
+
+Future<Storage> _openStorage() async {
+  HydratedStorageDirectory directory;
+
+  if (kIsWeb) {
+    directory = HydratedStorageDirectory.web;
+  } else {
+    final supportDirectory = await getApplicationSupportDirectory();
+    directory = HydratedStorageDirectory(supportDirectory.path);
+  }
+
+  return await HydratedStorage.build(
+    storageDirectory: directory,
+  );
 }
 // coverage:ignore-end
-
-class MyApp extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Flutter Demo',
-      home: Center(
-        child: Text(
-          'Flutter Demo Home Page',
-        ),
-      ),
-    );
-  }
-}

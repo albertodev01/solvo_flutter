@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template solvo_toggle_showcase}
@@ -14,20 +14,40 @@ class SolvoToggleShowcase extends StatefulWidget {
 
 class _SolvoToggleShowcaseState extends State<SolvoToggleShowcase> {
   var _soundEnabled = true;
+  var _isNight = false;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Row(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: SolvoSpacing.s12,
+        spacing: SolvoSpacing.s24,
         children: [
-          SolvoToggle(
-            value: _soundEnabled,
-            onChanged: (value) => setState(() => _soundEnabled = value),
-            semanticsLabel: 'Sound effects',
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: SolvoSpacing.s8,
+            children: [
+              SolvoToggle(
+                value: _soundEnabled,
+                onChanged: (value) => setState(() => _soundEnabled = value),
+              ),
+              const Text('Label'),
+            ],
           ),
-          const Text('Sound effects'),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: SolvoSpacing.s8,
+            children: [
+              SolvoToggle(
+                value: _isNight,
+                onChanged: (value) => setState(() => _isNight = value),
+                offIcon: Icons.light_mode,
+                onIcon: Icons.dark_mode,
+                semanticsLabel: 'Night',
+              ),
+              const Text('Custom icons'),
+            ],
+          ),
         ],
       ),
     );

@@ -20,9 +20,9 @@ import 'dart:async';
 import 'package:solvo_test_utils/solvo_test_utils.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
-  useTolerantGoldens();
+  TolerantGoldenFileComparator.use();
   await testMain();
 }
 ```
 
-Pass `maxDifferentPixels` to `useTolerantGoldens` to change the tolerance. Golden paths keep resolving from the folder `flutter test` chose, so they work the same when a file runs alone and through `solvo_test_optimizer`.
+Pass `maxDifferentPixels` to `TolerantGoldenFileComparator.use` to change the tolerance. Golden paths keep resolving from the folder `flutter test` chose, so they work the same when a file runs alone and through `solvo_test_optimizer`.

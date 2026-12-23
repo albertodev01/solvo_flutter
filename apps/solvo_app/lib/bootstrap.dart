@@ -1,0 +1,44 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:solvo_app/features/app/app.dart';
+
+/// Creates the objects shared by the whole application, provides them above
+/// [child] and starts the application.
+///
+/// The storage returned by [openStorage] is where hydrated blocs save their
+/// state. When it can't be opened, for example because another window of the
+/// application is using it, the state is only kept in memory.
+Future<void> bootstrap({
+  required AsyncValueGetter<Storage> openStorage,
+  required Widget child,
+}) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  HydratedBloc.storage = await _openOrFallback(openStorage);
+
+  runApp(
+    MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<AppRouter>(create: (_) => AppRouter()),
+      ],
+      child: child,
+    ),
+  );
+}
+
+Future<Storage> _openOrFallback(AsyncValueGetter<Storage> openStorage) async {
+  try {
+    return await openStorage();
+  } on Object catch (error, stackTrace) {
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stackTrace,
+        library: 'solvo_app',
+        context: ErrorDescription('while opening the storage of the device'),
+      ),
+    );
+    return MemoryStorage();
+  }
+}

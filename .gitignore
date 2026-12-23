@@ -10,6 +10,7 @@
 .svn/
 **/untranslated_messages.json
 **/devtools_options.yaml
+.claude/settings.json
 
 # IntelliJ related
 *.iml

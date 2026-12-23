@@ -6,7 +6,7 @@ This package speeds up test execution in Dart and Flutter projects. The executab
 fvm dart run solvo_test_optimizer:test --no-pub --no-track-widget-creation --fail-fast
 ```
 
-Pass additional flags if you also want code coverage (`--coverage`) or to update golden tests (`--update-goldens`). Passing `--no-pub` avoids an extra pub get call and `--fail-fast` just kills the process after the first test failure (if any). You can still use `fvm flutter test` or `fvm dart test` as usual; the optimizer is only required in our CI. The tool walks every `*_test.dart` file under `test/` and imports them into one generated file. For example, for `apps/solvo_ui/` it produces something like this:
+Pass additional flags if you also want code coverage (`--coverage`) or to update golden tests (`--update-goldens`). Passing `--no-pub` avoids an extra pub get call and `--fail-fast` just kills the process after the first test failure (if any). You can still use `fvm flutter test` or `fvm dart test` as usual; the optimizer is only required in our CI. The tool walks every `*_test.dart` file under `test/` and imports them into one generated file. For example, for `packages/solvo_ui/` it produces something like this:
 
 ```dart
 // GENERATED FILE - DO NOT EDIT
@@ -16,20 +16,20 @@ Pass additional flags if you also want code coverage (`--coverage`) or to update
 import 'package:flutter_test/flutter_test.dart';
 
 import 'extensions/build_context_theme_test.dart' as test_0;
-import 'extensions/solvo_colors_test.dart' as test_1;
-import 'theme/solvo_theme_test.dart' as test_2;
-import 'tokens/solvo_durations_test.dart' as test_3;
-import 'tokens/solvo_palette_test.dart' as test_4;
-import 'tokens/solvo_radius_test.dart' as test_5;
+import 'solvo_ui_golden_test.dart' as test_1;
+import 'theme/solvo_assets_test.dart' as test_2;
+import 'theme/solvo_colors_test.dart' as test_3;
+import 'theme/solvo_theme_test.dart' as test_4;
+import 'tokens/solvo_durations_test.dart' as test_5;
 // more...
 
 void main() {
   group('extensions > build_context_theme', test_0.main);
-  group('extensions > solvo_colors', test_1.main);
-  group('theme > solvo_theme', test_2.main);
-  group('tokens > solvo_durations', test_3.main);
-  group('tokens > solvo_palette', test_4.main);
-  group('tokens > solvo_radius', test_5.main);
+  group('solvo_ui_golden', test_1.main);
+  group('theme > solvo_assets', test_2.main);
+  group('theme > solvo_colors', test_3.main);
+  group('theme > solvo_theme', test_4.main);
+  group('tokens > solvo_durations', test_5.main);
   // more...
 }
 ```

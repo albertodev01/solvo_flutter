@@ -26,11 +26,11 @@ solvo_workspace
 └── README.md
 ```
 
-All applications and packages share the same `analysis_options.yaml` file at the root to ensure consistency across the monorepo. Each package in `packages/` is completely **independent** of the others but is referenced by two or more applications in `apps/`. All CI-related configurations live in the root `.github/` folder.
+All applications and packages share the same `analysis_options.yaml` file at the root to ensure consistency across the monorepo. Packages in `packages/` never depend on the applications in `apps/`, and only share test helpers (`solvo_test_utils`) with each other. `solvo_ui` and `solvo_equations_painter` also have an example application in their `example/` folder. All CI-related configurations live in the root `.github/` folder.
 
-> When a Pull Request is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
+> When a Pull Request that changes `packages/solvo_ui` is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
 
-Please follow the default template when creating a new issue or pull request, to ensure consistency and clarity.
+Please follow the default template when creating a new pull request, to ensure consistency and clarity.
 
 ## Setup fvm
 
@@ -57,7 +57,8 @@ dart pub global activate melos
 After `melos` has been activated, run `melos bootstrap` and you're done. From now on, you can run a command from anywhere in the repository by calling `melos run <command-name>`. We have configured `melos` to work with `fvm`, so you need to complete the previous step before proceeding. For example:
 
  - `melos run test-all`: Runs `flutter test` in all Dart and Flutter projects of the workspace;
- - `melos run test-apps`: Runs `flutter test` in all projects inside the `apps` folder;
- - `melos run generate-l10n`: Runs `flutter gen-l10n` across the project to regenerate localization files from ARB files.
+ - `melos run test-apps`: Runs `flutter test` in `solvo_app` and in the example applications of the packages;
+ - `melos run test-packages`: Runs `flutter test` in all projects inside the `packages` folder, except for the example applications;
+ - `melos run upgrade-deps`: Upgrades all dependencies to their latest resolvable versions.
 
 All commands are defined in the top-level `pubspec.yaml` file (under the `melos` section), which you can use to add new commands or update existing ones.
