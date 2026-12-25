@@ -91,9 +91,11 @@ void main() {
 
     testWidgets('starts typing a new function on phones', (tester) async {
       await pumpView(tester, phoneSize);
+      expect(find.text(tester.l10n.plotEmptyMessage), findsOneWidget);
 
       await tester.tap(find.text(tester.l10n.plotAddActionShort));
       await tester.pumpAndSettle();
+      expect(find.text(tester.l10n.plotEmptyMessage), findsNothing);
       tester.testTextInput.enterText('x^2');
       await tester.pumpAndSettle();
 

@@ -63,6 +63,7 @@
   "plotAddActionShort": "Aggiungi",
   "plotDescription": "Disegna, esplora e confronta quante curve vuoi.",
   "plotDescriptionShort": "Esplora le curve",
+  "plotEmptyMessage": "Aggiungi una funzione per vederne il grafico.",
   "plotFunctionLabel": "Funzione {number}",
   "plotFunctionsTitle": "Funzioni",
   "plotGraphLabel": "{count, plural, =0{Grafico vuoto} one{Grafico di 1 funzione} other{Grafico di {count} funzioni}}",

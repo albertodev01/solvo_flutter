@@ -278,6 +278,10 @@
   "@plotDescriptionShort": {
     "description": "Description of the function plot tool on its home card, on phones"
   },
+  "plotEmptyMessage": "Add a function to see its graph.",
+  "@plotEmptyMessage": {
+    "description": "Shown in place of the functions of the plot when there are none"
+  },
   "plotFunctionLabel": "Function {number}",
   "@plotFunctionLabel": {
     "description": "What screen readers announce for the field of a function",

@@ -474,6 +474,12 @@ abstract class AppLocalizations {
   /// **'Trace curves'**
   String get plotDescriptionShort;
 
+  /// Shown in place of the functions of the plot when there are none
+  ///
+  /// In en, this message translates to:
+  /// **'Add a function to see its graph.'**
+  String get plotEmptyMessage;
+
   /// What screen readers announce for the field of a function
   ///
   /// In en, this message translates to:

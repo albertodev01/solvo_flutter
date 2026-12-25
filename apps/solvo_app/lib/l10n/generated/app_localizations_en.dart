@@ -214,6 +214,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plotDescriptionShort => 'Trace curves';
 
   @override
+  String get plotEmptyMessage => 'Add a function to see its graph.';
+
+  @override
   String plotFunctionLabel(int number) {
     return 'Function $number';
   }

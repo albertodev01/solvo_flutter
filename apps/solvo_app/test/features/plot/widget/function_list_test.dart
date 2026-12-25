@@ -30,6 +30,23 @@ void main() {
       await tester.tap(find.byTooltip(tester.l10n.plotRemoveAction(2)));
 
       expect(calls, [(9, '3x'), ('visibility', 7), ('removed', 9)]);
+      expect(find.text(tester.l10n.plotEmptyMessage), findsNothing);
+    });
+
+    testWidgets('says what to do when there are no functions', (tester) async {
+      await tester.pumpWidget(
+        TestMaterialApp(
+          child: FunctionList(
+            functions: const [],
+            onChanged: (_, _) {},
+            onVisibilityToggled: (_) {},
+            onRemoved: (_) {},
+          ),
+        ),
+      );
+
+      expect(find.text(tester.l10n.plotEmptyMessage), findsOneWidget);
+      expect(find.byType(FunctionField), findsNothing);
     });
   });
 }

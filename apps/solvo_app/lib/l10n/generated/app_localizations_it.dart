@@ -216,6 +216,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get plotDescriptionShort => 'Esplora le curve';
 
   @override
+  String get plotEmptyMessage =>
+      'Aggiungi una funzione per vederne il grafico.';
+
+  @override
   String plotFunctionLabel(int number) {
     return 'Funzione $number';
   }

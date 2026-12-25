@@ -1,9 +1,11 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/plot/plot.dart';
+import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template function_list}
-/// A [FunctionField] for each function of the plot.
+/// A [FunctionField] for each function of the plot, or a short message when
+/// there are none.
 /// {@endtemplate}
 class FunctionList extends StatelessWidget {
   /// {@macro function_list}
@@ -29,6 +31,16 @@ class FunctionList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (functions.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: SolvoSpacing.s8),
+        child: Text(
+          context.l10n.plotEmptyMessage,
+          style: context.textTheme.bodyMedium,
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s8,
