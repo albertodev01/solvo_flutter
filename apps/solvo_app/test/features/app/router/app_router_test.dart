@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
+import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 
 import '../../../utils/tester_extension.dart';
@@ -29,9 +30,20 @@ void main() {
       expect(find.byType(PlotView), findsOneWidget);
     });
 
+    testWidgets('opens the integrals from their link', (tester) async {
+      await tester.pumpSolvoApp(location: integralPagePath);
+
+      expect(find.byType(IntegralView), findsOneWidget);
+    });
+
     testWidgets('opens the tools to come from their link', (tester) async {
+      const ready = {
+        AppDestination.home,
+        AppDestination.plot,
+        AppDestination.integral,
+      };
       final tools = AppDestination.values.where(
-        (value) => value != AppDestination.home && value != AppDestination.plot,
+        (value) => !ready.contains(value),
       );
 
       for (final tool in tools) {

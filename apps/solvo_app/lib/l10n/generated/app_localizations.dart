@@ -270,6 +270,12 @@ abstract class AppLocalizations {
   /// **'Tools'**
   String get homeToolsTitle;
 
+  /// Name of the adaptive quadrature rule
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive'**
+  String get integralAdaptiveRule;
+
   /// Description of the integrals tool on its home card
   ///
   /// In en, this message translates to:
@@ -282,11 +288,131 @@ abstract class AppLocalizations {
   /// **'4 quadrature rules'**
   String get integralDescriptionShort;
 
+  /// Shown in place of the result before the first calculation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a function and its bounds'**
+  String get integralEmptyMessage;
+
+  /// Example inside the empty field of the function to integrate
+  ///
+  /// In en, this message translates to:
+  /// **'x * sin(x)'**
+  String get integralFunctionHint;
+
+  /// Label of the field of the function to integrate
+  ///
+  /// In en, this message translates to:
+  /// **'Integrand'**
+  String get integralFunctionLabel;
+
+  /// Header of the column with the difference between each result and the one of the selected rule
+  ///
+  /// In en, this message translates to:
+  /// **'Gap to {rule}'**
+  String integralGapHeader(String rule);
+
+  /// What screen readers announce for the graph of the integrals page
+  ///
+  /// In en, this message translates to:
+  /// **'Graph of {function} with the area of the integral'**
+  String integralGraphLabel(String function);
+
+  /// Explains why the results of an integral may be wrong
+  ///
+  /// In en, this message translates to:
+  /// **'The function may be undefined between the bounds, or change too quickly.'**
+  String get integralInaccurateMessage;
+
+  /// Title of the warning shown when the results of an integral may be wrong
+  ///
+  /// In en, this message translates to:
+  /// **'These results may be wrong'**
+  String get integralInaccurateTitle;
+
+  /// Label of the slider with the number of intervals
+  ///
+  /// In en, this message translates to:
+  /// **'Intervals n'**
+  String get integralIntervalsLabel;
+
+  /// Shown below a bound that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not a number'**
+  String get integralInvalidBound;
+
+  /// Shown below the function to integrate when it cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid function of x'**
+  String get integralInvalidFunction;
+
+  /// Label of the field of the lower bound
+  ///
+  /// In en, this message translates to:
+  /// **'Lower bound a'**
+  String get integralLowerBoundLabel;
+
+  /// Name of the midpoint quadrature rule
+  ///
+  /// In en, this message translates to:
+  /// **'Midpoint'**
+  String get integralMidpointRule;
+
+  /// Header of the column with the result of each rule
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get integralResultHeader;
+
+  /// The integral, above its result
+  ///
+  /// In en, this message translates to:
+  /// **'∫ {function} dx from {lower} to {upper}'**
+  String integralResultLabel(String function, String lower, String upper);
+
+  /// Heading of the choice of the quadrature rule, and header of the column with their names
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get integralRuleTitle;
+
+  /// Name of the selected rule in the table that compares them
+  ///
+  /// In en, this message translates to:
+  /// **'{rule} (selected)'**
+  String integralSelectedRule(String rule);
+
+  /// Name of Simpson's quadrature rule
+  ///
+  /// In en, this message translates to:
+  /// **'Simpson'**
+  String get integralSimpsonRule;
+
+  /// Button that calculates the integral
+  ///
+  /// In en, this message translates to:
+  /// **'Integrate'**
+  String get integralSubmitAction;
+
   /// Title of the integrals page
   ///
   /// In en, this message translates to:
   /// **'Definite integral'**
   String get integralTitle;
+
+  /// Name of the trapezoidal quadrature rule
+  ///
+  /// In en, this message translates to:
+  /// **'Trapezoid'**
+  String get integralTrapezoidRule;
+
+  /// Label of the field of the upper bound
+  ///
+  /// In en, this message translates to:
+  /// **'Upper bound b'**
+  String get integralUpperBoundLabel;
 
   /// Description of the matrices tool on its home card
   ///

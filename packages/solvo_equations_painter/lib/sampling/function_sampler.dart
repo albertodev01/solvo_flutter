@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/painting.dart';
 import 'package:solvo_equations_painter/models/models.dart';
@@ -68,11 +70,42 @@ class FunctionSampler extends Equatable {
     ).run();
   }
 
+  /// Samples the area between [evaluator] and the x axis, from the logical x
+  /// coordinate [start] to [end], on a graph of [size] showing [viewport].
+  ///
+  /// Returns the polygons to fill. There is more than one when the function is
+  /// undefined somewhere in the interval, and none when the interval is not
+  /// visible. The area is filled up to the edges of the graph even where the
+  /// curve itself is too far away to be drawn.
+  ///
+  /// Errors are handled as in [sample].
+  List<List<Offset>> sampleArea({
+    required FunctionEvaluator evaluator,
+    required GraphViewport viewport,
+    required Size size,
+    required double start,
+    required double end,
+    SamplerErrorCallback? onError,
+  }) {
+    if (size.isEmpty) {
+      return const [];
+    }
+
+    return _SamplingRun(
+      sampler: this,
+      evaluator: evaluator,
+      viewport: viewport,
+      size: size,
+      onError: onError,
+    ).runArea(start, end);
+  }
+
   @override
   List<Object?> get props => [samplesPerPixel, maxBisections, suspiciousJump];
 }
 
-/// The state of one [FunctionSampler.sample] call.
+/// The state of one [FunctionSampler.sample] or [FunctionSampler.sampleArea]
+/// call.
 class _SamplingRun {
   new({
     required this.sampler,
@@ -131,6 +164,38 @@ class _SamplingRun {
     return _polylines;
   }
 
+  List<List<Offset>> runArea(double start, double end) {
+    final left = math.max<double>(0, _screenX(start));
+    final right = math.min(size.width, _screenX(end));
+    if (left >= right) {
+      return const [];
+    }
+
+    final axisY = _clampY(_halfHeight + viewport.center.dy * _pixelsPerUnit);
+    final count = ((right - left) * sampler.samplesPerPixel).ceil();
+
+    for (var i = 0; i <= count; i++) {
+      final x = i == count ? right : left + i / sampler.samplesPerPixel;
+      final y = _screenY(x);
+
+      if (y == null) {
+        _closeArea(axisY);
+      } else {
+        (_current ??= [Offset(x, axisY)]).add(Offset(x, _clampY(y)));
+      }
+    }
+
+    _closeArea(axisY);
+    return _polylines;
+  }
+
+  double _screenX(double logicalX) {
+    return _halfWidth + (logicalX - viewport.center.dx) * _pixelsPerUnit;
+  }
+
+  /// Moves [y] inside the vertical band, whose edges are not visible.
+  double _clampY(double y) => y.clamp(_minY, _maxY);
+
   /// Evaluates the function at screen [x] and returns the screen y, or null
   /// where the function is undefined.
   double? _screenY(double x) {
@@ -149,11 +214,10 @@ class _SamplingRun {
   }
 
   void _report(Object error, StackTrace stackTrace) {
-    if (_hasReportedError) {
-      return;
+    if (!_hasReportedError) {
+      _hasReportedError = true;
+      onError?.call(error, stackTrace);
     }
-    _hasReportedError = true;
-    onError?.call(error, stackTrace);
   }
 
   void _join(Offset from, Offset to, double previousJump) {
@@ -246,6 +310,12 @@ class _SamplingRun {
     if (exit < 1) {
       _close();
     }
+  }
+
+  /// Ends the current polygon on the x axis, where it also starts.
+  void _closeArea(double axisY) {
+    _current?.add(Offset(_current!.last.dx, axisY));
+    _close();
   }
 
   void _close() {

@@ -1,7 +1,6 @@
 export 'bloc/plot_bloc.dart';
 export 'bloc/plot_event.dart';
 export 'bloc/plot_state.dart';
-export 'model/expression_evaluator.dart';
 export 'model/plot_function.dart';
 export 'model/plot_trace.dart';
 export 'view/plot_view.dart';

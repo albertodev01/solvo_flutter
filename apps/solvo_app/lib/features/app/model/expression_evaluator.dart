@@ -3,8 +3,6 @@ import 'package:equations/equations.dart'
     show ExpressionParser, ExpressionParserX;
 import 'package:solvo_app/features/app/extensions/string_extension.dart';
 
-const _parser = ExpressionParser();
-
 /// {@template expression_evaluator}
 /// Evaluates an expression that is already known to be valid.
 /// {@endtemplate}
@@ -14,6 +12,8 @@ class ExpressionEvaluator extends Equatable {
 
   /// The expression, in the syntax of [ExpressionParser].
   final String expression;
+
+  static const _parser = ExpressionParser();
 
   /// The value of the expression at [x], which is not finite where the
   /// function is undefined.

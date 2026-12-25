@@ -151,6 +151,32 @@ void main() {
       );
     });
 
+    testWidgets('areas above and below the x axis', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          range: 4,
+          functions: [
+            GraphFunction(
+              evaluator: math.sin,
+              color: Colors.orange,
+              strokeWidth: 3,
+              showArea: true,
+              areaStart: -math.pi / 2,
+              areaEnd: math.pi,
+            ),
+          ],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_area.png'),
+      );
+    });
+
     testWidgets('dark theme', (tester) async {
       await pumpGraph(
         tester,

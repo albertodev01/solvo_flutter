@@ -100,6 +100,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeToolsTitle => 'Strumenti';
 
   @override
+  String get integralAdaptiveRule => 'Adattiva';
+
+  @override
   String get integralDescription =>
       'Regole di Simpson, del punto medio, del trapezio e adattiva.';
 
@@ -107,7 +110,77 @@ class AppLocalizationsIt extends AppLocalizations {
   String get integralDescriptionShort => '4 regole di quadratura';
 
   @override
+  String get integralEmptyMessage => 'Scrivi una funzione e i suoi estremi';
+
+  @override
+  String get integralFunctionHint => 'x * sin(x)';
+
+  @override
+  String get integralFunctionLabel => 'Integranda';
+
+  @override
+  String integralGapHeader(String rule) {
+    return 'Scarto da $rule';
+  }
+
+  @override
+  String integralGraphLabel(String function) {
+    return 'Grafico di $function con l\'area dell\'integrale';
+  }
+
+  @override
+  String get integralInaccurateMessage =>
+      'La funzione potrebbe non essere definita tra gli estremi, o variare troppo rapidamente.';
+
+  @override
+  String get integralInaccurateTitle =>
+      'Questi risultati potrebbero essere errati';
+
+  @override
+  String get integralIntervalsLabel => 'Intervalli n';
+
+  @override
+  String get integralInvalidBound => 'Non è un numero';
+
+  @override
+  String get integralInvalidFunction => 'Non è una funzione valida di x';
+
+  @override
+  String get integralLowerBoundLabel => 'Estremo inferiore a';
+
+  @override
+  String get integralMidpointRule => 'Punto medio';
+
+  @override
+  String get integralResultHeader => 'Risultato';
+
+  @override
+  String integralResultLabel(String function, String lower, String upper) {
+    return '∫ $function dx da $lower a $upper';
+  }
+
+  @override
+  String get integralRuleTitle => 'Regola';
+
+  @override
+  String integralSelectedRule(String rule) {
+    return '$rule (selezionata)';
+  }
+
+  @override
+  String get integralSimpsonRule => 'Simpson';
+
+  @override
+  String get integralSubmitAction => 'Integra';
+
+  @override
   String get integralTitle => 'Integrale definito';
+
+  @override
+  String get integralTrapezoidRule => 'Trapezi';
+
+  @override
+  String get integralUpperBoundLabel => 'Estremo superiore b';
 
   @override
   String get matrixDescription =>

@@ -116,6 +116,10 @@
   "@homeToolsTitle": {
     "description": "Heading above the cards of the tools on the home page"
   },
+  "integralAdaptiveRule": "Adaptive",
+  "@integralAdaptiveRule": {
+    "description": "Name of the adaptive quadrature rule"
+  },
   "integralDescription": "Simpson, midpoint, trapezoid and adaptive rules.",
   "@integralDescription": {
     "description": "Description of the integrals tool on its home card"
@@ -124,9 +128,115 @@
   "@integralDescriptionShort": {
     "description": "Description of the integrals tool on its home card, on phones"
   },
+  "integralEmptyMessage": "Enter a function and its bounds",
+  "@integralEmptyMessage": {
+    "description": "Shown in place of the result before the first calculation"
+  },
+  "integralFunctionHint": "x * sin(x)",
+  "@integralFunctionHint": {
+    "description": "Example inside the empty field of the function to integrate"
+  },
+  "integralFunctionLabel": "Integrand",
+  "@integralFunctionLabel": {
+    "description": "Label of the field of the function to integrate"
+  },
+  "integralGapHeader": "Gap to {rule}",
+  "@integralGapHeader": {
+    "description": "Header of the column with the difference between each result and the one of the selected rule",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "integralGraphLabel": "Graph of {function} with the area of the integral",
+  "@integralGraphLabel": {
+    "description": "What screen readers announce for the graph of the integrals page",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "integralInaccurateMessage": "The function may be undefined between the bounds, or change too quickly.",
+  "@integralInaccurateMessage": {
+    "description": "Explains why the results of an integral may be wrong"
+  },
+  "integralInaccurateTitle": "These results may be wrong",
+  "@integralInaccurateTitle": {
+    "description": "Title of the warning shown when the results of an integral may be wrong"
+  },
+  "integralIntervalsLabel": "Intervals n",
+  "@integralIntervalsLabel": {
+    "description": "Label of the slider with the number of intervals"
+  },
+  "integralInvalidBound": "Not a number",
+  "@integralInvalidBound": {
+    "description": "Shown below a bound that cannot be read"
+  },
+  "integralInvalidFunction": "Not a valid function of x",
+  "@integralInvalidFunction": {
+    "description": "Shown below the function to integrate when it cannot be read"
+  },
+  "integralLowerBoundLabel": "Lower bound a",
+  "@integralLowerBoundLabel": {
+    "description": "Label of the field of the lower bound"
+  },
+  "integralMidpointRule": "Midpoint",
+  "@integralMidpointRule": {
+    "description": "Name of the midpoint quadrature rule"
+  },
+  "integralResultHeader": "Result",
+  "@integralResultHeader": {
+    "description": "Header of the column with the result of each rule"
+  },
+  "integralResultLabel": "∫ {function} dx from {lower} to {upper}",
+  "@integralResultLabel": {
+    "description": "The integral, above its result",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "lower": {
+        "type": "String"
+      },
+      "upper": {
+        "type": "String"
+      }
+    }
+  },
+  "integralRuleTitle": "Rule",
+  "@integralRuleTitle": {
+    "description": "Heading of the choice of the quadrature rule, and header of the column with their names"
+  },
+  "integralSelectedRule": "{rule} (selected)",
+  "@integralSelectedRule": {
+    "description": "Name of the selected rule in the table that compares them",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "integralSimpsonRule": "Simpson",
+  "@integralSimpsonRule": {
+    "description": "Name of Simpson's quadrature rule"
+  },
+  "integralSubmitAction": "Integrate",
+  "@integralSubmitAction": {
+    "description": "Button that calculates the integral"
+  },
   "integralTitle": "Definite integral",
   "@integralTitle": {
     "description": "Title of the integrals page"
+  },
+  "integralTrapezoidRule": "Trapezoid",
+  "@integralTrapezoidRule": {
+    "description": "Name of the trapezoidal quadrature rule"
+  },
+  "integralUpperBoundLabel": "Upper bound b",
+  "@integralUpperBoundLabel": {
+    "description": "Label of the field of the upper bound"
   },
   "matrixDescription": "Rank, determinant, eigenvalues, LU, QR, SVD.",
   "@matrixDescription": {

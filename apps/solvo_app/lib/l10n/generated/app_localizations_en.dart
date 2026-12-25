@@ -100,6 +100,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeToolsTitle => 'Tools';
 
   @override
+  String get integralAdaptiveRule => 'Adaptive';
+
+  @override
   String get integralDescription =>
       'Simpson, midpoint, trapezoid and adaptive rules.';
 
@@ -107,7 +110,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get integralDescriptionShort => '4 quadrature rules';
 
   @override
+  String get integralEmptyMessage => 'Enter a function and its bounds';
+
+  @override
+  String get integralFunctionHint => 'x * sin(x)';
+
+  @override
+  String get integralFunctionLabel => 'Integrand';
+
+  @override
+  String integralGapHeader(String rule) {
+    return 'Gap to $rule';
+  }
+
+  @override
+  String integralGraphLabel(String function) {
+    return 'Graph of $function with the area of the integral';
+  }
+
+  @override
+  String get integralInaccurateMessage =>
+      'The function may be undefined between the bounds, or change too quickly.';
+
+  @override
+  String get integralInaccurateTitle => 'These results may be wrong';
+
+  @override
+  String get integralIntervalsLabel => 'Intervals n';
+
+  @override
+  String get integralInvalidBound => 'Not a number';
+
+  @override
+  String get integralInvalidFunction => 'Not a valid function of x';
+
+  @override
+  String get integralLowerBoundLabel => 'Lower bound a';
+
+  @override
+  String get integralMidpointRule => 'Midpoint';
+
+  @override
+  String get integralResultHeader => 'Result';
+
+  @override
+  String integralResultLabel(String function, String lower, String upper) {
+    return '∫ $function dx from $lower to $upper';
+  }
+
+  @override
+  String get integralRuleTitle => 'Rule';
+
+  @override
+  String integralSelectedRule(String rule) {
+    return '$rule (selected)';
+  }
+
+  @override
+  String get integralSimpsonRule => 'Simpson';
+
+  @override
+  String get integralSubmitAction => 'Integrate';
+
+  @override
   String get integralTitle => 'Definite integral';
+
+  @override
+  String get integralTrapezoidRule => 'Trapezoid';
+
+  @override
+  String get integralUpperBoundLabel => 'Upper bound b';
 
   @override
   String get matrixDescription =>
