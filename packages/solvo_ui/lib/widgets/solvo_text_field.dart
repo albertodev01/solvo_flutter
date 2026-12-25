@@ -36,6 +36,7 @@ class SolvoTextField extends StatelessWidget {
     this.textInputAction,
     this.textAlign = TextAlign.start,
     this.enabled = true,
+    this.autofocus = false,
     super.key,
   });
 
@@ -78,6 +79,9 @@ class SolvoTextField extends StatelessWidget {
   /// Whether the text can be edited.
   final bool enabled;
 
+  /// Whether the field takes the focus as soon as it appears.
+  final bool autofocus;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -109,6 +113,7 @@ class SolvoTextField extends StatelessWidget {
               onChanged: onChanged,
               onSubmitted: onSubmitted,
               enabled: enabled,
+              autofocus: autofocus,
               keyboardType: keyboardType,
               textInputAction: textInputAction,
               textAlign: textAlign,

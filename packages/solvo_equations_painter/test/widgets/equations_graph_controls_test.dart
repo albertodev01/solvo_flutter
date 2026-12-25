@@ -16,6 +16,32 @@ void main() {
     );
   }
 
+  group('EquationsGraphTooltips', () {
+    test('supports value equality', () {
+      const names = ['a', 'b', 'c'];
+      final tooltips = names
+          .map(
+            (name) => EquationsGraphTooltips(
+              reset: name,
+              zoomIn: name,
+              zoomOut: name,
+            ),
+          )
+          .toList();
+
+      expect(tooltips.first.props, ['a', 'a', 'a']);
+      expect(tooltips.first, isNot(tooltips.last));
+      expect(
+        tooltips.first,
+        EquationsGraphTooltips(
+          reset: names.first,
+          zoomIn: names.first,
+          zoomOut: names.first,
+        ),
+      );
+    });
+  });
+
   group('EquationsGraphControls', () {
     testWidgets('calls back when each button is pressed', (tester) async {
       final pressed = <String>[];
@@ -33,6 +59,26 @@ void main() {
       await tester.tap(find.byTooltip('Reset view'));
 
       expect(pressed, ['in', 'out', 'reset']);
+    });
+
+    testWidgets('uses the given names for the buttons', (tester) async {
+      await pumpControls(
+        tester,
+        EquationsGraphControls(
+          onZoomIn: () {},
+          onZoomOut: () {},
+          onReset: () {},
+          tooltips: const EquationsGraphTooltips(
+            reset: 'Reimposta',
+            zoomIn: 'Ingrandisci',
+            zoomOut: 'Riduci',
+          ),
+        ),
+      );
+
+      expect(find.byTooltip('Reimposta'), findsOneWidget);
+      expect(find.byTooltip('Ingrandisci'), findsOneWidget);
+      expect(find.byTooltip('Riduci'), findsOneWidget);
     });
 
     testWidgets('shows the reset button on the left', (tester) async {

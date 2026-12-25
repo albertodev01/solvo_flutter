@@ -60,6 +60,8 @@ controller.zoomIn();
 controller.reset();
 ```
 
+The names of the buttons are in English. Pass `EquationsGraphTooltips` as `tooltips` to translate them.
+
 The graph repaints when the controller changes without rebuilding any widget.
 
 ## Layout and style

@@ -55,6 +55,20 @@ void main() {
       expect(submissions, ['x^2']);
     });
 
+    testWidgets('takes the focus only when asked to', (tester) async {
+      await pumpField(tester, const SolvoTextField(label: 'Equation'));
+      expect(tester.testTextInput.hasAnyClients, isFalse);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pumpField(
+        tester,
+        const SolvoTextField(label: 'Equation', autofocus: true),
+      );
+      await tester.pump();
+
+      expect(tester.testTextInput.hasAnyClients, isTrue);
+    });
+
     testWidgets('shows the text of the controller', (tester) async {
       final controller = TextEditingController(text: 'sin(x)');
       addTearDown(controller.dispose);

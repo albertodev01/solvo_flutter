@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/l10n/l10n.dart';
@@ -15,6 +17,7 @@ class ToolPage extends StatelessWidget {
   const new({
     required this.destination,
     required this.child,
+    this.minFillHeight,
     super.key,
   });
 
@@ -24,20 +27,43 @@ class ToolPage extends StatelessWidget {
   /// The content of the page.
   final Widget child;
 
+  /// When set, the page is as tall as the window and [child] gets the height
+  /// left below the title. The page only scrolls in windows shorter than this.
+  ///
+  /// When null, the page is as tall as its content.
+  final double? minFillHeight;
+
   @override
   Widget build(BuildContext context) {
     final compact = WindowSize.of(context) == WindowSize.compact;
     final hasTitle = !compact || destination.group != DestinationGroup.solve;
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(compact ? SolvoSpacing.s16 : SolvoSpacing.s24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: compact ? SolvoSpacing.s16 : SolvoSpacing.s24,
-        children: [
-          if (hasTitle) _PageTitle(destination: destination, compact: compact),
-          child,
-        ],
+    final minFillHeight = this.minFillHeight;
+    final padding = EdgeInsets.all(
+      compact ? SolvoSpacing.s16 : SolvoSpacing.s24,
+    );
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: compact ? SolvoSpacing.s16 : SolvoSpacing.s24,
+      children: [
+        if (hasTitle) _PageTitle(destination: destination, compact: compact),
+        if (minFillHeight == null) child else Expanded(child: child),
+      ],
+    );
+
+    if (minFillHeight == null) {
+      return SingleChildScrollView(
+        padding: padding,
+        child: content,
+      );
+    }
+
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: SizedBox(
+          height: math.max(constraints.maxHeight, minFillHeight),
+          child: Padding(padding: padding, child: content),
+        ),
       ),
     );
   }

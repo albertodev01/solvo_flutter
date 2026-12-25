@@ -65,8 +65,9 @@ list both live in the root `pubspec.yaml`.
 Dependencies flow strictly downward:
 
 ```
-solvo_app                       → solvo_ui, material_ui, flutter_bloc,
-                                  hydrated_bloc, path_provider, equatable,
+solvo_app                       → solvo_ui, solvo_equations_painter,
+                                  material_ui, flutter_bloc, hydrated_bloc,
+                                  path_provider, equatable, equations,
                                   go_router (external)
 solvo_ui_example                → solvo_ui, material_ui (external)
 solvo_equations_painter_example → solvo_equations_painter, solvo_ui,
@@ -78,7 +79,7 @@ solvo_test_utils                → flutter_test (external)
 ```
 
 `solvo_ui` and `solvo_equations_painter` use `solvo_test_utils` as a
-`dev_dependency` only. `solvo_app` doesn't use `solvo_equations_painter` yet.
+`dev_dependency` only.
 
 - **`solvo_ui`** — design system: theme (Nunito font), tokens (colors,
   spacing, radii, durations), shared widgets, and the logo and tool SVGs

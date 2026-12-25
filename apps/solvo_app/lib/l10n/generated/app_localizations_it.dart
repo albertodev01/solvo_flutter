@@ -73,6 +73,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get errorPageTitle => 'Pagina non trovata';
 
   @override
+  String get graphResetAction => 'Ripristina vista';
+
+  @override
+  String get graphZoomInAction => 'Ingrandisci';
+
+  @override
+  String get graphZoomOutAction => 'Riduci';
+
+  @override
   String get groupExplore => 'Esplora';
 
   @override
@@ -121,11 +130,61 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nonlinearTitle => 'Equazioni non lineari';
 
   @override
+  String get plotAddAction => 'Aggiungi funzione';
+
+  @override
+  String get plotAddActionShort => 'Aggiungi';
+
+  @override
   String get plotDescription =>
       'Disegna, esplora e confronta quante curve vuoi.';
 
   @override
   String get plotDescriptionShort => 'Esplora le curve';
+
+  @override
+  String plotFunctionLabel(int number) {
+    return 'Funzione $number';
+  }
+
+  @override
+  String get plotFunctionsTitle => 'Funzioni';
+
+  @override
+  String plotGraphLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Grafico di $count funzioni',
+      one: 'Grafico di 1 funzione',
+      zero: 'Grafico vuoto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plotHideAction(int number) {
+    return 'Nascondi funzione $number';
+  }
+
+  @override
+  String get plotInvalidFunction => 'Non è una funzione valida di x';
+
+  @override
+  String get plotNewFunctionHint => 'scrivi una funzione';
+
+  @override
+  String get plotNewFunctionLabel => 'Nuova funzione';
+
+  @override
+  String plotRemoveAction(int number) {
+    return 'Rimuovi funzione $number';
+  }
+
+  @override
+  String plotShowAction(int number) {
+    return 'Mostra funzione $number';
+  }
 
   @override
   String get plotTitle => 'Grafico di funzioni';

@@ -73,6 +73,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorPageTitle => 'Page not found';
 
   @override
+  String get graphResetAction => 'Reset view';
+
+  @override
+  String get graphZoomInAction => 'Zoom in';
+
+  @override
+  String get graphZoomOutAction => 'Zoom out';
+
+  @override
   String get groupExplore => 'Explore';
 
   @override
@@ -121,10 +130,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nonlinearTitle => 'Nonlinear equations';
 
   @override
+  String get plotAddAction => 'Add function';
+
+  @override
+  String get plotAddActionShort => 'Add';
+
+  @override
   String get plotDescription => 'Plot, trace and compare any number of curves.';
 
   @override
   String get plotDescriptionShort => 'Trace curves';
+
+  @override
+  String plotFunctionLabel(int number) {
+    return 'Function $number';
+  }
+
+  @override
+  String get plotFunctionsTitle => 'Functions';
+
+  @override
+  String plotGraphLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Graph of $count functions',
+      one: 'Graph of 1 function',
+      zero: 'Empty graph',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plotHideAction(int number) {
+    return 'Hide function $number';
+  }
+
+  @override
+  String get plotInvalidFunction => 'Not a valid function of x';
+
+  @override
+  String get plotNewFunctionHint => 'type a function';
+
+  @override
+  String get plotNewFunctionLabel => 'New function';
+
+  @override
+  String plotRemoveAction(int number) {
+    return 'Remove function $number';
+  }
+
+  @override
+  String plotShowAction(int number) {
+    return 'Show function $number';
+  }
 
   @override
   String get plotTitle => 'Function plot';

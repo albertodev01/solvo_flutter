@@ -46,5 +46,44 @@ void main() {
       expect(find.text(tester.l10n.polynomialTitle), findsNothing);
       expect(find.text('child'), findsOneWidget);
     });
+
+    testWidgets('gives the child the height left in the window', (
+      tester,
+    ) async {
+      tester.setWindowSize(desktopSize);
+      await tester.pumpWidget(
+        const TestMaterialApp(
+          child: ToolPage(
+            destination: AppDestination.plot,
+            minFillHeight: 500,
+            child: SizedBox.expand(key: Key('child')),
+          ),
+        ),
+      );
+
+      final child = tester.getRect(find.byKey(const Key('child')));
+      expect(child.bottom, desktopSize.height - 24);
+      expect(
+        child.top,
+        greaterThan(tester.getRect(find.text(tester.l10n.plotTitle)).bottom),
+      );
+    });
+
+    testWidgets('scrolls when the window is shorter than minFillHeight', (
+      tester,
+    ) async {
+      tester.setWindowSize(const Size(1440, 300));
+      await tester.pumpWidget(
+        const TestMaterialApp(
+          child: ToolPage(
+            destination: AppDestination.plot,
+            minFillHeight: 500,
+            child: SizedBox.expand(key: Key('child')),
+          ),
+        ),
+      );
+
+      expect(tester.getRect(find.byKey(const Key('child'))).bottom, 500 - 24);
+    });
   });
 }

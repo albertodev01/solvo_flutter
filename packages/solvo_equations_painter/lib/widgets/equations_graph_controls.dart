@@ -1,4 +1,32 @@
+import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// {@template equations_graph_tooltips}
+/// The names of the buttons of an `EquationsGraph`, shown on hover and read by
+/// screen readers.
+///
+/// They are in English by default; pass translated ones where needed.
+/// {@endtemplate}
+class EquationsGraphTooltips extends Equatable {
+  /// {@macro equations_graph_tooltips}
+  const new({
+    this.reset = 'Reset view',
+    this.zoomIn = 'Zoom in',
+    this.zoomOut = 'Zoom out',
+  });
+
+  /// The name of the button that resets panning and zooming.
+  final String reset;
+
+  /// The name of the zoom in button.
+  final String zoomIn;
+
+  /// The name of the zoom out button.
+  final String zoomOut;
+
+  @override
+  List<Object?> get props => [reset, zoomIn, zoomOut];
+}
 
 /// {@template equations_graph_controls}
 /// The zoom and reset buttons shown along the bottom of an `EquationsGraph`.
@@ -13,6 +41,7 @@ class EquationsGraphControls extends StatelessWidget {
     this.onZoomIn,
     this.onZoomOut,
     this.onReset,
+    this.tooltips = const EquationsGraphTooltips(),
     super.key,
   });
 
@@ -24,6 +53,9 @@ class EquationsGraphControls extends StatelessWidget {
 
   /// Called when the reset button is pressed.
   final VoidCallback? onReset;
+
+  /// {@macro equations_graph_tooltips}
+  final EquationsGraphTooltips tooltips;
 
   /// The space between the buttons and the edges of the graph.
   static const padding = 12.0;
@@ -45,7 +77,7 @@ class EquationsGraphControls extends StatelessWidget {
           if (onReset != null)
             _ControlButton(
               icon: Icons.center_focus_strong,
-              tooltip: 'Reset view',
+              tooltip: tooltips.reset,
               onPressed: onReset,
             ),
           const Spacer(),
@@ -56,13 +88,13 @@ class EquationsGraphControls extends StatelessWidget {
               if (onZoomIn != null)
                 _ControlButton(
                   icon: Icons.add,
-                  tooltip: 'Zoom in',
+                  tooltip: tooltips.zoomIn,
                   onPressed: onZoomIn,
                 ),
               if (onZoomOut != null)
                 _ControlButton(
                   icon: Icons.remove,
-                  tooltip: 'Zoom out',
+                  tooltip: tooltips.zoomOut,
                   onPressed: onZoomOut,
                 ),
             ],

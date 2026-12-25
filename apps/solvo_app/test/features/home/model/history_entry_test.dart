@@ -4,7 +4,7 @@ import 'package:solvo_app/features/home/home.dart';
 
 void main() {
   group('HistoryEntry', () {
-    HistoryEntry createEntry({String result = '−1, 1'}) {
+    HistoryEntry createEntry({String result = '-1, 1'}) {
       return (
         tool: AppDestination.polynomial,
         input: 'x^2 - 1 = 0',

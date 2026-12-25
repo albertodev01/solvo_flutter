@@ -12,6 +12,7 @@ environment:
 
 dependencies:
   equatable: ^3.0.0
+  equations: ^7.3.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.4
@@ -19,6 +20,8 @@ dependencies:
   hydrated_bloc: ^11.0.2
   material_ui: ^1.14.0
   path_provider: ^2.1.7
+  solvo_equations_painter:
+    path: ../../packages/solvo_equations_painter
   solvo_ui:
     path: ../../packages/solvo_ui
 

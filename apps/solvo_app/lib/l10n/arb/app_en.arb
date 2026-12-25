@@ -80,6 +80,18 @@
   "@errorPageTitle": {
     "description": "Title of the page shown for an unknown link"
   },
+  "graphResetAction": "Reset view",
+  "@graphResetAction": {
+    "description": "Button that resets panning and zooming of a graph"
+  },
+  "graphZoomInAction": "Zoom in",
+  "@graphZoomInAction": {
+    "description": "Button that zooms in a graph"
+  },
+  "graphZoomOutAction": "Zoom out",
+  "@graphZoomOutAction": {
+    "description": "Button that zooms out a graph"
+  },
   "groupExplore": "Explore",
   "@groupExplore": {
     "description": "Group of the tools that plot functions, analyse matrices and evaluate integrals"
@@ -140,6 +152,14 @@
   "@nonlinearTitle": {
     "description": "Title of the nonlinear equations page"
   },
+  "plotAddAction": "Add function",
+  "@plotAddAction": {
+    "description": "Button that adds the typed function to the plot"
+  },
+  "plotAddActionShort": "Add",
+  "@plotAddActionShort": {
+    "description": "Button that adds an empty function to the plot, on phones"
+  },
   "plotDescription": "Plot, trace and compare any number of curves.",
   "@plotDescription": {
     "description": "Description of the function plot tool on its home card"
@@ -147,6 +167,67 @@
   "plotDescriptionShort": "Trace curves",
   "@plotDescriptionShort": {
     "description": "Description of the function plot tool on its home card, on phones"
+  },
+  "plotFunctionLabel": "Function {number}",
+  "@plotFunctionLabel": {
+    "description": "What screen readers announce for the field of a function",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "plotFunctionsTitle": "Functions",
+  "@plotFunctionsTitle": {
+    "description": "Heading above the functions of the plot"
+  },
+  "plotGraphLabel": "{count, plural, =0{Empty graph} one{Graph of 1 function} other{Graph of {count} functions}}",
+  "@plotGraphLabel": {
+    "description": "What screen readers announce for the graph of the plot page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plotHideAction": "Hide function {number}",
+  "@plotHideAction": {
+    "description": "Button that hides the curve of a function",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "plotInvalidFunction": "Not a valid function of x",
+  "@plotInvalidFunction": {
+    "description": "Shown below a function that cannot be read"
+  },
+  "plotNewFunctionHint": "type a function",
+  "@plotNewFunctionHint": {
+    "description": "Hint inside the empty field for a new function"
+  },
+  "plotNewFunctionLabel": "New function",
+  "@plotNewFunctionLabel": {
+    "description": "What screen readers announce for the field of a new function"
+  },
+  "plotRemoveAction": "Remove function {number}",
+  "@plotRemoveAction": {
+    "description": "Button that removes a function from the plot",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "plotShowAction": "Show function {number}",
+  "@plotShowAction": {
+    "description": "Button that shows the curve of a hidden function",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   },
   "plotTitle": "Function plot",
   "@plotTitle": {
