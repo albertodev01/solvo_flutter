@@ -27,12 +27,12 @@ void main() {
       await pumpList(tester, const [
         (
           tool: AppDestination.nonlinear,
-          input: 'cos(x) − x = 0',
+          input: 'cos(x) - x = 0',
           result: '0.739085',
         ),
       ]);
 
-      expect(find.text('cos(x) − x = 0'), findsOneWidget);
+      expect(find.text('cos(x) - x = 0'), findsOneWidget);
       expect(find.text(tester.l10n.destinationNonlinear), findsOneWidget);
       expect(find.text('0.739085'), findsOneWidget);
       expect(find.text(tester.l10n.homeHistoryEmpty), findsNothing);

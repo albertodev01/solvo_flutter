@@ -22,8 +22,8 @@ fvm flutter run
 
 ## solvo_app
 
-The Solvo application. Home and the navigation are in place; every tool still
-shows `ComingSoonView`.
+The Solvo application. Home, the navigation and the function plot are in
+place; the other tools still show `ComingSoonView`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` above `SolvoAppView`. When
@@ -45,6 +45,12 @@ shows `ComingSoonView`.
   phones.
 - **Home** — the tools, then the 10 most recent calculations in `HistoryList`.
   Nothing saves calculations yet, so the router passes an empty history.
+- **Function plot** — `PlotBloc` keeps the functions and the traced point.
+  `ExpressionEvaluator.tryParse` reads what people type, which
+  `String.toExpression` first rewrites in the syntax of the `equations`
+  package. Tapping the graph traces the closest curve. The functions are in
+  `FunctionsCard` beside or below the graph, and in `FunctionsSheet` on phones.
+  The visible part of the plane is not in the bloc: `PlotGraph` owns it.
 - **Languages** — English (the fallback) and Italian, following the device.
   Strings are in `lib/l10n/arb/`, sorted by key, and are read with
   `context.l10n`. Run `fvm flutter gen-l10n` in the app folder after changing
@@ -53,6 +59,5 @@ shows `ComingSoonView`.
 - **Tests** — `test/utils/` has `TestMaterialApp` for a single widget and
   `pumpSolvoApp` for the whole application. Both keep the state of hydrated
   blocs in a `MemoryStorage`.
-- Depends on `solvo_ui` only. The plot tool doesn't use
-  `solvo_equations_painter` yet.
+- Depends on `solvo_ui` and `solvo_equations_painter`.
 - No flavors.

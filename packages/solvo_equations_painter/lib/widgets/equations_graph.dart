@@ -45,6 +45,7 @@ class EquationsGraph extends StatefulWidget {
     this.onEvaluationError,
     this.showZoomControls = true,
     this.showResetButton = true,
+    this.tooltips = const EquationsGraphTooltips(),
     this.semanticsLabel,
     super.key,
   }) : assert(
@@ -89,6 +90,9 @@ class EquationsGraph extends StatefulWidget {
 
   /// Whether to show the button that resets panning and zooming.
   final bool showResetButton;
+
+  /// {@macro equations_graph_tooltips}
+  final EquationsGraphTooltips tooltips;
 
   /// What screen readers announce for the graph.
   ///
@@ -273,6 +277,7 @@ class _EquationsGraphState extends State<EquationsGraph> {
                       onReset: widget.showResetButton
                           ? _controller.reset
                           : null,
+                      tooltips: widget.tooltips,
                     ),
                   ),
               ],

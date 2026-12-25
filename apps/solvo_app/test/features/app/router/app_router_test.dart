@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
+import 'package:solvo_app/features/plot/plot.dart';
 
 import '../../../utils/tester_extension.dart';
 
@@ -22,8 +23,18 @@ void main() {
       expect(paths, AppDestination.values.map((value) => value.path));
     });
 
-    testWidgets('opens every tool from its link', (tester) async {
-      for (final tool in AppDestination.values.skip(1)) {
+    testWidgets('opens the function plot from its link', (tester) async {
+      await tester.pumpSolvoApp(location: plotPagePath);
+
+      expect(find.byType(PlotView), findsOneWidget);
+    });
+
+    testWidgets('opens the tools to come from their link', (tester) async {
+      final tools = AppDestination.values.where(
+        (value) => value != AppDestination.home && value != AppDestination.plot,
+      );
+
+      for (final tool in tools) {
         await tester.pumpSolvoApp(location: tool.path);
 
         expect(

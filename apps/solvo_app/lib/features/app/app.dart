@@ -1,6 +1,10 @@
 export 'bloc/app_theme_bloc.dart';
 export 'bloc/app_theme_event.dart';
 export 'bloc/app_theme_state.dart';
+export 'extensions/complex_extension.dart';
+export 'extensions/double_extension.dart';
+export 'extensions/int_extension.dart';
+export 'extensions/string_extension.dart';
 export 'model/app_destination.dart';
 export 'model/memory_storage.dart';
 export 'model/window_size.dart';

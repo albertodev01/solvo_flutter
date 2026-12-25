@@ -216,6 +216,24 @@ abstract class AppLocalizations {
   /// **'Page not found'**
   String get errorPageTitle;
 
+  /// Button that resets panning and zooming of a graph
+  ///
+  /// In en, this message translates to:
+  /// **'Reset view'**
+  String get graphResetAction;
+
+  /// Button that zooms in a graph
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get graphZoomInAction;
+
+  /// Button that zooms out a graph
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get graphZoomOutAction;
+
   /// Group of the tools that plot functions, analyse matrices and evaluate integrals
   ///
   /// In en, this message translates to:
@@ -306,6 +324,18 @@ abstract class AppLocalizations {
   /// **'Nonlinear equations'**
   String get nonlinearTitle;
 
+  /// Button that adds the typed function to the plot
+  ///
+  /// In en, this message translates to:
+  /// **'Add function'**
+  String get plotAddAction;
+
+  /// Button that adds an empty function to the plot, on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get plotAddActionShort;
+
   /// Description of the function plot tool on its home card
   ///
   /// In en, this message translates to:
@@ -317,6 +347,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trace curves'**
   String get plotDescriptionShort;
+
+  /// What screen readers announce for the field of a function
+  ///
+  /// In en, this message translates to:
+  /// **'Function {number}'**
+  String plotFunctionLabel(int number);
+
+  /// Heading above the functions of the plot
+  ///
+  /// In en, this message translates to:
+  /// **'Functions'**
+  String get plotFunctionsTitle;
+
+  /// What screen readers announce for the graph of the plot page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Empty graph} one{Graph of 1 function} other{Graph of {count} functions}}'**
+  String plotGraphLabel(int count);
+
+  /// Button that hides the curve of a function
+  ///
+  /// In en, this message translates to:
+  /// **'Hide function {number}'**
+  String plotHideAction(int number);
+
+  /// Shown below a function that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid function of x'**
+  String get plotInvalidFunction;
+
+  /// Hint inside the empty field for a new function
+  ///
+  /// In en, this message translates to:
+  /// **'type a function'**
+  String get plotNewFunctionHint;
+
+  /// What screen readers announce for the field of a new function
+  ///
+  /// In en, this message translates to:
+  /// **'New function'**
+  String get plotNewFunctionLabel;
+
+  /// Button that removes a function from the plot
+  ///
+  /// In en, this message translates to:
+  /// **'Remove function {number}'**
+  String plotRemoveAction(int number);
+
+  /// Button that shows the curve of a hidden function
+  ///
+  /// In en, this message translates to:
+  /// **'Show function {number}'**
+  String plotShowAction(int number);
 
   /// Title of the function plot page
   ///
