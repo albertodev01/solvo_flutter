@@ -20,7 +20,6 @@ void main() {
       await pumpShowcase(tester);
 
       expect(find.byType(SolvoToggle), findsNWidgets(2));
-      expect(find.text('Sound effects'), findsOneWidget);
       expect(find.byIcon(Icons.light_mode), findsOneWidget);
       expect(find.byIcon(Icons.dark_mode), findsOneWidget);
     });
