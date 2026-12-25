@@ -36,6 +36,26 @@ EquationsGraph(
 
 Points are painted above every curve, and labels above every point. A label moves below its point when there is no room above it, and stays inside the left and right edges of the graph. Points with a non-finite coordinate are not drawn. The label colors, the label text style and the fill inside outlined points come from `EquationsGraphStyle`.
 
+## Areas
+
+Set `showArea` to color the area between a curve and the x axis, for example to show a definite integral. `areaStart` and `areaEnd` limit it to an interval; without them, it covers the whole graph:
+
+```dart
+EquationsGraph(
+  functions: const [
+    GraphFunction(
+      evaluator: math.sin,
+      color: Colors.orange,
+      showArea: true,
+      areaStart: 0,
+      areaEnd: math.pi,
+    ),
+  ],
+)
+```
+
+The area has a lighter version of the curve's color and is painted below every curve. It has a gap where the function is undefined.
+
 ## Undefined points and discontinuities
 
 Return `double.nan` (or throw) where a function is undefined, and the graph leaves a gap there. Asymptotes such as those of `tan(x)` or `1 / x`, and jumps such as those of `floor(x)`, are detected and not joined by a line, while steep continuous curves such as `y = 1000x` are drawn in full.

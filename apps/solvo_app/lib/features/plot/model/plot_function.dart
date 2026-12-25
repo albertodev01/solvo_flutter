@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/plot/model/expression_evaluator.dart';
+import 'package:solvo_app/features/app/model/expression_evaluator.dart';
 
 /// {@template plot_function}
 /// One of the functions of the plot, as typed by the user.

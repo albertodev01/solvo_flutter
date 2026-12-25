@@ -20,7 +20,7 @@ Layers, from the bottom up:
 
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
-| `solvo_equations_painter` | feature UI | Interactive Cartesian plane that plots functions and marks points (`EquationsGraph`, `EquationsGraphControls`, `EquationsGraphController`, `GraphFunction`, `GraphPoint`, `GraphViewport`, `FunctionSampler`, `EquationsGraphStyle`). Pan, pinch and wheel zoom; detects discontinuities; repaints through a `ValueListenable` without rebuilding. Has an example app under `example/`. Goldens live in `test/golden/` and their test file stays at the root of `test/` so paths resolve under `solvo_test_optimizer`. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
+| `solvo_equations_painter` | feature UI | Interactive Cartesian plane that plots functions, colors the area between a curve and the x axis, and marks points (`EquationsGraph`, `EquationsGraphControls`, `EquationsGraphController`, `GraphFunction`, `GraphPoint`, `GraphViewport`, `FunctionSampler`, `EquationsGraphStyle`). Pan, pinch and wheel zoom; detects discontinuities; repaints through a `ValueListenable` without rebuilding. Has an example app under `example/`. Goldens live in `test/golden/` and their test file stays at the root of `test/` so paths resolve under `solvo_test_optimizer`. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
 
 ## Tooling
 

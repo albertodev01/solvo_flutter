@@ -63,7 +63,7 @@ class _FunctionFieldState extends State<FunctionField> {
     final l10n = context.l10n;
 
     return Row(
-      // An error makes the field taller: the rest stays next to the text.
+      spacing: SolvoSpacing.s4,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(

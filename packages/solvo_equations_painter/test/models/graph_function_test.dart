@@ -26,9 +26,24 @@ void main() {
 
     test('props are correct', () {
       expect(
-        GraphFunction(evaluator: _line, color: blue, strokeWidth: 3).props,
-        [_line, blue, 3.0],
+        GraphFunction(
+          evaluator: _line,
+          color: blue,
+          strokeWidth: 3,
+          showArea: true,
+          areaStart: 1,
+          areaEnd: 2,
+        ).props,
+        [_line, blue, 3.0, true, 1.0, 2.0],
       );
+    });
+
+    test('has no area by default, and no limits when it has one', () {
+      final function = GraphFunction(evaluator: _line, color: blue);
+
+      expect(function.showArea, isFalse);
+      expect(function.areaStart, double.negativeInfinity);
+      expect(function.areaEnd, double.infinity);
     });
 
     test('defaults to a stroke width of 2', () {
@@ -46,17 +61,39 @@ void main() {
         evaluator: _parabola,
         color: red,
         strokeWidth: 4,
+        showArea: true,
+        areaStart: 1,
+        areaEnd: 2,
       );
 
       expect(
         function,
-        GraphFunction(evaluator: _parabola, color: red, strokeWidth: 4),
+        GraphFunction(
+          evaluator: _parabola,
+          color: red,
+          strokeWidth: 4,
+          showArea: true,
+          areaStart: 1,
+          areaEnd: 2,
+        ),
       );
     });
 
     test('asserts a positive stroke width', () {
       expect(
         () => GraphFunction(evaluator: _line, color: blue, strokeWidth: 0),
+        throwsAssertionError,
+      );
+    });
+
+    test('asserts that the area does not end before it starts', () {
+      expect(
+        () => GraphFunction(
+          evaluator: _line,
+          color: blue,
+          areaStart: 2,
+          areaEnd: 1,
+        ),
         throwsAssertionError,
       );
     });

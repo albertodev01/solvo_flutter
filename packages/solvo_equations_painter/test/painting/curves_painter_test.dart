@@ -69,6 +69,44 @@ void main() {
       );
     });
 
+    test('fills the areas below every curve', () {
+      const area = GraphFunction(
+        evaluator: _line,
+        color: Color(0xFF00FF00),
+        showArea: true,
+        areaStart: 0,
+        areaEnd: 5,
+      );
+      build([line, area]).paint(canvas, size);
+      final [(path, paint), (_, first), (_, second)] = canvas.paths;
+
+      expect(path.getBounds(), const Rect.fromLTRB(200, 100, 300, 200));
+      expect(paint.style, PaintingStyle.fill);
+      expect(paint.color.a, closeTo(CurvesPainter.areaOpacity, 1e-6));
+      expect(paint.color.withValues(alpha: 1), area.color);
+      expect(first.color, line.color);
+      expect(second.color, area.color);
+    });
+
+    test('does not fill an area that is not visible', () {
+      build([
+        line.copyWith(showArea: true, areaStart: 50, areaEnd: 60),
+      ]).paint(canvas, size);
+
+      expect(canvas.paths.single.$2.style, PaintingStyle.stroke);
+    });
+
+    test('reports a failing function with an area only once', () {
+      final errors = <Object>[];
+      build(
+        [failing.copyWith(showArea: true)],
+        onError: (_, error, _) => errors.add(error),
+      ).paint(canvas, size);
+
+      expect(errors, hasLength(1));
+      expect(canvas.paths, isEmpty);
+    });
+
     test('clips to the bounds of the graph', () {
       build([line]).paint(canvas, size);
 

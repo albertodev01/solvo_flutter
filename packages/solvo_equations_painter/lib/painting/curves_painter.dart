@@ -6,6 +6,8 @@ import 'package:solvo_equations_painter/sampling/sampling.dart';
 /// {@template curves_painter}
 /// Paints [functions] over the visible part of the plane.
 ///
+/// Areas are painted below every curve, so that they don't tint the others.
+///
 /// It repaints whenever [viewport] changes, without rebuilding any widget.
 /// Curves are clipped to the graph's bounds.
 ///
@@ -22,6 +24,9 @@ class CurvesPainter extends CustomPainter {
     this.onError,
   }) : super(repaint: viewport);
 
+  /// The opacity of the area of a function, relative to its curve.
+  static const areaOpacity = 0.20;
+
   /// The visible part of the plane.
   final ValueListenable<GraphViewport> viewport;
 
@@ -35,6 +40,7 @@ class CurvesPainter extends CustomPainter {
   final GraphFunctionErrorCallback? onError;
 
   final _paints = <GraphFunction, Paint>{};
+  final _areaPaints = <GraphFunction, Paint>{};
   final _reported = <GraphFunction>{};
 
   Paint _paintFor(GraphFunction function) {
@@ -47,6 +53,51 @@ class CurvesPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round,
     );
+  }
+
+  Paint _areaPaintFor(GraphFunction function) {
+    final color = function.color;
+
+    return _areaPaints.putIfAbsent(
+      function,
+      () => Paint()..color = color.withValues(alpha: color.a * areaOpacity),
+    );
+  }
+
+  void _paintArea(Canvas canvas, Size size, GraphFunction function) {
+    final polygons = sampler.sampleArea(
+      evaluator: function.evaluator,
+      viewport: viewport.value,
+      size: size,
+      start: function.areaStart,
+      end: function.areaEnd,
+      onError: (error, stackTrace) => _report(function, error, stackTrace),
+    );
+    _drawPolygons(canvas, polygons, _areaPaintFor(function));
+  }
+
+  void _paintCurve(Canvas canvas, Size size, GraphFunction function) {
+    final polylines = sampler.sample(
+      evaluator: function.evaluator,
+      viewport: viewport.value,
+      size: size,
+      onError: (error, stackTrace) => _report(function, error, stackTrace),
+    );
+    _drawPolygons(canvas, polylines, _paintFor(function));
+  }
+
+  /// Draws all of [polygons] in one path, without closing them: filling a path
+  /// closes it anyway.
+  void _drawPolygons(Canvas canvas, List<List<Offset>> polygons, Paint paint) {
+    if (polygons.isEmpty) {
+      return;
+    }
+
+    final path = Path();
+    for (final polygon in polygons) {
+      path.addPolygon(polygon, false);
+    }
+    canvas.drawPath(path, paint);
   }
 
   void _report(GraphFunction function, Object error, StackTrace stackTrace) {
@@ -76,26 +127,15 @@ class CurvesPainter extends CustomPainter {
       return;
     }
 
-    final current = viewport.value;
     canvas
       ..save()
       ..clipRect(Offset.zero & size);
 
+    for (final function in functions.where((value) => value.showArea)) {
+      _paintArea(canvas, size, function);
+    }
     for (final function in functions) {
-      final polylines = sampler.sample(
-        evaluator: function.evaluator,
-        viewport: current,
-        size: size,
-        onError: (error, stackTrace) => _report(function, error, stackTrace),
-      );
-
-      if (polylines.isNotEmpty) {
-        final path = Path();
-        for (final polyline in polylines) {
-          path.addPolygon(polyline, false);
-        }
-        canvas.drawPath(path, _paintFor(function));
-      }
+      _paintCurve(canvas, size, function);
     }
 
     canvas.restore();

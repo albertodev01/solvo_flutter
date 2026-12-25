@@ -6,6 +6,7 @@ export 'extensions/double_extension.dart';
 export 'extensions/int_extension.dart';
 export 'extensions/string_extension.dart';
 export 'model/app_destination.dart';
+export 'model/expression_evaluator.dart';
 export 'model/memory_storage.dart';
 export 'model/window_size.dart';
 export 'router/app_router.dart';

@@ -254,4 +254,87 @@ void main() {
       expect(calls, lessThanOrEqualTo(401 * (maxBisections + 1)));
     });
   });
+
+  group('FunctionSampler.sampleArea', () {
+    List<List<Offset>> sampleArea(
+      FunctionEvaluator evaluator, {
+      double start = double.negativeInfinity,
+      double end = double.infinity,
+      Size size = square,
+      GraphViewport viewport = const GraphViewport(),
+      SamplerErrorCallback? onError,
+    }) {
+      return FunctionSampler().sampleArea(
+        evaluator: evaluator,
+        viewport: viewport,
+        size: size,
+        start: start,
+        end: end,
+        onError: onError,
+      );
+    }
+
+    test('returns nothing for an empty size', () {
+      expect(sampleArea((x) => x, size: Size.zero), isEmpty);
+    });
+
+    test('goes along the curve and back to the x axis', () {
+      final polygon = sampleArea((x) => x + 1, start: 0, end: 5).single;
+
+      expect(polygon.first, const Offset(200, 200));
+      expect(polygon[1], const Offset(200, 180));
+      expect(polygon[polygon.length - 2], const Offset(300, 80));
+      expect(polygon.last, const Offset(300, 200));
+    });
+
+    test('ends exactly at the interval, even between two pixels', () {
+      final polygon = sampleArea((x) => 1, start: 0.01, end: 1.01).single;
+
+      expect(polygon.first.dx, closeTo(200.2, 1e-9));
+      expect(polygon.last.dx, closeTo(220.2, 1e-9));
+    });
+
+    test('covers the whole graph without an interval', () {
+      final polygon = sampleArea((x) => 1).single;
+
+      expect(polygon.first.dx, 0);
+      expect(polygon.last.dx, 400);
+    });
+
+    test('returns nothing for an interval that is not visible', () {
+      expect(sampleArea((x) => 1, start: 20, end: 30), isEmpty);
+      expect(sampleArea((x) => 1, start: -30, end: -20), isEmpty);
+      expect(sampleArea((x) => 1, start: 2, end: 2), isEmpty);
+    });
+
+    test('fills up to the edges below a curve that is far away', () {
+      final polygon = sampleArea((x) => 1e9, start: 0, end: 5).single;
+
+      expect(polygon[1], const Offset(200, -400));
+      expect(polygon.first.dy, 200);
+    });
+
+    test('keeps the x axis within reach when it is far away', () {
+      final polygon = sampleArea(
+        (x) => 5000,
+        viewport: const GraphViewport(center: Offset(0, 5000)),
+      ).single;
+
+      expect(polygon.first.dy, 800);
+      expect(polygon[1].dy, 200);
+    });
+
+    test('leaves a gap where the function is undefined', () {
+      final errors = <Object>[];
+      final polygons = sampleArea(
+        (x) => x.abs() < 1 ? throw StateError('nope') : 1,
+        onError: (error, _) => errors.add(error),
+      );
+
+      expect(polygons, hasLength(2));
+      expect(polygons.first.last, const Offset(180, 200));
+      expect(polygons.last.first, const Offset(220, 200));
+      expect(errors, [isA<StateError>()]);
+    });
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/app/app.dart';
 
@@ -15,6 +17,7 @@ void main() {
     test('toExpression replaces typographic signs', () {
       expect('x – 1'.toExpression(), 'x - 1');
       expect('2×x·3 ÷ 4'.toExpression(), '2*x*3 / 4');
+      expect('2π'.toExpression(), '2pi');
     });
 
     test('toExpression completes decimals', () {
@@ -25,6 +28,23 @@ void main() {
     test('toExpression replaces the bars of absolute values', () {
       expect('2|x - 1| + |x|'.toExpression(), '2abs(x - 1) + abs(x)');
       expect('|x'.toExpression(), '|x');
+    });
+
+    test('toNumber reads numbers and expressions', () {
+      expect('-1,5'.toNumber(), -1.5);
+      expect('1e-3'.toNumber(), 0.001);
+      expect(' π/2 '.toNumber(), math.pi / 2);
+    });
+
+    test('toNumber returns null for what is not a finite number', () {
+      for (final text in ['', 'x', '2x', 'foo', '1/0', 'ln(-1)']) {
+        expect(text.toNumber(), isNull, reason: text);
+      }
+    });
+
+    test('toMathText writes products and pi by hand', () {
+      expect(' x * sin(x) '.toMathText(), 'x·sin(x)');
+      expect('2*pi + 1'.toMathText(), '2·π + 1');
     });
   });
 }

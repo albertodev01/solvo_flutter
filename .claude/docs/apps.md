@@ -22,8 +22,8 @@ fvm flutter run
 
 ## solvo_app
 
-The Solvo application. Home, the navigation and the function plot are in
-place; the other tools still show `ComingSoonView`.
+The Solvo application. Home, the navigation, the function plot and the
+integrals are in place; the other tools still show `ComingSoonView`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` above `SolvoAppView`. When
@@ -51,6 +51,15 @@ place; the other tools still show `ComingSoonView`.
   package. Tapping the graph traces the closest curve. The functions are in
   `FunctionsCard` beside or below the graph, and in `FunctionsSheet` on phones.
   The visible part of the plane is not in the bloc: `PlotGraph` owns it.
+- **Integrals** — `IntegralBloc` keeps the texts, the rule and the number of
+  intervals. `IntegralSolver` calculates every rule at once, so choosing
+  another one only changes what is highlighted. Editing a text or moving the
+  slider removes the solution, and only the button (or submitting a field)
+  calculates a new one. The adaptive rule is skipped for functions that
+  oscillate too much, because it would freeze the application; without its
+  result, the page warns that the others may be wrong. Desktops have
+  `RuleSelector` and `RuleTable`, smaller windows have `RuleList`.
+  `IntegralGraph` moves the view to the area of each new integral.
 - **Languages** — English (the fallback) and Italian, following the device.
   Strings are in `lib/l10n/arb/`, sorted by key, and are read with
   `context.l10n`. Run `fvm flutter gen-l10n` in the app folder after changing

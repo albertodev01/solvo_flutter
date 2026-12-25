@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
+import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 
 /// {@template app_router}
@@ -56,6 +57,7 @@ class AppRouter {
               },
             ),
             AppDestination.plot => const PlotView(),
+            AppDestination.integral => const IntegralView(),
             _ => ComingSoonView(destination: destination),
           },
         ),
