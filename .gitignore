@@ -109,6 +109,9 @@ coverage_badge.svg
 *.lcov
 nohup.out
 
+# Images written by golden tests that fail
+**/test/**/failures/
+
 # Exceptions to above rules.
 !**/ios/**/default.mode1v3
 !**/ios/**/default.mode2v3

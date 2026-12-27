@@ -5,6 +5,7 @@ import 'package:solvo_ui_example/src/widgets/solvo_chip_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_feedback_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_icons_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_loading_indicator_showcase.dart';
+import 'package:solvo_ui_example/src/widgets/solvo_matrix_frame_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_section_card_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_segmented_control_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_text_field_showcase.dart';
@@ -33,6 +34,7 @@ class _SolvoUiExampleState extends State<SolvoUiExample> {
     const Text('SolvoFeedback'): const SolvoFeedbackShowcase(),
     const Text('SolvoIcons'): const SolvoIconsShowcase(),
     const Text('SolvoLoadingIndicator'): const SolvoLoadingIndicatorShowcase(),
+    const Text('SolvoMatrixFrame'): const SolvoMatrixFrameShowcase(),
     const Text('SolvoSectionCard'): const SolvoSectionCardShowcase(),
     const Text('SolvoSegmentedControl'): const SolvoSegmentedControlShowcase(),
     const Text('SolvoTextField'): const SolvoTextFieldShowcase(),

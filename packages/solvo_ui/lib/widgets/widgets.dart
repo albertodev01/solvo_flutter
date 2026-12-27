@@ -2,6 +2,7 @@ export 'solvo_button.dart';
 export 'solvo_chip.dart' hide DashedPillPainter;
 export 'solvo_feedback.dart';
 export 'solvo_loading_indicator.dart' hide RingPainter;
+export 'solvo_matrix_frame.dart' hide BracketsPainter;
 export 'solvo_section_card.dart';
 export 'solvo_segmented_control.dart';
 export 'solvo_text_field.dart';

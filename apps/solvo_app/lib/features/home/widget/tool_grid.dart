@@ -98,53 +98,11 @@ class ToolGrid extends StatelessWidget {
     }).toList();
 
     return LayoutBuilder(
-      builder: (context, constraints) => _EqualHeightRows(
+      builder: (context, constraints) => EqualHeightGrid(
         columns: _columnsFor(constraints.maxWidth, gap),
         gap: gap,
         children: cards,
       ),
-    );
-  }
-}
-
-/// Rows of equally wide children, each as tall as the tallest of its row.
-///
-/// Unlike with a `GridView`, the height follows the content, so longer
-/// translations and larger fonts still fit.
-class _EqualHeightRows extends StatelessWidget {
-  const new({
-    required this.columns,
-    required this.gap,
-    required this.children,
-  });
-
-  final int columns;
-  final double gap;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final rowCount = (children.length / columns).ceil();
-
-    return Column(
-      spacing: gap,
-      children: List.generate(rowCount, (row) {
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: gap,
-            children: List.generate(columns, (column) {
-              final index = row * columns + column;
-
-              return Expanded(
-                child: index < children.length
-                    ? children[index]
-                    : const SizedBox.shrink(),
-              );
-            }),
-          ),
-        );
-      }),
     );
   }
 }

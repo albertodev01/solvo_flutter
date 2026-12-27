@@ -183,6 +183,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get integralUpperBoundLabel => 'Estremo superiore b';
 
   @override
+  String matrixCellLabel(int row, int column) {
+    return 'Riga $row, colonna $column';
+  }
+
+  @override
+  String get matrixCharacteristicPolynomial => 'Polinomio caratteristico';
+
+  @override
+  String matrixCholeskyDescription(String transpose) {
+    return 'A = L · L$transpose, dove L è triangolare inferiore.';
+  }
+
+  @override
+  String get matrixCholeskyMissingTitle => 'Cholesky non disponibile';
+
+  @override
+  String get matrixCholeskyNotHermitian =>
+      'Richiede una matrice A hermitiana e definita positiva. Questa A non è hermitiana.';
+
+  @override
+  String get matrixCholeskyNotPositive =>
+      'Richiede una matrice A simmetrica e definita positiva. Questa A non è definita positiva.';
+
+  @override
+  String get matrixCholeskyNotPositiveComplex =>
+      'Richiede una matrice A hermitiana e definita positiva. Questa A non è definita positiva.';
+
+  @override
+  String get matrixCholeskyNotSymmetric =>
+      'Richiede una matrice A simmetrica e definita positiva. Questa A non è simmetrica.';
+
+  @override
+  String get matrixDecompositionsTitle => 'Decomposizioni';
+
+  @override
   String get matrixDescription =>
       'Rango, determinante, autovalori, LU, QR, SVD.';
 
@@ -190,7 +225,114 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matrixDescriptionShort => 'Autovalori, SVD, LU';
 
   @override
+  String get matrixDeterminant => 'Determinante';
+
+  @override
+  String get matrixDiagonal => 'Diagonale';
+
+  @override
+  String get matrixDoneAction => 'Fine';
+
+  @override
+  String get matrixEigenDecomposition => 'Autovalori';
+
+  @override
+  String get matrixEigenDescription =>
+      'A = V · D · V⁻¹, dove D contiene gli autovalori e le colonne di V sono gli autovettori.';
+
+  @override
+  String get matrixEigenMissing =>
+      'Questa matrice non è diagonalizzabile, perché non ha abbastanza autovettori indipendenti.';
+
+  @override
+  String get matrixEigenvaluesTitle => 'Autovalori';
+
+  @override
+  String get matrixEmptyMessage => 'Compila la matrice e analizzala';
+
+  @override
+  String matrixFactorLabel(String name) {
+    return 'Matrice $name';
+  }
+
+  @override
+  String get matrixFormTitle => 'Matrice A';
+
+  @override
+  String get matrixHermitian => 'Hermitiana';
+
+  @override
+  String get matrixInputHint =>
+      'Puoi scrivere anche valori complessi, come 3+2i.';
+
+  @override
+  String get matrixInvalidCell => 'Non è un valore valido';
+
+  @override
+  String get matrixInvalidMessage => 'Usa valori come -2, 1/3 o 3+2i.';
+
+  @override
+  String get matrixInvalidTitle => 'Controlla le celle evidenziate';
+
+  @override
+  String get matrixInverseMissing =>
+      'A non ha un\'inversa, perché il suo determinante è zero.';
+
+  @override
+  String get matrixInvertible => 'Invertibile';
+
+  @override
+  String get matrixLuDescription =>
+      'P · A = L · U, dove P riordina le righe, L è triangolare inferiore e U è triangolare superiore.';
+
+  @override
+  String get matrixNextCellAction => 'Cella successiva';
+
+  @override
+  String get matrixNo => 'No';
+
+  @override
+  String get matrixPreviousCellAction => 'Cella precedente';
+
+  @override
+  String get matrixPropertiesTitle => 'Proprietà';
+
+  @override
+  String get matrixQrDescription =>
+      'A = Q · R, dove le colonne di Q sono ortonormali e R è triangolare superiore.';
+
+  @override
+  String get matrixRank => 'Rango';
+
+  @override
+  String get matrixRelatedTitle => 'Trasposta e inversa';
+
+  @override
+  String get matrixSizeLabel => 'Dimensione';
+
+  @override
+  String get matrixSubmitAction => 'Analizza';
+
+  @override
+  String matrixSvdDescription(String transpose) {
+    return 'A = U · Σ · V$transpose, dove i valori singolari sono sulla diagonale di Σ.';
+  }
+
+  @override
+  String get matrixSymmetric => 'Simmetrica';
+
+  @override
+  String get matrixTapHint =>
+      'Tocca un valore per modificarlo. Vanno bene anche quelli complessi, come 3+2i.';
+
+  @override
   String get matrixTitle => 'Analisi di matrici';
+
+  @override
+  String get matrixTrace => 'Traccia';
+
+  @override
+  String get matrixYes => 'Sì';
 
   @override
   String get nonlinearDescription =>

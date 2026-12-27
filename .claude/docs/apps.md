@@ -22,8 +22,8 @@ fvm flutter run
 
 ## solvo_app
 
-The Solvo application. Home, the navigation, the function plot and the
-integrals are in place; the other tools still show `ComingSoonView`.
+The Solvo application. Home, the navigation, the function plot, the matrices
+and the integrals are in place; the other tools still show `ComingSoonView`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` above `SolvoAppView`. When
@@ -60,6 +60,14 @@ integrals are in place; the other tools still show `ComingSoonView`.
   result, the page warns that the others may be wrong. Desktops have
   `RuleSelector` and `RuleTable`, smaller windows have `RuleList`.
   `IntegralGraph` moves the view to the area of each new integral.
+- **Matrices** — `MatrixBloc` keeps the text of each cell, also of those hidden
+  by a smaller size, and removes the analysis on every change.
+  `MatrixAnalyzer` calculates everything at once and formats it. It uses
+  `ComplexMatrix` also for real values, except for the eigenvectors, and hides
+  rounding errors. The `equations` package doesn't check that a matrix is
+  Hermitian before the Cholesky decomposition, so the analyzer does. Cells are
+  text fields, except on phones, where they open `MatrixEntryBar` above the
+  keyboard. `MatrixFactors` draws the transpose, the inverse and the factors.
 - **Languages** — English (the fallback) and Italian, following the device.
   Strings are in `lib/l10n/arb/`, sorted by key, and are read with
   `context.l10n`. Run `fvm flutter gen-l10n` in the app folder after changing

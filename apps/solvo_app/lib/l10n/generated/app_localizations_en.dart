@@ -182,6 +182,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get integralUpperBoundLabel => 'Upper bound b';
 
   @override
+  String matrixCellLabel(int row, int column) {
+    return 'Row $row, column $column';
+  }
+
+  @override
+  String get matrixCharacteristicPolynomial => 'Characteristic polynomial';
+
+  @override
+  String matrixCholeskyDescription(String transpose) {
+    return 'A = L · L$transpose, where L is lower triangular.';
+  }
+
+  @override
+  String get matrixCholeskyMissingTitle => 'Cholesky unavailable';
+
+  @override
+  String get matrixCholeskyNotHermitian =>
+      'It needs a Hermitian, positive-definite A. This A is not Hermitian.';
+
+  @override
+  String get matrixCholeskyNotPositive =>
+      'It needs a symmetric, positive-definite A. This A is not positive definite.';
+
+  @override
+  String get matrixCholeskyNotPositiveComplex =>
+      'It needs a Hermitian, positive-definite A. This A is not positive definite.';
+
+  @override
+  String get matrixCholeskyNotSymmetric =>
+      'It needs a symmetric, positive-definite A. This A is not symmetric.';
+
+  @override
+  String get matrixDecompositionsTitle => 'Decompositions';
+
+  @override
   String get matrixDescription =>
       'Rank, determinant, eigenvalues, LU, QR, SVD.';
 
@@ -189,7 +224,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matrixDescriptionShort => 'Eigen, SVD, LU';
 
   @override
+  String get matrixDeterminant => 'Determinant';
+
+  @override
+  String get matrixDiagonal => 'Diagonal';
+
+  @override
+  String get matrixDoneAction => 'Done';
+
+  @override
+  String get matrixEigenDecomposition => 'Eigen';
+
+  @override
+  String get matrixEigenDescription =>
+      'A = V · D · V⁻¹, where D has the eigenvalues and the columns of V are the eigenvectors.';
+
+  @override
+  String get matrixEigenMissing =>
+      'This matrix can\'t be diagonalized, because it doesn\'t have enough independent eigenvectors.';
+
+  @override
+  String get matrixEigenvaluesTitle => 'Eigenvalues';
+
+  @override
+  String get matrixEmptyMessage => 'Fill in the matrix and analyze it';
+
+  @override
+  String matrixFactorLabel(String name) {
+    return 'Matrix $name';
+  }
+
+  @override
+  String get matrixFormTitle => 'Matrix A';
+
+  @override
+  String get matrixHermitian => 'Hermitian';
+
+  @override
+  String get matrixInputHint =>
+      'You can also type complex values, such as 3+2i.';
+
+  @override
+  String get matrixInvalidCell => 'Not a valid value';
+
+  @override
+  String get matrixInvalidMessage => 'Use values such as -2, 1/3 or 3+2i.';
+
+  @override
+  String get matrixInvalidTitle => 'Check the highlighted cells';
+
+  @override
+  String get matrixInverseMissing =>
+      'A has no inverse, because its determinant is zero.';
+
+  @override
+  String get matrixInvertible => 'Invertible';
+
+  @override
+  String get matrixLuDescription =>
+      'P · A = L · U, where P reorders the rows, L is lower triangular and U is upper triangular.';
+
+  @override
+  String get matrixNextCellAction => 'Next cell';
+
+  @override
+  String get matrixNo => 'No';
+
+  @override
+  String get matrixPreviousCellAction => 'Previous cell';
+
+  @override
+  String get matrixPropertiesTitle => 'Properties';
+
+  @override
+  String get matrixQrDescription =>
+      'A = Q · R, where the columns of Q are orthonormal and R is upper triangular.';
+
+  @override
+  String get matrixRank => 'Rank';
+
+  @override
+  String get matrixRelatedTitle => 'Transpose and inverse';
+
+  @override
+  String get matrixSizeLabel => 'Size';
+
+  @override
+  String get matrixSubmitAction => 'Analyze';
+
+  @override
+  String matrixSvdDescription(String transpose) {
+    return 'A = U · Σ · V$transpose, where the singular values are on the diagonal of Σ.';
+  }
+
+  @override
+  String get matrixSymmetric => 'Symmetric';
+
+  @override
+  String get matrixTapHint =>
+      'Tap a value to edit it. Complex values such as 3+2i work too.';
+
+  @override
   String get matrixTitle => 'Matrix analysis';
+
+  @override
+  String get matrixTrace => 'Trace';
+
+  @override
+  String get matrixYes => 'Yes';
 
   @override
   String get nonlinearDescription =>

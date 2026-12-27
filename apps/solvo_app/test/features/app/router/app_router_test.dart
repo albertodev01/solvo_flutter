@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 
 import '../../../utils/tester_extension.dart';
@@ -30,6 +31,12 @@ void main() {
       expect(find.byType(PlotView), findsOneWidget);
     });
 
+    testWidgets('opens the matrices from their link', (tester) async {
+      await tester.pumpSolvoApp(location: matrixPagePath);
+
+      expect(find.byType(MatrixView), findsOneWidget);
+    });
+
     testWidgets('opens the integrals from their link', (tester) async {
       await tester.pumpSolvoApp(location: integralPagePath);
 
@@ -40,6 +47,7 @@ void main() {
       const ready = {
         AppDestination.home,
         AppDestination.plot,
+        AppDestination.matrix,
         AppDestination.integral,
       };
       final tools = AppDestination.values.where(

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:equations/equations.dart' show Complex;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/app/app.dart';
 
@@ -16,6 +17,7 @@ void main() {
 
     test('toExpression replaces typographic signs', () {
       expect('x – 1'.toExpression(), 'x - 1');
+      expect('x − 1'.toExpression(), 'x - 1');
       expect('2×x·3 ÷ 4'.toExpression(), '2*x*3 / 4');
       expect('2π'.toExpression(), '2pi');
     });
@@ -39,6 +41,24 @@ void main() {
     test('toNumber returns null for what is not a finite number', () {
       for (final text in ['', 'x', '2x', 'foo', '1/0', 'ln(-1)']) {
         expect(text.toNumber(), isNull, reason: text);
+      }
+    });
+
+    test('toComplex reads complex numbers', () {
+      expect('3+2i'.toComplex(), const Complex(3, 2));
+      expect(' 1/2 − ,5i '.toComplex(), const Complex(0.5, -0.5));
+      expect('-i'.toComplex(), const Complex(0, -1));
+    });
+
+    test('toComplex reads the same real numbers as toNumber', () {
+      expect('-2'.toComplex(), const Complex(-2, 0));
+      expect('π/2'.toComplex(), const Complex(math.pi / 2, 0));
+      expect('sqrt(4)'.toComplex(), const Complex(2, 0));
+    });
+
+    test('toComplex returns null for what is not a finite number', () {
+      for (final text in ['', '3+', 'x', '1/0', '1e400', '1+1e400i']) {
+        expect(text.toComplex(), isNull, reason: text);
       }
     });
 

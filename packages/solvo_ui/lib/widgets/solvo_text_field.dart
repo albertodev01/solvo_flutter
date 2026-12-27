@@ -26,6 +26,7 @@ class SolvoTextField extends StatelessWidget {
     required this.label,
     this.showLabel = true,
     this.controller,
+    this.focusNode,
     this.onChanged,
     this.onSubmitted,
     this.prefix,
@@ -37,8 +38,12 @@ class SolvoTextField extends StatelessWidget {
     this.textAlign = TextAlign.start,
     this.enabled = true,
     this.autofocus = false,
+    this.dense = false,
+    this.fontSize = _defaultFontSize,
     super.key,
   });
+
+  static const _defaultFontSize = 18.0;
 
   /// What the field is for. Screen readers always announce it.
   final String label;
@@ -48,6 +53,9 @@ class SolvoTextField extends StatelessWidget {
 
   /// Holds the text; when null, the field manages its own.
   final TextEditingController? controller;
+
+  /// Controls the focus; when null, the field manages its own.
+  final FocusNode? focusNode;
 
   /// Called with the new text on every edit.
   final ValueChanged<String>? onChanged;
@@ -82,13 +90,25 @@ class SolvoTextField extends StatelessWidget {
   /// Whether the field takes the focus as soon as it appears.
   final bool autofocus;
 
+  /// Whether the field is one of many in a grid, such as a cell of a matrix.
+  ///
+  /// It leaves more room for the text, and [errorText] only turns the border
+  /// red: it is announced by screen readers, but it isn't visible.
+  final bool dense;
+
+  /// The size of the text, to fit long ones in a [dense] field.
+  ///
+  /// The height of a [dense] field doesn't depend on it, so that all the cells
+  /// of a row are equally tall.
+  final double fontSize;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = context.textTheme;
     final inputStyle = textTheme.titleMedium?.copyWith(
       color: enabled ? colors.textHeading : colors.textDisabled,
-      fontSize: 18,
+      fontSize: fontSize,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 
@@ -108,8 +128,10 @@ class SolvoTextField extends StatelessWidget {
             ),
           Semantics(
             label: showLabel ? null : label,
+            hint: dense ? errorText : null,
             child: TextField(
               controller: controller,
+              focusNode: focusNode,
               onChanged: onChanged,
               onSubmitted: onSubmitted,
               enabled: enabled,
@@ -122,6 +144,13 @@ class SolvoTextField extends StatelessWidget {
               smartDashesType: SmartDashesType.disabled,
               smartQuotesType: SmartQuotesType.disabled,
               style: inputStyle,
+              strutStyle: dense
+                  ? StrutStyle.fromTextStyle(
+                      inputStyle ?? const TextStyle(),
+                      fontSize: _defaultFontSize,
+                      forceStrutHeight: true,
+                    )
+                  : null,
               cursorColor: colors.accent,
               decoration: _decoration(context, inputStyle),
             ),
@@ -135,6 +164,7 @@ class SolvoTextField extends StatelessWidget {
     final colors = context.colors;
     final prefix = this.prefix;
     final suffix = this.suffix;
+    final hasHiddenError = dense && errorText != null;
 
     return InputDecoration(
       filled: true,
@@ -148,12 +178,13 @@ class SolvoTextField extends StatelessWidget {
       constraints: const BoxConstraints(
         minHeight: SolvoSpacing.s48,
       ),
-      contentPadding: const EdgeInsets.all(
-        SolvoSpacing.s12,
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: dense ? SolvoSpacing.s4 : SolvoSpacing.s12,
+        vertical: SolvoSpacing.s12,
       ),
       hintText: hintText,
       hintStyle: inputStyle?.copyWith(color: colors.textSecondary),
-      errorText: errorText,
+      errorText: dense ? null : errorText,
       errorMaxLines: 3,
       errorStyle: context.textTheme.bodySmall?.copyWith(
         color: colors.onErrorContainer,
@@ -167,9 +198,9 @@ class SolvoTextField extends StatelessWidget {
           ? null
           : _Affix(text: suffix, isPrefix: false, enabled: enabled),
       suffixIconConstraints: const BoxConstraints(),
-      enabledBorder: _border(colors.border),
+      enabledBorder: _border(hasHiddenError ? colors.error : colors.border),
       disabledBorder: _border(colors.surfaceMuted),
-      focusedBorder: _border(colors.accent),
+      focusedBorder: _border(hasHiddenError ? colors.error : colors.accent),
       errorBorder: _border(colors.error),
       focusedErrorBorder: _border(colors.error),
     );

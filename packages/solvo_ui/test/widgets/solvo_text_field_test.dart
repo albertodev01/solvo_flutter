@@ -146,6 +146,85 @@ void main() {
       );
     });
 
+    testWidgets('only announces the error when dense', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpField(
+        tester,
+        const SolvoTextField(
+          label: 'Row 1, column 2',
+          showLabel: false,
+          errorText: 'Not valid',
+          dense: true,
+        ),
+      );
+
+      final InputDecoration(:enabledBorder, :focusedBorder) = decoration(
+        tester,
+      );
+      expect(find.text('Not valid'), findsNothing);
+      expect(enabledBorder?.borderSide.color, colors.error);
+      expect(focusedBorder?.borderSide.color, colors.error);
+      expect(
+        tester.getSemantics(find.byType(TextField)),
+        isSemantics(label: 'Row 1, column 2', hint: 'Not valid'),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('has the usual borders when dense without errors', (
+      tester,
+    ) async {
+      await pumpField(
+        tester,
+        const SolvoTextField(label: 'Cell', dense: true),
+      );
+
+      final InputDecoration(:enabledBorder, :focusedBorder) = decoration(
+        tester,
+      );
+      expect(enabledBorder?.borderSide.color, colors.border);
+      expect(focusedBorder?.borderSide.color, colors.accent);
+    });
+
+    testWidgets('has the text of the given size', (tester) async {
+      await pumpField(tester, const SolvoTextField(label: 'Cell'));
+      final field = find.byType(TextField);
+      expect(tester.widget<TextField>(field).style?.fontSize, 18);
+
+      await pumpField(
+        tester,
+        const SolvoTextField(label: 'Cell', fontSize: 12),
+      );
+      expect(tester.widget<TextField>(field).style?.fontSize, 12);
+    });
+
+    testWidgets('is as tall with small text when dense', (tester) async {
+      final heights = <double>{};
+      for (final fontSize in [18.0, 12.0]) {
+        await pumpField(
+          tester,
+          SolvoTextField(label: 'Cell', dense: true, fontSize: fontSize),
+        );
+        heights.add(tester.getSize(find.byType(InputDecorator)).height);
+      }
+
+      expect(heights, hasLength(1));
+    });
+
+    testWidgets('takes the focus from the given node', (tester) async {
+      final focusNode = FocusNode();
+      addTearDown(focusNode.dispose);
+      await pumpField(
+        tester,
+        SolvoTextField(label: 'Cell', focusNode: focusNode),
+      );
+
+      focusNode.requestFocus();
+      await tester.pump();
+
+      expect(tester.testTextInput.hasAnyClients, isTrue);
+    });
+
     testWidgets('cannot be edited when disabled', (tester) async {
       await pumpField(
         tester,
