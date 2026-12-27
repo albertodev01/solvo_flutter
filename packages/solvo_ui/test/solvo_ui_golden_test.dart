@@ -211,6 +211,54 @@ void main() {
       );
     });
 
+    group('SolvoMatrixFrame', () {
+      testWidgets('around dense fields ($mode)', (tester) async {
+        await pumpGallery(tester, theme, [
+          SolvoMatrixFrame(
+            child: Row(
+              spacing: SolvoSpacing.s8,
+              children: [
+                const Expanded(
+                  child: SolvoTextField(
+                    label: 'Empty',
+                    showLabel: false,
+                    hintText: '0',
+                    textAlign: TextAlign.center,
+                    dense: true,
+                  ),
+                ),
+                Expanded(
+                  child: SolvoTextField(
+                    label: 'Filled',
+                    showLabel: false,
+                    textAlign: TextAlign.center,
+                    dense: true,
+                    controller: TextEditingController(text: '3+2i'),
+                  ),
+                ),
+                Expanded(
+                  child: SolvoTextField(
+                    label: 'Error',
+                    showLabel: false,
+                    errorText: 'Not valid',
+                    textAlign: TextAlign.center,
+                    dense: true,
+                    fontSize: 12,
+                    controller: TextEditingController(text: '-1.25+0.5j'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ]);
+
+        await expectLater(
+          find.byKey(galleryKey),
+          matchesGoldenFile('golden/solvo_matrix_frame$suffix.png'),
+        );
+      });
+    });
+
     group('SolvoSegmentedControl', () {
       testWidgets(
         'compact, expanded, scrollable and disabled ($mode)',

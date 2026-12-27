@@ -1,5 +1,5 @@
 import 'package:equations/equations.dart'
-    show ExpressionParser, ExpressionParserX;
+    show Complex, ExpressionParser, ExpressionParserX;
 
 /// Extension methods on [String].
 extension StringExtension on String {
@@ -11,7 +11,7 @@ extension StringExtension on String {
   /// times and divided by.
   String toExpression() {
     return trim()
-        .replaceAll(RegExp('[-–]'), '-')
+        .replaceAll(RegExp('[-–−]'), '-')
         .replaceAll(RegExp('[×·]'), '*')
         .replaceAll('÷', '/')
         .replaceAll('π', 'pi')
@@ -36,6 +36,22 @@ extension StringExtension on String {
 
     final value = const ExpressionParser().evaluate(expression);
     return value.isFinite ? value : null;
+  }
+
+  /// Reads a complex number typed by the user, such as `3+2i` or `1/2`.
+  ///
+  /// Real numbers can also be expressions such as `sqrt(2)`, as in [toNumber].
+  /// Returns null when this text isn't a number, or when the number isn't
+  /// finite.
+  Complex? toComplex() {
+    final complex = Complex.tryParse(toExpression());
+    if (complex == null) {
+      final number = toNumber();
+      return number == null ? null : Complex.fromReal(number);
+    }
+
+    final isFinite = complex.real.isFinite && complex.imaginary.isFinite;
+    return isFinite ? complex : null;
   }
 
   /// Rewrites an expression typed by the user as it is written by hand, such

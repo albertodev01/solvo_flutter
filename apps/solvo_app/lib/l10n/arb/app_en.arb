@@ -238,6 +238,55 @@
   "@integralUpperBoundLabel": {
     "description": "Label of the field of the upper bound"
   },
+  "matrixCellLabel": "Row {row}, column {column}",
+  "@matrixCellLabel": {
+    "description": "Name of a cell of the matrix, read by screen readers and shown while editing it on phones",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "matrixCharacteristicPolynomial": "Characteristic polynomial",
+  "@matrixCharacteristicPolynomial": {
+    "description": "Label above the characteristic polynomial"
+  },
+  "matrixCholeskyDescription": "A = L · L{transpose}, where L is lower triangular.",
+  "@matrixCholeskyDescription": {
+    "description": "What the factors of the Cholesky decomposition are. The placeholder is the symbol of the transpose",
+    "placeholders": {
+      "transpose": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixCholeskyMissingTitle": "Cholesky unavailable",
+  "@matrixCholeskyMissingTitle": {
+    "description": "Title of the warning shown when the matrix has no Cholesky decomposition"
+  },
+  "matrixCholeskyNotHermitian": "It needs a Hermitian, positive-definite A. This A is not Hermitian.",
+  "@matrixCholeskyNotHermitian": {
+    "description": "Why a matrix with complex values that isn't Hermitian has no Cholesky decomposition"
+  },
+  "matrixCholeskyNotPositive": "It needs a symmetric, positive-definite A. This A is not positive definite.",
+  "@matrixCholeskyNotPositive": {
+    "description": "Why a symmetric matrix with real values has no Cholesky decomposition"
+  },
+  "matrixCholeskyNotPositiveComplex": "It needs a Hermitian, positive-definite A. This A is not positive definite.",
+  "@matrixCholeskyNotPositiveComplex": {
+    "description": "Why a Hermitian matrix with complex values has no Cholesky decomposition"
+  },
+  "matrixCholeskyNotSymmetric": "It needs a symmetric, positive-definite A. This A is not symmetric.",
+  "@matrixCholeskyNotSymmetric": {
+    "description": "Why a matrix with real values that isn't symmetric has no Cholesky decomposition"
+  },
+  "matrixDecompositionsTitle": "Decompositions",
+  "@matrixDecompositionsTitle": {
+    "description": "Title of the section with the decompositions of the matrix"
+  },
   "matrixDescription": "Rank, determinant, eigenvalues, LU, QR, SVD.",
   "@matrixDescription": {
     "description": "Description of the matrices tool on its home card"
@@ -246,9 +295,147 @@
   "@matrixDescriptionShort": {
     "description": "Description of the matrices tool on its home card, on phones"
   },
+  "matrixDeterminant": "Determinant",
+  "@matrixDeterminant": {
+    "description": "Label of the determinant"
+  },
+  "matrixDiagonal": "Diagonal",
+  "@matrixDiagonal": {
+    "description": "Label that says whether the matrix is diagonal, followed by yes or no"
+  },
+  "matrixDoneAction": "Done",
+  "@matrixDoneAction": {
+    "description": "Button that stops editing a cell on phones"
+  },
+  "matrixEigenDecomposition": "Eigen",
+  "@matrixEigenDecomposition": {
+    "description": "Short name of the eigendecomposition, on a tab"
+  },
+  "matrixEigenDescription": "A = V · D · V⁻¹, where D has the eigenvalues and the columns of V are the eigenvectors.",
+  "@matrixEigenDescription": {
+    "description": "What the factors of the eigendecomposition are"
+  },
+  "matrixEigenMissing": "This matrix can't be diagonalized, because it doesn't have enough independent eigenvectors.",
+  "@matrixEigenMissing": {
+    "description": "Why the matrix has no eigendecomposition"
+  },
+  "matrixEigenvaluesTitle": "Eigenvalues",
+  "@matrixEigenvaluesTitle": {
+    "description": "Title above the eigenvalues"
+  },
+  "matrixEmptyMessage": "Fill in the matrix and analyze it",
+  "@matrixEmptyMessage": {
+    "description": "Shown in place of the results before the first analysis"
+  },
+  "matrixFactorLabel": "Matrix {name}",
+  "@matrixFactorLabel": {
+    "description": "Name of a calculated matrix, for screen readers",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixFormTitle": "Matrix A",
+  "@matrixFormTitle": {
+    "description": "Title of the section where the matrix is typed"
+  },
+  "matrixHermitian": "Hermitian",
+  "@matrixHermitian": {
+    "description": "Label that says whether a complex matrix is Hermitian, followed by yes or no"
+  },
+  "matrixInputHint": "You can also type complex values, such as 3+2i.",
+  "@matrixInputHint": {
+    "description": "Below the cells of the matrix"
+  },
+  "matrixInvalidCell": "Not a valid value",
+  "@matrixInvalidCell": {
+    "description": "Error of a single cell, only for screen readers"
+  },
+  "matrixInvalidMessage": "Use values such as -2, 1/3 or 3+2i.",
+  "@matrixInvalidMessage": {
+    "description": "What the cells accept, below matrixInvalidTitle"
+  },
+  "matrixInvalidTitle": "Check the highlighted cells",
+  "@matrixInvalidTitle": {
+    "description": "Shown when some cells can't be read"
+  },
+  "matrixInverseMissing": "A has no inverse, because its determinant is zero.",
+  "@matrixInverseMissing": {
+    "description": "Shown in place of the inverse matrix"
+  },
+  "matrixInvertible": "Invertible",
+  "@matrixInvertible": {
+    "description": "Label that says whether the matrix has an inverse, followed by yes or no"
+  },
+  "matrixLuDescription": "P · A = L · U, where P reorders the rows, L is lower triangular and U is upper triangular.",
+  "@matrixLuDescription": {
+    "description": "What the factors of the LU decomposition are"
+  },
+  "matrixNextCellAction": "Next cell",
+  "@matrixNextCellAction": {
+    "description": "Button that moves to the next cell on phones"
+  },
+  "matrixNo": "No",
+  "@matrixNo": {
+    "description": "The matrix doesn't have the property above"
+  },
+  "matrixPreviousCellAction": "Previous cell",
+  "@matrixPreviousCellAction": {
+    "description": "Button that moves to the previous cell on phones"
+  },
+  "matrixPropertiesTitle": "Properties",
+  "@matrixPropertiesTitle": {
+    "description": "Title of the section with the properties of the matrix"
+  },
+  "matrixQrDescription": "A = Q · R, where the columns of Q are orthonormal and R is upper triangular.",
+  "@matrixQrDescription": {
+    "description": "What the factors of the QR decomposition are"
+  },
+  "matrixRank": "Rank",
+  "@matrixRank": {
+    "description": "Label of the rank"
+  },
+  "matrixRelatedTitle": "Transpose and inverse",
+  "@matrixRelatedTitle": {
+    "description": "Title of the section with the transpose and the inverse of the matrix"
+  },
+  "matrixSizeLabel": "Size",
+  "@matrixSizeLabel": {
+    "description": "Name of the control that changes the number of rows and columns, for screen readers"
+  },
+  "matrixSubmitAction": "Analyze",
+  "@matrixSubmitAction": {
+    "description": "Button that starts the analysis of the matrix"
+  },
+  "matrixSvdDescription": "A = U · Σ · V{transpose}, where the singular values are on the diagonal of Σ.",
+  "@matrixSvdDescription": {
+    "description": "What the factors of the singular value decomposition are. The placeholder is the symbol of the transpose",
+    "placeholders": {
+      "transpose": {
+        "type": "String"
+      }
+    }
+  },
+  "matrixSymmetric": "Symmetric",
+  "@matrixSymmetric": {
+    "description": "Label that says whether the matrix is symmetric, followed by yes or no"
+  },
+  "matrixTapHint": "Tap a value to edit it. Complex values such as 3+2i work too.",
+  "@matrixTapHint": {
+    "description": "Below the cells of the matrix, on phones"
+  },
   "matrixTitle": "Matrix analysis",
   "@matrixTitle": {
     "description": "Title of the matrices page"
+  },
+  "matrixTrace": "Trace",
+  "@matrixTrace": {
+    "description": "Label of the trace"
+  },
+  "matrixYes": "Yes",
+  "@matrixYes": {
+    "description": "The matrix has the property above"
   },
   "nonlinearDescription": "Newton, Brent, bisection, secant and four more.",
   "@nonlinearDescription": {

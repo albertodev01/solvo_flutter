@@ -414,6 +414,60 @@ abstract class AppLocalizations {
   /// **'Upper bound b'**
   String get integralUpperBoundLabel;
 
+  /// Name of a cell of the matrix, read by screen readers and shown while editing it on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}'**
+  String matrixCellLabel(int row, int column);
+
+  /// Label above the characteristic polynomial
+  ///
+  /// In en, this message translates to:
+  /// **'Characteristic polynomial'**
+  String get matrixCharacteristicPolynomial;
+
+  /// What the factors of the Cholesky decomposition are. The placeholder is the symbol of the transpose
+  ///
+  /// In en, this message translates to:
+  /// **'A = L · L{transpose}, where L is lower triangular.'**
+  String matrixCholeskyDescription(String transpose);
+
+  /// Title of the warning shown when the matrix has no Cholesky decomposition
+  ///
+  /// In en, this message translates to:
+  /// **'Cholesky unavailable'**
+  String get matrixCholeskyMissingTitle;
+
+  /// Why a matrix with complex values that isn't Hermitian has no Cholesky decomposition
+  ///
+  /// In en, this message translates to:
+  /// **'It needs a Hermitian, positive-definite A. This A is not Hermitian.'**
+  String get matrixCholeskyNotHermitian;
+
+  /// Why a symmetric matrix with real values has no Cholesky decomposition
+  ///
+  /// In en, this message translates to:
+  /// **'It needs a symmetric, positive-definite A. This A is not positive definite.'**
+  String get matrixCholeskyNotPositive;
+
+  /// Why a Hermitian matrix with complex values has no Cholesky decomposition
+  ///
+  /// In en, this message translates to:
+  /// **'It needs a Hermitian, positive-definite A. This A is not positive definite.'**
+  String get matrixCholeskyNotPositiveComplex;
+
+  /// Why a matrix with real values that isn't symmetric has no Cholesky decomposition
+  ///
+  /// In en, this message translates to:
+  /// **'It needs a symmetric, positive-definite A. This A is not symmetric.'**
+  String get matrixCholeskyNotSymmetric;
+
+  /// Title of the section with the decompositions of the matrix
+  ///
+  /// In en, this message translates to:
+  /// **'Decompositions'**
+  String get matrixDecompositionsTitle;
+
   /// Description of the matrices tool on its home card
   ///
   /// In en, this message translates to:
@@ -426,11 +480,203 @@ abstract class AppLocalizations {
   /// **'Eigen, SVD, LU'**
   String get matrixDescriptionShort;
 
+  /// Label of the determinant
+  ///
+  /// In en, this message translates to:
+  /// **'Determinant'**
+  String get matrixDeterminant;
+
+  /// Label that says whether the matrix is diagonal, followed by yes or no
+  ///
+  /// In en, this message translates to:
+  /// **'Diagonal'**
+  String get matrixDiagonal;
+
+  /// Button that stops editing a cell on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get matrixDoneAction;
+
+  /// Short name of the eigendecomposition, on a tab
+  ///
+  /// In en, this message translates to:
+  /// **'Eigen'**
+  String get matrixEigenDecomposition;
+
+  /// What the factors of the eigendecomposition are
+  ///
+  /// In en, this message translates to:
+  /// **'A = V · D · V⁻¹, where D has the eigenvalues and the columns of V are the eigenvectors.'**
+  String get matrixEigenDescription;
+
+  /// Why the matrix has no eigendecomposition
+  ///
+  /// In en, this message translates to:
+  /// **'This matrix can\'t be diagonalized, because it doesn\'t have enough independent eigenvectors.'**
+  String get matrixEigenMissing;
+
+  /// Title above the eigenvalues
+  ///
+  /// In en, this message translates to:
+  /// **'Eigenvalues'**
+  String get matrixEigenvaluesTitle;
+
+  /// Shown in place of the results before the first analysis
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the matrix and analyze it'**
+  String get matrixEmptyMessage;
+
+  /// Name of a calculated matrix, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Matrix {name}'**
+  String matrixFactorLabel(String name);
+
+  /// Title of the section where the matrix is typed
+  ///
+  /// In en, this message translates to:
+  /// **'Matrix A'**
+  String get matrixFormTitle;
+
+  /// Label that says whether a complex matrix is Hermitian, followed by yes or no
+  ///
+  /// In en, this message translates to:
+  /// **'Hermitian'**
+  String get matrixHermitian;
+
+  /// Below the cells of the matrix
+  ///
+  /// In en, this message translates to:
+  /// **'You can also type complex values, such as 3+2i.'**
+  String get matrixInputHint;
+
+  /// Error of a single cell, only for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid value'**
+  String get matrixInvalidCell;
+
+  /// What the cells accept, below matrixInvalidTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Use values such as -2, 1/3 or 3+2i.'**
+  String get matrixInvalidMessage;
+
+  /// Shown when some cells can't be read
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted cells'**
+  String get matrixInvalidTitle;
+
+  /// Shown in place of the inverse matrix
+  ///
+  /// In en, this message translates to:
+  /// **'A has no inverse, because its determinant is zero.'**
+  String get matrixInverseMissing;
+
+  /// Label that says whether the matrix has an inverse, followed by yes or no
+  ///
+  /// In en, this message translates to:
+  /// **'Invertible'**
+  String get matrixInvertible;
+
+  /// What the factors of the LU decomposition are
+  ///
+  /// In en, this message translates to:
+  /// **'P · A = L · U, where P reorders the rows, L is lower triangular and U is upper triangular.'**
+  String get matrixLuDescription;
+
+  /// Button that moves to the next cell on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Next cell'**
+  String get matrixNextCellAction;
+
+  /// The matrix doesn't have the property above
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get matrixNo;
+
+  /// Button that moves to the previous cell on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Previous cell'**
+  String get matrixPreviousCellAction;
+
+  /// Title of the section with the properties of the matrix
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get matrixPropertiesTitle;
+
+  /// What the factors of the QR decomposition are
+  ///
+  /// In en, this message translates to:
+  /// **'A = Q · R, where the columns of Q are orthonormal and R is upper triangular.'**
+  String get matrixQrDescription;
+
+  /// Label of the rank
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get matrixRank;
+
+  /// Title of the section with the transpose and the inverse of the matrix
+  ///
+  /// In en, this message translates to:
+  /// **'Transpose and inverse'**
+  String get matrixRelatedTitle;
+
+  /// Name of the control that changes the number of rows and columns, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get matrixSizeLabel;
+
+  /// Button that starts the analysis of the matrix
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze'**
+  String get matrixSubmitAction;
+
+  /// What the factors of the singular value decomposition are. The placeholder is the symbol of the transpose
+  ///
+  /// In en, this message translates to:
+  /// **'A = U · Σ · V{transpose}, where the singular values are on the diagonal of Σ.'**
+  String matrixSvdDescription(String transpose);
+
+  /// Label that says whether the matrix is symmetric, followed by yes or no
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetric'**
+  String get matrixSymmetric;
+
+  /// Below the cells of the matrix, on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a value to edit it. Complex values such as 3+2i work too.'**
+  String get matrixTapHint;
+
   /// Title of the matrices page
   ///
   /// In en, this message translates to:
   /// **'Matrix analysis'**
   String get matrixTitle;
+
+  /// Label of the trace
+  ///
+  /// In en, this message translates to:
+  /// **'Trace'**
+  String get matrixTrace;
+
+  /// The matrix has the property above
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get matrixYes;
 
   /// Description of the nonlinear equations tool on its home card
   ///

@@ -50,6 +50,7 @@ void main() {
         'SolvoFeedback',
         'SolvoIcons',
         'SolvoLoadingIndicator',
+        'SolvoMatrixFrame',
         'SolvoSectionCard',
         'SolvoSegmentedControl',
         'SolvoTextField',

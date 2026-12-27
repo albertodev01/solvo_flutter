@@ -5,8 +5,9 @@ import 'package:solvo_app/features/app/extensions/double_extension.dart';
 extension ComplexExtension on Complex {
   /// Formats this number as `a + bi`, leaving out the parts that are zero.
   ///
-  /// Each part is rounded to [digits] like in [DoubleExtension.format].
-  String format({int digits = resultDigits}) {
+  /// Each part is rounded to [digits] like in [DoubleExtension.format]. Where
+  /// space is tight, [compact] removes the spaces around the sign: `a+bi`.
+  String format({int digits = resultDigits, bool compact = false}) {
     if (imaginary == 0) {
       return real.format(digits: digits);
     }
@@ -20,6 +21,9 @@ extension ComplexExtension on Complex {
     }
 
     final realPart = real.format(digits: digits);
-    return '$realPart ${isNegative ? '-' : '+'} $imaginaryPart';
+    final sign = isNegative ? '-' : '+';
+    return compact
+        ? '$realPart$sign$imaginaryPart'
+        : '$realPart $sign $imaginaryPart';
   }
 }

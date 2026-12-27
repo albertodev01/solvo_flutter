@@ -1,0 +1,106 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_ui/solvo_ui.dart';
+
+/// {@template matrix_view}
+/// The page of the matrix analysis tool.
+/// {@endtemplate}
+class MatrixView extends StatelessWidget {
+  /// {@macro matrix_view}
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<MatrixBloc>(
+      create: (_) => MatrixBloc(),
+      child: const MatrixViewWidget(),
+    );
+  }
+}
+
+/// {@template matrix_view_widget}
+/// The content of [MatrixView], which needs a [MatrixBloc] above it.
+/// {@endtemplate}
+@visibleForTesting
+class MatrixViewWidget extends StatelessWidget {
+  /// {@macro matrix_view_widget}
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<MatrixBloc>();
+    final isCompact = WindowSize.of(context) == WindowSize.compact;
+
+    void editCell(MatrixPosition position, String text) {
+      bloc.add(MatrixCellEdited(position: position, text: text));
+    }
+
+    void selectCell(MatrixPosition? position) {
+      bloc.add(MatrixCellSelected(position: position));
+    }
+
+    return BlocBuilder<MatrixBloc, MatrixState>(
+      builder: (context, state) {
+        final MatrixState(:analysis, :selectedCell) = state;
+
+        return Column(
+          children: [
+            Expanded(
+              child: ToolPage(
+                destination: AppDestination.matrix,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: SolvoSpacing.s16,
+                  children: [
+                    SectionPair(
+                      first: MatrixForm(
+                        size: state.size,
+                        cells: state.cells,
+                        invalidCells: state.invalidCells,
+                        selectedCell: selectedCell,
+                        onSizeChanged: (size) => bloc.add(
+                          MatrixSizeChanged(size: size),
+                        ),
+                        onCellEdited: editCell,
+                        onCellSelected: isCompact ? selectCell : null,
+                        onSubmitted: () => bloc.add(const MatrixSubmitted()),
+                      ),
+                      second: MatrixProperties(analysis: analysis),
+                    ),
+                    if (analysis != null) ...[
+                      MatrixDecompositions(
+                        analysis: analysis,
+                        selected: state.decomposition,
+                        onSelected: (decomposition) {
+                          bloc.add(
+                            MatrixDecompositionSelected(
+                              decomposition: decomposition,
+                            ),
+                          );
+                        },
+                      ),
+                      MatrixRelated(
+                        analysis: analysis,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            if (isCompact && selectedCell != null)
+              MatrixEntryBar(
+                size: state.size,
+                position: selectedCell,
+                text: state.cells[selectedCell] ?? '',
+                onEdited: (text) => editCell(selectedCell, text),
+                onSelected: selectCell,
+                onDone: () => selectCell(null),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
