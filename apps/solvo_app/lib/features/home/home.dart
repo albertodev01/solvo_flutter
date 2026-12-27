@@ -1,5 +1,9 @@
-export 'model/history_entry.dart';
+export 'bloc/history_bloc.dart';
+export 'bloc/history_event.dart';
+export 'bloc/history_state.dart';
+export 'model/history_item.dart';
 export 'view/home_view.dart';
+export 'widget/clear_history_button.dart';
 export 'widget/history_list.dart';
 export 'widget/tool_card.dart';
 export 'widget/tool_grid.dart';

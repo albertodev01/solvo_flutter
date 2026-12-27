@@ -26,13 +26,17 @@ The Solvo application. Home, the navigation, the function plot, the matrices
 and the integrals are in place; the other tools still show `ComingSoonView`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
-  the hydrated blocs and provides the `AppRouter` above `SolvoAppView`. When
-  the storage can't be opened, for example because a second window of the
-  desktop app is using it, `MemoryStorage` takes its place.
+  the hydrated blocs and provides the `AppRouter` and the `HistoryRepository`,
+  which uses the same storage, above `SolvoAppView`. When the storage can't be
+  opened, for example because a second window of the desktop app is using it,
+  `MemoryStorage` takes its place.
 - **Folders** — one folder per feature in `lib/features/`, each with a barrel
   file and, as needed, the `bloc/`, `model/`, `router/`, `view/` and `widget/`
   subfolders. `app/` has the router, the shell and what the tools share;
   `home/` has the home page.
+- **Pages** — `<Feature>View` creates the bloc, with the repositories it reads
+  from the context, above `<Feature>ViewWidget`, which has the content and is
+  only public for the tests.
 - **Navigation** — `AppDestination` lists every page, and the router has one
   `StatefulShellRoute` branch for each value, in the same order. Branches stay
   alive, so a tool keeps its input while another one is open.
@@ -43,8 +47,25 @@ and the integrals are in place; the other tools still show `ComingSoonView`.
   follows the device until the user flips `ThemeModeToggle`. The toggle is at
   the bottom of `AppSidebar` and `AppNavigationRail`, and in `HomeView` on
   phones.
-- **Home** — the tools, then the 10 most recent calculations in `HistoryList`.
-  Nothing saves calculations yet, so the router passes an empty history.
+- **Home** — the tools, then the 10 most recent calculations in `HistoryList`,
+  numbered from the newest, with `ClearHistoryButton`, which asks for
+  confirmation. A mouse highlights the row below it, but only the button of
+  the row opens the calculation.
+- **History** — `IntegralBloc` and `MatrixBloc` add a `HistoryEntry` to the
+  `HistoryRepository` after each successful calculation, except for integrals
+  that may be wrong. `HistoryBloc`, on the home page, follows the repository
+  and turns the name of the tool into an `AppDestination`, skipping unknown
+  tools: renaming a value of `AppDestination` hides its saved entries. The
+  texts must not have translated words, because the language can change. The
+  function plot saves nothing: it has no submit step.
+- **Links** — the button of each past calculation opens its tool with the
+  `parameters` of the entry in the link, such as `/integrals?f=x&a=0&b=1`.
+  `toParameters` and `tryFromParameters`, in `IntegralState` and
+  `MatrixState`, write and read them: saved entries depend on their names. A
+  bloc with an initial state calculates it in its constructor, not in an event:
+  otherwise the page blinks, because it appears without results for one frame.
+  The router gives the page another key each time an entry is opened, because
+  the text fields only read their initial text.
 - **Function plot** — `PlotBloc` keeps the functions and the traced point.
   `ExpressionEvaluator.tryParse` reads what people type, which
   `String.toExpression` first rewrites in the syntax of the `equations`
@@ -75,6 +96,8 @@ and the integrals are in place; the other tools still show `ComingSoonView`.
   `Info.plist` files of iOS and macOS.
 - **Tests** — `test/utils/` has `TestMaterialApp` for a single widget and
   `pumpSolvoApp` for the whole application. Both keep the state of hydrated
-  blocs in a `MemoryStorage`.
-- Depends on `solvo_ui` and `solvo_equations_painter`.
+  blocs and the history in a `MemoryStorage`. `createHistory`, `solveIntegral`
+  and `analyzeMatrix` create the data to show.
+- Depends on `solvo_ui`, `solvo_equations_painter` and
+  `solvo_history_repository`.
 - No flavors.

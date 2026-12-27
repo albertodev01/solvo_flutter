@@ -104,9 +104,38 @@
   "@groupSolve": {
     "description": "Group of the tools that solve equations; also the name of their tab on phones"
   },
+  "homeHistoryClearAction": "Clear history",
+  "@homeHistoryClearAction": {
+    "description": "Button beside the title of the history that deletes it, after a confirmation"
+  },
+  "homeHistoryClearCancel": "Cancel",
+  "@homeHistoryClearCancel": {
+    "description": "Button that closes the confirmation and keeps the history"
+  },
+  "homeHistoryClearConfirm": "Clear",
+  "@homeHistoryClearConfirm": {
+    "description": "Button of the confirmation that deletes the history"
+  },
+  "homeHistoryClearMessage": "Your latest calculations will be deleted from this device. You can't undo this.",
+  "@homeHistoryClearMessage": {
+    "description": "Content of the confirmation shown before deleting the history"
+  },
+  "homeHistoryClearTitle": "Clear the history?",
+  "@homeHistoryClearTitle": {
+    "description": "Title of the confirmation shown before deleting the history"
+  },
   "homeHistoryEmpty": "Your latest calculations will appear here.",
   "@homeHistoryEmpty": {
     "description": "Shown on the home page in place of the history when there are no calculations yet"
+  },
+  "homeHistoryOpenAction": "Open in {tool}",
+  "@homeHistoryOpenAction": {
+    "description": "Tooltip of the button that opens a past calculation in the tool that made it",
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
   },
   "homeHistoryTitle": "History",
   "@homeHistoryTitle": {

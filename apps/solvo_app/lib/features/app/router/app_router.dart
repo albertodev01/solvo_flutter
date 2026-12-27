@@ -49,21 +49,47 @@ class AppRouter {
       routes: [
         GoRoute(
           path: destination.path,
-          builder: (context, _) => switch (destination) {
+          builder: (context, state) => switch (destination) {
             AppDestination.home => HomeView(
-              // Nothing saves the calculations yet.
-              history: const [],
               onToolSelected: (tool) {
                 StatefulNavigationShell.of(context).goBranch(tool.index);
               },
+              onHistoryItemOpened: (item) => _open(context, item),
             ),
             AppDestination.plot => const PlotView(),
-            AppDestination.matrix => const MatrixView(),
-            AppDestination.integral => const IntegralView(),
+            AppDestination.matrix => MatrixView(
+              key: _keyOf(state),
+              parameters: state.uri.queryParameters,
+            ),
+            AppDestination.integral => IntegralView(
+              key: _keyOf(state),
+              parameters: state.uri.queryParameters,
+            ),
             _ => ComingSoonView(destination: destination),
           },
         ),
       ],
     );
+  }
+
+  /// Opens a past calculation in its tool, in place of what is there.
+  ///
+  /// The time tells apart two openings of the same calculation, whose links
+  /// are equal: see [_keyOf].
+  static void _open(BuildContext context, HistoryItem item) {
+    final HistoryItem(:tool, :entry) = item;
+
+    context.go(
+      Uri(path: tool.path, queryParameters: entry.parameters).toString(),
+      extra: DateTime.now().microsecondsSinceEpoch,
+    );
+  }
+
+  /// A key that changes when another calculation is opened, because the tools
+  /// only read their parameters when they are created.
+  ///
+  /// It stays the same when the user goes to another tool and comes back.
+  static Key _keyOf(GoRouterState state) {
+    return ValueKey((state.uri, state.extra));
   }
 }

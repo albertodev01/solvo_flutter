@@ -3,24 +3,31 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 /// Creates the objects shared by the whole application, provides them above
 /// [child] and starts the application.
 ///
 /// The storage returned by [openStorage] is where hydrated blocs save their
-/// state. When it can't be opened, for example because another window of the
-/// application is using it, the state is only kept in memory.
+/// state, and the [HistoryRepository] saves the calculations. When it can't be
+/// opened, for example because another window of the application is using it,
+/// everything is only kept in memory.
 Future<void> bootstrap({
   required AsyncValueGetter<Storage> openStorage,
   required Widget child,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
-  HydratedBloc.storage = await _openOrFallback(openStorage);
+  final storage = await _openOrFallback(openStorage);
+  HydratedBloc.storage = storage;
 
   runApp(
     MultiRepositoryProvider(
       providers: [
         RepositoryProvider<AppRouter>(create: (_) => AppRouter()),
+        RepositoryProvider<HistoryRepository>(
+          create: (_) => HistoryRepository(storage: storage),
+          dispose: (repository) => repository.close(),
+        ),
       ],
       child: child,
     ),

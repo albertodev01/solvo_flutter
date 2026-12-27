@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/l10n/generated/app_localizations_en.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 /// The size of a phone.
 const phoneSize = Size(390, 844);
@@ -36,12 +37,21 @@ extension TesterExtension on WidgetTester {
     String location = homePagePath,
     Storage? storage,
   }) async {
-    HydratedBloc.storage = storage ?? MemoryStorage();
+    final appStorage = storage ?? MemoryStorage();
+    HydratedBloc.storage = appStorage;
     addTearDown(() => HydratedBloc.storage = null);
 
     await pumpWidget(
-      RepositoryProvider<AppRouter>(
-        create: (_) => AppRouter(initialLocation: location),
+      MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider<AppRouter>(
+            create: (_) => AppRouter(initialLocation: location),
+          ),
+          RepositoryProvider<HistoryRepository>(
+            create: (_) => HistoryRepository(storage: appStorage),
+            dispose: (repository) => repository.close(),
+          ),
+        ],
         // A constant would never run the constructor, which coverage counts.
         // ignore: prefer_const_constructors
         child: SolvoAppView(),

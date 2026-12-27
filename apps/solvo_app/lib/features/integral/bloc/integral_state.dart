@@ -19,6 +19,42 @@ class IntegralState extends Equatable {
     this.solution,
   });
 
+  /// Reads what [toParameters] wrote, or returns null when [parameters] has no
+  /// function.
+  ///
+  /// The parameters can come from a link that anyone can edit: the rule and
+  /// the number of intervals keep their default value when they aren't valid.
+  static IntegralState? tryFromParameters(Map<String, String> parameters) {
+    final functionText = parameters[_functionKey];
+    if (functionText == null) {
+      return null;
+    }
+
+    const initial = IntegralState();
+    final rule = IntegrationRule.values.asNameMap()[parameters[_ruleKey]];
+    final intervals = int.tryParse(parameters[_intervalsKey] ?? '');
+    final isValid =
+        intervals != null &&
+        intervals.isEven &&
+        intervals >= minIntervals &&
+        intervals <= maxIntervals;
+
+    return IntegralState(
+      functionText: functionText,
+      lowerText: parameters[_lowerKey] ?? initial.lowerText,
+      upperText: parameters[_upperKey] ?? initial.upperText,
+      rule: rule ?? initial.rule,
+      intervals: isValid ? intervals : initial.intervals,
+    );
+  }
+
+  // These are in saved calculations and in links: changing them breaks both.
+  static const _functionKey = 'f';
+  static const _lowerKey = 'a';
+  static const _upperKey = 'b';
+  static const _ruleKey = 'rule';
+  static const _intervalsKey = 'n';
+
   /// The smallest number of intervals.
   static const minIntervals = 2;
 
@@ -48,6 +84,15 @@ class IntegralState extends Equatable {
   /// It is null until the user asks for it, and after every change to the
   /// texts or to the number of intervals.
   final IntegralSolution? solution;
+
+  /// The input of the user, in a form that can go in a link.
+  Map<String, String> toParameters() => {
+    _functionKey: functionText,
+    _lowerKey: lowerText,
+    _upperKey: upperText,
+    _ruleKey: rule.name,
+    _intervalsKey: '$intervals',
+  };
 
   /// Creates a copy of this object with the given fields replaced.
   ///

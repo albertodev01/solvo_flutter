@@ -22,6 +22,8 @@ dependencies:
   path_provider: ^2.1.7
   solvo_equations_painter:
     path: ../../packages/solvo_equations_painter
+  solvo_history_repository:
+    path: ../../packages/solvo_history_repository
   solvo_ui:
     path: ../../packages/solvo_ui
 

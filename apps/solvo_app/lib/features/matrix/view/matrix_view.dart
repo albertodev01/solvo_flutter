@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template matrix_view}
@@ -9,12 +10,24 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// {@endtemplate}
 class MatrixView extends StatelessWidget {
   /// {@macro matrix_view}
-  const new({super.key});
+  const new({
+    this.parameters = const {},
+    super.key,
+  });
+
+  /// The matrix to start from, as written by [MatrixState.toParameters].
+  ///
+  /// They are only read when the page is created: to open another matrix, the
+  /// page needs another key.
+  final Map<String, String> parameters;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MatrixBloc>(
-      create: (_) => MatrixBloc(),
+      create: (context) => MatrixBloc(
+        historyRepository: context.read<HistoryRepository>(),
+        initialState: MatrixState.tryFromParameters(parameters),
+      ),
       child: const MatrixViewWidget(),
     );
   }

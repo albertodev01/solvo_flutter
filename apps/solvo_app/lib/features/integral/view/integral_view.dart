@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template integral_view}
@@ -9,12 +10,24 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// {@endtemplate}
 class IntegralView extends StatelessWidget {
   /// {@macro integral_view}
-  const new({super.key});
+  const new({
+    this.parameters = const {},
+    super.key,
+  });
+
+  /// The integral to start from, as written by [IntegralState.toParameters].
+  ///
+  /// They are only read when the page is created: to open another integral, the
+  /// page needs another key.
+  final Map<String, String> parameters;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<IntegralBloc>(
-      create: (_) => IntegralBloc(),
+      create: (context) => IntegralBloc(
+        historyRepository: context.read<HistoryRepository>(),
+        initialState: IntegralState.tryFromParameters(parameters),
+      ),
       child: const IntegralViewWidget(),
     );
   }

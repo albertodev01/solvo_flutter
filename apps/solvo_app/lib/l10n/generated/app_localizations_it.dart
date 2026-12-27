@@ -91,7 +91,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupSolve => 'Risolvi';
 
   @override
+  String get homeHistoryClearAction => 'Cancella cronologia';
+
+  @override
+  String get homeHistoryClearCancel => 'Annulla';
+
+  @override
+  String get homeHistoryClearConfirm => 'Cancella';
+
+  @override
+  String get homeHistoryClearMessage =>
+      'I tuoi calcoli più recenti saranno eliminati da questo dispositivo. Non potrai recuperarli.';
+
+  @override
+  String get homeHistoryClearTitle => 'Cancellare la cronologia?';
+
+  @override
   String get homeHistoryEmpty => 'Qui appariranno i tuoi calcoli più recenti.';
+
+  @override
+  String homeHistoryOpenAction(String tool) {
+    return 'Apri in $tool';
+  }
 
   @override
   String get homeHistoryTitle => 'Cronologia';

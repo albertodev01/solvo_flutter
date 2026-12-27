@@ -252,11 +252,47 @@ abstract class AppLocalizations {
   /// **'Solve'**
   String get groupSolve;
 
+  /// Button beside the title of the history that deletes it, after a confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get homeHistoryClearAction;
+
+  /// Button that closes the confirmation and keeps the history
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get homeHistoryClearCancel;
+
+  /// Button of the confirmation that deletes the history
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get homeHistoryClearConfirm;
+
+  /// Content of the confirmation shown before deleting the history
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest calculations will be deleted from this device. You can\'t undo this.'**
+  String get homeHistoryClearMessage;
+
+  /// Title of the confirmation shown before deleting the history
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the history?'**
+  String get homeHistoryClearTitle;
+
   /// Shown on the home page in place of the history when there are no calculations yet
   ///
   /// In en, this message translates to:
   /// **'Your latest calculations will appear here.'**
   String get homeHistoryEmpty;
+
+  /// Tooltip of the button that opens a past calculation in the tool that made it
+  ///
+  /// In en, this message translates to:
+  /// **'Open in {tool}'**
+  String homeHistoryOpenAction(String tool);
 
   /// Heading above the most recent calculations on the home page
   ///

@@ -1,36 +1,33 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
+import '../../../utils/history.dart';
 import '../../../utils/test_material_app.dart';
 import '../../../utils/tester_extension.dart';
 
 void main() {
-  final fullHistory = List.generate(
-    HistoryList.maxEntries,
-    (index) => (
-      tool: AppDestination.polynomial,
-      input: 'x^3 - 2x^2 - 5x + $index = 0',
-      result: '-2.0000000001, 1.0000000001, 3.0000000001',
-    ),
-  );
-
   Future<void> pumpHome(
     WidgetTester tester,
     Size size, {
     ValueChanged<AppDestination>? onToolSelected,
-  }) {
+    ValueChanged<HistoryItem>? onHistoryItemOpened,
+    HistoryRepository? historyRepository,
+  }) async {
     tester.setWindowSize(size);
 
-    return tester.pumpWidget(
+    await tester.pumpWidget(
       TestMaterialApp(
+        historyRepository: historyRepository ?? await createHistory(),
         child: HomeView(
-          history: fullHistory,
           onToolSelected: onToolSelected ?? (_) {},
+          onHistoryItemOpened: onHistoryItemOpened ?? (_) {},
         ),
       ),
     );
+    await tester.pumpAndSettle();
   }
 
   group('HomeView', () {
@@ -55,6 +52,61 @@ void main() {
         expect(title.top, greaterThan(tools.bottom));
         expect(history.top, greaterThan(title.bottom));
       }
+    });
+
+    testWidgets('shows new calculations as soon as they are made', (
+      tester,
+    ) async {
+      final historyRepository = await createHistory(count: 0);
+      await pumpHome(
+        tester,
+        desktopSize,
+        historyRepository: historyRepository,
+      );
+      expect(find.text(tester.l10n.homeHistoryEmpty), findsOneWidget);
+      expect(find.byType(ClearHistoryButton), findsNothing);
+
+      final entry = createHistoryEntry(1);
+      await historyRepository.add(entry);
+      await tester.pumpAndSettle();
+
+      expect(find.text(entry.input), findsOneWidget);
+      expect(find.text(entry.result), findsOneWidget);
+      expect(find.byType(ClearHistoryButton), findsOneWidget);
+    });
+
+    testWidgets('reports the calculation to open', (tester) async {
+      final opened = <HistoryItem>[];
+      await pumpHome(
+        tester,
+        desktopSize,
+        historyRepository: await createHistory(count: 1),
+        onHistoryItemOpened: opened.add,
+      );
+
+      final button = find.byIcon(Icons.arrow_forward_rounded);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+
+      expect(opened, [
+        (tool: AppDestination.polynomial, entry: createHistoryEntry(0)),
+      ]);
+    });
+
+    testWidgets('clears the history after a confirmation', (tester) async {
+      final historyRepository = await createHistory();
+      await pumpHome(tester, phoneSize, historyRepository: historyRepository);
+
+      await tester.ensureVisible(find.byType(ClearHistoryButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ClearHistoryButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tester.l10n.homeHistoryClearConfirm));
+      await tester.pumpAndSettle();
+
+      expect(historyRepository.entries, isEmpty);
+      expect(find.text(tester.l10n.homeHistoryEmpty), findsOneWidget);
+      expect(find.byType(ClearHistoryButton), findsNothing);
     });
 
     testWidgets('has the theme toggle only on phones', (tester) async {
@@ -107,9 +159,10 @@ void main() {
             ),
             child: TestMaterialApp(
               locale: Locale(languageCode),
+              historyRepository: await createHistory(),
               child: HomeView(
-                history: fullHistory,
                 onToolSelected: (_) {},
+                onHistoryItemOpened: (_) {},
               ),
             ),
           ),

@@ -60,5 +60,45 @@ void main() {
     test('copyWith can remove the solution', () {
       expect(build().copyWith(solution: () => null).solution, isNull);
     });
+
+    test('converts the input to parameters and back', () {
+      final parameters = build().toParameters();
+
+      // Changing them would break saved calculations and links.
+      expect(parameters, {
+        'f': 'x',
+        'a': '0',
+        'b': '1',
+        'rule': 'adaptive',
+        'n': '8',
+      });
+      expect(
+        IntegralState.tryFromParameters(parameters),
+        build().copyWith(invalidFields: {}, solution: () => null),
+      );
+    });
+
+    test('has no state for parameters without a function', () {
+      expect(IntegralState.tryFromParameters({}), isNull);
+      expect(IntegralState.tryFromParameters({'a': '0', 'b': '1'}), isNull);
+    });
+
+    test('uses the default value of parameters that are not valid', () {
+      expect(
+        IntegralState.tryFromParameters({'f': 'x'}),
+        IntegralState(functionText: 'x'),
+      );
+
+      for (final intervals in ['', 'x', '7', '0', '-2', '258']) {
+        expect(
+          IntegralState.tryFromParameters({
+            'f': 'x',
+            'rule': 'unknown',
+            'n': intervals,
+          }),
+          IntegralState(functionText: 'x'),
+        );
+      }
+    });
   });
 }

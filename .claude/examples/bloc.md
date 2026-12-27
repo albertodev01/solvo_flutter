@@ -64,3 +64,38 @@ class MyState extends Equatable {
   ];
 }
 ```
+
+## Bloc that follows a repository
+
+When a bloc shows data that others change, the repository exposes the current
+value and a stream of changes. The bloc emits the first, then follows the
+second with `emit.forEach`, which cancels the subscription when the bloc
+closes. Here `MyState` has a list of `items`.
+
+```dart
+class MyBloc extends Bloc<MyBaseEvent, MyState> {
+  /// {@macro my_bloc}
+  new({
+    required this._myRepository,
+  }) : super(const MyState()) {
+    on<MyBaseInitialized>(_onInitialized);
+  }
+
+  final MyRepository _myRepository;
+
+  Future<void> _onInitialized(
+    MyBaseInitialized event,
+    Emitter<MyState> emit,
+  ) {
+    emit(state.copyWith(items: _myRepository.items));
+
+    return emit.forEach(
+      _myRepository.changes,
+      onData: (items) => state.copyWith(items: items),
+    );
+  }
+}
+```
+
+`HistoryBloc` in `solvo_app` is the real one. Its test mocks the repository
+and drives `changes` with a `StreamController`.
