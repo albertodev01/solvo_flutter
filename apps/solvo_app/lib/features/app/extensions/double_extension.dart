@@ -10,6 +10,9 @@ const resultDigits = 6;
 /// than in results, so that what was typed is still recognizable.
 const inputDigits = 10;
 
+/// Shown in place of a number that doesn't exist.
+const missingValue = '—';
+
 /// Differences this small, relative to the value, are rounding errors.
 const _noise = 1e-9;
 
@@ -25,7 +28,7 @@ extension DoubleExtension on double {
   /// scientific software.
   String format({int digits = resultDigits}) {
     if (isNaN) {
-      return '—';
+      return missingValue;
     }
 
     final sign = this < 0 ? '-' : '';

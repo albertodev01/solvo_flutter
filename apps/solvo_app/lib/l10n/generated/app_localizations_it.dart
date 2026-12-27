@@ -356,6 +356,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matrixYes => 'Sì';
 
   @override
+  String get nonlinearBisectionMethod => 'Bisezione';
+
+  @override
+  String get nonlinearBrentMethod => 'Brent';
+
+  @override
+  String get nonlinearChordsMethod => 'Corde';
+
+  @override
+  String get nonlinearConvergenceLabel => 'Convergenza';
+
+  @override
   String get nonlinearDescription =>
       'Newton, Brent, bisezione, secante e altri quattro.';
 
@@ -363,7 +375,123 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nonlinearDescriptionShort => '8 metodi';
 
   @override
+  String get nonlinearEfficiencyLabel => 'Efficienza';
+
+  @override
+  String get nonlinearEmptyMessage => 'Scrivi un\'equazione e da dove partire';
+
+  @override
+  String get nonlinearEquationLabel => 'Equazione';
+
+  @override
+  String nonlinearGraphLabel(String function) {
+    return 'Grafico di $function con i passi del metodo';
+  }
+
+  @override
+  String nonlinearGraphRoot(String value) {
+    return 'radice ≈ $value';
+  }
+
+  @override
+  String get nonlinearGuessesTitle => 'Approssimazioni';
+
+  @override
+  String get nonlinearIntervalHint =>
+      'Richiede un intervallo in cui f(a) e f(b) hanno segni opposti.';
+
+  @override
+  String get nonlinearInvalidFunction => 'Non è una funzione valida di x';
+
+  @override
+  String nonlinearInvalidMaxSteps(int max) {
+    return 'Da 1 a $max';
+  }
+
+  @override
+  String get nonlinearInvalidNumber => 'Non è un numero';
+
+  @override
+  String get nonlinearInvalidTolerance => 'Non è un numero positivo';
+
+  @override
+  String get nonlinearLowerBoundLabel => 'Estremo inferiore a';
+
+  @override
+  String get nonlinearMaxStepsLabel => 'Passi max';
+
+  @override
+  String get nonlinearMethodTitle => 'Metodo';
+
+  @override
+  String get nonlinearNewtonMethod => 'Newton';
+
+  @override
+  String get nonlinearNoRootTitle => 'Nessuna radice trovata';
+
+  @override
+  String get nonlinearNotZeroMessage =>
+      'Il metodo è arrivato dove la funzione ha un salto o tende all\'infinito, non dove è zero.';
+
+  @override
+  String get nonlinearOutOfStepsMessage =>
+      'Il metodo ha usato tutti i passi. Aumentali, oppure parti più vicino alla radice.';
+
+  @override
+  String get nonlinearPointHint => 'Parte da un punto vicino alla radice.';
+
+  @override
+  String get nonlinearRegulaFalsiMethod => 'Regula falsi';
+
+  @override
+  String get nonlinearRiddersMethod => 'Ridders';
+
+  @override
+  String get nonlinearRootLabel => 'Radice';
+
+  @override
+  String get nonlinearSameSignMessage =>
+      'f(a) e f(b) hanno lo stesso segno. Scegli un intervallo in cui hanno segni opposti.';
+
+  @override
+  String get nonlinearSameSignTitle =>
+      'Questo intervallo potrebbe non contenere radici';
+
+  @override
+  String get nonlinearSecantMethod => 'Secante';
+
+  @override
+  String nonlinearStartLabel(String name) {
+    return 'Inizio $name';
+  }
+
+  @override
+  String get nonlinearSteffensenMethod => 'Steffensen';
+
+  @override
+  String get nonlinearStepsLabel => 'Passi';
+
+  @override
+  String get nonlinearStoppedMessage =>
+      'È arrivato in un punto in cui la funzione non è definita o è piatta. Prova a partire da un altro punto.';
+
+  @override
+  String get nonlinearStoppedTitle => 'Il metodo si è dovuto fermare';
+
+  @override
+  String get nonlinearSubmitAction => 'Trova la radice';
+
+  @override
   String get nonlinearTitle => 'Equazioni non lineari';
+
+  @override
+  String get nonlinearToleranceLabel => 'Tolleranza';
+
+  @override
+  String get nonlinearTwoPointsHint => 'Parte da due punti vicini alla radice.';
+
+  @override
+  String get nonlinearUpperBoundLabel => 'Estremo superiore b';
 
   @override
   String get plotAddAction => 'Aggiungi funzione';

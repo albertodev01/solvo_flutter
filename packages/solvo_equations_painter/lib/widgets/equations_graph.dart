@@ -38,6 +38,7 @@ class EquationsGraph extends StatefulWidget {
   const new({
     this.functions = const [],
     this.points = const [],
+    this.guides = const [],
     this.controller,
     this.range = 10,
     this.style,
@@ -62,6 +63,9 @@ class EquationsGraph extends StatefulWidget {
   ///
   /// Labels are painted after every point, so no point covers a label.
   final List<GraphPoint> points;
+
+  /// The dashed lines to draw, painted in order below every function.
+  final List<GraphGuide> guides;
 
   /// {@macro equations_graph_controller}
   ///
@@ -257,6 +261,12 @@ class _EquationsGraphState extends State<EquationsGraph> {
                           functions: widget.functions,
                           sampler: widget.sampler,
                           onError: widget.onEvaluationError,
+                        ),
+                        child: CustomPaint(
+                          painter: GuidesPainter(
+                            viewport: _controller,
+                            guides: widget.guides,
+                          ),
                         ),
                       ),
                     ),

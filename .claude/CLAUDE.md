@@ -88,7 +88,8 @@ solvo_test_utils                → flutter_test (external)
   exposed through `SolvoIcons`. Has a showcase example app under `example/`,
   deployed to GitHub Pages.
 - **`solvo_equations_painter`** — interactive Cartesian plane that plots
-  functions, colors the area below them and marks points (`EquationsGraph`).
+  functions, colors the area below them, marks points and draws dashed guides
+  (`EquationsGraph`).
   Has an example app under `example/`, styled with `solvo_ui`. Goldens must
   stay in a test file at the root of `test/` so their paths resolve under
   `solvo_test_optimizer`.

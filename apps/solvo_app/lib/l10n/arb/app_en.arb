@@ -466,6 +466,22 @@
   "@matrixYes": {
     "description": "The matrix has the property above"
   },
+  "nonlinearBisectionMethod": "Bisection",
+  "@nonlinearBisectionMethod": {
+    "description": "Name of the bisection method"
+  },
+  "nonlinearBrentMethod": "Brent",
+  "@nonlinearBrentMethod": {
+    "description": "Name of Brent's method"
+  },
+  "nonlinearChordsMethod": "Chords",
+  "@nonlinearChordsMethod": {
+    "description": "Name of the chords method"
+  },
+  "nonlinearConvergenceLabel": "Convergence",
+  "@nonlinearConvergenceLabel": {
+    "description": "Label of the estimated order of convergence of the method"
+  },
   "nonlinearDescription": "Newton, Brent, bisection, secant and four more.",
   "@nonlinearDescription": {
     "description": "Description of the nonlinear equations tool on its home card"
@@ -474,9 +490,165 @@
   "@nonlinearDescriptionShort": {
     "description": "Description of the nonlinear equations tool on its home card, on phones"
   },
+  "nonlinearEfficiencyLabel": "Efficiency",
+  "@nonlinearEfficiencyLabel": {
+    "description": "Label of the efficiency index of the method"
+  },
+  "nonlinearEmptyMessage": "Enter an equation and where to start",
+  "@nonlinearEmptyMessage": {
+    "description": "Shown in place of the root before the first calculation"
+  },
+  "nonlinearEquationLabel": "Equation",
+  "@nonlinearEquationLabel": {
+    "description": "Label of the field of the equation to solve"
+  },
+  "nonlinearGraphLabel": "Graph of {function} with the steps of the method",
+  "@nonlinearGraphLabel": {
+    "description": "What screen readers announce for the graph of the nonlinear equations page",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "nonlinearGraphRoot": "root ≈ {value}",
+  "@nonlinearGraphRoot": {
+    "description": "Label of the root on the graph",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nonlinearGuessesTitle": "Guesses",
+  "@nonlinearGuessesTitle": {
+    "description": "Title of the table with the guesses of the method, on phones"
+  },
+  "nonlinearIntervalHint": "Needs an interval where f(a) and f(b) have opposite signs.",
+  "@nonlinearIntervalHint": {
+    "description": "What the methods that start from an interval need"
+  },
+  "nonlinearInvalidFunction": "Not a valid function of x",
+  "@nonlinearInvalidFunction": {
+    "description": "Shown below the equation when it cannot be read"
+  },
+  "nonlinearInvalidMaxSteps": "From 1 to {max}",
+  "@nonlinearInvalidMaxSteps": {
+    "description": "Shown below the largest number of steps when it is not valid",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "nonlinearInvalidNumber": "Not a number",
+  "@nonlinearInvalidNumber": {
+    "description": "Shown below a starting point that cannot be read"
+  },
+  "nonlinearInvalidTolerance": "Not a positive number",
+  "@nonlinearInvalidTolerance": {
+    "description": "Shown below the tolerance when it is not valid"
+  },
+  "nonlinearLowerBoundLabel": "Lower bound a",
+  "@nonlinearLowerBoundLabel": {
+    "description": "Label of the field where the interval starts"
+  },
+  "nonlinearMaxStepsLabel": "Max steps",
+  "@nonlinearMaxStepsLabel": {
+    "description": "Label of the field of the largest number of steps"
+  },
+  "nonlinearMethodTitle": "Method",
+  "@nonlinearMethodTitle": {
+    "description": "Heading of the choice of the method"
+  },
+  "nonlinearNewtonMethod": "Newton",
+  "@nonlinearNewtonMethod": {
+    "description": "Name of Newton's method"
+  },
+  "nonlinearNoRootTitle": "No root found",
+  "@nonlinearNoRootTitle": {
+    "description": "Title of the warning shown when the method doesn't end at a root"
+  },
+  "nonlinearNotZeroMessage": "The method ended where the function jumps or goes to infinity, not where it is zero.",
+  "@nonlinearNotZeroMessage": {
+    "description": "Explains that the guesses converge to a point that is not a root"
+  },
+  "nonlinearOutOfStepsMessage": "The method used all of its steps. Allow more of them, or start closer to the root.",
+  "@nonlinearOutOfStepsMessage": {
+    "description": "Explains that the method did not converge"
+  },
+  "nonlinearPointHint": "Starts from a point close to the root.",
+  "@nonlinearPointHint": {
+    "description": "What the methods that start from one point need"
+  },
+  "nonlinearRegulaFalsiMethod": "Regula falsi",
+  "@nonlinearRegulaFalsiMethod": {
+    "description": "Name of the regula falsi method"
+  },
+  "nonlinearRiddersMethod": "Ridders",
+  "@nonlinearRiddersMethod": {
+    "description": "Name of Ridders' method"
+  },
+  "nonlinearRootLabel": "Root",
+  "@nonlinearRootLabel": {
+    "description": "Label of the root that was found"
+  },
+  "nonlinearSameSignMessage": "f(a) and f(b) have the same sign. Choose an interval where they have opposite signs.",
+  "@nonlinearSameSignMessage": {
+    "description": "Explains that the interval is not valid for the method"
+  },
+  "nonlinearSameSignTitle": "This interval may not contain a root",
+  "@nonlinearSameSignTitle": {
+    "description": "Title of the warning shown when the interval is not valid for the method"
+  },
+  "nonlinearSecantMethod": "Secant",
+  "@nonlinearSecantMethod": {
+    "description": "Name of the secant method"
+  },
+  "nonlinearStartLabel": "Start {name}",
+  "@nonlinearStartLabel": {
+    "description": "Label of the field of a starting point",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nonlinearSteffensenMethod": "Steffensen",
+  "@nonlinearSteffensenMethod": {
+    "description": "Name of Steffensen's method"
+  },
+  "nonlinearStepsLabel": "Steps",
+  "@nonlinearStepsLabel": {
+    "description": "Label of the number of steps that the method made"
+  },
+  "nonlinearStoppedMessage": "It reached a point where the function is undefined or flat. Try to start from somewhere else.",
+  "@nonlinearStoppedMessage": {
+    "description": "Explains that the method cannot continue from a point"
+  },
+  "nonlinearStoppedTitle": "The method had to stop",
+  "@nonlinearStoppedTitle": {
+    "description": "Title of the warning shown when the method cannot continue"
+  },
+  "nonlinearSubmitAction": "Find root",
+  "@nonlinearSubmitAction": {
+    "description": "Button that looks for the root"
+  },
   "nonlinearTitle": "Nonlinear equations",
   "@nonlinearTitle": {
     "description": "Title of the nonlinear equations page"
+  },
+  "nonlinearToleranceLabel": "Tolerance",
+  "@nonlinearToleranceLabel": {
+    "description": "Label of the field of the tolerance"
+  },
+  "nonlinearTwoPointsHint": "Starts from two points close to the root.",
+  "@nonlinearTwoPointsHint": {
+    "description": "What the methods that start from two points need"
+  },
+  "nonlinearUpperBoundLabel": "Upper bound b",
+  "@nonlinearUpperBoundLabel": {
+    "description": "Label of the field where the interval ends"
   },
   "plotAddAction": "Add function",
   "@plotAddAction": {

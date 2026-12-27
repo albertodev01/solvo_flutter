@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
@@ -33,12 +34,7 @@ class IntegralResult extends StatelessWidget {
     final solution = this.solution;
 
     if (solution == null) {
-      return SolvoValueTile(
-        label: l10n.integralEmptyMessage,
-        value: '—',
-        size: size,
-        highlighted: true,
-      );
+      return EmptyResult(message: l10n.integralEmptyMessage, size: size);
     }
 
     final integral = solution.integral;

@@ -22,8 +22,9 @@ fvm flutter run
 
 ## solvo_app
 
-The Solvo application. Home, the navigation, the function plot, the matrices
-and the integrals are in place; the other tools still show `ComingSoonView`.
+The Solvo application. Home, the navigation, the nonlinear equations, the
+function plot, the matrices and the integrals are in place; the other tools
+still show `ComingSoonView`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` and the `HistoryRepository`,
@@ -51,21 +52,33 @@ and the integrals are in place; the other tools still show `ComingSoonView`.
   numbered from the newest, with `ClearHistoryButton`, which asks for
   confirmation. A mouse highlights the row below it, but only the button of
   the row opens the calculation.
-- **History** — `IntegralBloc` and `MatrixBloc` add a `HistoryEntry` to the
-  `HistoryRepository` after each successful calculation, except for integrals
-  that may be wrong. `HistoryBloc`, on the home page, follows the repository
-  and turns the name of the tool into an `AppDestination`, skipping unknown
-  tools: renaming a value of `AppDestination` hides its saved entries. The
-  texts must not have translated words, because the language can change. The
-  function plot saves nothing: it has no submit step.
+- **History** — `IntegralBloc`, `MatrixBloc` and `NonlinearBloc` add a
+  `HistoryEntry` to the `HistoryRepository` after each successful calculation,
+  except for integrals that may be wrong. `HistoryBloc`, on the home page,
+  follows the repository and turns the name of the tool into an
+  `AppDestination`, skipping unknown tools: renaming a value of
+  `AppDestination` hides its saved entries. The texts must not have translated
+  words, because the language can change. The function plot saves nothing: it
+  has no submit step.
 - **Links** — the button of each past calculation opens its tool with the
   `parameters` of the entry in the link, such as `/integrals?f=x&a=0&b=1`.
-  `toParameters` and `tryFromParameters`, in `IntegralState` and
-  `MatrixState`, write and read them: saved entries depend on their names. A
+  `toParameters` and `tryFromParameters`, in `IntegralState`, `MatrixState` and
+  `NonlinearState`, write and read them: saved entries depend on their names. A
   bloc with an initial state calculates it in its constructor, not in an event:
   otherwise the page blinks, because it appears without results for one frame.
   The router gives the page another key each time an entry is opened, because
   the text fields only read their initial text.
+- **Shared widgets** — `FittedGraph` is a framed graph that moves to the given
+  bounds, and `ResultTable` a table whose rows can scroll below the header.
+  `EmptyResult` takes the place of a result before the first calculation.
+- **Nonlinear equations** — `NonlinearBloc` keeps the texts and the method, and
+  removes the solution on every change. The `equations` package doesn't tell
+  when a method runs out of steps, or when it converges to an asymptote or a
+  jump: `NonlinearSolver` allows one more step to notice the first, and looks
+  at the function nearby to notice the second. `RootFailure` has the reasons
+  shown to the user. The guesses scroll inside the results card, which is as
+  tall as the form, except on phones, where they are all below the graph.
+  `NonlinearGraph` links the guesses with dashed lines.
 - **Function plot** — `PlotBloc` keeps the functions and the traced point.
   `ExpressionEvaluator.tryParse` reads what people type, which
   `String.toExpression` first rewrites in the syntax of the `equations`
@@ -96,8 +109,9 @@ and the integrals are in place; the other tools still show `ComingSoonView`.
   `Info.plist` files of iOS and macOS.
 - **Tests** — `test/utils/` has `TestMaterialApp` for a single widget and
   `pumpSolvoApp` for the whole application. Both keep the state of hydrated
-  blocs and the history in a `MemoryStorage`. `createHistory`, `solveIntegral`
-  and `analyzeMatrix` create the data to show.
+  blocs and the history in a `MemoryStorage`. `createHistory`,
+  `solveIntegral`, `solveEquation` and `analyzeMatrix` create the data to
+  show.
 - Depends on `solvo_ui`, `solvo_equations_painter` and
   `solvo_history_repository`.
 - No flavors.

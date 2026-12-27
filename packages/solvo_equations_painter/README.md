@@ -36,6 +36,25 @@ EquationsGraph(
 
 Points are painted above every curve, and labels above every point. A label moves below its point when there is no room above it, and stays inside the left and right edges of the graph. Points with a non-finite coordinate are not drawn. The label colors, the label text style and the fill inside outlined points come from `EquationsGraphStyle`.
 
+## Guides
+
+Draw dashed lines between two points with `guides`, for example to link a point of a curve to the x axis:
+
+```dart
+EquationsGraph(
+  functions: functions,
+  guides: const [
+    GraphGuide(
+      start: Offset(2, 3),
+      end: Offset(2, 0),
+      color: Colors.grey,
+    ),
+  ],
+)
+```
+
+Guides are painted below every curve, and their dashes have the same length at every zoom level. Guides with a non-finite coordinate are not drawn.
+
 ## Areas
 
 Set `showArea` to color the area between a curve and the x axis, for example to show a definite integral. `areaStart` and `areaEnd` limit it to an interval; without them, it covers the whole graph:

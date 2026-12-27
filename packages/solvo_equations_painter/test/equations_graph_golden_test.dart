@@ -151,6 +151,36 @@ void main() {
       );
     });
 
+    testWidgets('guides below the curve', (tester) async {
+      await pumpGraph(
+        tester,
+        const EquationsGraph(
+          functions: [GraphFunction(evaluator: _falling, color: Colors.orange)],
+          points: [GraphPoint(x: 2, y: 3, color: Colors.orange)],
+          guides: [
+            GraphGuide(
+              start: Offset(2, 3),
+              end: Offset(2, 0),
+              color: Colors.grey,
+            ),
+            GraphGuide(
+              start: Offset(-1000, -1000),
+              end: Offset(1000, 1000),
+              color: Colors.blue,
+              strokeWidth: 3,
+            ),
+          ],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_guides.png'),
+      );
+    });
+
     testWidgets('areas above and below the x axis', (tester) async {
       await pumpGraph(
         tester,

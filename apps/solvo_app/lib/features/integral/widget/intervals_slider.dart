@@ -27,10 +27,6 @@ class IntervalsSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final labelStyle = context.textTheme.labelMedium?.copyWith(
-      fontSize: 13,
-      fontWeight: FontWeight.w800,
-    );
 
     return MergeSemantics(
       child: Column(
@@ -41,16 +37,15 @@ class IntervalsSlider extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
+                child: SolvoFieldLabel(
                   context.l10n.integralIntervalsLabel,
-                  style: labelStyle,
                 ),
               ),
               // The slider already announces its value.
               ExcludeSemantics(
                 child: Text(
                   '$intervals',
-                  style: labelStyle?.copyWith(
+                  style: SolvoFieldLabel.styleOf(context)?.copyWith(
                     color: colors.textHeading,
                     fontSize: 15,
                     fontFeatures: const [FontFeature.tabularFigures()],

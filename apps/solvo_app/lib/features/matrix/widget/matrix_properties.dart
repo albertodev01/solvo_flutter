@@ -26,12 +26,7 @@ class MatrixProperties extends StatelessWidget {
     if (analysis == null) {
       return SolvoSectionCard(
         title: l10n.matrixPropertiesTitle,
-        child: SolvoValueTile(
-          label: l10n.matrixEmptyMessage,
-          value: '—',
-          size: SolvoValueTileSize.medium,
-          highlighted: true,
-        ),
+        child: EmptyResult(message: l10n.matrixEmptyMessage),
       );
     }
 
