@@ -18,11 +18,15 @@ class HomeView extends StatelessWidget {
   /// {@macro home_view}
   const new({
     required this.onToolSelected,
+    required this.onHistoryItemOpened,
     super.key,
   });
 
   /// Called with the tool of the tapped card.
   final ValueChanged<AppDestination> onToolSelected;
+
+  /// Called with the past calculation to open in its tool.
+  final ValueChanged<HistoryItem> onHistoryItemOpened;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +34,10 @@ class HomeView extends StatelessWidget {
       create: (context) => HistoryBloc(
         historyRepository: context.read<HistoryRepository>(),
       )..add(const HistoryStarted()),
-      child: HomeViewWidget(onToolSelected: onToolSelected),
+      child: HomeViewWidget(
+        onToolSelected: onToolSelected,
+        onHistoryItemOpened: onHistoryItemOpened,
+      ),
     );
   }
 }
@@ -43,11 +50,15 @@ class HomeViewWidget extends StatelessWidget {
   /// {@macro home_view_widget}
   const new({
     required this.onToolSelected,
+    required this.onHistoryItemOpened,
     super.key,
   });
 
   /// Called with the tool of the tapped card.
   final ValueChanged<AppDestination> onToolSelected;
+
+  /// Called with the past calculation to open in its tool.
+  final ValueChanged<HistoryItem> onHistoryItemOpened;
 
   static const _maxWidth = 1024.0;
 
@@ -85,7 +96,10 @@ class HomeViewWidget extends StatelessWidget {
               return _HomeSection(
                 title: l10n.homeHistoryTitle,
                 trailing: trailing,
-                child: HistoryList(items: state.items),
+                child: HistoryList(
+                  items: state.items,
+                  onOpened: onHistoryItemOpened,
+                ),
               );
             },
           ),

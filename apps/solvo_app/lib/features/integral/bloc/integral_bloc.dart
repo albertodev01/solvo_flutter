@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/features/app/extensions/string_extension.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
@@ -6,7 +8,6 @@ import 'package:solvo_app/features/integral/bloc/integral_event.dart';
 import 'package:solvo_app/features/integral/bloc/integral_state.dart';
 import 'package:solvo_app/features/integral/model/definite_integral.dart';
 import 'package:solvo_app/features/integral/model/integral_field.dart';
-import 'package:solvo_app/features/integral/model/integral_solution.dart';
 import 'package:solvo_app/features/integral/model/integral_solver.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
@@ -23,14 +24,27 @@ import 'package:solvo_history_repository/solvo_history_repository.dart';
 /// {@endtemplate}
 class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
   /// {@macro integral_bloc}
+  ///
+  /// When [initialState] isn't null, its integral is calculated immediately.
+  /// The first state already has the solution, instead of getting it from an
+  /// event, because the page would appear without it for one frame.
   new({
     required this._historyRepository,
     this._solver = const IntegralSolver(),
-  }) : super(const IntegralState()) {
+    IntegralState? initialState,
+  }) : super(
+         initialState == null
+             ? const IntegralState()
+             : _solve(initialState, _solver),
+       ) {
     on<IntegralFieldEdited>(_onFieldEdited);
     on<IntegralRuleSelected>(_onRuleSelected);
     on<IntegralIntervalsChanged>(_onIntervalsChanged);
     on<IntegralSubmitted>(_onSubmitted);
+
+    if (initialState != null) {
+      unawaited(_save());
+    }
   }
 
   final HistoryRepository _historyRepository;
@@ -72,7 +86,21 @@ class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
   Future<void> _onSubmitted(
     IntegralSubmitted event,
     Emitter<IntegralState> emit,
-  ) async {
+  ) {
+    emit(_solve(state, _solver));
+    return _save();
+  }
+
+  /// Adds the solution to the history, if there is a result to trust.
+  Future<void> _save() async {
+    final entry = _historyEntryOf(state);
+    if (entry != null) {
+      await _historyRepository.add(entry);
+    }
+  }
+
+  /// Calculates the integral typed in [state], or finds what isn't valid.
+  static IntegralState _solve(IntegralState state, IntegralSolver solver) {
     final IntegralState(:functionText, :lowerText, :upperText) = state;
     final integral = DefiniteIntegral.tryParse(
       functionText: functionText,
@@ -81,47 +109,36 @@ class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
     );
     final solution = integral == null
         ? null
-        : _solver.solve(integral, intervals: state.intervals);
-    final entry = solution == null ? null : _historyEntryOf(solution);
+        : solver.solve(integral, intervals: state.intervals);
 
-    emit(
-      state.copyWith(
-        invalidFields: {
-          if (ExpressionEvaluator.tryParse(functionText) == null)
-            IntegralField.function,
-          if (lowerText.toNumber() == null) IntegralField.lowerBound,
-          if (upperText.toNumber() == null) IntegralField.upperBound,
-        },
-        solution: () => solution,
-      ),
+    return state.copyWith(
+      invalidFields: {
+        if (ExpressionEvaluator.tryParse(functionText) == null)
+          IntegralField.function,
+        if (lowerText.toNumber() == null) IntegralField.lowerBound,
+        if (upperText.toNumber() == null) IntegralField.upperBound,
+      },
+      solution: () => solution,
     );
-
-    if (entry != null) {
-      await _historyRepository.add(entry);
-    }
   }
 
-  /// What to save of [solution], or null when there is no result to trust.
-  HistoryEntry? _historyEntryOf(IntegralSolution solution) {
-    final IntegralSolution(:integral, :isReliable, :values) = solution;
-    final IntegralState(:rule, :intervals) = state;
-    if (!isReliable || !values.containsKey(rule)) {
+  /// What to save of [state], or null when there is no result to trust.
+  static HistoryEntry? _historyEntryOf(IntegralState state) {
+    final IntegralState(:rule, :solution) = state;
+    if (solution == null ||
+        !solution.isReliable ||
+        !solution.values.containsKey(rule)) {
       return null;
     }
 
+    final integral = solution.integral;
     return HistoryEntry(
       tool: AppDestination.integral.name,
       input:
           '∫ ${integral.functionLabel} dx, '
           '[${integral.lowerLabel}, ${integral.upperLabel}]',
       result: solution.resultOf(rule),
-      parameters: {
-        'f': state.functionText,
-        'a': state.lowerText,
-        'b': state.upperText,
-        'rule': rule.name,
-        'n': '$intervals',
-      },
+      parameters: state.toParameters(),
     );
   }
 }

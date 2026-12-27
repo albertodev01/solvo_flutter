@@ -6,10 +6,55 @@ import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/features/plot/plot.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 import '../../../utils/tester_extension.dart';
 
 void main() {
+  /// Starts from the home page, with only [entry] in the history.
+  Future<void> pumpHistory(WidgetTester tester, HistoryEntry entry) async {
+    final storage = MemoryStorage();
+    await HistoryRepository(storage: storage).add(entry);
+    await tester.pumpSolvoApp(storage: storage);
+  }
+
+  Future<void> openEntry(WidgetTester tester) async {
+    final button = find.byIcon(Icons.arrow_forward_rounded);
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> goTo(WidgetTester tester, String destination) async {
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppSidebar),
+        matching: find.text(destination),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  String? textAt(WidgetTester tester, int index) {
+    final field = tester.widget<TextField>(find.byType(TextField).at(index));
+    return field.controller?.text;
+  }
+
+  // The plus sign has a meaning in links, so it must be escaped.
+  const integral = HistoryEntry(
+    tool: 'integral',
+    input: '∫ x·sin(x)+1 dx, [0, π]',
+    result: '≈ 6.2831853072',
+    parameters: {
+      'f': 'x * sin(x)+1',
+      'a': '0',
+      'b': 'pi',
+      'rule': 'adaptive',
+      'n': '8',
+    },
+  );
+
   group('AppRouter', () {
     test('starts from the home page by default', () {
       expect(AppRouter().initialLocation, homePagePath);
@@ -102,6 +147,108 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpSolvoApp(storage: storage);
       expect(find.text(input), findsOneWidget);
+    });
+
+    testWidgets('opens a past integral with its results', (tester) async {
+      tester.setWindowSize(desktopSize);
+      await pumpHistory(tester, integral);
+
+      await openEntry(tester);
+
+      expect(textAt(tester, 0), 'x * sin(x)+1');
+      expect(textAt(tester, 1), '0');
+      expect(textAt(tester, 2), 'pi');
+      expect(
+        tester.widget<IntervalsSlider>(find.byType(IntervalsSlider)).intervals,
+        8,
+      );
+      expect(find.text(integral.result), findsOneWidget);
+    });
+
+    testWidgets('opens a past matrix with its results', (tester) async {
+      tester.setWindowSize(desktopSize);
+      await pumpHistory(
+        tester,
+        const HistoryEntry(
+          tool: 'matrix',
+          input: '[0.5, 2.5; 0, 3+2i]',
+          result: 'det = 1.5 + i',
+          parameters: {'size': '2', 'cells': '1/2;2,5;;3+2i'},
+        ),
+      );
+
+      await openEntry(tester);
+
+      final texts = List.generate(4, (index) => textAt(tester, index));
+      expect(texts, ['1/2', '2,5', '', '3+2i']);
+      expect(find.byType(MatrixDecompositions), findsOneWidget);
+    });
+
+    testWidgets('has the results from the first frame of a past calculation', (
+      tester,
+    ) async {
+      const matrix = HistoryEntry(
+        tool: 'matrix',
+        input: '[1, 2; 3, 4]',
+        result: 'det = -2',
+        parameters: {'size': '2', 'cells': '1;2;3;4'},
+      );
+      tester.setWindowSize(desktopSize);
+
+      for (final (entry, results) in [
+        (integral, find.byType(RuleTable)),
+        (matrix, find.byType(MatrixDecompositions)),
+      ]) {
+        await pumpHistory(tester, entry);
+        final button = find.byIcon(Icons.arrow_forward_rounded);
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pump();
+
+        expect(results, findsOneWidget);
+
+        // Starts the next iteration with a new application and router.
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
+    testWidgets('keeps the edits of an open calculation until it is opened '
+        'again', (tester) async {
+      tester.setWindowSize(desktopSize);
+      await pumpHistory(tester, integral);
+      await openEntry(tester);
+      await tester.enterText(find.byType(TextField).first, 'x');
+
+      await goTo(tester, tester.l10n.destinationHome);
+      await goTo(tester, tester.l10n.destinationIntegral);
+      expect(textAt(tester, 0), 'x');
+
+      await goTo(tester, tester.l10n.destinationHome);
+      await openEntry(tester);
+      expect(textAt(tester, 0), 'x * sin(x)+1');
+      expect(find.text(integral.result), findsOneWidget);
+    });
+
+    testWidgets('replaces what was typed in the tool', (tester) async {
+      tester.setWindowSize(desktopSize);
+      await pumpHistory(tester, integral);
+      await tester.tap(find.byType(ToolCard).last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'x');
+      await goTo(tester, tester.l10n.destinationHome);
+
+      await openEntry(tester);
+
+      expect(textAt(tester, 0), 'x * sin(x)+1');
+    });
+
+    testWidgets('opens a calculation from its link', (tester) async {
+      tester.setWindowSize(desktopSize);
+      await tester.pumpSolvoApp(location: '/integrals?f=x%2B1&a=0&b=2');
+
+      expect(textAt(tester, 0), 'x+1');
+      expect(find.text('≈ 4'), findsOneWidget);
     });
 
     testWidgets('shows the error page for an unknown link', (tester) async {

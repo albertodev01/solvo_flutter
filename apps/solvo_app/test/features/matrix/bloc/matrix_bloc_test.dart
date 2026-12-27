@@ -127,6 +127,27 @@ void main() {
     );
 
     blocTest<MatrixBloc, MatrixState>(
+      'analyzes the initial matrix immediately',
+      build: () => MatrixBloc(
+        historyRepository: historyRepository,
+        initialState: const MatrixState(
+          cells: {
+            first: '4',
+            (row: 0, column: 1): '1',
+            (row: 1, column: 0): '1',
+            last: '3',
+          },
+        ),
+      ),
+      // The analysis is in the first state, which isn't emitted.
+      expect: () => <MatrixState>[],
+      verify: (bloc) {
+        expect(bloc.state.analysis, analysis);
+        verify(() => historyRepository.add(any())).called(1);
+      },
+    );
+
+    blocTest<MatrixBloc, MatrixState>(
       'reads empty cells as zero',
       build: createBloc,
       seed: () => const MatrixState(cells: {first: ' '}),

@@ -1,5 +1,5 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
@@ -13,6 +13,7 @@ void main() {
     WidgetTester tester,
     Size size, {
     ValueChanged<AppDestination>? onToolSelected,
+    ValueChanged<HistoryItem>? onHistoryItemOpened,
     HistoryRepository? historyRepository,
   }) async {
     tester.setWindowSize(size);
@@ -22,6 +23,7 @@ void main() {
         historyRepository: historyRepository ?? await createHistory(),
         child: HomeView(
           onToolSelected: onToolSelected ?? (_) {},
+          onHistoryItemOpened: onHistoryItemOpened ?? (_) {},
         ),
       ),
     );
@@ -71,6 +73,24 @@ void main() {
       expect(find.text(entry.input), findsOneWidget);
       expect(find.text(entry.result), findsOneWidget);
       expect(find.byType(ClearHistoryButton), findsOneWidget);
+    });
+
+    testWidgets('reports the calculation to open', (tester) async {
+      final opened = <HistoryItem>[];
+      await pumpHome(
+        tester,
+        desktopSize,
+        historyRepository: await createHistory(count: 1),
+        onHistoryItemOpened: opened.add,
+      );
+
+      final button = find.byIcon(Icons.arrow_forward_rounded);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+
+      expect(opened, [
+        (tool: AppDestination.polynomial, entry: createHistoryEntry(0)),
+      ]);
     });
 
     testWidgets('clears the history after a confirmation', (tester) async {
@@ -140,7 +160,10 @@ void main() {
             child: TestMaterialApp(
               locale: Locale(languageCode),
               historyRepository: await createHistory(),
-              child: HomeView(onToolSelected: (_) {}),
+              child: HomeView(
+                onToolSelected: (_) {},
+                onHistoryItemOpened: (_) {},
+              ),
             ),
           ),
         );

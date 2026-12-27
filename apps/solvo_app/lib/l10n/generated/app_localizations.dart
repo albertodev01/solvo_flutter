@@ -288,6 +288,12 @@ abstract class AppLocalizations {
   /// **'Your latest calculations will appear here.'**
   String get homeHistoryEmpty;
 
+  /// Tooltip of the button that opens a past calculation in the tool that made it
+  ///
+  /// In en, this message translates to:
+  /// **'Open in {tool}'**
+  String homeHistoryOpenAction(String tool);
+
   /// Heading above the most recent calculations on the home page
   ///
   /// In en, this message translates to:

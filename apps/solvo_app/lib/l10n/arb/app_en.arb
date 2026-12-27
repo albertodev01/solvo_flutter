@@ -128,6 +128,15 @@
   "@homeHistoryEmpty": {
     "description": "Shown on the home page in place of the history when there are no calculations yet"
   },
+  "homeHistoryOpenAction": "Open in {tool}",
+  "@homeHistoryOpenAction": {
+    "description": "Tooltip of the button that opens a past calculation in the tool that made it",
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "homeHistoryTitle": "History",
   "@homeHistoryTitle": {
     "description": "Heading above the most recent calculations on the home page"

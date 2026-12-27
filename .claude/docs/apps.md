@@ -48,15 +48,24 @@ and the integrals are in place; the other tools still show `ComingSoonView`.
   the bottom of `AppSidebar` and `AppNavigationRail`, and in `HomeView` on
   phones.
 - **Home** — the tools, then the 10 most recent calculations in `HistoryList`,
-  with `ClearHistoryButton`, which asks for confirmation.
+  numbered from the newest, with `ClearHistoryButton`, which asks for
+  confirmation. A mouse highlights the row below it, but only the button of
+  the row opens the calculation.
 - **History** — `IntegralBloc` and `MatrixBloc` add a `HistoryEntry` to the
   `HistoryRepository` after each successful calculation, except for integrals
   that may be wrong. `HistoryBloc`, on the home page, follows the repository
   and turns the name of the tool into an `AppDestination`, skipping unknown
   tools: renaming a value of `AppDestination` hides its saved entries. The
   texts must not have translated words, because the language can change. The
-  function plot saves nothing: it has no submit step. `parameters` has what was
-  typed, to open an entry in its tool: nothing reads it yet.
+  function plot saves nothing: it has no submit step.
+- **Links** — the button of each past calculation opens its tool with the
+  `parameters` of the entry in the link, such as `/integrals?f=x&a=0&b=1`.
+  `toParameters` and `tryFromParameters`, in `IntegralState` and
+  `MatrixState`, write and read them: saved entries depend on their names. A
+  bloc with an initial state calculates it in its constructor, not in an event:
+  otherwise the page blinks, because it appears without results for one frame.
+  The router gives the page another key each time an entry is opened, because
+  the text fields only read their initial text.
 - **Function plot** — `PlotBloc` keeps the functions and the traced point.
   `ExpressionEvaluator.tryParse` reads what people type, which
   `String.toExpression` first rewrites in the syntax of the `equations`

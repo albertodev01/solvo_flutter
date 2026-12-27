@@ -118,6 +118,29 @@ void main() {
       },
     );
 
+    blocTest<IntegralBloc, IntegralState>(
+      'solves the initial integral immediately',
+      setUp: () {
+        when(
+          () => solver.solve(solution.integral, intervals: 32),
+        ).thenReturn(solution);
+      },
+      build: () => IntegralBloc(
+        historyRepository: historyRepository,
+        solver: solver,
+        initialState: typed,
+      ),
+      // The solution is in the first state, which isn't emitted.
+      expect: () => <IntegralState>[],
+      verify: (bloc) {
+        expect(bloc.state, typed.copyWith(solution: () => solution));
+        verify(
+          () => solver.solve(solution.integral, intervals: 32),
+        ).called(1);
+        verify(() => historyRepository.add(entry)).called(1);
+      },
+    );
+
     for (final (description, values) in [
       (
         'when the result may be wrong',

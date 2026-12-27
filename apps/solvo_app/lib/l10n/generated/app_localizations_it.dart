@@ -110,6 +110,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeHistoryEmpty => 'Qui appariranno i tuoi calcoli più recenti.';
 
   @override
+  String homeHistoryOpenAction(String tool) {
+    return 'Apri in $tool';
+  }
+
+  @override
   String get homeHistoryTitle => 'Cronologia';
 
   @override
