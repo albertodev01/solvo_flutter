@@ -5,6 +5,7 @@ This folder contains a series of Dart and Flutter packages shared by application
 | Name | Type | Description |
 |------|------|-------------|
 | `solvo_equations_painter` | Flutter package | Interactive Cartesian plane that plots functions |
+| `solvo_history_repository` | Dart package | Saves the most recent calculations on the device |
 | `solvo_test_optimizer` | Dart package | A Dart program that optimizes tests execution time |
 | `solvo_test_utils` | Flutter package | Shared test helpers, for `dev_dependencies` only |
 | `solvo_ui` | Flutter package | Component library for the Solvo monorepo |

@@ -1,6 +1,6 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/features/integral/integral.dart';
@@ -80,6 +80,28 @@ void main() {
 
       expect(find.byType(HomeView), findsNothing);
       expect(find.text('Polynomial equations'), findsOneWidget);
+    });
+
+    testWidgets('shows on the home page what the tools calculate, also after a '
+        'restart', (tester) async {
+      final storage = MemoryStorage();
+      const input = '∫ x·sin(x) dx, [0, π]';
+      tester.setWindowSize(desktopSize);
+
+      // The home page isn't built until it is opened for the first time.
+      await tester.pumpSolvoApp(location: integralPagePath, storage: storage);
+      for (final (index, text) in ['x * sin(x)', '0', 'pi'].indexed) {
+        await tester.enterText(find.byType(TextField).at(index), text);
+      }
+      await tester.tap(find.text(tester.l10n.integralSubmitAction));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tester.l10n.destinationHome));
+      await tester.pumpAndSettle();
+      expect(find.text(input), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpSolvoApp(storage: storage);
+      expect(find.text(input), findsOneWidget);
     });
 
     testWidgets('shows the error page for an unknown link', (tester) async {

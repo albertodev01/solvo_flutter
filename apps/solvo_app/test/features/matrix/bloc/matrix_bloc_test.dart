@@ -1,22 +1,44 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 import '../../../utils/matrices.dart';
+
+class _MockHistoryRepository extends Mock implements HistoryRepository;
 
 void main() {
   const first = (row: 0, column: 0);
   const last = (row: 1, column: 1);
   final analysis = analyzeMatrix();
 
+  late HistoryRepository historyRepository;
+
+  setUpAll(() {
+    registerFallbackValue(
+      const HistoryEntry(tool: 'matrix', input: '', result: ''),
+    );
+  });
+
+  setUp(() {
+    historyRepository = _MockHistoryRepository();
+    when(() => historyRepository.add(any())).thenAnswer((_) async {});
+  });
+
+  MatrixBloc createBloc() => MatrixBloc(historyRepository: historyRepository);
+
   group('MatrixBloc', () {
     test('starts from an empty matrix', () {
-      expect(MatrixBloc().state, const MatrixState());
+      final bloc = createBloc();
+      addTearDown(bloc.close);
+
+      expect(bloc.state, const MatrixState());
     });
 
     blocTest<MatrixBloc, MatrixState>(
       'keeps the cells but not the results when the size changes',
-      build: MatrixBloc.new,
+      build: createBloc,
       seed: () => MatrixState(
         size: 3,
         cells: const {first: '1', (row: 2, column: 2): '9'},
@@ -32,7 +54,7 @@ void main() {
 
     blocTest<MatrixBloc, MatrixState>(
       'removes the results and the error of the edited cell',
-      build: MatrixBloc.new,
+      build: createBloc,
       seed: () => MatrixState(
         cells: const {first: 'x', last: 'y'},
         invalidCells: const {first, last},
@@ -48,7 +70,7 @@ void main() {
 
     blocTest<MatrixBloc, MatrixState>(
       'selects a cell and then none',
-      build: MatrixBloc.new,
+      build: createBloc,
       act: (bloc) => bloc
         ..add(const MatrixCellSelected(position: last))
         ..add(const MatrixCellSelected(position: null)),
@@ -60,7 +82,7 @@ void main() {
 
     blocTest<MatrixBloc, MatrixState>(
       'keeps the results when the decomposition changes',
-      build: MatrixBloc.new,
+      build: createBloc,
       seed: () => MatrixState(analysis: analysis),
       act: (bloc) => bloc.add(
         const MatrixDecompositionSelected(decomposition: Decomposition.qr),
@@ -72,7 +94,7 @@ void main() {
 
     blocTest<MatrixBloc, MatrixState>(
       'analyzes the matrix only when asked to, and closes the entry bar',
-      build: MatrixBloc.new,
+      build: createBloc,
       seed: () => const MatrixState(
         cells: {
           first: '4',
@@ -89,6 +111,16 @@ void main() {
       verify: (bloc) {
         expect(bloc.state.analysis, analysis);
         expect(bloc.state.selectedCell, isNull);
+        verify(
+          () => historyRepository.add(
+            const HistoryEntry(
+              tool: 'matrix',
+              input: '[4, 1; 1, 3]',
+              result: 'det = 11',
+              parameters: {'size': '2', 'cells': '4;1;1;3'},
+            ),
+          ),
+        ).called(1);
       },
       skip: 1,
       expect: () => [isA<MatrixState>()],
@@ -96,7 +128,7 @@ void main() {
 
     blocTest<MatrixBloc, MatrixState>(
       'reads empty cells as zero',
-      build: MatrixBloc.new,
+      build: createBloc,
       seed: () => const MatrixState(cells: {first: ' '}),
       act: (bloc) => bloc.add(const MatrixSubmitted()),
       verify: (bloc) {
@@ -106,8 +138,31 @@ void main() {
     );
 
     blocTest<MatrixBloc, MatrixState>(
+      'saves the values in the history, and also what was typed',
+      build: createBloc,
+      seed: () => const MatrixState(
+        cells: {
+          first: '1/2',
+          (row: 0, column: 1): '2,5',
+          last: ' 3+2i',
+        },
+      ),
+      act: (bloc) => bloc.add(const MatrixSubmitted()),
+      verify: (_) => verify(
+        () => historyRepository.add(
+          const HistoryEntry(
+            tool: 'matrix',
+            input: '[0.5, 2.5; 0, 3+2i]',
+            result: 'det = 1.5 + i',
+            parameters: {'size': '2', 'cells': '1/2;2,5;; 3+2i'},
+          ),
+        ),
+      ).called(1),
+    );
+
+    blocTest<MatrixBloc, MatrixState>(
       'marks the cells that are not valid or too large',
-      build: MatrixBloc.new,
+      build: createBloc,
       seed: () => MatrixState(
         cells: const {first: '3+', (row: 0, column: 1): '1', last: '1e51'},
         analysis: analysis,
@@ -119,6 +174,7 @@ void main() {
           invalidCells: {first, last},
         ),
       ],
+      verify: (_) => verifyZeroInteractions(historyRepository),
     );
   });
 }

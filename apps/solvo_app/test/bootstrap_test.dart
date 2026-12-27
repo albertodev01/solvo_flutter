@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:solvo_app/bootstrap.dart';
 import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 void main() {
   group('bootstrap', () {
@@ -39,6 +40,35 @@ void main() {
       );
 
       expect(HydratedBloc.storage, same(storage));
+    });
+
+    testWidgets('provides the history saved in the given storage', (
+      tester,
+    ) async {
+      const entry = HistoryEntry(
+        tool: 'integral',
+        input: '∫ x dx, [0, 1]',
+        result: '≈ 0.5',
+      );
+      final storage = MemoryStorage();
+      await HistoryRepository(storage: storage).add(entry);
+      HistoryRepository? repository;
+
+      await bootstrap(
+        openStorage: () async => storage,
+        child: Builder(
+          builder: (context) {
+            repository = context.read<HistoryRepository>();
+            return const SizedBox.shrink();
+          },
+        ),
+      );
+      await tester.pump();
+      expect(repository?.entries, [entry]);
+
+      // Closes the repository together with the application.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await expectLater(repository?.changes, emitsDone);
     });
 
     testWidgets('starts even when the storage is not available', (

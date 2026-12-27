@@ -1,6 +1,6 @@
 # Packages
 
-4 workspace packages in `packages/`, two of which have an example app. For
+5 workspace packages in `packages/`, two of which have an example app. For
 the full edge list see [dependency-graph.md](dependency-graph.md).
 
 Layers, from the bottom up:
@@ -8,6 +8,7 @@ Layers, from the bottom up:
 - **design system** — theme, tokens, and shared widgets
 - **feature UI** — self-contained widgets for a specific feature, such as
   plotting functions
+- **data** — repositories, without any user interface
 - **tooling** — developer and CI tooling
 
 ## Design system
@@ -21,6 +22,12 @@ Layers, from the bottom up:
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
 | `solvo_equations_painter` | feature UI | Interactive Cartesian plane that plots functions, colors the area between a curve and the x axis, and marks points (`EquationsGraph`, `EquationsGraphControls`, `EquationsGraphController`, `GraphFunction`, `GraphPoint`, `GraphViewport`, `FunctionSampler`, `EquationsGraphStyle`). Pan, pinch and wheel zoom; detects discontinuities; repaints through a `ValueListenable` without rebuilding. Has an example app under `example/`. Goldens live in `test/golden/` and their test file stays at the root of `test/` so paths resolve under `solvo_test_optimizer`. Goldens use the tolerant comparator from `solvo_test_utils`. | `solvo_test_utils` (dev) |
+
+## Data
+
+| Package | Layer | Purpose | Workspace deps |
+|---------|-------|---------|----------------|
+| `solvo_history_repository` | data | Dart package that keeps the 10 most recent calculations and saves them on the device (`HistoryRepository`, `HistoryEntry`), in the `Storage` of `hydrated_bloc`. An entry only has strings: the tool, the input and the result as shown to the user, and the parameters to repeat the calculation. The same input in the same tool replaces the old entry, and saved entries that can't be read are skipped. | — |
 
 ## Tooling
 

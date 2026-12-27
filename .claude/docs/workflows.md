@@ -26,7 +26,7 @@ file under `melos:` (there is no separate `melos.yaml`).
 |--------|--------------|
 | `melos run test-all` | `test-apps` then `test-packages` |
 | `melos run test-apps` | Tests `solvo_app`, `solvo_ui_example` and `solvo_equations_painter_example` via `solvo_test_optimizer` |
-| `melos run test-packages` | Tests the 4 packages via the optimizer |
+| `melos run test-packages` | Tests the 5 packages via the optimizer |
 | `melos run upgrade-deps` | Bumps deps to the latest resolvable versions |
 
 Both test scripts run `dart run solvo_test_optimizer:test --no-pub
@@ -49,7 +49,7 @@ GitHub Actions, three workflows in `.github/workflows/`:
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
 | `solvo_apps_ci.yaml` | Pull requests | `solvo_app`, `solvo_equations_painter_example`, `solvo_ui_example` |
-| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_test_optimizer`, `solvo_test_utils`, `solvo_ui` |
+| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_history_repository`, `solvo_test_optimizer`, `solvo_test_utils`, `solvo_ui` |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
 
 Both pull request workflows run one job per member, then a single job
@@ -80,6 +80,12 @@ the localization files.
 7. If it has golden tests, add `solvo_test_utils` under `dev_dependencies`
    and call `TolerantGoldenFileComparator.use()` from
    `test/flutter_test_config.dart`
+8. Add it to the table in `packages/README.md`, and to `CLAUDE.md`,
+   [packages.md](packages.md) and [dependency-graph.md](dependency-graph.md)
+
+A package that doesn't need Flutter, such as `solvo_history_repository`, has
+`test` instead of `flutter_test` under `dev_dependencies`. The melos scripts
+and CI treat it like the others.
 
 An example app goes in the `example/` folder of its package and follows the
 same steps, except that it belongs to the `test-apps` scope, to the matrix in

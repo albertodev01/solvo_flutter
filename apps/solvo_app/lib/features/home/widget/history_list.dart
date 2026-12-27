@@ -9,21 +9,16 @@ import 'package:solvo_ui/solvo_ui.dart';
 class HistoryList extends StatelessWidget {
   /// {@macro history_list}
   const new({
-    required this.entries,
+    required this.items,
     super.key,
   });
 
   /// The calculations, from the newest to the oldest.
-  ///
-  /// Only the first [maxEntries] are shown.
-  final List<HistoryEntry> entries;
-
-  /// How many calculations are shown at most.
-  static const maxEntries = 10;
+  final List<HistoryItem> items;
 
   @override
   Widget build(BuildContext context) {
-    if (entries.isEmpty) {
+    if (items.isEmpty) {
       return SolvoSectionCard(
         child: Text(
           context.l10n.homeHistoryEmpty,
@@ -36,24 +31,22 @@ class HistoryList extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: SolvoSpacing.s16,
-        children: entries
-            .take(maxEntries)
-            .map((entry) => _HistoryRow(entry: entry))
-            .toList(),
+        children: items.map((item) => _HistoryRow(item: item)).toList(),
       ),
     );
   }
 }
 
 class _HistoryRow extends StatelessWidget {
-  const new({required this.entry});
+  const new({required this.item});
 
-  final HistoryEntry entry;
+  final HistoryItem item;
 
   static const _maxLines = 2;
 
   @override
   Widget build(BuildContext context) {
+    final HistoryItem(:tool, :entry) = item;
     final textTheme = context.textTheme;
     final valueStyle = textTheme.titleSmall?.copyWith(
       color: context.colors.textHeading,
@@ -76,7 +69,7 @@ class _HistoryRow extends StatelessWidget {
                   style: valueStyle,
                 ),
                 Text(
-                  entry.tool.label(context.l10n),
+                  tool.label(context.l10n),
                   style: textTheme.bodyMedium,
                 ),
               ],

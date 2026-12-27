@@ -2,10 +2,13 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 import '../../../utils/integrals.dart';
 
 class _MockIntegralSolver extends Mock implements IntegralSolver;
+
+class _MockHistoryRepository extends Mock implements HistoryRepository;
 
 void main() {
   final solution = solveIntegral();
@@ -15,20 +18,45 @@ void main() {
     upperText: 'pi',
   );
 
+  const entry = HistoryEntry(
+    tool: 'integral',
+    input: '∫ x·sin(x) dx, [0, π]',
+    result: '≈ 3.1415942768',
+    parameters: {
+      'f': 'x * sin(x)',
+      'a': '0',
+      'b': 'pi',
+      'rule': 'simpson',
+      'n': '32',
+    },
+  );
+
   late IntegralSolver solver;
+  late HistoryRepository historyRepository;
+
+  setUpAll(() => registerFallbackValue(entry));
 
   setUp(() {
     solver = _MockIntegralSolver();
+    historyRepository = _MockHistoryRepository();
+    when(() => historyRepository.add(any())).thenAnswer((_) async {});
   });
+
+  IntegralBloc createBloc() {
+    return IntegralBloc(historyRepository: historyRepository, solver: solver);
+  }
 
   group('IntegralBloc', () {
     test('starts empty', () {
-      expect(IntegralBloc().state, const IntegralState());
+      final bloc = IntegralBloc(historyRepository: historyRepository);
+      addTearDown(bloc.close);
+
+      expect(bloc.state, const IntegralState());
     });
 
     blocTest<IntegralBloc, IntegralState>(
       'keeps what the user types',
-      build: IntegralBloc.new,
+      build: createBloc,
       act: (bloc) => bloc
         ..add(
           const IntegralFieldEdited(
@@ -54,7 +82,7 @@ void main() {
 
     blocTest<IntegralBloc, IntegralState>(
       'removes the solution and the error of an edited field',
-      build: IntegralBloc.new,
+      build: createBloc,
       seed: () => typed.copyWith(
         invalidFields: {IntegralField.function, IntegralField.lowerBound},
         solution: () => solution,
@@ -71,13 +99,13 @@ void main() {
     );
 
     blocTest<IntegralBloc, IntegralState>(
-      'solves a valid integral',
+      'solves a valid integral and saves it in the history',
       setUp: () {
         when(
           () => solver.solve(solution.integral, intervals: 32),
         ).thenReturn(solution);
       },
-      build: () => IntegralBloc(solver: solver),
+      build: createBloc,
       seed: () => typed,
       act: (bloc) => bloc.add(const IntegralSubmitted()),
       expect: () => [typed.copyWith(solution: () => solution)],
@@ -86,22 +114,64 @@ void main() {
           () => solver.solve(solution.integral, intervals: 32),
         ).called(1);
         verifyNoMoreInteractions(solver);
+        verify(() => historyRepository.add(entry)).called(1);
       },
     );
 
+    for (final (description, values) in [
+      (
+        'when the result may be wrong',
+        {IntegrationRule.simpson: 1.0},
+      ),
+      (
+        'when the selected rule has no result',
+        {IntegrationRule.adaptive: 1.0},
+      ),
+    ]) {
+      final incomplete = IntegralSolution(
+        integral: solution.integral,
+        intervals: solution.intervals,
+        values: values,
+        noise: solution.noise,
+        bounds: solution.bounds,
+      );
+
+      blocTest<IntegralBloc, IntegralState>(
+        'saves nothing $description',
+        setUp: () {
+          when(
+            () => solver.solve(solution.integral, intervals: 32),
+          ).thenReturn(incomplete);
+        },
+        build: createBloc,
+        seed: () => typed,
+        act: (bloc) => bloc.add(const IntegralSubmitted()),
+        expect: () => [typed.copyWith(solution: () => incomplete)],
+        verify: (_) {
+          verify(
+            () => solver.solve(solution.integral, intervals: 32),
+          ).called(1);
+          verifyZeroInteractions(historyRepository);
+        },
+      );
+    }
+
     blocTest<IntegralBloc, IntegralState>(
       'marks the fields that are not valid instead of solving',
-      build: () => IntegralBloc(solver: solver),
+      build: createBloc,
       act: (bloc) => bloc.add(const IntegralSubmitted()),
       expect: () => [
         IntegralState(invalidFields: IntegralField.values.toSet()),
       ],
-      verify: (_) => verifyZeroInteractions(solver),
+      verify: (_) {
+        verifyZeroInteractions(solver);
+        verifyZeroInteractions(historyRepository);
+      },
     );
 
     blocTest<IntegralBloc, IntegralState>(
       'keeps the solution when the rule changes',
-      build: () => IntegralBloc(solver: solver),
+      build: createBloc,
       seed: () => typed.copyWith(solution: () => solution),
       act: (bloc) => bloc.add(
         const IntegralRuleSelected(rule: IntegrationRule.adaptive),
@@ -117,7 +187,7 @@ void main() {
 
     blocTest<IntegralBloc, IntegralState>(
       'removes the solution when the number of intervals changes',
-      build: () => IntegralBloc(solver: solver),
+      build: createBloc,
       seed: () => typed.copyWith(solution: () => solution),
       act: (bloc) => bloc.add(const IntegralIntervalsChanged(intervals: 8)),
       expect: () => [typed.copyWith(intervals: 8)],

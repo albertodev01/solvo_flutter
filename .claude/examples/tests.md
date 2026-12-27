@@ -9,8 +9,8 @@ you need a full worked example to copy.
 A `pumpView` (or `pumpButton`, `pumpToggle`, etc.) function wraps the widget
 in a `MaterialApp` with the project's theme. Put it at the top of `main`,
 before the outermost `group`. In `solvo_app`, wrap the widget in
-`TestMaterialApp` from `test/utils/` instead, which also has the strings and
-the theme bloc.
+`TestMaterialApp` from `test/utils/` instead, which also has the strings, the
+theme bloc and a `HistoryRepository`, empty unless you pass one.
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';

@@ -1,7 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template home_view}
@@ -15,13 +17,34 @@ import 'package:solvo_ui/solvo_ui.dart';
 class HomeView extends StatelessWidget {
   /// {@macro home_view}
   const new({
-    required this.history,
     required this.onToolSelected,
     super.key,
   });
 
-  /// The past calculations, from the newest to the oldest.
-  final List<HistoryEntry> history;
+  /// Called with the tool of the tapped card.
+  final ValueChanged<AppDestination> onToolSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<HistoryBloc>(
+      create: (context) => HistoryBloc(
+        historyRepository: context.read<HistoryRepository>(),
+      )..add(const HistoryStarted()),
+      child: HomeViewWidget(onToolSelected: onToolSelected),
+    );
+  }
+}
+
+/// {@template home_view_widget}
+/// The content of [HomeView], which needs a [HistoryBloc] above it.
+/// {@endtemplate}
+@visibleForTesting
+class HomeViewWidget extends StatelessWidget {
+  /// {@macro home_view_widget}
+  const new({
+    required this.onToolSelected,
+    super.key,
+  });
 
   /// Called with the tool of the tapped card.
   final ValueChanged<AppDestination> onToolSelected;
@@ -49,9 +72,22 @@ class HomeView extends StatelessWidget {
               onToolSelected: onToolSelected,
             ),
           ),
-          _HomeSection(
-            title: l10n.homeHistoryTitle,
-            child: HistoryList(entries: history),
+          BlocBuilder<HistoryBloc, HistoryState>(
+            builder: (context, state) {
+              final trailing = state.items.isEmpty
+                  ? null
+                  : ClearHistoryButton(
+                      onCleared: () => context.read<HistoryBloc>().add(
+                        const HistoryCleared(),
+                      ),
+                    );
+
+              return _HomeSection(
+                title: l10n.homeHistoryTitle,
+                trailing: trailing,
+                child: HistoryList(items: state.items),
+              );
+            },
           ),
         ],
       ),
@@ -109,14 +145,15 @@ class _HomeSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s16,
       children: [
-        Row(
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           spacing: SolvoSpacing.s12,
+          runSpacing: SolvoSpacing.s8,
           children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(title, style: context.textTheme.titleLarge),
-              ),
+            Semantics(
+              header: true,
+              child: Text(title, style: context.textTheme.titleLarge),
             ),
             ?trailing,
           ],

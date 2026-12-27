@@ -7,6 +7,7 @@ workspace:
   - apps/solvo_app
   - packages/solvo_equations_painter
   - packages/solvo_equations_painter/example
+  - packages/solvo_history_repository
   - packages/solvo_test_optimizer
   - packages/solvo_test_utils
   - packages/solvo_ui
@@ -40,6 +41,7 @@ melos:
       packageFilters:
         scope:
           - "solvo_equations_painter"
+          - "solvo_history_repository"
           - "solvo_test_optimizer"
           - "solvo_test_utils"
           - "solvo_ui"

@@ -1,16 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
+import 'package:solvo_history_repository/solvo_history_repository.dart';
 
+import '../../../utils/history.dart';
 import '../../../utils/test_material_app.dart';
 import '../../../utils/tester_extension.dart';
 
 void main() {
-  Future<void> pumpList(WidgetTester tester, List<HistoryEntry> entries) {
+  Future<void> pumpList(WidgetTester tester, List<HistoryItem> items) {
     tester.setWindowSize(desktopSize);
 
     return tester.pumpWidget(
-      TestMaterialApp(child: HistoryList(entries: entries)),
+      TestMaterialApp(child: HistoryList(items: items)),
     );
   }
 
@@ -27,8 +29,11 @@ void main() {
       await pumpList(tester, const [
         (
           tool: AppDestination.nonlinear,
-          input: 'cos(x) - x = 0',
-          result: '0.739085',
+          entry: HistoryEntry(
+            tool: 'nonlinear',
+            input: 'cos(x) - x = 0',
+            result: '0.739085',
+          ),
         ),
       ]);
 
@@ -38,23 +43,19 @@ void main() {
       expect(find.text(tester.l10n.homeHistoryEmpty), findsNothing);
     });
 
-    testWidgets('shows only the 10 most recent calculations', (tester) async {
-      await pumpList(
-        tester,
-        List.generate(
-          12,
-          (index) => (
-            tool: AppDestination.polynomial,
-            input: 'input $index',
-            result: 'result $index',
-          ),
+    testWidgets('shows the calculations in the given order', (tester) async {
+      final items = [2, 1].map(
+        (index) => (
+          tool: AppDestination.polynomial,
+          entry: createHistoryEntry(index),
         ),
       );
+      await pumpList(tester, items.toList());
 
-      expect(find.textContaining('input'), findsNWidgets(10));
-      expect(find.text('input 0'), findsOneWidget);
-      expect(find.text('input 9'), findsOneWidget);
-      expect(find.text('input 10'), findsNothing);
+      final [top, bottom] = items
+          .map((item) => tester.getTopLeft(find.text(item.entry.input)).dy)
+          .toList();
+      expect(top, lessThan(bottom));
     });
   });
 }

@@ -91,6 +91,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupSolve => 'Solve';
 
   @override
+  String get homeHistoryClearAction => 'Clear history';
+
+  @override
+  String get homeHistoryClearCancel => 'Cancel';
+
+  @override
+  String get homeHistoryClearConfirm => 'Clear';
+
+  @override
+  String get homeHistoryClearMessage =>
+      'Your latest calculations will be deleted from this device. You can\'t undo this.';
+
+  @override
+  String get homeHistoryClearTitle => 'Clear the history?';
+
+  @override
   String get homeHistoryEmpty => 'Your latest calculations will appear here.';
 
   @override
