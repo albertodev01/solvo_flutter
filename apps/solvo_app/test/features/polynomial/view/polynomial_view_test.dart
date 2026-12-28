@@ -87,24 +87,23 @@ void main() {
       );
     });
 
-    testWidgets('has the coefficients again after lowering and raising the '
-        'degree', (tester) async {
+    testWidgets('clears everything when the degree changes', (tester) async {
       await pumpView(tester, coefficients: longEquation);
 
       await tap(
         tester,
         find.byTooltip(tester.l10n.polynomialLowerDegreeAction),
       );
-      expect(find.byType(CoefficientField), findsNWidgets(7));
-      await tap(
-        tester,
-        find.byTooltip(tester.l10n.polynomialRaiseDegreeAction),
-      );
 
       final texts = tester
-          .widgetList<CoefficientField>(find.byType(CoefficientField))
-          .map((field) => field.text);
-      expect(texts, longEquation);
+          .widgetList<TextField>(find.byType(TextField))
+          .map((field) => field.controller?.text);
+      expect(texts, List.filled(7, ''));
+      expect(find.byType(EmptyResult), findsOneWidget);
+      expect(
+        tester.widget<PolynomialGraph>(find.byType(PolynomialGraph)).plot,
+        isNull,
+      );
     });
 
     testWidgets('says why there is no graph', (tester) async {

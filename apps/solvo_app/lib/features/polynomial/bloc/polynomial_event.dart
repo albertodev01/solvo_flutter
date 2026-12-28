@@ -11,6 +11,8 @@ sealed class PolynomialEvent extends Equatable {
 
 /// {@template polynomial_degree_changed}
 /// Event called when the user chooses a degree, by its name or one at a time.
+///
+/// A degree different from the current one also clears the equation.
 /// {@endtemplate}
 class PolynomialDegreeChanged extends PolynomialEvent {
   /// {@macro polynomial_degree_changed}

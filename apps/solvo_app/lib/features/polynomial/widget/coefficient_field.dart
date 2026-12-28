@@ -26,8 +26,8 @@ class CoefficientField extends StatefulWidget {
   /// What the user typed so far.
   final String text;
 
-  /// The value used while the field is empty, or null when it can't be empty.
-  final String? hintText;
+  /// An example of a valid value, visible while the field is empty.
+  final String hintText;
 
   /// Whether the text couldn't be used. The form explains why.
   final bool isInvalid;

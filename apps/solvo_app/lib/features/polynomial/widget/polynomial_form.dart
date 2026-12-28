@@ -200,7 +200,8 @@ class _Coefficients extends StatelessWidget {
         return CoefficientField(
           label: power == 0 ? constantLabel : formatPower(power),
           text: texts[power] ?? '',
-          hintText: index == 0 ? null : '0',
+          // The first coefficient can't be zero.
+          hintText: index == 0 ? '1' : '0',
           isInvalid: invalidPowers.contains(power),
           onEdited: (text) => form.onCoefficientEdited(power, text),
           onSubmitted: form.onSubmitted,

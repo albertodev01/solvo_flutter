@@ -66,9 +66,6 @@ class PolynomialState extends Equatable {
 
   /// What the user typed for the coefficient of each power of `x`. Those never
   /// edited are missing.
-  ///
-  /// It keeps the coefficients above [degree], so they are still there when it
-  /// is raised again.
   final Map<int, String> texts;
 
   /// The powers whose coefficients couldn't be used when the user asked for

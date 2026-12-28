@@ -10,7 +10,6 @@ void main() {
   Future<SolvoTextField> pumpField(
     WidgetTester tester, {
     String text = '',
-    String? hintText = '0',
     bool isInvalid = false,
     ValueChanged<String>? onEdited,
     VoidCallback? onSubmitted,
@@ -21,7 +20,7 @@ void main() {
           child: CoefficientField(
             label: 'x²',
             text: text,
-            hintText: hintText,
+            hintText: '0',
             isInvalid: isInvalid,
             onEdited: onEdited ?? (_) {},
             onSubmitted: onSubmitted ?? () {},

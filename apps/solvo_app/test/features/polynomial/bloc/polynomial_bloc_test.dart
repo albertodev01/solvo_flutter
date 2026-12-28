@@ -84,13 +84,13 @@ void main() {
     );
 
     blocTest<PolynomialBloc, PolynomialState>(
-      'removes the results with another degree, but keeps the coefficients',
+      'clears everything with another degree',
       build: createBloc,
       seed: () => solved.copyWith(invalidPowers: {3}, hasFailed: true),
       act: (bloc) => bloc.add(
         const PolynomialDegreeChanged(degree: 2, isAnyDegree: false),
       ),
-      expect: () => [typed.copyWith(degree: 2)],
+      expect: () => const [PolynomialState()],
     );
 
     blocTest<PolynomialBloc, PolynomialState>(

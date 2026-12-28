@@ -54,17 +54,18 @@ class PolynomialBloc extends Bloc<PolynomialEvent, PolynomialState> {
 
     // The equation is still the same: only the way to choose its degree isn't.
     if (degree == state.degree) {
-      emit(state.copyWith(isAnyDegree: isAnyDegree));
+      emit(
+        state.copyWith(
+          isAnyDegree: isAnyDegree,
+        ),
+      );
       return;
     }
 
     emit(
-      state.copyWith(
+      PolynomialState(
         degree: degree,
         isAnyDegree: isAnyDegree,
-        invalidPowers: const {},
-        hasFailed: false,
-        solution: () => null,
       ),
     );
   }

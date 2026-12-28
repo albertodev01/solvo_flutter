@@ -58,7 +58,7 @@ void main() {
           .map((field) => (field.label, field.text, field.hintText));
 
       expect(fields, [
-        ('x³', '4', null),
+        ('x³', '4', '1'),
         ('x²', '', '0'),
         ('x', '', '0'),
         (tester.l10n.polynomialConstantLabel, '7', '0'),
