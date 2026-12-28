@@ -85,5 +85,44 @@ void main() {
 
       expect(tester.getRect(find.byKey(const Key('child'))).bottom, 500 - 24);
     });
+
+    testWidgets('is in the middle of windows larger than it', (tester) async {
+      const size = Size(2400, 1400);
+      await pumpPage(tester, AppDestination.plot, size);
+
+      final top = tester.getRect(find.byType(Eyebrow)).top;
+      final title = tester.getRect(find.text(tester.l10n.plotTitle));
+      final child = tester.getRect(find.text('child'));
+      expect(top, greaterThan(100));
+      expect(top, moreOrLessEquals(size.height - child.bottom, epsilon: 1));
+      expect(title.left, (size.width - LimitedWidth.maxWidth) / 2);
+    });
+
+    testWidgets('starts from the top on phones', (tester) async {
+      await pumpPage(tester, AppDestination.polynomial, phoneSize);
+
+      expect(tester.getRect(find.text('child')).top, 16);
+    });
+
+    testWidgets('has a limited width also when it fills the height', (
+      tester,
+    ) async {
+      const size = Size(2400, 1400);
+      tester.setWindowSize(size);
+      await tester.pumpWidget(
+        const TestMaterialApp(
+          child: ToolPage(
+            destination: AppDestination.plot,
+            minFillHeight: 500,
+            child: SizedBox.expand(key: Key('child')),
+          ),
+        ),
+      );
+
+      final child = tester.getRect(find.byKey(const Key('child')));
+      expect(child.width, LimitedWidth.maxWidth);
+      expect(child.left, size.width - child.right);
+      expect(child.bottom, size.height - 24);
+    });
   });
 }

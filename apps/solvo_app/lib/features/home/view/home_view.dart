@@ -60,17 +60,14 @@ class HomeViewWidget extends StatelessWidget {
   /// Called with the past calculation to open in its tool.
   final ValueChanged<HistoryItem> onHistoryItemOpened;
 
-  static const _maxWidth = 1024.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final compact = WindowSize.of(context) == WindowSize.compact;
     final padding = compact ? SolvoSpacing.s20 : SolvoSpacing.s32;
 
-    return _CenteredScrollView(
-      padding: padding,
-      maxWidth: _maxWidth,
+    return PageScrollView(
+      padding: EdgeInsets.all(padding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: SolvoSpacing.s32,
@@ -104,39 +101,6 @@ class HomeViewWidget extends StatelessWidget {
             },
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Centers [child] in the space available, and scrolls when it doesn't fit.
-class _CenteredScrollView extends StatelessWidget {
-  const new({
-    required this.padding,
-    required this.maxWidth,
-    required this.child,
-  });
-
-  final double padding;
-  final double maxWidth;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Padding(
-            padding: EdgeInsets.all(padding),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxWidth),
-                child: child,
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

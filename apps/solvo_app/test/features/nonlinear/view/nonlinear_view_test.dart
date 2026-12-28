@@ -58,10 +58,12 @@ void main() {
       await pumpView(tester, desktopSize);
       await bisect(tester);
       final form = rectOf(tester, NonlinearForm);
+      final graph = rectOf(tester, NonlinearGraph);
 
       expect(find.text('0.7390851332'), findsWidgets);
       expect(form.right, lessThan(rectOf(tester, NonlinearResult).left));
-      expect(form.bottom, lessThan(rectOf(tester, NonlinearGraph).top));
+      expect(form.bottom, lessThan(graph.top));
+      expect(graph.height, graph.width / 2);
     });
 
     testWidgets('has guesses that scroll and do not change the height on '

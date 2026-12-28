@@ -51,6 +51,7 @@ void main() {
       expect(find.text(tester.l10n.integralTitle), findsOneWidget);
       expect(form.right, lessThan(table.left));
       expect(form.bottom, lessThan(graph.top));
+      expect(graph.height, graph.width / 2);
       expect(find.byType(RuleSelector), findsOneWidget);
       expect(find.byType(RuleList), findsNothing);
     });

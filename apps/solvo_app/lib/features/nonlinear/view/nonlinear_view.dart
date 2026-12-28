@@ -122,8 +122,6 @@ class _WideLayout extends StatelessWidget {
     required this.solution,
   });
 
-  static const _graphHeight = 320.0;
-
   final NonlinearForm form;
   final NonlinearSolution? solution;
 
@@ -148,10 +146,7 @@ class _WideLayout extends StatelessWidget {
               form,
               results,
             ],
-            SizedBox(
-              height: _graphHeight,
-              child: NonlinearGraph(solution: solution),
-            ),
+            WideGraphBox(child: NonlinearGraph(solution: solution)),
           ],
         );
       },

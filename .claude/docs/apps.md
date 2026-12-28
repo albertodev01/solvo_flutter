@@ -44,6 +44,9 @@ still show `ComingSoonView`.
 - **Layouts** — `WindowSize` picks the navigation: `AppBottomBar` below 600
   pixels, `AppNavigationRail` up to 1199 and `AppSidebar` from 1200. On
   phones the three solvers share one item and switch with `SolverHeader`.
+  `PageScrollView`, in `HomeView` and `ToolPage`, centers the content and
+  scrolls only when it doesn't fit; tool pages start from the top on phones.
+  `LimitedWidth` stops the content of every page at the same width.
 - **Theme** — `AppThemeBloc`, a hydrated bloc created by `SolvoAppView`,
   follows the device until the user flips `ThemeModeToggle`. The toggle is at
   the bottom of `AppSidebar` and `AppNavigationRail`, and in `HomeView` on
@@ -71,6 +74,7 @@ still show `ComingSoonView`.
 - **Shared widgets** — `FittedGraph` is a framed graph that moves to the given
   bounds, and `ResultTable` a table whose rows can scroll below the header.
   `EmptyResult` takes the place of a result before the first calculation.
+  `WideGraphBox` makes the graphs below the results half as tall as wide.
 - **Nonlinear equations** — `NonlinearBloc` keeps the texts and the method, and
   removes the solution on every change. The `equations` package doesn't tell
   when a method runs out of steps, or when it converges to an asymptote or a
