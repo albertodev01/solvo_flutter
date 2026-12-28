@@ -7,6 +7,7 @@ import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/features/plot/plot.dart';
+import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 import '../../../utils/tester_extension.dart';
@@ -79,6 +80,12 @@ void main() {
       expect(find.byType(NonlinearView), findsOneWidget);
     });
 
+    testWidgets('opens the polynomials from their link', (tester) async {
+      await tester.pumpSolvoApp(location: polynomialPagePath);
+
+      expect(find.byType(PolynomialView), findsOneWidget);
+    });
+
     testWidgets('opens the function plot from its link', (tester) async {
       await tester.pumpSolvoApp(location: plotPagePath);
 
@@ -100,6 +107,7 @@ void main() {
     testWidgets('opens the tools to come from their link', (tester) async {
       const ready = {
         AppDestination.home,
+        AppDestination.polynomial,
         AppDestination.nonlinear,
         AppDestination.plot,
         AppDestination.matrix,
@@ -192,6 +200,27 @@ void main() {
       final texts = List.generate(4, (index) => textAt(tester, index));
       expect(texts, ['1/2', '2,5', '', '3+2i']);
       expect(find.byType(MatrixDecompositions), findsOneWidget);
+    });
+
+    testWidgets('opens a past polynomial equation with its results', (
+      tester,
+    ) async {
+      tester.setWindowSize(desktopSize);
+      await pumpHistory(
+        tester,
+        const HistoryEntry(
+          tool: 'polynomial',
+          input: 'x² + 1 = 0',
+          result: 'i, -i',
+          parameters: {'c': '1;;1'},
+        ),
+      );
+
+      await openEntry(tester);
+
+      final texts = List.generate(3, (index) => textAt(tester, index));
+      expect(texts, ['1', '', '1']);
+      expect(find.text('x₁ = i'), findsOneWidget);
     });
 
     testWidgets('saves a root on the home page and opens it again', (

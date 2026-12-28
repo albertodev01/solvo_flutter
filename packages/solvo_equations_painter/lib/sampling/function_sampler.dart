@@ -113,7 +113,8 @@ class _SamplingRun {
     required this.viewport,
     required this.size,
     required this.onError,
-  }) : _pixelsPerUnit = viewport.pixelsPerUnit(size),
+  }) : _pixelsPerUnitX = viewport.pixelsPerUnit(size),
+       _pixelsPerUnitY = viewport.pixelsPerUnitY(size),
        _halfWidth = size.width / 2,
        _halfHeight = size.height / 2,
        _minY = -size.height,
@@ -125,7 +126,8 @@ class _SamplingRun {
   final Size size;
   final SamplerErrorCallback? onError;
 
-  final double _pixelsPerUnit;
+  final double _pixelsPerUnitX;
+  final double _pixelsPerUnitY;
   final double _halfWidth;
   final double _halfHeight;
   final double _minY;
@@ -171,7 +173,7 @@ class _SamplingRun {
       return const [];
     }
 
-    final axisY = _clampY(_halfHeight + viewport.center.dy * _pixelsPerUnit);
+    final axisY = _clampY(_halfHeight + viewport.center.dy * _pixelsPerUnitY);
     final count = ((right - left) * sampler.samplesPerPixel).ceil();
 
     for (var i = 0; i <= count; i++) {
@@ -190,7 +192,7 @@ class _SamplingRun {
   }
 
   double _screenX(double logicalX) {
-    return _halfWidth + (logicalX - viewport.center.dx) * _pixelsPerUnit;
+    return _halfWidth + (logicalX - viewport.center.dx) * _pixelsPerUnitX;
   }
 
   /// Moves [y] inside the vertical band, whose edges are not visible.
@@ -199,7 +201,7 @@ class _SamplingRun {
   /// Evaluates the function at screen [x] and returns the screen y, or null
   /// where the function is undefined.
   double? _screenY(double x) {
-    final logicalX = viewport.center.dx + (x - _halfWidth) / _pixelsPerUnit;
+    final logicalX = viewport.center.dx + (x - _halfWidth) / _pixelsPerUnitX;
 
     final double logicalY;
     try {
@@ -209,7 +211,7 @@ class _SamplingRun {
       return null;
     }
 
-    final y = _halfHeight - (logicalY - viewport.center.dy) * _pixelsPerUnit;
+    final y = _halfHeight - (logicalY - viewport.center.dy) * _pixelsPerUnitY;
     return y.isFinite ? y : null;
   }
 

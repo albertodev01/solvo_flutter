@@ -12,6 +12,7 @@ double _line(double x) => x - 2;
 double _falling(double x) => 5 - x;
 double _tan(double x) => math.tan(x);
 double _steep(double x) => 100 * (x - 3);
+double _cubic(double x) => x * x * x - 2 * x * x - 5 * x + 6;
 
 void main() {
   Future<void> pumpGraph(
@@ -204,6 +205,33 @@ void main() {
       await expectLater(
         find.byType(EquationsGraph),
         matchesGoldenFile('golden/equations_graph_area.png'),
+      );
+    });
+
+    testWidgets('a cubic with a different scale on each axis', (tester) async {
+      final controller = EquationsGraphController(
+        initialViewport: GraphViewport.fit(
+          const Rect.fromLTRB(-3.5, -8, 4.5, 12),
+          const Size(800, 600),
+        ),
+      );
+      addTearDown(controller.dispose);
+
+      await pumpGraph(
+        tester,
+        EquationsGraph(
+          controller: controller,
+          functions: const [
+            GraphFunction(evaluator: _cubic, color: Colors.orange),
+          ],
+          showZoomControls: false,
+          showResetButton: false,
+        ),
+      );
+
+      await expectLater(
+        find.byType(EquationsGraph),
+        matchesGoldenFile('golden/equations_graph_fitted.png'),
       );
     });
 

@@ -558,11 +558,114 @@ class AppLocalizationsIt extends AppLocalizations {
   String get plotTitle => 'Grafico di funzioni';
 
   @override
+  String get polynomialAnyDegree => 'Altro';
+
+  @override
+  String get polynomialClearAction => 'Svuota';
+
+  @override
+  String polynomialComplexCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count complesse',
+      one: '1 complessa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polynomialConstantLabel => 'Costante';
+
+  @override
+  String get polynomialCubic => 'Cubica';
+
+  @override
+  String get polynomialDegreeLabel => 'Grado';
+
+  @override
+  String get polynomialDerivativeLabel => 'Derivata';
+
+  @override
   String get polynomialDescription =>
       'Radici di qualsiasi grado, con coefficienti reali o complessi.';
 
   @override
   String get polynomialDescriptionShort => 'Qualsiasi grado';
+
+  @override
+  String get polynomialDiscriminantLabel => 'Discriminante';
+
+  @override
+  String get polynomialEmptyMessage => 'Scrivi i coefficienti e risolvi';
+
+  @override
+  String get polynomialFactorsLabel => 'Fattorizzazione';
+
+  @override
+  String get polynomialFailedMessage =>
+      'I coefficienti sono troppo grandi o troppo piccoli per ottenere radici accurate.';
+
+  @override
+  String get polynomialFailedTitle => 'Impossibile risolvere questa equazione';
+
+  @override
+  String polynomialGraphLabel(String equation) {
+    return 'Grafico di $equation';
+  }
+
+  @override
+  String get polynomialGraphMissing =>
+      'Il grafico di questa equazione non è disponibile: servono coefficienti reali e non troppo grandi.';
+
+  @override
+  String get polynomialInputHint =>
+      'Puoi scrivere anche valori complessi, come 3+2i.';
+
+  @override
+  String get polynomialInvalidCoefficient => 'Non è un valore valido';
+
+  @override
+  String get polynomialInvalidMessage =>
+      'Usa valori come -2, 1/3 o 3+2i. Il primo non può essere 0.';
+
+  @override
+  String get polynomialInvalidTitle => 'Controlla i coefficienti evidenziati';
+
+  @override
+  String get polynomialLinear => 'Lineare';
+
+  @override
+  String get polynomialLowerDegreeAction => 'Riduci il grado';
+
+  @override
+  String get polynomialNotDefined => 'Non definito';
+
+  @override
+  String get polynomialQuadratic => 'Quadratica';
+
+  @override
+  String get polynomialQuartic => 'Quartica';
+
+  @override
+  String get polynomialRaiseDegreeAction => 'Aumenta il grado';
+
+  @override
+  String polynomialRealCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reali',
+      one: '1 reale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polynomialRootsLabel => 'Radici';
+
+  @override
+  String get polynomialSubmitAction => 'Risolvi';
 
   @override
   String get polynomialTitle => 'Equazioni polinomiali';

@@ -28,6 +28,7 @@ export 'widget/limited_width.dart';
 export 'widget/navigation_pill.dart';
 export 'widget/page_scroll_view.dart';
 export 'widget/result_table.dart';
+export 'widget/scroll_panel.dart';
 export 'widget/section_pair.dart';
 export 'widget/solver_header.dart';
 export 'widget/theme_mode_toggle.dart';

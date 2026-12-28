@@ -39,6 +39,16 @@ void main() {
       );
     });
 
+    test('follows the scale of the y axis', () {
+      final points = sample(
+        (x) => 100 * x,
+        viewport: GraphViewport(yScale: 0.01),
+      ).single;
+
+      expect(points.first.dy, closeTo(400, 1e-9));
+      expect(points.last.dy, closeTo(0, 1e-9));
+    });
+
     test('props are correct', () {
       expect(
         FunctionSampler(
@@ -284,6 +294,19 @@ void main() {
       expect(polygon.first, const Offset(200, 200));
       expect(polygon[1], const Offset(200, 180));
       expect(polygon[polygon.length - 2], const Offset(300, 80));
+      expect(polygon.last, const Offset(300, 200));
+    });
+
+    test('follows the scale of the y axis', () {
+      final polygon = sampleArea(
+        (x) => 100 * x,
+        start: 0,
+        end: 5,
+        viewport: const GraphViewport(yScale: 0.01),
+      ).single;
+
+      expect(polygon.first, const Offset(200, 200));
+      expect(polygon[polygon.length - 2], const Offset(300, 100));
       expect(polygon.last, const Offset(300, 200));
     });
 

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/widget/scroll_panel.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// The text of a cell of a [ResultTable], and whether it stands out.
@@ -51,44 +52,8 @@ class ResultTable extends StatelessWidget {
           ],
           isHeader: true,
         ),
-        if (scrollable) Flexible(child: _ScrollableRows(rows: body)) else body,
+        if (scrollable) Flexible(child: ScrollPanel(child: body)) else body,
       ],
-    );
-  }
-}
-
-/// Rows with a scrollbar that is always visible when they don't fit: without
-/// it, the last visible row could look like the end of the table.
-class _ScrollableRows extends StatefulWidget {
-  const new({required this.rows});
-
-  final _Rows rows;
-
-  @override
-  State<_ScrollableRows> createState() => _ScrollableRowsState();
-}
-
-class _ScrollableRowsState extends State<_ScrollableRows> {
-  final _controller = ScrollController();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scrollbar(
-      controller: _controller,
-      thumbVisibility: true,
-      child: ScrollConfiguration(
-        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-        child: SingleChildScrollView(
-          controller: _controller,
-          child: widget.rows,
-        ),
-      ),
     );
   }
 }

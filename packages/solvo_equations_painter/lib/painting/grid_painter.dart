@@ -55,14 +55,14 @@ class GridPainter extends CustomPainter {
   void _paintGridLines(Canvas canvas, Size size, _Grid grid) {
     for (final value in grid.xTicks) {
       if (value != 0) {
-        final x = grid.origin.dx + value * grid.pixelsPerUnit;
+        final x = grid.origin.dx + value * grid.pixelsPerUnitX;
         canvas.drawLine(Offset(x, 0), Offset(x, size.height), _gridPaint);
       }
     }
 
     for (final value in grid.yTicks) {
       if (value != 0) {
-        final y = grid.origin.dy - value * grid.pixelsPerUnit;
+        final y = grid.origin.dy - value * grid.pixelsPerUnitY;
         canvas.drawLine(Offset(0, y), Offset(size.width, y), _gridPaint);
       }
     }
@@ -88,8 +88,8 @@ class GridPainter extends CustomPainter {
 
   void _paintXLabels(Canvas canvas, Size size, _Grid grid) {
     for (final value in grid.xTicks) {
-      final painter = _labelFor(value, grid.step);
-      final x = grid.origin.dx + value * grid.pixelsPerUnit;
+      final painter = _labelFor(value, grid.stepX);
+      final x = grid.origin.dx + value * grid.pixelsPerUnitX;
       final left = _keepInside(
         x - painter.width / 2,
         size.width,
@@ -104,8 +104,8 @@ class GridPainter extends CustomPainter {
   void _paintYLabels(Canvas canvas, Size size, _Grid grid) {
     for (final value in grid.yTicks) {
       if (value != 0) {
-        final painter = _labelFor(value, grid.step);
-        final y = grid.origin.dy - value * grid.pixelsPerUnit;
+        final painter = _labelFor(value, grid.stepY);
+        final y = grid.origin.dy - value * grid.pixelsPerUnitY;
         final left = _pin(
           grid.origin.dx - painter.width - labelGap,
           size.width,
@@ -176,30 +176,38 @@ class GridPainter extends CustomPainter {
 /// The grid lines of one frame, in both logical and screen terms.
 class _Grid {
   factory of(GraphViewport viewport, Size size, double minSpacing) {
-    final pixelsPerUnit = viewport.pixelsPerUnit(size);
-    final step = niceStep(minSpacing / pixelsPerUnit);
+    final pixelsPerUnitX = viewport.pixelsPerUnit(size);
+    final pixelsPerUnitY = viewport.pixelsPerUnitY(size);
+    final stepX = niceStep(minSpacing / pixelsPerUnitX);
+    final stepY = niceStep(minSpacing / pixelsPerUnitY);
     final bounds = viewport.visibleBounds(size);
 
     return _Grid._(
       origin: viewport.toScreen(Offset.zero, size),
-      pixelsPerUnit: pixelsPerUnit,
-      step: step,
-      xTicks: tickValues(min: bounds.left, max: bounds.right, step: step),
-      yTicks: tickValues(min: bounds.top, max: bounds.bottom, step: step),
+      pixelsPerUnitX: pixelsPerUnitX,
+      pixelsPerUnitY: pixelsPerUnitY,
+      stepX: stepX,
+      stepY: stepY,
+      xTicks: tickValues(min: bounds.left, max: bounds.right, step: stepX),
+      yTicks: tickValues(min: bounds.top, max: bounds.bottom, step: stepY),
     );
   }
 
   const new _({
     required this.origin,
-    required this.pixelsPerUnit,
-    required this.step,
+    required this.pixelsPerUnitX,
+    required this.pixelsPerUnitY,
+    required this.stepX,
+    required this.stepY,
     required this.xTicks,
     required this.yTicks,
   });
 
   final Offset origin;
-  final double pixelsPerUnit;
-  final double step;
+  final double pixelsPerUnitX;
+  final double pixelsPerUnitY;
+  final double stepX;
+  final double stepY;
   final List<double> xTicks;
   final List<double> yTicks;
 }

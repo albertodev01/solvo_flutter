@@ -555,11 +555,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plotTitle => 'Function plot';
 
   @override
+  String get polynomialAnyDegree => 'Any';
+
+  @override
+  String get polynomialClearAction => 'Clear';
+
+  @override
+  String polynomialComplexCount(int count) {
+    return '$count complex';
+  }
+
+  @override
+  String get polynomialConstantLabel => 'Constant';
+
+  @override
+  String get polynomialCubic => 'Cubic';
+
+  @override
+  String get polynomialDegreeLabel => 'Degree';
+
+  @override
+  String get polynomialDerivativeLabel => 'Derivative';
+
+  @override
   String get polynomialDescription =>
       'Roots of any degree, real or complex coefficients.';
 
   @override
   String get polynomialDescriptionShort => 'Any degree';
+
+  @override
+  String get polynomialDiscriminantLabel => 'Discriminant';
+
+  @override
+  String get polynomialEmptyMessage => 'Enter the coefficients and solve';
+
+  @override
+  String get polynomialFactorsLabel => 'Factored form';
+
+  @override
+  String get polynomialFailedMessage =>
+      'The coefficients are too large or too small to get accurate roots.';
+
+  @override
+  String get polynomialFailedTitle => 'This equation can\'t be solved';
+
+  @override
+  String polynomialGraphLabel(String equation) {
+    return 'Graph of $equation';
+  }
+
+  @override
+  String get polynomialGraphMissing =>
+      'There is no graph for this equation: it needs real coefficients that are not too large.';
+
+  @override
+  String get polynomialInputHint =>
+      'You can also type complex values, such as 3+2i.';
+
+  @override
+  String get polynomialInvalidCoefficient => 'Not a valid value';
+
+  @override
+  String get polynomialInvalidMessage =>
+      'Use values such as -2, 1/3 or 3+2i. The first one can\'t be 0.';
+
+  @override
+  String get polynomialInvalidTitle => 'Check the highlighted coefficients';
+
+  @override
+  String get polynomialLinear => 'Linear';
+
+  @override
+  String get polynomialLowerDegreeAction => 'Lower the degree';
+
+  @override
+  String get polynomialNotDefined => 'Not defined';
+
+  @override
+  String get polynomialQuadratic => 'Quadratic';
+
+  @override
+  String get polynomialQuartic => 'Quartic';
+
+  @override
+  String get polynomialRaiseDegreeAction => 'Raise the degree';
+
+  @override
+  String polynomialRealCount(int count) {
+    return '$count real';
+  }
+
+  @override
+  String get polynomialRootsLabel => 'Roots';
+
+  @override
+  String get polynomialSubmitAction => 'Solve';
 
   @override
   String get polynomialTitle => 'Polynomial equations';

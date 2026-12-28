@@ -28,8 +28,8 @@ void main() {
 
     test('props are correct', () {
       expect(
-        GraphViewport(center: Offset(1, 2), range: 3).props,
-        [Offset(1, 2), 3.0],
+        GraphViewport(center: Offset(1, 2), range: 3, yScale: 2).props,
+        [Offset(1, 2), 3.0, 2.0],
       );
     });
 
@@ -39,14 +39,69 @@ void main() {
 
     test('copyWith replaces every field', () {
       expect(
-        GraphViewport().copyWith(center: Offset(1, 2), range: 3),
-        GraphViewport(center: Offset(1, 2), range: 3),
+        GraphViewport().copyWith(center: Offset(1, 2), range: 3, yScale: 2),
+        GraphViewport(center: Offset(1, 2), range: 3, yScale: 2),
       );
     });
 
     test('asserts the range is within bounds', () {
       expect(() => GraphViewport(range: 0.1), throwsAssertionError);
       expect(() => GraphViewport(range: 1000), throwsAssertionError);
+    });
+
+    test('asserts yScale is positive', () {
+      expect(() => GraphViewport(yScale: 0), throwsAssertionError);
+    });
+
+    test('yScale stretches only the y axis', () {
+      final viewport = GraphViewport(yScale: 2);
+
+      expect(viewport.pixelsPerUnit(square), 20);
+      expect(viewport.pixelsPerUnitY(square), 40);
+      expect(viewport.toScreen(Offset(1, 1), square), Offset(220, 160));
+      expect(
+        viewport.visibleBounds(square),
+        Rect.fromLTRB(-10, -5, 10, 5),
+      );
+    });
+
+    test('fit fills the graph with the bounds', () {
+      const bounds = Rect.fromLTRB(-3, -8, 5, 12);
+
+      for (final size in [square, portrait, const Size(1120, 380)]) {
+        final visible = GraphViewport.fit(bounds, size).visibleBounds(size);
+
+        expect(visible.left, closeTo(bounds.left, 1e-9));
+        expect(visible.top, closeTo(bounds.top, 1e-9));
+        expect(visible.right, closeTo(bounds.right, 1e-9));
+        expect(visible.bottom, closeTo(bounds.bottom, 1e-9));
+      }
+    });
+
+    test('fit keeps the center and the height when the width is clamped', () {
+      final viewport = GraphViewport.fit(
+        Rect.fromLTRB(-1000, -4, 3000, 6),
+        square,
+      );
+      final visible = viewport.visibleBounds(square);
+
+      expect(viewport.range, GraphViewport.maxRange);
+      expect(viewport.center, Offset(1000, 1));
+      expect(visible.top, closeTo(-4, 1e-9));
+      expect(visible.bottom, closeTo(6, 1e-9));
+    });
+
+    test('fit only centers the view when there is nothing to fill', () {
+      const bounds = Rect.fromLTRB(0, 0, 4, 2);
+
+      expect(
+        GraphViewport.fit(bounds, Size.zero),
+        GraphViewport(center: Offset(2, 1)),
+      );
+      expect(
+        GraphViewport.fit(Rect.fromLTRB(3, 1, 3, 1), square),
+        GraphViewport(center: Offset(3, 1)),
+      );
     });
 
     test('uses the shorter side for one shared scale', () {
@@ -93,6 +148,31 @@ void main() {
       final viewport = GraphViewport().panBy(Offset(20, 40), square);
 
       expect(viewport.center, Offset(-1, 2));
+    });
+
+    test('panning and zooming follow the scale of each axis', () {
+      final viewport = GraphViewport(yScale: 4);
+      const focalPoint = Offset(50, 300);
+      final zoomed = viewport.zoomAt(focalPoint, 2, square);
+
+      expect(
+        viewport.panBy(Offset(20, 40), square),
+        GraphViewport(center: Offset(-1, 0.5), yScale: 4),
+      );
+      expect(zoomed.yScale, 4);
+      expect(
+        zoomed.toLogical(focalPoint, square),
+        _offsetCloseTo(viewport.toLogical(focalPoint, square)),
+      );
+    });
+
+    test('a squeezed y axis can be panned further', () {
+      final viewport = GraphViewport(
+        center: Offset(0, 500000000),
+        yScale: 0.001,
+      ).panBy(Offset(0, 20), square);
+
+      expect(viewport.center.dy, closeTo(5e8 + 1000, 1e-3));
     });
 
     test('panBy ignores an empty size', () {

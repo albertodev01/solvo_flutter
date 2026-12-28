@@ -6,6 +6,7 @@ import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/features/plot/plot.dart';
+import 'package:solvo_app/features/polynomial/polynomial.dart';
 
 /// {@template app_router}
 /// The router of the Solvo application.
@@ -56,6 +57,10 @@ class AppRouter {
                 StatefulNavigationShell.of(context).goBranch(tool.index);
               },
               onHistoryItemOpened: (item) => _open(context, item),
+            ),
+            AppDestination.polynomial => PolynomialView(
+              key: _keyOf(state),
+              parameters: state.uri.queryParameters,
             ),
             AppDestination.nonlinear => NonlinearView(
               key: _keyOf(state),

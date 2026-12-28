@@ -45,6 +45,20 @@ void main() {
   }
 
   group('GridPainter', () {
+    test('spaces the grid of each axis by its own scale', () {
+      // The y axis has 2 pixels per unit, so its ticks are 50 apart.
+      viewport.value = const GraphViewport(yScale: 0.1);
+      build().paint(canvas, size);
+
+      final grid = canvas.lines.where((line) => line.$3.strokeWidth == 1);
+      final vertical = grid.where((line) => line.$1.dx == line.$2.dx);
+      final horizontal = grid.where((line) => line.$1.dy == line.$2.dy);
+
+      expect(vertical.map((line) => line.$1.dx), [0, 100, 300, 400]);
+      expect(horizontal.map((line) => line.$1.dy), [400, 300, 100, 0]);
+      expect(viewport.value.visibleBounds(size).bottom, 100);
+    });
+
     test('paints grid lines, both axes and labels', () {
       // 20 pixels per unit and 72 pixels of spacing give a step of 5:
       // ticks at -10, -5, 0, 5 and 10 on both axes.
