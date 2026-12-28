@@ -128,7 +128,7 @@ void main() {
 
       expect(top, greaterThan(100));
       expect(top, moreOrLessEquals(size.height - history.bottom, epsilon: 1));
-      expect(history.left, greaterThan(100));
+      expect(history.width, LimitedWidth.maxWidth);
       expect(history.left, size.width - history.right);
     });
 

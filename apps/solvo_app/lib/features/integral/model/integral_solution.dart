@@ -25,9 +25,6 @@ class IntegralSolution extends Equatable {
   /// How many digits the gaps are rounded to.
   static const _gapDigits = 3;
 
-  /// Shown in place of a number that doesn't exist.
-  static const _missing = '—';
-
   /// {@macro definite_integral}
   final DefiniteIntegral integral;
 
@@ -52,12 +49,12 @@ class IntegralSolution extends Equatable {
 
   /// The value found by [rule], such as `3.1415942768`.
   String valueOf(IntegrationRule rule) {
-    return values[rule]?.format(digits: _digits) ?? _missing;
+    return values[rule]?.format(digits: _digits) ?? missingValue;
   }
 
   /// The value found by [rule] as an approximation, such as `≈ 3.1415942768`.
   String resultOf(IntegrationRule rule) {
-    return values.containsKey(rule) ? '≈ ${valueOf(rule)}' : _missing;
+    return values.containsKey(rule) ? '≈ ${valueOf(rule)}' : missingValue;
   }
 
   /// How much the value of [rule] is above or below the one of [reference],
@@ -66,7 +63,7 @@ class IntegralSolution extends Equatable {
     final value = values[rule];
     final referenceValue = values[reference];
     if (rule == reference || value == null || referenceValue == null) {
-      return _missing;
+      return missingValue;
     }
 
     final gap = value - referenceValue;

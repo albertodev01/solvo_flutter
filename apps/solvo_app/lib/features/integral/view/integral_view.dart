@@ -193,8 +193,6 @@ class _ExpandedLayout extends StatelessWidget {
     required this.graph,
   });
 
-  static const _graphHeight = 320.0;
-
   final IntegralForm form;
   final _ResultsCard results;
   final IntegralGraph graph;
@@ -215,7 +213,7 @@ class _ExpandedLayout extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: _graphHeight, child: graph),
+        WideGraphBox(child: graph),
       ],
     );
   }

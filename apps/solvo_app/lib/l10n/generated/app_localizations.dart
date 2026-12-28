@@ -714,6 +714,30 @@ abstract class AppLocalizations {
   /// **'Yes'**
   String get matrixYes;
 
+  /// Name of the bisection method
+  ///
+  /// In en, this message translates to:
+  /// **'Bisection'**
+  String get nonlinearBisectionMethod;
+
+  /// Name of Brent's method
+  ///
+  /// In en, this message translates to:
+  /// **'Brent'**
+  String get nonlinearBrentMethod;
+
+  /// Name of the chords method
+  ///
+  /// In en, this message translates to:
+  /// **'Chords'**
+  String get nonlinearChordsMethod;
+
+  /// Label of the estimated order of convergence of the method
+  ///
+  /// In en, this message translates to:
+  /// **'Convergence'**
+  String get nonlinearConvergenceLabel;
+
   /// Description of the nonlinear equations tool on its home card
   ///
   /// In en, this message translates to:
@@ -726,11 +750,215 @@ abstract class AppLocalizations {
   /// **'8 root finders'**
   String get nonlinearDescriptionShort;
 
+  /// Label of the efficiency index of the method
+  ///
+  /// In en, this message translates to:
+  /// **'Efficiency'**
+  String get nonlinearEfficiencyLabel;
+
+  /// Shown in place of the root before the first calculation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an equation and where to start'**
+  String get nonlinearEmptyMessage;
+
+  /// Label of the field of the equation to solve
+  ///
+  /// In en, this message translates to:
+  /// **'Equation'**
+  String get nonlinearEquationLabel;
+
+  /// What screen readers announce for the graph of the nonlinear equations page
+  ///
+  /// In en, this message translates to:
+  /// **'Graph of {function} with the steps of the method'**
+  String nonlinearGraphLabel(String function);
+
+  /// Label of the root on the graph
+  ///
+  /// In en, this message translates to:
+  /// **'root ≈ {value}'**
+  String nonlinearGraphRoot(String value);
+
+  /// Title of the table with the guesses of the method, on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Guesses'**
+  String get nonlinearGuessesTitle;
+
+  /// What the methods that start from an interval need
+  ///
+  /// In en, this message translates to:
+  /// **'Needs an interval where f(a) and f(b) have opposite signs.'**
+  String get nonlinearIntervalHint;
+
+  /// Shown below the equation when it cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid function of x'**
+  String get nonlinearInvalidFunction;
+
+  /// Shown below the largest number of steps when it is not valid
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to {max}'**
+  String nonlinearInvalidMaxSteps(int max);
+
+  /// Shown below a starting point that cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not a number'**
+  String get nonlinearInvalidNumber;
+
+  /// Shown below the tolerance when it is not valid
+  ///
+  /// In en, this message translates to:
+  /// **'Not a positive number'**
+  String get nonlinearInvalidTolerance;
+
+  /// Label of the field where the interval starts
+  ///
+  /// In en, this message translates to:
+  /// **'Lower bound a'**
+  String get nonlinearLowerBoundLabel;
+
+  /// Label of the field of the largest number of steps
+  ///
+  /// In en, this message translates to:
+  /// **'Max steps'**
+  String get nonlinearMaxStepsLabel;
+
+  /// Heading of the choice of the method
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get nonlinearMethodTitle;
+
+  /// Name of Newton's method
+  ///
+  /// In en, this message translates to:
+  /// **'Newton'**
+  String get nonlinearNewtonMethod;
+
+  /// Title of the warning shown when the method doesn't end at a root
+  ///
+  /// In en, this message translates to:
+  /// **'No root found'**
+  String get nonlinearNoRootTitle;
+
+  /// Explains that the guesses converge to a point that is not a root
+  ///
+  /// In en, this message translates to:
+  /// **'The method ended where the function jumps or goes to infinity, not where it is zero.'**
+  String get nonlinearNotZeroMessage;
+
+  /// Explains that the method did not converge
+  ///
+  /// In en, this message translates to:
+  /// **'The method used all of its steps. Allow more of them, or start closer to the root.'**
+  String get nonlinearOutOfStepsMessage;
+
+  /// What the methods that start from one point need
+  ///
+  /// In en, this message translates to:
+  /// **'Starts from a point close to the root.'**
+  String get nonlinearPointHint;
+
+  /// Name of the regula falsi method
+  ///
+  /// In en, this message translates to:
+  /// **'Regula falsi'**
+  String get nonlinearRegulaFalsiMethod;
+
+  /// Name of Ridders' method
+  ///
+  /// In en, this message translates to:
+  /// **'Ridders'**
+  String get nonlinearRiddersMethod;
+
+  /// Label of the root that was found
+  ///
+  /// In en, this message translates to:
+  /// **'Root'**
+  String get nonlinearRootLabel;
+
+  /// Explains that the interval is not valid for the method
+  ///
+  /// In en, this message translates to:
+  /// **'f(a) and f(b) have the same sign. Choose an interval where they have opposite signs.'**
+  String get nonlinearSameSignMessage;
+
+  /// Title of the warning shown when the interval is not valid for the method
+  ///
+  /// In en, this message translates to:
+  /// **'This interval may not contain a root'**
+  String get nonlinearSameSignTitle;
+
+  /// Name of the secant method
+  ///
+  /// In en, this message translates to:
+  /// **'Secant'**
+  String get nonlinearSecantMethod;
+
+  /// Label of the field of a starting point
+  ///
+  /// In en, this message translates to:
+  /// **'Start {name}'**
+  String nonlinearStartLabel(String name);
+
+  /// Name of Steffensen's method
+  ///
+  /// In en, this message translates to:
+  /// **'Steffensen'**
+  String get nonlinearSteffensenMethod;
+
+  /// Label of the number of steps that the method made
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get nonlinearStepsLabel;
+
+  /// Explains that the method cannot continue from a point
+  ///
+  /// In en, this message translates to:
+  /// **'It reached a point where the function is undefined or flat. Try to start from somewhere else.'**
+  String get nonlinearStoppedMessage;
+
+  /// Title of the warning shown when the method cannot continue
+  ///
+  /// In en, this message translates to:
+  /// **'The method had to stop'**
+  String get nonlinearStoppedTitle;
+
+  /// Button that looks for the root
+  ///
+  /// In en, this message translates to:
+  /// **'Find root'**
+  String get nonlinearSubmitAction;
+
   /// Title of the nonlinear equations page
   ///
   /// In en, this message translates to:
   /// **'Nonlinear equations'**
   String get nonlinearTitle;
+
+  /// Label of the field of the tolerance
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerance'**
+  String get nonlinearToleranceLabel;
+
+  /// What the methods that start from two points need
+  ///
+  /// In en, this message translates to:
+  /// **'Starts from two points close to the root.'**
+  String get nonlinearTwoPointsHint;
+
+  /// Label of the field where the interval ends
+  ///
+  /// In en, this message translates to:
+  /// **'Upper bound b'**
+  String get nonlinearUpperBoundLabel;
 
   /// Button that adds the typed function to the plot
   ///

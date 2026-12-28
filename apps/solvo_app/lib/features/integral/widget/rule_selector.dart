@@ -31,13 +31,7 @@ class RuleSelector extends StatelessWidget {
       children: [
         // The control below already announces it.
         ExcludeSemantics(
-          child: Text(
-            l10n.integralRuleTitle,
-            style: context.textTheme.labelMedium?.copyWith(
-              fontSize: 13,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
+          child: SolvoFieldLabel(l10n.integralRuleTitle),
         ),
         SolvoSegmentedControl<IntegrationRule>(
           segments: IntegrationRule.values

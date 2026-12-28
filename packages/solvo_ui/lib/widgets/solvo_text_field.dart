@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/extensions/build_context_theme.dart';
 import 'package:solvo_ui/tokens/solvo_radius.dart';
 import 'package:solvo_ui/tokens/solvo_spacing.dart';
+import 'package:solvo_ui/widgets/solvo_field_label.dart';
 
 /// {@template solvo_text_field}
 /// A single-line input for numbers and mathematical expressions.
@@ -105,8 +106,7 @@ class SolvoTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final textTheme = context.textTheme;
-    final inputStyle = textTheme.titleMedium?.copyWith(
+    final inputStyle = context.textTheme.titleMedium?.copyWith(
       color: enabled ? colors.textHeading : colors.textDisabled,
       fontSize: fontSize,
       fontFeatures: const [FontFeature.tabularFigures()],
@@ -118,14 +118,7 @@ class SolvoTextField extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: SolvoSpacing.s4,
         children: [
-          if (showLabel)
-            Text(
-              label,
-              style: textTheme.labelMedium?.copyWith(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
+          if (showLabel) SolvoFieldLabel(label),
           Semantics(
             label: showLabel ? null : label,
             hint: dense ? errorText : null,

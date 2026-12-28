@@ -9,6 +9,9 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// The scrollable layout shared by the pages of every tool: a title with
 /// [child] below.
 ///
+/// The page is in the middle of windows larger than it. On phones it starts
+/// from the top, because it would move each time the keyboard opens.
+///
 /// On phones, the solvers have no title of their own because the shell
 /// already shows a [SolverHeader] above them.
 /// {@endtemplate}
@@ -52,8 +55,9 @@ class ToolPage extends StatelessWidget {
     );
 
     if (minFillHeight == null) {
-      return SingleChildScrollView(
+      return PageScrollView(
         padding: padding,
+        centersVertically: !compact,
         child: content,
       );
     }
@@ -62,7 +66,10 @@ class ToolPage extends StatelessWidget {
       builder: (context, constraints) => SingleChildScrollView(
         child: SizedBox(
           height: math.max(constraints.maxHeight, minFillHeight),
-          child: Padding(padding: padding, child: content),
+          child: Padding(
+            padding: padding,
+            child: LimitedWidth(child: content),
+          ),
         ),
       ),
     );

@@ -5,6 +5,7 @@ import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
@@ -70,6 +71,14 @@ void main() {
       expect(paths, AppDestination.values.map((value) => value.path));
     });
 
+    testWidgets('opens the nonlinear equations from their link', (
+      tester,
+    ) async {
+      await tester.pumpSolvoApp(location: nonlinearPagePath);
+
+      expect(find.byType(NonlinearView), findsOneWidget);
+    });
+
     testWidgets('opens the function plot from its link', (tester) async {
       await tester.pumpSolvoApp(location: plotPagePath);
 
@@ -91,6 +100,7 @@ void main() {
     testWidgets('opens the tools to come from their link', (tester) async {
       const ready = {
         AppDestination.home,
+        AppDestination.nonlinear,
         AppDestination.plot,
         AppDestination.matrix,
         AppDestination.integral,
@@ -184,6 +194,43 @@ void main() {
       expect(find.byType(MatrixDecompositions), findsOneWidget);
     });
 
+    testWidgets('saves a root on the home page and opens it again', (
+      tester,
+    ) async {
+      const input = 'x^2 - 2 = 0, [0, 2]';
+      const root = '1.414213562';
+      tester.setWindowSize(desktopSize);
+      await tester.pumpSolvoApp(location: nonlinearPagePath);
+
+      await tester.tap(find.text(tester.l10n.nonlinearBrentMethod));
+      await tester.pumpAndSettle();
+      for (final (index, text) in ['x^2 - 2', '0', '2'].indexed) {
+        await tester.enterText(find.byType(TextField).at(index), text);
+      }
+      await tester.tap(find.text(tester.l10n.nonlinearSubmitAction));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'x');
+      await goTo(tester, tester.l10n.destinationHome);
+      expect(find.text(input), findsOneWidget);
+      expect(find.text('x ≈ $root'), findsOneWidget);
+
+      await openEntry(tester);
+
+      final texts = List.generate(5, (index) => textAt(tester, index));
+      expect(texts, ['x^2 - 2', '0', '2', '1e-10', '50']);
+      expect(
+        tester.widget<NonlinearForm>(find.byType(NonlinearForm)).method,
+        RootMethod.brent,
+      );
+      expect(
+        tester
+            .widget<NonlinearResult>(find.byType(NonlinearResult))
+            .solution
+            ?.rootText,
+        root,
+      );
+    });
+
     testWidgets('has the results from the first frame of a past calculation', (
       tester,
     ) async {
@@ -193,11 +240,18 @@ void main() {
         result: 'det = -2',
         parameters: {'size': '2', 'cells': '1;2;3;4'},
       );
+      const nonlinear = HistoryEntry(
+        tool: 'nonlinear',
+        input: 'x - 1 = 0, x₀ = 3',
+        result: 'x ≈ 1',
+        parameters: {'f': 'x - 1', 'a': '3'},
+      );
       tester.setWindowSize(desktopSize);
 
       for (final (entry, results) in [
         (integral, find.byType(RuleTable)),
         (matrix, find.byType(MatrixDecompositions)),
+        (nonlinear, find.byType(GuessTable)),
       ]) {
         await pumpHistory(tester, entry);
         final button = find.byIcon(Icons.arrow_forward_rounded);

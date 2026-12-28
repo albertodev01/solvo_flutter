@@ -355,6 +355,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get matrixYes => 'Yes';
 
   @override
+  String get nonlinearBisectionMethod => 'Bisection';
+
+  @override
+  String get nonlinearBrentMethod => 'Brent';
+
+  @override
+  String get nonlinearChordsMethod => 'Chords';
+
+  @override
+  String get nonlinearConvergenceLabel => 'Convergence';
+
+  @override
   String get nonlinearDescription =>
       'Newton, Brent, bisection, secant and four more.';
 
@@ -362,7 +374,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nonlinearDescriptionShort => '8 root finders';
 
   @override
+  String get nonlinearEfficiencyLabel => 'Efficiency';
+
+  @override
+  String get nonlinearEmptyMessage => 'Enter an equation and where to start';
+
+  @override
+  String get nonlinearEquationLabel => 'Equation';
+
+  @override
+  String nonlinearGraphLabel(String function) {
+    return 'Graph of $function with the steps of the method';
+  }
+
+  @override
+  String nonlinearGraphRoot(String value) {
+    return 'root ≈ $value';
+  }
+
+  @override
+  String get nonlinearGuessesTitle => 'Guesses';
+
+  @override
+  String get nonlinearIntervalHint =>
+      'Needs an interval where f(a) and f(b) have opposite signs.';
+
+  @override
+  String get nonlinearInvalidFunction => 'Not a valid function of x';
+
+  @override
+  String nonlinearInvalidMaxSteps(int max) {
+    return 'From 1 to $max';
+  }
+
+  @override
+  String get nonlinearInvalidNumber => 'Not a number';
+
+  @override
+  String get nonlinearInvalidTolerance => 'Not a positive number';
+
+  @override
+  String get nonlinearLowerBoundLabel => 'Lower bound a';
+
+  @override
+  String get nonlinearMaxStepsLabel => 'Max steps';
+
+  @override
+  String get nonlinearMethodTitle => 'Method';
+
+  @override
+  String get nonlinearNewtonMethod => 'Newton';
+
+  @override
+  String get nonlinearNoRootTitle => 'No root found';
+
+  @override
+  String get nonlinearNotZeroMessage =>
+      'The method ended where the function jumps or goes to infinity, not where it is zero.';
+
+  @override
+  String get nonlinearOutOfStepsMessage =>
+      'The method used all of its steps. Allow more of them, or start closer to the root.';
+
+  @override
+  String get nonlinearPointHint => 'Starts from a point close to the root.';
+
+  @override
+  String get nonlinearRegulaFalsiMethod => 'Regula falsi';
+
+  @override
+  String get nonlinearRiddersMethod => 'Ridders';
+
+  @override
+  String get nonlinearRootLabel => 'Root';
+
+  @override
+  String get nonlinearSameSignMessage =>
+      'f(a) and f(b) have the same sign. Choose an interval where they have opposite signs.';
+
+  @override
+  String get nonlinearSameSignTitle => 'This interval may not contain a root';
+
+  @override
+  String get nonlinearSecantMethod => 'Secant';
+
+  @override
+  String nonlinearStartLabel(String name) {
+    return 'Start $name';
+  }
+
+  @override
+  String get nonlinearSteffensenMethod => 'Steffensen';
+
+  @override
+  String get nonlinearStepsLabel => 'Steps';
+
+  @override
+  String get nonlinearStoppedMessage =>
+      'It reached a point where the function is undefined or flat. Try to start from somewhere else.';
+
+  @override
+  String get nonlinearStoppedTitle => 'The method had to stop';
+
+  @override
+  String get nonlinearSubmitAction => 'Find root';
+
+  @override
   String get nonlinearTitle => 'Nonlinear equations';
+
+  @override
+  String get nonlinearToleranceLabel => 'Tolerance';
+
+  @override
+  String get nonlinearTwoPointsHint =>
+      'Starts from two points close to the root.';
+
+  @override
+  String get nonlinearUpperBoundLabel => 'Upper bound b';
 
   @override
   String get plotAddAction => 'Add function';

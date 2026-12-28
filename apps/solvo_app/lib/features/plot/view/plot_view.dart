@@ -176,18 +176,7 @@ class _WideLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final framedGraph = Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(borderRadius: SolvoBorderRadius.r16),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: SolvoBorderRadius.r16,
-        border: Border.all(
-          color: context.colors.border,
-          width: SolvoSpacing.s2,
-        ),
-      ),
-      child: graph,
-    );
+    final framedGraph = GraphFrame(child: graph);
 
     return LayoutBuilder(
       builder: (context, constraints) {

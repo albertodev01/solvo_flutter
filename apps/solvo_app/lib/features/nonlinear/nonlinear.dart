@@ -1,0 +1,16 @@
+export 'bloc/nonlinear_bloc.dart';
+export 'bloc/nonlinear_event.dart';
+export 'bloc/nonlinear_state.dart';
+export 'model/nonlinear_equation.dart';
+export 'model/nonlinear_field.dart';
+export 'model/nonlinear_solution.dart';
+export 'model/nonlinear_solver.dart';
+export 'model/root_failure.dart';
+export 'model/root_guess.dart';
+export 'model/root_method.dart';
+export 'view/nonlinear_view.dart';
+export 'widget/guess_table.dart';
+export 'widget/method_selector.dart';
+export 'widget/nonlinear_form.dart';
+export 'widget/nonlinear_graph.dart';
+export 'widget/nonlinear_result.dart';
