@@ -22,9 +22,9 @@ fvm flutter run
 
 ## solvo_app
 
-The Solvo application. Home, the navigation, the nonlinear equations, the
-function plot, the matrices and the integrals are in place; the other tools
-still show `ComingSoonView`.
+The Solvo application. Home, the navigation, the polynomial and nonlinear
+equations, the function plot, the matrices and the integrals are in place; the
+linear systems still show `ComingSoonView`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` and the `HistoryRepository`,
@@ -55,26 +55,38 @@ still show `ComingSoonView`.
   numbered from the newest, with `ClearHistoryButton`, which asks for
   confirmation. A mouse highlights the row below it, but only the button of
   the row opens the calculation.
-- **History** — `IntegralBloc`, `MatrixBloc` and `NonlinearBloc` add a
-  `HistoryEntry` to the `HistoryRepository` after each successful calculation,
-  except for integrals that may be wrong. `HistoryBloc`, on the home page,
-  follows the repository and turns the name of the tool into an
-  `AppDestination`, skipping unknown tools: renaming a value of
-  `AppDestination` hides its saved entries. The texts must not have translated
-  words, because the language can change. The function plot saves nothing: it
-  has no submit step.
+- **History** — `IntegralBloc`, `MatrixBloc`, `NonlinearBloc` and
+  `PolynomialBloc` add a `HistoryEntry` to the `HistoryRepository` after each
+  successful calculation, except for integrals that may be wrong.
+  `HistoryBloc`, on the home page, follows the repository and turns the name
+  of the tool into an `AppDestination`, skipping unknown tools: renaming a
+  value of `AppDestination` hides its saved entries. The texts must not have
+  translated words, because the language can change. The function plot saves
+  nothing: it has no submit step.
 - **Links** — the button of each past calculation opens its tool with the
   `parameters` of the entry in the link, such as `/integrals?f=x&a=0&b=1`.
-  `toParameters` and `tryFromParameters`, in `IntegralState`, `MatrixState` and
-  `NonlinearState`, write and read them: saved entries depend on their names. A
-  bloc with an initial state calculates it in its constructor, not in an event:
-  otherwise the page blinks, because it appears without results for one frame.
-  The router gives the page another key each time an entry is opened, because
-  the text fields only read their initial text.
+  `toParameters` and `tryFromParameters`, in `IntegralState`, `MatrixState`,
+  `NonlinearState` and `PolynomialState`, write and read them: saved entries
+  depend on their names. A bloc with an initial state calculates it in its
+  constructor, not in an event: otherwise the page blinks, because it appears
+  without results for one frame. The router gives the page another key each
+  time an entry is opened, because the text fields only read their initial
+  text.
 - **Shared widgets** — `FittedGraph` is a framed graph that moves to the given
-  bounds, and `ResultTable` a table whose rows can scroll below the header.
+  bounds, with one scale for both axes or with `hasSameScales: false` one for
+  each, and `ResultTable` a table whose rows can scroll below the header.
+  `ScrollPanel` is content that scrolls inside a card.
   `EmptyResult` takes the place of a result before the first calculation.
   `WideGraphBox` makes the graphs below the results half as tall as wide.
+- **Polynomial equations** — `PolynomialBloc` keeps the text of each
+  coefficient by its power, also of those above the current degree, and removes
+  the solution on every change. "Any" changes the degree one at a time, from 1
+  to 8, and is separate from the degree: a cubic can be in either mode. With
+  extreme coefficients the `equations` package returns wrong roots without an
+  error, so `PolynomialSolver` checks every root; it also joins the slightly
+  different values of a repeated root. The roots and the properties scroll
+  inside `PolynomialResult`, which is as tall as the form, except on phones.
+  With complex coefficients, a message replaces the graph.
 - **Nonlinear equations** — `NonlinearBloc` keeps the texts and the method, and
   removes the solution on every change. The `equations` package doesn't tell
   when a method runs out of steps, or when it converges to an asymptote or a
@@ -114,8 +126,8 @@ still show `ComingSoonView`.
 - **Tests** — `test/utils/` has `TestMaterialApp` for a single widget and
   `pumpSolvoApp` for the whole application. Both keep the state of hydrated
   blocs and the history in a `MemoryStorage`. `createHistory`,
-  `solveIntegral`, `solveEquation` and `analyzeMatrix` create the data to
-  show.
+  `solveIntegral`, `solveEquation`, `solvePolynomial` and `analyzeMatrix`
+  create the data to show.
 - Depends on `solvo_ui`, `solvo_equations_painter` and
   `solvo_history_repository`.
 - No flavors.

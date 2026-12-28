@@ -16,6 +16,7 @@ void main() {
     Rect? bounds = bounds,
     Size size = const Size(600, 400),
     double minWidthFraction = 0.25,
+    bool hasSameScales = true,
   }) {
     return tester.pumpWidget(
       TestMaterialApp(
@@ -37,6 +38,7 @@ void main() {
                 ),
               ],
               minWidthFraction: minWidthFraction,
+              hasSameScales: hasSameScales,
             ),
           ),
         ),
@@ -125,6 +127,19 @@ void main() {
       expect(narrow.top, lessThan(0));
       expect(narrow.bottom, lessThan(40));
       expect(visible(tester).bottom, greaterThan(40));
+    });
+
+    testWidgets('fills the graph with the bounds when the scales can differ', (
+      tester,
+    ) async {
+      const tall = Rect.fromLTRB(0, -10, 4, 400);
+
+      await pumpGraph(tester, bounds: tall, hasSameScales: false);
+
+      expect(visible(tester).left, closeTo(tall.left, 1e-6));
+      expect(visible(tester).right, closeTo(tall.right, 1e-6));
+      expect(visible(tester).top, closeTo(tall.top, 1e-6));
+      expect(visible(tester).bottom, closeTo(tall.bottom, 1e-6));
     });
   });
 }

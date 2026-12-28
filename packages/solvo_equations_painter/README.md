@@ -83,7 +83,7 @@ Errors thrown by an evaluator are reported once per function, through `onEvaluat
 
 ## Controlling the view
 
-Both axes share one scale. `range` is the distance from the middle of the graph to its nearest edge, so a 400×800 graph with a range of 10 shows x from -10 to 10 and y from -20 to 20. Pass an `EquationsGraphController` to move the view from code or to listen to the player's panning and zooming.
+By default both axes share one scale. `range` is the distance from the middle of the graph to its nearest edge, so a 400×800 graph with a range of 10 shows x from -10 to 10 and y from -20 to 20. Pass an `EquationsGraphController` to move the view from code or to listen to the player's panning and zooming.
 
 For example:
 
@@ -97,6 +97,15 @@ EquationsGraph(controller: controller, functions: functions);
 controller.value = const GraphViewport(center: Offset(3, 4), range: 2);
 controller.zoomIn();
 controller.reset();
+```
+
+A function that is much taller than it is wide is easier to read with a different scale on each axis. `GraphViewport.fit` shows a whole rectangle of the plane, given in logical units with the smallest y value as its `top`:
+
+```dart
+controller.value = GraphViewport.fit(
+  const Rect.fromLTRB(-3.5, -8, 4.5, 12),
+  graphSize,
+);
 ```
 
 The names of the buttons are in English. Pass `EquationsGraphTooltips` as `tooltips` to translate them.

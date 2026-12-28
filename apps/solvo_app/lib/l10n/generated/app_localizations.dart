@@ -1050,6 +1050,48 @@ abstract class AppLocalizations {
   /// **'Function plot'**
   String get plotTitle;
 
+  /// Option for the degree of the equation: the user picks any number
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get polynomialAnyDegree;
+
+  /// Button that empties the coefficients
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get polynomialClearAction;
+
+  /// How many roots are complex, such as '4 complex'
+  ///
+  /// In en, this message translates to:
+  /// **'{count} complex'**
+  String polynomialComplexCount(int count);
+
+  /// Label of the field of the coefficient without x
+  ///
+  /// In en, this message translates to:
+  /// **'Constant'**
+  String get polynomialConstantLabel;
+
+  /// Option for equations of degree 3
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic'**
+  String get polynomialCubic;
+
+  /// Name of the options for the degree of the equation
+  ///
+  /// In en, this message translates to:
+  /// **'Degree'**
+  String get polynomialDegreeLabel;
+
+  /// Label of the derivative of the polynomial
+  ///
+  /// In en, this message translates to:
+  /// **'Derivative'**
+  String get polynomialDerivativeLabel;
+
   /// Description of the polynomials tool on its home card
   ///
   /// In en, this message translates to:
@@ -1061,6 +1103,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any degree'**
   String get polynomialDescriptionShort;
+
+  /// Label of the discriminant of the polynomial
+  ///
+  /// In en, this message translates to:
+  /// **'Discriminant'**
+  String get polynomialDiscriminantLabel;
+
+  /// Shown in place of the results before the first calculation
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the coefficients and solve'**
+  String get polynomialEmptyMessage;
+
+  /// Label of the polynomial written as a product
+  ///
+  /// In en, this message translates to:
+  /// **'Factored form'**
+  String get polynomialFactorsLabel;
+
+  /// Below polynomialFailedTitle
+  ///
+  /// In en, this message translates to:
+  /// **'The coefficients are too large or too small to get accurate roots.'**
+  String get polynomialFailedMessage;
+
+  /// Shown when the roots can't be calculated
+  ///
+  /// In en, this message translates to:
+  /// **'This equation can\'t be solved'**
+  String get polynomialFailedTitle;
+
+  /// What screen readers announce for the graph of the polynomials page
+  ///
+  /// In en, this message translates to:
+  /// **'Graph of {equation}'**
+  String polynomialGraphLabel(String equation);
+
+  /// Shown in place of the graph
+  ///
+  /// In en, this message translates to:
+  /// **'There is no graph for this equation: it needs real coefficients that are not too large.'**
+  String get polynomialGraphMissing;
+
+  /// Below the fields of the coefficients
+  ///
+  /// In en, this message translates to:
+  /// **'You can also type complex values, such as 3+2i.'**
+  String get polynomialInputHint;
+
+  /// Error of a single coefficient, only for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid value'**
+  String get polynomialInvalidCoefficient;
+
+  /// What the fields accept, below polynomialInvalidTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Use values such as -2, 1/3 or 3+2i. The first one can\'t be 0.'**
+  String get polynomialInvalidMessage;
+
+  /// Shown when some coefficients can't be used
+  ///
+  /// In en, this message translates to:
+  /// **'Check the highlighted coefficients'**
+  String get polynomialInvalidTitle;
+
+  /// Option for equations of degree 1
+  ///
+  /// In en, this message translates to:
+  /// **'Linear'**
+  String get polynomialLinear;
+
+  /// Button that lowers the degree by one
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the degree'**
+  String get polynomialLowerDegreeAction;
+
+  /// Shown as the discriminant of linear equations
+  ///
+  /// In en, this message translates to:
+  /// **'Not defined'**
+  String get polynomialNotDefined;
+
+  /// Option for equations of degree 2
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratic'**
+  String get polynomialQuadratic;
+
+  /// Option for equations of degree 4
+  ///
+  /// In en, this message translates to:
+  /// **'Quartic'**
+  String get polynomialQuartic;
+
+  /// Button that raises the degree by one
+  ///
+  /// In en, this message translates to:
+  /// **'Raise the degree'**
+  String get polynomialRaiseDegreeAction;
+
+  /// How many roots are real, such as '3 real'
+  ///
+  /// In en, this message translates to:
+  /// **'{count} real'**
+  String polynomialRealCount(int count);
+
+  /// Label of how many roots there are
+  ///
+  /// In en, this message translates to:
+  /// **'Roots'**
+  String get polynomialRootsLabel;
+
+  /// Button that solves the equation
+  ///
+  /// In en, this message translates to:
+  /// **'Solve'**
+  String get polynomialSubmitAction;
 
   /// Title of the polynomials page
   ///

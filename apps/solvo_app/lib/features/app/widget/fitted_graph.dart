@@ -29,6 +29,7 @@ class FittedGraph extends StatefulWidget {
     this.points = const [],
     this.guides = const [],
     this.minWidthFraction = 0.25,
+    this.hasSameScales = true,
     super.key,
   });
 
@@ -51,9 +52,14 @@ class FittedGraph extends StatefulWidget {
 
   /// The smallest part of the width that [bounds] can take.
   ///
-  /// Both axes have the same scale, so very tall bounds would be too narrow to
-  /// read. In that case only the part near the x axis is visible.
+  /// When both axes have the same scale, very tall bounds would be too narrow
+  /// to read. In that case only the part near the x axis is visible.
   final double minWidthFraction;
+
+  /// Whether one unit is equally long on both axes.
+  ///
+  /// When false, [bounds] fill the graph, whatever their proportions are.
+  final bool hasSameScales;
 
   @override
   State<FittedGraph> createState() => _FittedGraphState();
@@ -70,11 +76,9 @@ class _FittedGraphState extends State<FittedGraph> {
     final wasMoved = _controller.value != _controller.initialViewport;
     _shown = bounds;
 
-    _controller.initialViewport = _viewportFor(
-      bounds,
-      size,
-      widget.minWidthFraction,
-    );
+    _controller.initialViewport = widget.hasSameScales
+        ? _viewportFor(bounds, size, widget.minWidthFraction)
+        : GraphViewport.fit(bounds, size);
     if (isNew || !wasMoved) {
       _controller.reset();
     }

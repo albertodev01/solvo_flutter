@@ -735,6 +735,39 @@
   "@plotTitle": {
     "description": "Title of the function plot page"
   },
+  "polynomialAnyDegree": "Any",
+  "@polynomialAnyDegree": {
+    "description": "Option for the degree of the equation: the user picks any number"
+  },
+  "polynomialClearAction": "Clear",
+  "@polynomialClearAction": {
+    "description": "Button that empties the coefficients"
+  },
+  "polynomialComplexCount": "{count} complex",
+  "@polynomialComplexCount": {
+    "description": "How many roots are complex, such as '4 complex'",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "polynomialConstantLabel": "Constant",
+  "@polynomialConstantLabel": {
+    "description": "Label of the field of the coefficient without x"
+  },
+  "polynomialCubic": "Cubic",
+  "@polynomialCubic": {
+    "description": "Option for equations of degree 3"
+  },
+  "polynomialDegreeLabel": "Degree",
+  "@polynomialDegreeLabel": {
+    "description": "Name of the options for the degree of the equation"
+  },
+  "polynomialDerivativeLabel": "Derivative",
+  "@polynomialDerivativeLabel": {
+    "description": "Label of the derivative of the polynomial"
+  },
   "polynomialDescription": "Roots of any degree, real or complex coefficients.",
   "@polynomialDescription": {
     "description": "Description of the polynomials tool on its home card"
@@ -742,6 +775,96 @@
   "polynomialDescriptionShort": "Any degree",
   "@polynomialDescriptionShort": {
     "description": "Description of the polynomials tool on its home card, on phones"
+  },
+  "polynomialDiscriminantLabel": "Discriminant",
+  "@polynomialDiscriminantLabel": {
+    "description": "Label of the discriminant of the polynomial"
+  },
+  "polynomialEmptyMessage": "Enter the coefficients and solve",
+  "@polynomialEmptyMessage": {
+    "description": "Shown in place of the results before the first calculation"
+  },
+  "polynomialFactorsLabel": "Factored form",
+  "@polynomialFactorsLabel": {
+    "description": "Label of the polynomial written as a product"
+  },
+  "polynomialFailedMessage": "The coefficients are too large or too small to get accurate roots.",
+  "@polynomialFailedMessage": {
+    "description": "Below polynomialFailedTitle"
+  },
+  "polynomialFailedTitle": "This equation can't be solved",
+  "@polynomialFailedTitle": {
+    "description": "Shown when the roots can't be calculated"
+  },
+  "polynomialGraphLabel": "Graph of {equation}",
+  "@polynomialGraphLabel": {
+    "description": "What screen readers announce for the graph of the polynomials page",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "polynomialGraphMissing": "There is no graph for this equation: it needs real coefficients that are not too large.",
+  "@polynomialGraphMissing": {
+    "description": "Shown in place of the graph"
+  },
+  "polynomialInputHint": "You can also type complex values, such as 3+2i.",
+  "@polynomialInputHint": {
+    "description": "Below the fields of the coefficients"
+  },
+  "polynomialInvalidCoefficient": "Not a valid value",
+  "@polynomialInvalidCoefficient": {
+    "description": "Error of a single coefficient, only for screen readers"
+  },
+  "polynomialInvalidMessage": "Use values such as -2, 1/3 or 3+2i. The first one can't be 0.",
+  "@polynomialInvalidMessage": {
+    "description": "What the fields accept, below polynomialInvalidTitle"
+  },
+  "polynomialInvalidTitle": "Check the highlighted coefficients",
+  "@polynomialInvalidTitle": {
+    "description": "Shown when some coefficients can't be used"
+  },
+  "polynomialLinear": "Linear",
+  "@polynomialLinear": {
+    "description": "Option for equations of degree 1"
+  },
+  "polynomialLowerDegreeAction": "Lower the degree",
+  "@polynomialLowerDegreeAction": {
+    "description": "Button that lowers the degree by one"
+  },
+  "polynomialNotDefined": "Not defined",
+  "@polynomialNotDefined": {
+    "description": "Shown as the discriminant of linear equations"
+  },
+  "polynomialQuadratic": "Quadratic",
+  "@polynomialQuadratic": {
+    "description": "Option for equations of degree 2"
+  },
+  "polynomialQuartic": "Quartic",
+  "@polynomialQuartic": {
+    "description": "Option for equations of degree 4"
+  },
+  "polynomialRaiseDegreeAction": "Raise the degree",
+  "@polynomialRaiseDegreeAction": {
+    "description": "Button that raises the degree by one"
+  },
+  "polynomialRealCount": "{count} real",
+  "@polynomialRealCount": {
+    "description": "How many roots are real, such as '3 real'",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "polynomialRootsLabel": "Roots",
+  "@polynomialRootsLabel": {
+    "description": "Label of how many roots there are"
+  },
+  "polynomialSubmitAction": "Solve",
+  "@polynomialSubmitAction": {
+    "description": "Button that solves the equation"
   },
   "polynomialTitle": "Polynomial equations",
   "@polynomialTitle": {
