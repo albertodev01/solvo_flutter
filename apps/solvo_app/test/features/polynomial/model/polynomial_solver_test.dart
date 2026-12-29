@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:equations/equations.dart' show Complex;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 void main() {
   const solver = PolynomialSolver();

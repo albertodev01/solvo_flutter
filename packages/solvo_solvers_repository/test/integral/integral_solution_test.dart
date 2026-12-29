@@ -1,11 +1,8 @@
 // Built without const so equality is tested rather than canonicalized.
 // ignore_for_file: prefer_const_constructors
 
-import 'dart:ui' show Rect;
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
 void main() {
   final integral = DefiniteIntegral(
@@ -29,7 +26,7 @@ void main() {
     intervals: 32,
     values: values,
     noise: 1e-14,
-    bounds: Rect.fromLTRB(0, 0, 2, 2),
+    bounds: PlaneBounds(left: 0, right: 2, bottom: 0, top: 2),
   );
 
   group('IntegralSolution', () {
@@ -44,7 +41,7 @@ void main() {
         32,
         {IntegrationRule.simpson: 2.0},
         1e-14,
-        Rect.fromLTRB(0, 0, 2, 2),
+        PlaneBounds(left: 0, right: 2, bottom: 0, top: 2),
       ]);
     });
 

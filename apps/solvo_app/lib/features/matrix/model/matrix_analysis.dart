@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/model/matrix_factor.dart';
 import 'package:solvo_app/features/matrix/model/decomposition.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template matrix_analysis}
 /// Everything the tool finds out about a square matrix, already formatted.

@@ -1,5 +1,5 @@
-import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/system/system.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// Creates a system whose values are known to be valid, from the rows of the
 /// augmented matrix. By default, the solution is 2 and 1.

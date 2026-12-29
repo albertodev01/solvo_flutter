@@ -17,6 +17,8 @@ jobs:
             folder: packages/solvo_equations_painter
           - name: "solvo_history_repository"
             folder: packages/solvo_history_repository
+          - name: "solvo_solvers_repository"
+            folder: packages/solvo_solvers_repository
           - name: "solvo_test_optimizer"
             folder: packages/solvo_test_optimizer
           - name: "solvo_test_utils"

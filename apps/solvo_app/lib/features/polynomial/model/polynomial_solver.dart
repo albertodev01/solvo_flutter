@@ -2,12 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui' show Rect;
 
 import 'package:equations/equations.dart' show Algebraic, Complex;
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
 import 'package:solvo_app/features/polynomial/formatter/polynomial_formatter.dart';
 import 'package:solvo_app/features/polynomial/model/polynomial_plot.dart';
 import 'package:solvo_app/features/polynomial/model/polynomial_root.dart';
 import 'package:solvo_app/features/polynomial/model/polynomial_solution.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template polynomial_solver}
 /// Solves polynomial equations with the `equations` package, and removes the

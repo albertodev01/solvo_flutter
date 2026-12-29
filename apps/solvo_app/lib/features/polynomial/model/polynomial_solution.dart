@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
 import 'package:solvo_app/features/polynomial/model/polynomial_plot.dart';
 import 'package:solvo_app/features/polynomial/model/polynomial_root.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template polynomial_solution}
 /// Everything the page shows about a solved equation.

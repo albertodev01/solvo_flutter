@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' show Rect;
 
 import 'package:equations/equations.dart'
     show
@@ -9,9 +8,10 @@ import 'package:equations/equations.dart'
         NumericalIntegrationException,
         SimpsonRule,
         TrapezoidalRule;
-import 'package:solvo_app/features/integral/model/definite_integral.dart';
-import 'package:solvo_app/features/integral/model/integral_solution.dart';
-import 'package:solvo_app/features/integral/model/integration_rule.dart';
+import 'package:solvo_solvers_repository/common/plane_bounds.dart';
+import 'package:solvo_solvers_repository/integral/definite_integral.dart';
+import 'package:solvo_solvers_repository/integral/integral_solution.dart';
+import 'package:solvo_solvers_repository/integral/integration_rule.dart';
 
 /// {@template integral_solver}
 /// Calculates integrals with every [IntegrationRule].
@@ -61,11 +61,11 @@ class IntegralSolver {
         IntegrationRule.adaptive: ?adaptive,
       },
       noise: noise,
-      bounds: Rect.fromLTRB(
-        math.min(lower, upper),
-        smallest,
-        math.max(lower, upper),
-        largest,
+      bounds: PlaneBounds(
+        left: math.min(lower, upper),
+        right: math.max(lower, upper),
+        bottom: smallest,
+        top: largest,
       ),
     );
   }

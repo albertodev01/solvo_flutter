@@ -1,15 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
-import 'package:solvo_app/features/app/model/expression_evaluator.dart';
 import 'package:solvo_app/features/integral/bloc/integral_event.dart';
 import 'package:solvo_app/features/integral/bloc/integral_state.dart';
-import 'package:solvo_app/features/integral/model/definite_integral.dart';
 import 'package:solvo_app/features/integral/model/integral_field.dart';
-import 'package:solvo_app/features/integral/model/integral_solver.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template integral_bloc}
 /// Reads an integral typed by the user and calculates it with every rule.

@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/integral/bloc/integral_bloc.dart';
 import 'package:solvo_app/features/integral/model/integral_field.dart';
-import 'package:solvo_app/features/integral/model/integral_solution.dart';
-import 'package:solvo_app/features/integral/model/integration_rule.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template integral_state}
 /// The state of the [IntegralBloc] bloc.
@@ -79,7 +78,7 @@ class IntegralState extends Equatable {
   /// How many intervals to use, always even because Simpson's rule needs it.
   final int intervals;
 
-  /// {@macro integral_solution}
+  /// The value of the integral according to every rule.
   ///
   /// It is null until the user asks for it, and after every change to the
   /// texts or to the number of intervals.

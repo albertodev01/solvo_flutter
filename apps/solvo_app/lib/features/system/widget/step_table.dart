@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template step_table}
 /// The values of the unknowns after each step of an iterative method. The last

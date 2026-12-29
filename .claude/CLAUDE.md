@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 ## Overview
 
-Flutter monorepo of **Solvo**, a numerical analysis project: **1 app**, **5
+Flutter monorepo of **Solvo**, a numerical analysis project: **1 app**, **6
 shared packages** and **2 example apps** (for `solvo_ui` and
 `solvo_equations_painter`), managed with **Dart workspaces** and **Melos**,
 hosted on GitHub.
@@ -25,7 +25,7 @@ open them when the task calls for it rather than guessing.
 **Map of the repo** — generated from the pubspecs and project sources:
 
 - [docs/apps.md](docs/apps.md) — the app: purpose, platforms, entry point
-- [docs/packages.md](docs/packages.md) — all 5 packages and the 2 example
+- [docs/packages.md](docs/packages.md) — all 6 packages and the 2 example
   apps: one-line purpose, layer, workspace dependencies
 - [docs/dependency-graph.md](docs/dependency-graph.md) — actual dependency
   edges
@@ -66,7 +66,8 @@ Dependencies flow strictly downward:
 
 ```
 solvo_app                       → solvo_ui, solvo_equations_painter,
-                                  solvo_history_repository, material_ui,
+                                  solvo_history_repository,
+                                  solvo_solvers_repository, material_ui,
                                   flutter_bloc, hydrated_bloc,
                                   path_provider, equatable, equations,
                                   go_router (external)
@@ -77,6 +78,7 @@ solvo_ui                        → material_ui, flutter_svg, equatable
                                   (external)
 solvo_equations_painter         → material_ui, equatable (external)
 solvo_history_repository        → hydrated_bloc, equatable (external)
+solvo_solvers_repository        → equations, equatable (external)
 solvo_test_utils                → flutter_test (external)
 ```
 
@@ -96,6 +98,10 @@ solvo_test_utils                → flutter_test (external)
 - **`solvo_history_repository`** — pure Dart: keeps the 10 most recent
   calculations and saves them in the `Storage` of `hydrated_bloc`
   (`HistoryRepository`, `HistoryEntry`).
+- **`solvo_solvers_repository`** — pure Dart: reads what the user types,
+  calculates and formats the results. It has no localized strings: the app adds
+  them with extensions on its enums. The integrals are there, while the other
+  solvers are still in `solvo_app`.
 - **`solvo_test_optimizer`** — concatenates every `*_test.dart` under
   `test/` into one generated entry point so CI finishes faster.
 - **`solvo_test_utils`** — shared test helpers, used only as a

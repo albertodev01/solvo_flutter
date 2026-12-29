@@ -1,0 +1,16 @@
+name: solvo_solvers_repository
+description: "Solves the equations, matrices and integrals of the Solvo application."
+version: 1.0.0
+publish_to: "none"
+
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  equatable: ^3.0.0
+  equations: ^7.4.0
+
+dev_dependencies:
+  test: ^1.32.0

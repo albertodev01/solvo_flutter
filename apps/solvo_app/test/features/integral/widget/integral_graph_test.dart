@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 import '../../../utils/integrals.dart';
 import '../../../utils/test_material_app.dart';
@@ -91,7 +92,7 @@ void main() {
         expect(view.left, lessThan(0));
         expect(view.right, greaterThan(math.pi));
         expect(view.top, lessThan(0));
-        expect(view.bottom, greaterThan(solution.bounds.bottom));
+        expect(view.bottom, greaterThan(solution.bounds.top));
       }
     });
 

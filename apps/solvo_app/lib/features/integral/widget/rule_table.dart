@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template rule_table}
 /// Compares what every rule finds with the result of the selected one, on
@@ -15,7 +16,7 @@ class RuleTable extends StatelessWidget {
     super.key,
   });
 
-  /// {@macro integral_solution}
+  /// The value of the integral according to every rule.
   final IntegralSolution solution;
 
   /// The rule of the main result.

@@ -1,4 +1,4 @@
-import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// Solves an integral that is known to be valid, by default the one of
 /// `x * sin(x)` from 0 to π.

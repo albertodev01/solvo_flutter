@@ -2,10 +2,10 @@ import 'dart:math' as math;
 import 'dart:ui' show Offset, Rect;
 
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
 import 'package:solvo_app/features/nonlinear/model/nonlinear_equation.dart';
 import 'package:solvo_app/features/nonlinear/model/root_failure.dart';
 import 'package:solvo_app/features/nonlinear/model/root_guess.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template nonlinear_solution}
 /// What a method found for a [NonlinearEquation]: either a [root], or the

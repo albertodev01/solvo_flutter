@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:equations/equations.dart'
     show ExpressionParser, ExpressionParserX;
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
+import 'package:solvo_solvers_repository/common/string_extension.dart';
 
 /// {@template expression_evaluator}
 /// Evaluates an expression that is already known to be valid.

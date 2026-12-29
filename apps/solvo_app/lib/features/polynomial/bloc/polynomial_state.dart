@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:equations/equations.dart' show Complex;
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
 import 'package:solvo_app/features/polynomial/bloc/polynomial_bloc.dart';
 import 'package:solvo_app/features/polynomial/formatter/polynomial_formatter.dart';
 import 'package:solvo_app/features/polynomial/model/polynomial_solution.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template polynomial_state}
 /// The state of the [PolynomialBloc] bloc.

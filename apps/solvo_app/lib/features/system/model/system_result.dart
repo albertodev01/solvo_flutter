@@ -1,12 +1,12 @@
 import 'package:equatable/equatable.dart';
 import 'package:equations/equations.dart' show Complex;
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
 import 'package:solvo_app/features/system/formatter/system_formatter.dart';
 import 'package:solvo_app/features/system/model/linear_system.dart';
 import 'package:solvo_app/features/system/model/system_method.dart';
 import 'package:solvo_app/features/system/model/system_plot.dart';
 import 'package:solvo_app/features/system/model/system_work.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template system_result}
 /// What a method found.

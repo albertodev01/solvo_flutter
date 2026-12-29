@@ -1,5 +1,5 @@
 import 'package:equations/equations.dart' show Complex;
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
+import 'package:solvo_solvers_repository/common/double_extension.dart';
 
 /// Extension methods on [Complex].
 extension ComplexExtension on Complex {
