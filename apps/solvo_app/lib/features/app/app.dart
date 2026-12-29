@@ -3,6 +3,7 @@ export 'bloc/app_theme_event.dart';
 export 'bloc/app_theme_state.dart';
 export 'extensions/app_localizations_extension.dart';
 export 'extensions/plane_bounds_extension.dart';
+export 'extensions/plane_point_extension.dart';
 export 'model/app_destination.dart';
 export 'model/matrix_position.dart';
 export 'model/memory_storage.dart';

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/nonlinear/nonlinear.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
-import '../../../utils/nonlinear.dart';
+import '../utils/nonlinear.dart';
 
 void main() {
   const root = 0.7390851332151607;
@@ -53,7 +53,7 @@ void main() {
       expect(solution.guesses, hasLength(34));
       expect(solution.guesses.first.index, 1);
       expect(solution.guesses.first.x, 0.5);
-      expect(solution.startPoints.map((point) => point.dx), [0, 1]);
+      expect(solution.startPoints.map((point) => point.x), [0, 1]);
     });
 
     test('accepts a root found with the last step', () {

@@ -3,6 +3,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 void main() {
   group('NonlinearFieldEdited', () {

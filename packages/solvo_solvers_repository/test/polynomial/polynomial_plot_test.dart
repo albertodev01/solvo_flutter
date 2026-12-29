@@ -2,16 +2,14 @@
 // ignore_for_file: prefer_const_constructors
 // ignore_for_file: prefer_const_literals_to_create_immutables
 
-import 'dart:ui';
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/polynomial/polynomial.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
 void main() {
   PolynomialPlot build() => PolynomialPlot(
     coefficients: [1, -2, -5, 6],
     roots: [],
-    bounds: Rect.fromLTRB(0, 1, 2, 3),
+    bounds: PlaneBounds(left: 0, right: 2, bottom: 1, top: 3),
   );
 
   group('PolynomialPlot', () {
@@ -20,7 +18,7 @@ void main() {
       expect(build().props, [
         [1.0, -2.0, -5.0, 6.0],
         <PolynomialRoot>[],
-        Rect.fromLTRB(0, 1, 2, 3),
+        PlaneBounds(left: 0, right: 2, bottom: 1, top: 3),
       ]);
     });
 

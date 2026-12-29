@@ -1,11 +1,12 @@
 import 'dart:math' as math;
-import 'dart:ui' show Offset, Rect;
 
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/nonlinear/model/nonlinear_equation.dart';
-import 'package:solvo_app/features/nonlinear/model/root_failure.dart';
-import 'package:solvo_app/features/nonlinear/model/root_guess.dart';
-import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:solvo_solvers_repository/common/double_extension.dart';
+import 'package:solvo_solvers_repository/common/plane_bounds.dart';
+import 'package:solvo_solvers_repository/common/plane_point.dart';
+import 'package:solvo_solvers_repository/nonlinear/nonlinear_equation.dart';
+import 'package:solvo_solvers_repository/nonlinear/root_failure.dart';
+import 'package:solvo_solvers_repository/nonlinear/root_guess.dart';
 
 /// {@template nonlinear_solution}
 /// What a method found for a [NonlinearEquation]: either a [root], or the
@@ -44,7 +45,7 @@ class NonlinearSolution extends Equatable {
 
   /// The points of the curve where the method started. The y value isn't
   /// finite where the function is undefined.
-  final List<Offset> startPoints;
+  final List<PlanePoint> startPoints;
 
   /// The guesses in order, after the starting points unless they are the ends
   /// of an interval.
@@ -84,8 +85,7 @@ class NonlinearSolution extends Equatable {
   String get efficiencyText => _formatEstimate(efficiency);
 
   /// The part of the plane with the starting points, the root and the x axis.
-  /// Its `top` is the smallest y value.
-  Rect get bounds {
+  PlaneBounds get bounds {
     final center = root ?? equation.starts.first;
     final xs = [
       center,
@@ -95,14 +95,14 @@ class NonlinearSolution extends Equatable {
     ];
     final ys = [
       0.0,
-      ...startPoints.map((point) => point.dy).where((y) => y.isFinite),
+      ...startPoints.map((point) => point.y).where((y) => y.isFinite),
     ];
 
-    return Rect.fromLTRB(
-      xs.reduce(math.min),
-      ys.reduce(math.min),
-      xs.reduce(math.max),
-      ys.reduce(math.max),
+    return PlaneBounds(
+      left: xs.reduce(math.min),
+      right: xs.reduce(math.max),
+      bottom: ys.reduce(math.min),
+      top: ys.reduce(math.max),
     );
   }
 

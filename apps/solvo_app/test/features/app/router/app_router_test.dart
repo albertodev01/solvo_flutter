@@ -10,6 +10,7 @@ import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 import '../../../utils/tester_extension.dart';
 

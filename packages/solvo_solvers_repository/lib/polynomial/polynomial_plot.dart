@@ -1,7 +1,6 @@
-import 'dart:ui' show Rect;
-
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/polynomial/model/polynomial_root.dart';
+import 'package:solvo_solvers_repository/common/plane_bounds.dart';
+import 'package:solvo_solvers_repository/polynomial/polynomial_root.dart';
 
 /// {@template polynomial_plot}
 /// What to draw to show a polynomial with real coefficients.
@@ -21,8 +20,8 @@ class PolynomialPlot extends Equatable {
   final List<PolynomialRoot> roots;
 
   /// The part of the plane with everything of interest: the real roots, the
-  /// peaks and the valleys. Its `top` is the smallest y value.
-  final Rect bounds;
+  /// peaks and the valleys.
+  final PlaneBounds bounds;
 
   /// The value of the polynomial at [x].
   double evaluate(double x) {

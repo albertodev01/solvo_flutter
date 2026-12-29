@@ -4,6 +4,7 @@ import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template polynomial_view}
@@ -126,7 +127,7 @@ class _GraphSection extends StatelessWidget {
     }
 
     final graph = PolynomialGraph(
-      equation: solution?.equation ?? '',
+      equation: solution?.equationText ?? '',
       plot: solution?.plot,
     );
     return WindowSize.of(context) == WindowSize.compact

@@ -30,7 +30,7 @@ class NonlinearForm extends StatefulWidget {
   /// What the user typed in each field. Empty fields can be missing.
   final Map<NonlinearField, String> texts;
 
-  /// {@macro root_method}
+  /// How the root is found.
   final RootMethod method;
 
   /// The fields that show an error.

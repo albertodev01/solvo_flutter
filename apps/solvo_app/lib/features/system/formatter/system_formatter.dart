@@ -1,4 +1,3 @@
-import 'package:equations/equations.dart' show Complex;
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// A number and what it multiplies, such as `x₂`, or nothing when the name is

@@ -1,9 +1,7 @@
-import 'dart:ui';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/nonlinear/nonlinear.dart';
-
-import '../../../utils/nonlinear.dart';
+import '../utils/nonlinear.dart';
 
 void main() {
   final equation = createEquation();
@@ -13,7 +11,7 @@ void main() {
     RootFailure? failure,
     double convergence = 2.0004,
     double efficiency = 1.1893,
-    List<Offset> startPoints = const [Offset(2, -2.4)],
+    List<PlanePoint> startPoints = const [(x: 2, y: -2.4)],
   }) {
     return NonlinearSolution(
       equation: equation,
@@ -59,27 +57,33 @@ void main() {
     });
 
     test('must have either a root or a failure', () {
-      expect(() => build(root: null), throwsAssertionError);
+      expect(() => build(root: null), throwsA(isA<AssertionError>()));
       expect(
         () => build(failure: RootFailure.stopped),
-        throwsAssertionError,
+        throwsA(isA<AssertionError>()),
       );
     });
 
     test('has bounds with the root, the start and the x axis', () {
-      expect(build(root: 0.5).bounds, const Rect.fromLTRB(0.5, -2.4, 2, 0));
+      expect(
+        build(root: 0.5).bounds,
+        const PlaneBounds(left: 0.5, right: 2, bottom: -2.4, top: 0),
+      );
     });
 
     test('has bounds around the start when there is no root', () {
       final solution = build(root: null, failure: RootFailure.stopped);
 
-      expect(solution.bounds, const Rect.fromLTRB(2, -2.4, 2, 0));
+      expect(
+        solution.bounds,
+        const PlaneBounds(left: 2, right: 2, bottom: -2.4, top: 0),
+      );
     });
 
     test('ignores in the bounds what is undefined or too far', () {
       expect(
-        build(root: 1000, startPoints: const [Offset(2, double.nan)]).bounds,
-        const Rect.fromLTRB(950, 0, 1000, 0),
+        build(root: 1000, startPoints: const [(x: 2, y: double.nan)]).bounds,
+        const PlaneBounds(left: 950, right: 1000, bottom: 0, top: 0),
       );
     });
 
@@ -88,7 +92,7 @@ void main() {
       expect(build(), isNot(build(root: 1)));
       expect(build().props, [
         equation,
-        const [Offset(2, -2.4)],
+        const <PlanePoint>[(x: 2, y: -2.4)],
         const [(index: 0, x: 2.0, y: -2.4)],
         4,
         0.7390851332151607,

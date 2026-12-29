@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:equations/equations.dart' show Complex;
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:test/test.dart';
 

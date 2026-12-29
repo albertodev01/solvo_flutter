@@ -1,12 +1,10 @@
 import 'dart:math' as math;
-import 'dart:ui' show Rect;
 
 import 'package:equations/equations.dart' show Algebraic, Complex;
-import 'package:solvo_app/features/polynomial/formatter/polynomial_formatter.dart';
-import 'package:solvo_app/features/polynomial/model/polynomial_plot.dart';
-import 'package:solvo_app/features/polynomial/model/polynomial_root.dart';
-import 'package:solvo_app/features/polynomial/model/polynomial_solution.dart';
-import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:solvo_solvers_repository/common/plane_bounds.dart';
+import 'package:solvo_solvers_repository/polynomial/polynomial_plot.dart';
+import 'package:solvo_solvers_repository/polynomial/polynomial_root.dart';
+import 'package:solvo_solvers_repository/polynomial/polynomial_solution.dart';
 
 /// {@template polynomial_solver}
 /// Solves polynomial equations with the `equations` package, and removes the
@@ -48,20 +46,14 @@ class PolynomialSolver {
       return null;
     }
 
-    final isReal = polynomial.isRealEquation;
     final roots = _numbered(_mergeRepeated(coefficients, values));
 
     return PolynomialSolution(
-      equation: '${formatPolynomial(coefficients)} = 0',
+      coefficients: coefficients,
       roots: roots,
-      derivative: formatPolynomial(_derivativeOf(coefficients)),
-      factors: formatFactors(
-        leading: coefficients.first,
-        roots: roots,
-        isReal: isReal,
-      ),
+      derivative: _derivativeOf(coefficients),
       discriminant: _discriminantOf(polynomial, roots),
-      plot: isReal ? _plotOf(coefficients, roots) : null,
+      plot: polynomial.isRealEquation ? _plotOf(coefficients, roots) : null,
     );
   }
 
@@ -195,17 +187,17 @@ class PolynomialSolver {
     );
   }
 
-  String? _discriminantOf(Algebraic polynomial, List<PolynomialRoot> roots) {
+  Complex? _discriminantOf(Algebraic polynomial, List<PolynomialRoot> roots) {
     if (polynomial.degree < 2) {
       return null;
     }
 
     if (roots.any((root) => root.multiplicity > 1)) {
-      return '0';
+      return const Complex.zero();
     }
 
     final value = _withoutNoise(polynomial.discriminant());
-    return _isFinite(value) ? value.format() : missingValue;
+    return _isFinite(value) ? value : null;
   }
 
   PolynomialPlot? _plotOf(
@@ -216,7 +208,7 @@ class PolynomialSolver {
     final plot = PolynomialPlot(
       coefficients: coefficients.map((value) => value.real).toList(),
       roots: realRoots,
-      bounds: Rect.zero,
+      bounds: const PlaneBounds(left: 0, right: 0, bottom: 0, top: 0),
     );
     final bounds = _boundsOf(plot, [
       ...realRoots.map((root) => root.value.real),
@@ -246,7 +238,7 @@ class PolynomialSolver {
         .map((value) => value.real);
   }
 
-  Rect _boundsOf(PolynomialPlot plot, List<double> points) {
+  PlaneBounds _boundsOf(PolynomialPlot plot, List<double> points) {
     final left = points.reduce(math.min);
     final right = points.reduce(math.max);
     final marginX = left == right
@@ -266,11 +258,11 @@ class PolynomialSolver {
       height = values.reduce(math.max) - values.reduce(math.min);
     }
 
-    return Rect.fromLTRB(
-      left - marginX,
-      values.reduce(math.min) - height * _plotMargin,
-      right + marginX,
-      values.reduce(math.max) + height * _plotMargin,
+    return PlaneBounds(
+      left: left - marginX,
+      right: right + marginX,
+      bottom: values.reduce(math.min) - height * _plotMargin,
+      top: values.reduce(math.max) + height * _plotMargin,
     );
   }
 }

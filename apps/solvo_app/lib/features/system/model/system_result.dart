@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:equations/equations.dart' show Complex;
 import 'package:solvo_app/features/system/formatter/system_formatter.dart';
 import 'package:solvo_app/features/system/model/linear_system.dart';
 import 'package:solvo_app/features/system/model/system_method.dart';
