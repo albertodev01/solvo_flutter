@@ -43,6 +43,12 @@ jobs:
           flutter pub get
           dart pub global activate coverde
 
+      - name: Workspace and ARB files checks
+        run: |
+          dart run tools/workspace_checks.dart
+          dart run tools/arb_sorter.dart --check .
+          dart run tools/arb_validator.dart .
+
       - name: Format
         working-directory: ${{ matrix.folder }}
         run: dart format --set-exit-if-changed .

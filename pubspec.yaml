@@ -19,6 +19,8 @@ environment:
 
 dev_dependencies:
   melos: ^8.11.1
+  path: ^1.9.1
+  yaml: ^3.1.4
 
 melos:
   sdkPath: .fvm/flutter_sdk
@@ -54,3 +56,10 @@ melos:
         cd $MELOS_ROOT_PATH
         dart pub upgrade --major-versions
         dart pub upgrade --tighten
+
+    workspace-checks:
+      description: "Upgrades all workspace dependencies to their latest resolvable versions and updates the pubspec.yaml constraints"
+      run: |
+        dart run tools/workspace_checks.dart
+        dart run tools/arb_sorter.dart --check .
+        dart run tools/arb_validator.dart .
