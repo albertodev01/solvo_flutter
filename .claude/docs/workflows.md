@@ -32,8 +32,8 @@ file under `melos:` (there is no separate `melos.yaml`).
 Both test scripts run `dart run solvo_test_optimizer:test --no-pub
 --no-track-widget-creation`, which concatenates every `*_test.dart` under
 `test/` into one generated entry point. Note that the scopes are **explicit
-lists**, so a new member will silently go untested until it is added to the
-relevant scope filter in the root `pubspec.yaml`.
+lists**, so a new member must be added to the relevant scope filter in the root
+`pubspec.yaml`: `tools/workspace_checks.dart` fails until it is.
 
 For a single package or file, run from the package directory:
 
@@ -55,6 +55,17 @@ GitHub Actions, three workflows in `.github/workflows/`:
 Both pull request workflows run one job per member, then a single job
 ("Apps CI passed" and "Packages CI passed") that the branch ruleset can
 require.
+
+Before the gates of each member, both run the programs in `tools/` on the
+whole repository, from its root:
+
+| Program | What it checks |
+|---------|----------------|
+| `workspace_checks.dart` | The `workspace:` section, the READMEs, the CI matrices and the melos test scopes list every app and package |
+| `arb_sorter.dart --check .` | The keys of the ARB files are sorted; without `--check`, it sorts them |
+| `arb_validator.dart .` | Every language has the same messages as English, whose messages all have a description. The other languages don't need the `@` entries |
+
+Run them with `fvm dart run tools/<program>`.
 
 Gates every member must pass:
 
