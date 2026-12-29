@@ -106,7 +106,7 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
         state.size,
         (column) {
           final position = (row: row, column: column);
-          final value = _read(state.cells[position]);
+          final value = (state.cells[position] ?? '').toCellValue();
           if (value == null) {
             invalidCells.add(position);
           }
@@ -125,19 +125,12 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
 
   /// What to save of [state], or null when there is no analysis.
   static HistoryEntry? _historyEntryOf(MatrixState state) {
-    final MatrixState(:size, :cells, :analysis) = state;
+    final analysis = state.analysis;
     if (analysis == null) {
       return null;
     }
 
-    final rows = List.generate(
-      size,
-      (row) => List.generate(
-        size,
-        (column) => _read(cells[(row: row, column: column)]),
-      ).nonNulls,
-    );
-    final values = rows.map(
+    final rows = analysis.values.map(
       (row) => row
           .map((value) => value.format(digits: inputDigits, compact: true))
           .join(', '),
@@ -145,12 +138,9 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
 
     return HistoryEntry(
       tool: AppDestination.matrix.name,
-      input: '[${values.join('; ')}]',
+      input: '[${rows.join('; ')}]',
       result: 'det = ${analysis.determinantText}',
       parameters: state.toParameters(),
     );
   }
-
-  /// The value of a cell, which has no text when it was never edited.
-  static Complex? _read(String? text) => (text ?? '').toCellValue();
 }
