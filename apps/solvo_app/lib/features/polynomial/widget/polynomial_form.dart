@@ -95,12 +95,9 @@ class PolynomialForm extends StatelessWidget {
           ),
           _Coefficients(form: this),
           if (invalidPowers.isEmpty)
-            Text(
+            SolvoNote(
               l10n.polynomialInputHint,
               textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
             )
           else
             SolvoFeedback(
@@ -190,7 +187,7 @@ class _Coefficients extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PolynomialForm(:degree, :texts, :invalidPowers) = form;
-    final constantLabel = context.l10n.polynomialConstantLabel;
+    final l10n = context.l10n;
 
     return EqualHeightGrid(
       columns: _columnsFor(degree + 1),
@@ -198,14 +195,16 @@ class _Coefficients extends StatelessWidget {
       children: List.generate(degree + 1, (index) {
         final power = degree - index;
 
-        return CoefficientField(
-          label: power == 0 ? constantLabel : formatPower(power),
+        return SolvoCompactTextField(
+          label: power == 0 ? l10n.polynomialConstantLabel : formatPower(power),
           text: texts[power] ?? '',
           // The first coefficient can't be zero.
           hintText: index == 0 ? '1' : '0',
-          isInvalid: invalidPowers.contains(power),
-          onEdited: (text) => form.onCoefficientEdited(power, text),
-          onSubmitted: form.onSubmitted,
+          errorText: invalidPowers.contains(power)
+              ? l10n.polynomialInvalidCoefficient
+              : null,
+          onChanged: (text) => form.onCoefficientEdited(power, text),
+          onSubmitted: (_) => form.onSubmitted(),
         );
       }),
     );

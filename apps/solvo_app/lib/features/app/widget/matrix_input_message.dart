@@ -33,12 +33,9 @@ class MatrixInputMessage extends StatelessWidget {
       );
     }
 
-    return Text(
+    return SolvoNote(
       hasButtons ? l10n.matrixTapHint : l10n.matrixInputHint,
       textAlign: TextAlign.center,
-      style: context.textTheme.bodyMedium?.copyWith(
-        fontWeight: FontWeight.w600,
-      ),
     );
   }
 }

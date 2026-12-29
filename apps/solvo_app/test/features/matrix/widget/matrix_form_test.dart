@@ -46,9 +46,9 @@ void main() {
     testWidgets('has one field for each cell', (tester) async {
       await pumpForm(tester);
 
-      expect(find.byType(MatrixCellField), findsNWidgets(4));
+      expect(find.byType(SolvoCompactTextField), findsNWidgets(4));
       expect(find.byType(MatrixCellButton), findsNothing);
-      expect(find.widgetWithText(MatrixCellField, '7'), findsOneWidget);
+      expect(find.widgetWithText(SolvoCompactTextField, '7'), findsOneWidget);
       expect(find.text(tester.l10n.matrixInputHint), findsOneWidget);
     });
 
@@ -66,7 +66,7 @@ void main() {
 
     testWidgets('has buttons when cells can be selected', (tester) async {
       await pumpForm(tester, hasButtons: true);
-      expect(find.byType(MatrixCellField), findsNothing);
+      expect(find.byType(SolvoCompactTextField), findsNothing);
       expect(find.text(tester.l10n.matrixTapHint), findsOneWidget);
       expect(
         tester
@@ -110,8 +110,10 @@ void main() {
       expect(find.text(tester.l10n.matrixInputHint), findsNothing);
       expect(
         tester
-            .widgetList<MatrixCellField>(find.byType(MatrixCellField))
-            .map((field) => field.isInvalid),
+            .widgetList<SolvoCompactTextField>(
+              find.byType(SolvoCompactTextField),
+            )
+            .map((field) => field.errorText != null),
         [true, false, false, true],
       );
     });

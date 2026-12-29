@@ -42,11 +42,8 @@ class MethodSelector extends StatelessWidget {
             );
           }).toList(),
         ),
-        Text(
+        SolvoNote(
           selected.hint(l10n),
-          style: context.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ],
     );

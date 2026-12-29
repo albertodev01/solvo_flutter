@@ -101,7 +101,7 @@ void main() {
 
       await tester.tap(find.byType(MatrixCellButton).first);
 
-      expect(find.byType(MatrixCellField), findsNothing);
+      expect(find.byType(SolvoCompactTextField), findsNothing);
       expect(find.text(tester.l10n.matrixTapHint), findsOneWidget);
       expect(cells(tester).map((cell) => cell.isSelected), [
         ...List.filled(5, false),

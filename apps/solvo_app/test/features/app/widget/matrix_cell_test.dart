@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 import '../../../utils/test_material_app.dart';
+import '../../../utils/tester_extension.dart';
 
 void main() {
   late List<String> edits;
@@ -40,11 +42,17 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
 
       expect(
-        tester.widget<MatrixCellField>(find.byType(MatrixCellField)),
-        isA<MatrixCellField>()
+        tester.widget<SolvoCompactTextField>(
+          find.byType(SolvoCompactTextField),
+        ),
+        isA<SolvoCompactTextField>()
             .having((cell) => cell.label, 'label', 'Row 1, column 1')
             .having((cell) => cell.text, 'text', '7')
-            .having((cell) => cell.isInvalid, 'isInvalid', isTrue)
+            .having(
+              (cell) => cell.errorText,
+              'errorText',
+              tester.l10n.matrixInvalidCell,
+            )
             .having((cell) => cell.fillColor, 'fillColor', Colors.white),
       );
       expect(edits, ['2']);
@@ -56,7 +64,7 @@ void main() {
 
       await tester.tap(find.byType(MatrixCellButton));
 
-      expect(find.byType(MatrixCellField), findsNothing);
+      expect(find.byType(SolvoCompactTextField), findsNothing);
       expect(
         tester.widget<MatrixCellButton>(find.byType(MatrixCellButton)),
         isA<MatrixCellButton>()
