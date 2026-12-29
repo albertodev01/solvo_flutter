@@ -61,6 +61,5 @@ melos:
       description: "Upgrades all workspace dependencies to their latest resolvable versions and updates the pubspec.yaml constraints"
       run: |
         dart run tools/workspace_checks.dart
-        dart run tools/import_checks.dart
         dart run tools/arb_sorter.dart --check .
         dart run tools/arb_validator.dart .

@@ -38,7 +38,6 @@ whole repository, from its root:
 | Program | What it checks |
 |---------|----------------|
 | `workspace_checks.dart` | The `workspace:` section, the READMEs, the CI matrices and the melos test scopes list every app and package |
-| `import_checks.dart` | The layers of `solvo_app` only import those below them, features don't import each other, and no file in `app/` or `core/` imports a barrel file that exports it |
 | `arb_sorter.dart --check .` | The keys of the ARB files are sorted; without `--check`, it sorts them |
 | `arb_validator.dart .` | Every language has the same messages as English, whose messages all have a description. The other languages don't need the `@` entries |
 

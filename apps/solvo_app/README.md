@@ -14,8 +14,6 @@ The code in `lib/` has three layers, and each imports only the ones after it:
 - `features/`: the home page and the six tools (`polynomial`, `nonlinear`, `system`, `plot`, `matrix` and `integral`). Each has its own folder, with a barrel file that exports its content, and never imports another one.
 - `core/`: what the features share, such as the theme bloc, the layout of the pages, the graphs and the matrices.
 
-Run `fvm dart run tools/import_checks.dart` from the root of the repository to check the imports.
-
 The user interface is built with the components of [`solvo_ui`](../../packages/solvo_ui/README.md).
 
 ## Languages

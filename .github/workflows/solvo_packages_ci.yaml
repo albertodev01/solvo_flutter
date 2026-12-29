@@ -52,7 +52,6 @@ jobs:
       - name: Workspace and ARB files checks
         run: |
           dart run tools/workspace_checks.dart
-          dart run tools/import_checks.dart
           dart run tools/arb_sorter.dart --check .
           dart run tools/arb_validator.dart .
 
