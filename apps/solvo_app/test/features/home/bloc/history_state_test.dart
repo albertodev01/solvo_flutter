@@ -2,7 +2,7 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/features/home/home.dart';
 
 import '../../../utils/history.dart';

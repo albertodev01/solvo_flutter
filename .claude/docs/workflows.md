@@ -1,46 +1,22 @@
 # Workflows
 
-Toolchain, melos scripts, CI gates, and deployment. Conventions for *writing*
-code live in [../rules/](../rules/).
-
-## Toolchain
-
-Flutter is pinned in `.fvmrc` and every invocation goes through fvm:
-
-```bash
-fvm use                        # one-time: pin the Flutter version
-dart pub global activate melos
-melos bootstrap
-
-fvm flutter run ...
-fvm dart analyze
-```
-
-Dependency management is **Dart workspaces**: all members are listed under
-`workspace:` in the root `pubspec.yaml`, and melos scripts live in the same
-file under `melos:` (there is no separate `melos.yaml`).
+Melos scripts, CI gates and deployment. The basic commands are in
+[CLAUDE.md](../CLAUDE.md).
 
 ## Melos scripts
 
 | Script | What it does |
 |--------|--------------|
 | `melos run test-all` | `test-apps` then `test-packages` |
-| `melos run test-apps` | Tests `solvo_app`, `solvo_ui_example` and `solvo_equations_painter_example` via `solvo_test_optimizer` |
-| `melos run test-packages` | Tests the 6 packages via the optimizer |
+| `melos run test-apps` | Tests the app and the example apps |
+| `melos run test-packages` | Tests the packages |
+| `melos run workspace-checks` | Runs the programs in `tools/`, listed below |
 | `melos run upgrade-deps` | Bumps deps to the latest resolvable versions |
 
-Both test scripts run `dart run solvo_test_optimizer:test --no-pub
---no-track-widget-creation`, which concatenates every `*_test.dart` under
-`test/` into one generated entry point. Note that the scopes are **explicit
-lists**, so a new member must be added to the relevant scope filter in the root
-`pubspec.yaml`: `tools/workspace_checks.dart` fails until it is.
-
-For a single package or file, run from the package directory:
-
-```bash
-fvm flutter test --no-pub
-fvm flutter test --no-pub test/path/file.dart
-```
+The test scripts run `dart run solvo_test_optimizer:test --no-pub
+--no-track-widget-creation`. Their scopes are **explicit lists**, so a new member
+must be added to the relevant one: `tools/workspace_checks.dart` fails until it
+is.
 
 ## CI
 
@@ -48,8 +24,8 @@ GitHub Actions, three workflows in `.github/workflows/`:
 
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
-| `solvo_apps_ci.yaml` | Pull requests | `solvo_app`, `solvo_equations_painter_example`, `solvo_ui_example` |
-| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_history_repository`, `solvo_solvers_repository`, `solvo_test_optimizer`, `solvo_test_utils`, `solvo_ui` |
+| `solvo_apps_ci.yaml` | Pull requests | The app and the example apps |
+| `solvo_packages_ci.yaml` | Pull requests | The packages |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
 
 Both pull request workflows run one job per member, then a single job
@@ -62,6 +38,7 @@ whole repository, from its root:
 | Program | What it checks |
 |---------|----------------|
 | `workspace_checks.dart` | The `workspace:` section, the READMEs, the CI matrices and the melos test scopes list every app and package |
+| `import_checks.dart` | The layers of `solvo_app` only import those below them, features don't import each other, and no file in `app/` or `core/` imports a barrel file that exports it |
 | `arb_sorter.dart --check .` | The keys of the ARB files are sorted; without `--check`, it sorts them |
 | `arb_validator.dart .` | Every language has the same messages as English, whose messages all have a description. The other languages don't need the `@` entries |
 
@@ -88,11 +65,9 @@ the localization files.
 4. Set `version: 1.0.0`
 5. Write tests to 100% coverage
 6. Add it to the matrix in `.github/workflows/solvo_packages_ci.yaml`
-7. If it has golden tests, add `solvo_test_utils` under `dev_dependencies`
-   and call `TolerantGoldenFileComparator.use()` from
-   `test/flutter_test_config.dart`
-8. Add it to the table in `packages/README.md`, and to `CLAUDE.md`,
-   [packages.md](packages.md) and [dependency-graph.md](dependency-graph.md)
+7. If it has goldens, follow [writing-tests.md](../rules/writing-tests.md)
+8. Add it to the table in `packages/README.md`, and to `CLAUDE.md` and
+   [packages.md](packages.md)
 
 A package that doesn't need Flutter, such as `solvo_history_repository`, has
 `test` instead of `flutter_test` under `dev_dependencies`. The melos scripts

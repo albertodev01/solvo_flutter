@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:solvo_app/features/app/model/app_destination.dart';
+import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/home/bloc/history_event.dart';
 import 'package:solvo_app/features/home/bloc/history_state.dart';
 import 'package:solvo_app/features/home/model/history_item.dart';

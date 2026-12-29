@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/graph/graph.dart';
+import 'package:solvo_app/core/layout/layout.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';

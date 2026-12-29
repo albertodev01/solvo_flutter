@@ -1,40 +1,22 @@
-# Apps
+# solvo_app
 
-One Flutter application lives in `apps/`. Shared UI sits in `packages/`,
-together with the example apps of the packages (see
-[packages.md](packages.md)).
-
-| App | Platforms | Purpose |
-|-----|-----------|---------|
-| `solvo_app` | Android, iOS, macOS, Windows, Web | The Solvo application, published to the stores |
-
-## Entry point
-
-| App | Entry point |
-|-----|-------------|
-| `solvo_app` | `lib/main.dart` |
-
-Run as:
-
-```bash
-fvm flutter run
-```
-
-## solvo_app
-
-The Solvo application. Home, the navigation and every tool are in place: the
-polynomial and nonlinear equations, the linear systems, the function plot, the
-matrices and the integrals.
+The only application in `apps/`, for Android, iOS, macOS, Windows and the web. It
+has no flavors, and starts from `lib/main.dart`.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` and the `HistoryRepository`,
   which uses the same storage, above `SolvoAppView`. When the storage can't be
   opened, for example because a second window of the desktop app is using it,
   `MemoryStorage` takes its place.
-- **Folders** — one folder per feature in `lib/features/`, each with a barrel
-  file and, as needed, the `bloc/`, `model/`, `router/`, `view/` and `widget/`
-  subfolders. `app/` has the router, the shell and what the tools share;
-  `home/` has the home page.
+- **Folders** — three layers in `lib/`: `app/` puts the application together,
+  with the router and the shell, `features/` has the home page and the tools,
+  and `core/` what they share. Each imports only the ones after it, and a
+  feature never imports another one: `tools/import_checks.dart` checks it.
+  - Each feature has a barrel file and, as needed, the `bloc/`, `extensions/`,
+    `model/`, `view/` and `widget/` subfolders.
+  - `core/` has one barrel file for each folder: `graph/`, `layout/`,
+    `matrices/`, `navigation/`, `result/` and `theme/`. There is no barrel file
+    for the whole of it, on purpose.
 - **Solvers** — they are all in `solvo_solvers_repository`, which has no
   localized strings and no Flutter types. The app adds what it needs with
   extensions, such as `IntegrationRuleExtension.label`,
@@ -154,14 +136,4 @@ matrices and the integrals.
   `analyzeMatrix` create the data to show.
 - **Goldens** — `test/solvo_app_golden_test.dart` compares every page, with a
   result on screen, at the three window sizes, plus a few in dark mode and with
-  large text. It opens the tools from links with their parameters. The file
-  stays at the root of `test/`, so that the paths of the images in
-  `test/golden/` resolve under `solvo_test_optimizer`. Texts are blocks, because
-  tests don't load the fonts. A refactor must not change any image; after
-  changing the interface on purpose, run
-  `fvm flutter test --no-pub --update-goldens test/solvo_app_golden_test.dart`
-  on macOS and look at the new ones.
-- Depends on `solvo_ui`, `solvo_equations_painter`,
-  `solvo_history_repository` and `solvo_solvers_repository`, and on
-  `solvo_test_utils` for the tests.
-- No flavors.
+  large text. It opens the tools from links with their parameters.

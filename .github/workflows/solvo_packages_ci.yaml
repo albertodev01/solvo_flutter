@@ -52,6 +52,7 @@ jobs:
       - name: Workspace and ARB files checks
         run: |
           dart run tools/workspace_checks.dart
+          dart run tools/import_checks.dart
           dart run tools/arb_sorter.dart --check .
           dart run tools/arb_validator.dart .
 
@@ -71,7 +72,6 @@ jobs:
         working-directory: ${{ matrix.folder }}
         run: coverde check 100 -i coverage/lcov.info
 
-  # Single required check for the ruleset
   packages_ci_passed:
     name: "Packages CI passed"
     if: always()

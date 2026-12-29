@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:solvo_app/features/app/model/app_destination.dart';
+import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/integral/bloc/integral_event.dart';
 import 'package:solvo_app/features/integral/bloc/integral_state.dart';
 import 'package:solvo_app/features/integral/model/integral_field.dart';

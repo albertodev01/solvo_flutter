@@ -1,8 +1,6 @@
 # Test examples
 
-Canonical test code for this monorepo. The rules these illustrate are in
-[../rules/writing-tests.md](../rules/writing-tests.md) — read this file when
-you need a full worked example to copy.
+Canonical test code to copy.
 
 ## Widget test with a pump helper
 
@@ -109,10 +107,6 @@ void main() {
 
 ## Bloc event tests
 
-Put `// ignore_for_file: prefer_const_constructors` at the top. Test value
-equality **and** `props` equality separately so canonicalization does not mask
-bugs.
-
 ```dart
 // ignore_for_file: prefer_const_constructors
 
@@ -149,10 +143,6 @@ void main() {
 ```
 
 ## Bloc state tests
-
-Also `// ignore_for_file: prefer_const_constructors`. Test value equality,
-`props`, and `copyWith` — both the no-argument case and the
-every-field-replaced case.
 
 ```dart
 // ignore_for_file: prefer_const_constructors

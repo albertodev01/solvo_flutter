@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 

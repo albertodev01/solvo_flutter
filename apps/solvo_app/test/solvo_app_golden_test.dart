@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/app/app.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_test_utils/solvo_test_utils.dart';

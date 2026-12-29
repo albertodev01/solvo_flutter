@@ -8,10 +8,13 @@ fvm flutter run
 
 ## Structure
 
-Each feature has its own folder in `lib/features/`, with a barrel file that exports its content:
+The code in `lib/` has three layers, and each imports only the ones after it:
 
-- `app/`: the router, the navigation around every page, the theme bloc and the widgets shared by the tools.
-- `home/`: the home page, with the list of tools and the most recent calculations.
+- `app/`: puts the application together, with the router and the navigation around every page.
+- `features/`: the home page and the six tools (`polynomial`, `nonlinear`, `system`, `plot`, `matrix` and `integral`). Each has its own folder, with a barrel file that exports its content, and never imports another one.
+- `core/`: what the features share, such as the theme bloc, the layout of the pages, the graphs and the matrices.
+
+Run `fvm dart run tools/import_checks.dart` from the root of the repository to check the imports.
 
 The user interface is built with the components of [`solvo_ui`](../../packages/solvo_ui/README.md).
 

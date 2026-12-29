@@ -1,8 +1,5 @@
 # Tests
 
-Full worked examples: [../examples/tests.md](../examples/tests.md). Read that
-file before writing a test file for the first time in a session.
-
 ## Structure
 
 - Packages and apps should aim for **100% code coverage**.
@@ -27,6 +24,13 @@ file before writing a test file for the first time in a session.
 - For state, assert value equality, `props` equality, **and** `copyWith` —
   both the no-argument case and the case where every field is replaced.
 
-## Running them
+## Goldens
 
-Pass `--no-pub` to speed up the run. CI runs the whole suite through `solvo_test_optimizer` instead; see [../docs/workflows.md](../docs/workflows.md).
+- Keep their test file at the root of `test/` and the images in `test/golden/`,
+  so that the paths also resolve under `solvo_test_optimizer`.
+- Add `solvo_test_utils` under `dev_dependencies`, and call
+  `TolerantGoldenFileComparator.use()` in `test/flutter_test_config.dart`.
+- With SVGs on screen, call `tester.loadSvgPictures()` before comparing.
+- Texts are blocks, because tests don't load the fonts.
+- A refactor must not change any image. After changing the interface on purpose,
+  run the file with `--update-goldens` on macOS and look at the new images.

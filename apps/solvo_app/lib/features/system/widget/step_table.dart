@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/layout/layout.dart';
+import 'package:solvo_app/core/result/result.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 

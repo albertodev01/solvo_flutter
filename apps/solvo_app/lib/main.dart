@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:solvo_app/app/app.dart';
 import 'package:solvo_app/bootstrap.dart';
-import 'package:solvo_app/features/app/app.dart';
 
 // coverage:ignore-start
 /// The entry point of the Solvo application.

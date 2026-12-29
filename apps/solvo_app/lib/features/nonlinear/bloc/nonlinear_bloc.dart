@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:solvo_app/features/app/model/app_destination.dart';
+import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_event.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_state.dart';
 import 'package:solvo_app/features/nonlinear/model/nonlinear_field.dart';

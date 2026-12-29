@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/layout/layout.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 import 'package:solvo_ui/tokens/solvo_palette.dart';
