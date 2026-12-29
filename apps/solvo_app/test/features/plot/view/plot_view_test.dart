@@ -102,6 +102,20 @@ void main() {
       expect(graph(tester).functions.single.evaluator(3), 9);
     });
 
+    testWidgets('types in the newest function on phones', (tester) async {
+      await pumpView(tester, phoneSize);
+
+      for (final text in const ['x^2', 'x + 1']) {
+        await tester.tap(find.text(tester.l10n.plotAddActionShort));
+        await tester.pumpAndSettle();
+        tester.testTextInput.enterText(text);
+        await tester.pumpAndSettle();
+      }
+
+      final functions = graph(tester).functions;
+      expect(functions.map((function) => function.evaluator(3)), [9, 4]);
+    });
+
     testWidgets('traces the tapped curve', (tester) async {
       await pumpView(tester, desktopSize);
       await addFunction(tester, 'sin(x)');

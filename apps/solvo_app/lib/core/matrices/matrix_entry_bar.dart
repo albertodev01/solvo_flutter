@@ -67,6 +67,9 @@ class _MatrixEntryBarState extends State<MatrixEntryBar> {
   void initState() {
     super.initState();
     _selectAll();
+
+    // `autofocus` does nothing while another field has the focus.
+    _focusNode.requestFocus();
   }
 
   @override
@@ -147,7 +150,6 @@ class _MatrixEntryBarState extends State<MatrixEntryBar> {
                       controller: _controller,
                       focusNode: _focusNode,
                       hintText: '0',
-                      autofocus: true,
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),

@@ -83,5 +83,31 @@ void main() {
       expect(tester.testTextInput.hasAnyClients, isTrue);
       expect(find.text(tester.l10n.plotInvalidFunction), findsNothing);
     });
+
+    testWidgets('takes the focus from the field in use', (tester) async {
+      Future<void> pumpFields(List<PlotFunction> functions) async {
+        await tester.pumpWidget(
+          TestMaterialApp(
+            child: FunctionList(
+              functions: functions,
+              onChanged: (_, _) {},
+              onVisibilityToggled: (_) {},
+              onRemoved: (_) {},
+            ),
+          ),
+        );
+        await tester.pump();
+      }
+
+      final first = PlotFunction(id: 0, text: 'x', colorIndex: 0);
+      final second = PlotFunction(id: 1, text: '', colorIndex: 1);
+      await pumpFields([first]);
+      await tester.showKeyboard(find.byType(TextField));
+
+      await pumpFields([first, second]);
+
+      final fields = tester.widgetList<EditableText>(find.byType(EditableText));
+      expect(fields.map((field) => field.focusNode.hasFocus), [false, true]);
+    });
   });
 }
