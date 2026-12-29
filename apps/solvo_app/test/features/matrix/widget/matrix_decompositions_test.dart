@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 import '../../../utils/matrices.dart';

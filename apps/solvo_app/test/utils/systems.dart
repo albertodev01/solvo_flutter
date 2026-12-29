@@ -1,4 +1,3 @@
-import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// Creates a system whose values are known to be valid, from the rows of the

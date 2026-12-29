@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/system/bloc/system_bloc.dart';
 import 'package:solvo_app/features/system/model/system_field.dart';
-import 'package:solvo_app/features/system/model/system_method.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template system_event}
 /// Base event class for the [SystemBloc] bloc.
@@ -73,7 +73,7 @@ class SystemMethodSelected extends SystemEvent {
     required this.method,
   });
 
-  /// {@macro system_method}
+  /// How the system is solved.
   final SystemMethod method;
 
   @override

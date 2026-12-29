@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/system/system.dart';
+import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 import '../../../utils/systems.dart';
@@ -28,6 +30,13 @@ void main() {
   }
 
   group('SystemGraph', () {
+    test('can show every solution that has a plot', () {
+      expect(
+        maxPlotCoordinate,
+        lessThanOrEqualTo(GraphViewport.maxCoordinate),
+      );
+    });
+
     testWidgets('has a line for each equation and the solution', (
       tester,
     ) async {

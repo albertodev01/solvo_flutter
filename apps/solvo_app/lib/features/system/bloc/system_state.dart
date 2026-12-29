@@ -2,8 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/system/bloc/system_bloc.dart';
 import 'package:solvo_app/features/system/model/system_field.dart';
-import 'package:solvo_app/features/system/model/system_method.dart';
-import 'package:solvo_app/features/system/model/system_result.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template system_state}
 /// The state of the [SystemBloc] bloc.
@@ -105,7 +104,7 @@ class SystemState extends Equatable {
   /// still there when it grows again.
   final Map<MatrixPosition, String> cells;
 
-  /// {@macro system_method}
+  /// How the system is solved.
   final SystemMethod method;
 
   /// What the user typed in each of the settings of the iterative methods.
@@ -128,7 +127,7 @@ class SystemState extends Equatable {
   /// The cell being edited on phones, or null when there is none.
   final MatrixPosition? selectedCell;
 
-  /// {@macro system_result}
+  /// What the method found.
   ///
   /// It is null until the user asks for it, and after every change.
   final SystemResult? result;

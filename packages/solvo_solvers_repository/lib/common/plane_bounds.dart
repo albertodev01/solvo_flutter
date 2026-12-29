@@ -1,5 +1,9 @@
 import 'package:equatable/equatable.dart';
 
+/// The farthest that a point can be from the axes, on both sides, to be shown
+/// on a graph.
+const maxPlotCoordinate = 1e6;
+
 /// {@template plane_bounds}
 /// A part of the Cartesian plane, where y values grow upwards.
 /// {@endtemplate}

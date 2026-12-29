@@ -5,7 +5,6 @@ import 'package:solvo_app/features/app/model/app_destination.dart';
 import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_event.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_state.dart';
-import 'package:solvo_app/features/matrix/model/matrix_analyzer.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
@@ -147,7 +146,7 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
     return HistoryEntry(
       tool: AppDestination.matrix.name,
       input: '[${values.join('; ')}]',
-      result: 'det = ${analysis.determinant}',
+      result: 'det = ${analysis.determinantText}',
       parameters: state.toParameters(),
     );
   }

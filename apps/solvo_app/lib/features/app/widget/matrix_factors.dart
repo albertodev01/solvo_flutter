@@ -50,9 +50,9 @@ class _FactorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isCompact = WindowSize.of(context) == WindowSize.compact;
-    final MatrixFactor(:name, :rows, :isAugmented) = factor;
-    final lineIndex = isAugmented ? rows.first.length - 1 : null;
-    final tableRows = rows.map((row) {
+    final MatrixFactor(:name, :texts, :isAugmented) = factor;
+    final lineIndex = isAugmented ? texts.first.length - 1 : null;
+    final tableRows = texts.map((row) {
       final values = row.map<Widget>((value) => _Value(value: value)).toList();
       if (lineIndex != null) {
         values.insert(lineIndex, const _Line());
