@@ -19,4 +19,4 @@ if (integral != null) {
 
 The solvers remove rounding errors and notice results that can't be trusted. Results have the values, which aren't rounded, and getters that format them, because numbers are written in the same way in every language: `PolynomialSolution` has a `discriminant` and a `discriminantText`. There are no translated words: the application adds them for the values of the enums.
 
-> The names of the values of `IntegrationRule` and `RootMethod` are in the calculations saved on the device: changing one loses the choice of the user.
+> The names of the values of `IntegrationRule`, `RootMethod` and `SystemMethod` are in the calculations saved on the device: changing one loses the choice of the user.

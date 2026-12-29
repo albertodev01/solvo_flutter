@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 import '../../../utils/systems.dart';
 

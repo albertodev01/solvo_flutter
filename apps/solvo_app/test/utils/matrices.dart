@@ -1,4 +1,3 @@
-import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// Analyzes a matrix whose values are known to be valid, by default the

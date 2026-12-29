@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_bloc.dart';
-import 'package:solvo_app/features/matrix/model/decomposition.dart';
-import 'package:solvo_app/features/matrix/model/matrix_analysis.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template matrix_state}
 /// The state of the [MatrixBloc] bloc.
@@ -72,7 +71,7 @@ class MatrixState extends Equatable {
   /// The decomposition on screen.
   final Decomposition decomposition;
 
-  /// {@macro matrix_analysis}
+  /// Everything the tool found out about the matrix.
   ///
   /// It is null until the user asks for it, and after every change of the
   /// matrix.

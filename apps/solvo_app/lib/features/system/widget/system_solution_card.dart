@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template system_solution_card}
@@ -29,7 +29,7 @@ class SystemSolutionCard extends StatelessWidget {
       ...switch (solution.work) {
         DirectWork() => [
           (label: l10n.systemSolutionsLabel, value: l10n.systemOneSolution),
-          (label: l10n.matrixRank, value: solution.rank),
+          (label: l10n.matrixRank, value: '${solution.rank}'),
         ],
         IterativeWork(:final stepCount, :final isDominant) => [
           (label: l10n.systemStepsLabel, value: '$stepCount'),
@@ -39,8 +39,8 @@ class SystemSolutionCard extends StatelessWidget {
           ),
         ],
       },
-      (label: l10n.matrixDeterminant, value: solution.determinant),
-      (label: l10n.systemResidualLabel, value: solution.residual),
+      (label: l10n.matrixDeterminant, value: solution.determinantText),
+      (label: l10n.systemResidualLabel, value: solution.residualText),
     ];
   }
 

@@ -1,9 +1,7 @@
 export 'bloc/matrix_bloc.dart';
 export 'bloc/matrix_event.dart';
 export 'bloc/matrix_state.dart';
-export 'model/decomposition.dart';
-export 'model/matrix_analysis.dart';
-export 'model/matrix_analyzer.dart';
+export 'extensions/decomposition_extension.dart';
 export 'view/matrix_view.dart';
 export 'widget/matrix_decompositions.dart';
 export 'widget/matrix_form.dart';
