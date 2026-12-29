@@ -1,13 +1,9 @@
 export 'bloc/nonlinear_bloc.dart';
 export 'bloc/nonlinear_event.dart';
 export 'bloc/nonlinear_state.dart';
-export 'model/nonlinear_equation.dart';
+export 'extensions/root_failure_extension.dart';
+export 'extensions/root_method_extension.dart';
 export 'model/nonlinear_field.dart';
-export 'model/nonlinear_solution.dart';
-export 'model/nonlinear_solver.dart';
-export 'model/root_failure.dart';
-export 'model/root_guess.dart';
-export 'model/root_method.dart';
 export 'view/nonlinear_view.dart';
 export 'widget/guess_table.dart';
 export 'widget/method_selector.dart';

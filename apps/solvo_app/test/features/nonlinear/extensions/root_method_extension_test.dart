@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/l10n/generated/app_localizations_en.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 void main() {
   final l10n = AppLocalizationsEn();
 
-  group('RootMethod', () {
+  group('RootMethodExtension', () {
     test('has a different name for each method', () {
       expect(RootMethod.values.map((method) => method.label(l10n)), [
         'Newton',
@@ -32,15 +33,6 @@ void main() {
         RootMethod.chords.startLabels(l10n),
         ['Lower bound a', 'Upper bound b'],
       );
-    });
-
-    test('has two starting points in every interval', () {
-      for (final method in RootMethod.values) {
-        expect(method.hasTwoStarts, method.startNames.length == 2);
-        if (method.needsInterval) {
-          expect(method.startNames, ['a', 'b']);
-        }
-      }
     });
   });
 }

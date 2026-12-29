@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template polynomial_graph}
@@ -22,7 +22,7 @@ class PolynomialGraph extends StatelessWidget {
   /// The equation, for screen readers.
   final String equation;
 
-  /// {@macro polynomial_plot}
+  /// What to draw to show the polynomial.
   ///
   /// When null, the plane is empty.
   final PolynomialPlot? plot;
@@ -41,7 +41,7 @@ class PolynomialGraph extends StatelessWidget {
     }
 
     return FittedGraph(
-      bounds: plot.bounds,
+      bounds: plot.bounds.toRect(),
       hasSameScales: false,
       semanticsLabel: l10n.polynomialGraphLabel(equation),
       functions: [

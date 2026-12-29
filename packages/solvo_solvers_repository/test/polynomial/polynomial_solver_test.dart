@@ -1,12 +1,13 @@
+// A constant would never run the constructor, which coverage counts.
+// ignore_for_file: prefer_const_constructors
+
 import 'dart:math' as math;
 
-import 'package:equations/equations.dart' show Complex;
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
 void main() {
-  const solver = PolynomialSolver();
+  final solver = PolynomialSolver();
 
   PolynomialSolution? solve(List<double> coefficients) {
     return solver.solve(coefficients.map(Complex.fromReal).toList());
@@ -26,12 +27,12 @@ void main() {
     test('solves the example of the design', () {
       final solution = solve([1, -2, -5, 6])!;
 
-      expect(solution.equation, 'x³ - 2x² - 5x + 6 = 0');
+      expect(solution.equationText, 'x³ - 2x² - 5x + 6 = 0');
       expect(solution.summary, '-2, 1, 3');
-      expect(solution.discriminant, '900');
-      expect(solution.derivative, '3x² - 4x - 5');
+      expect(solution.discriminantText, '900');
+      expect(solution.derivativeText, '3x² - 4x - 5');
       expect(
-        solution.factors.replaceAll('\u00A0', ' ').replaceAll('\u2060', ''),
+        solution.factorsText.replaceAll('\u00A0', ' ').replaceAll('\u2060', ''),
         '(x + 2)(x - 1)(x - 3)',
       );
     });
@@ -61,7 +62,7 @@ void main() {
       expect(rootsOf([1, -0.2, 0.01]), ['x₁ = 0.1 ×2']);
       expect(rootsOf([1, 0, 2, 0, 1]), ['x₁ = i ×2', 'x₃ = -i ×2']);
       expect(rootsOf([1, 0, 0, 0]), ['x₁ = 0 ×3']);
-      expect(solve([1, -0.2, 0.01])!.discriminant, '0');
+      expect(solve([1, -0.2, 0.01])!.discriminant, const Complex.zero());
     });
 
     test('finds roots that are exactly zero', () {
@@ -97,13 +98,17 @@ void main() {
     });
 
     test('leaves out a discriminant that is too large', () {
-      expect(solve([1e60, 0, 0, 0, 0, -1e60])!.discriminant, missingValue);
+      final solution = solve([1e60, 0, 0, 0, 0, -1e60])!;
+
+      expect(solution.discriminant, isNull);
+      expect(solution.discriminantText, missingValue);
     });
 
     test('finds every root of random equations', () {
+      const maxDegree = 8;
       final random = math.Random(1);
 
-      for (var degree = 1; degree <= PolynomialState.maxDegree; degree++) {
+      for (var degree = 1; degree <= maxDegree; degree++) {
         for (var i = 0; i < 100; i++) {
           final coefficients = [
             1.0 + random.nextInt(9),
@@ -133,8 +138,8 @@ void main() {
       expect(bounds.left, closeTo(-3.5, 1e-9));
       expect(bounds.right, closeTo(4.5, 1e-9));
       // The valley is at about -4.1 and the peak at about 8.2.
-      expect(bounds.top, inInclusiveRange(-8, -7));
-      expect(bounds.bottom, inInclusiveRange(11, 12));
+      expect(bounds.bottom, inInclusiveRange(-8, -7));
+      expect(bounds.top, inInclusiveRange(11, 12));
     });
 
     test('mark only the real roots', () {
@@ -151,9 +156,13 @@ void main() {
       ]) {
         final bounds = solve(coefficients)!.plot!.bounds;
 
-        expect(bounds.height, greaterThan(0.5), reason: '$coefficients');
-        expect(bounds.top, lessThan(0));
-        expect(bounds.bottom, greaterThan(0));
+        expect(
+          bounds.top - bounds.bottom,
+          greaterThan(0.5),
+          reason: '$coefficients',
+        );
+        expect(bounds.bottom, lessThan(0));
+        expect(bounds.top, greaterThan(0));
       }
     });
 

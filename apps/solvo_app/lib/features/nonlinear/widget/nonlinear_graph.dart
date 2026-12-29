@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template nonlinear_graph}
@@ -35,8 +35,10 @@ class NonlinearGraph extends StatelessWidget {
     // Two starting points and the guess that follows are on the same line.
     final isSecant = method.hasTwoStarts && !method.needsInterval;
     final path = guesses.skip(isSecant ? startPoints.length : 0).toList();
-    final firstLine = [...startPoints, Offset(path.first.x, 0)]
-      ..sort((a, b) => a.dx.compareTo(b.dx));
+    final firstLine = [
+      ...startPoints.map((point) => point.toOffset()),
+      Offset(path.first.x, 0),
+    ]..sort((a, b) => a.dx.compareTo(b.dx));
 
     return [
       ...toCurve,
@@ -64,7 +66,7 @@ class NonlinearGraph extends StatelessWidget {
 
     final NonlinearSolution(:equation, :root) = solution;
     return FittedGraph(
-      bounds: solution.bounds,
+      bounds: solution.bounds.toRect(),
       functions: [
         GraphFunction(
           evaluator: equation.evaluator.evaluate,
@@ -76,8 +78,8 @@ class NonlinearGraph extends StatelessWidget {
         ...solution.startPoints.indexed.map((entry) {
           final (index, point) = entry;
           return GraphPoint(
-            x: point.dx,
-            y: point.dy,
+            x: point.x,
+            y: point.y,
             color: colors.accent,
             label: equation.namedStarts[index],
           );

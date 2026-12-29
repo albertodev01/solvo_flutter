@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/nonlinear/nonlinear.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template guess_table}
 /// Every guess of a method, with the value of the function there.

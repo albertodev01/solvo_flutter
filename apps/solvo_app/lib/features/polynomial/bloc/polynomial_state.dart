@@ -1,8 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:equations/equations.dart' show Complex;
 import 'package:solvo_app/features/polynomial/bloc/polynomial_bloc.dart';
-import 'package:solvo_app/features/polynomial/formatter/polynomial_formatter.dart';
-import 'package:solvo_app/features/polynomial/model/polynomial_solution.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template polynomial_state}
@@ -75,7 +72,7 @@ class PolynomialState extends Equatable {
   /// Whether the coefficients are valid, but the roots can't be calculated.
   final bool hasFailed;
 
-  /// {@macro polynomial_solution}
+  /// Everything the page shows about the solved equation.
   ///
   /// It is null until the user asks for it, and after every change of the
   /// equation.

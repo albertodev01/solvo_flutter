@@ -15,5 +15,20 @@ void main() {
     test('props are correct', () {
       expect(build().props, [1, 2, -3, 4]);
     });
+
+    test('is finite only when all the sides are', () {
+      PlaneBounds withSides(List<double> sides) {
+        final [left, right, bottom, top] = sides;
+        return PlaneBounds(left: left, right: right, bottom: bottom, top: top);
+      }
+
+      expect(build().isFinite, isTrue);
+      for (var side = 0; side < 4; side++) {
+        for (final value in [double.infinity, double.nan]) {
+          final sides = [0.0, 1.0, 0.0, 1.0]..[side] = value;
+          expect(withSides(sides).isFinite, isFalse, reason: '$sides');
+        }
+      }
+    });
   });
 }

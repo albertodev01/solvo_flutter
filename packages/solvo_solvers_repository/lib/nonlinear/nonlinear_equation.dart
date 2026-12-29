@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/nonlinear/model/root_method.dart';
-import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:solvo_solvers_repository/common/expression_evaluator.dart';
+import 'package:solvo_solvers_repository/common/string_extension.dart';
+import 'package:solvo_solvers_repository/nonlinear/root_method.dart';
 
 /// {@template nonlinear_equation}
 /// An equation to solve and how to do it, with the texts that show it on the

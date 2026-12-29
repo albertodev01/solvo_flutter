@@ -1,9 +1,9 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:equations/equations.dart' show Complex;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 import '../../../utils/polynomials.dart';
 

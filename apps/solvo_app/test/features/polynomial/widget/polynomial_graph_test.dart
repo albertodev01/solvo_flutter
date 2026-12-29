@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 import '../../../utils/polynomials.dart';
 import '../../../utils/test_material_app.dart';
@@ -20,7 +22,7 @@ void main() {
           child: SizedBox.fromSize(
             size: size,
             child: PolynomialGraph(
-              equation: solution?.equation ?? '',
+              equation: solution?.equationText ?? '',
               plot: solution?.plot,
             ),
           ),
@@ -73,7 +75,7 @@ void main() {
       tester,
     ) async {
       final solution = solvePolynomial(longEquation);
-      final bounds = solution.plot!.bounds;
+      final bounds = solution.plot!.bounds.toRect();
 
       for (final size in const [Size(1100, 550), Size(358, 300)]) {
         final graph = await pumpGraph(tester, solution, size: size);

@@ -1,9 +1,8 @@
 // Built without const so equality is tested rather than canonicalized.
 // ignore_for_file: prefer_const_constructors
 
-import 'package:equations/equations.dart' show Complex;
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/polynomial/polynomial.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
 void main() {
   PolynomialRoot build() => PolynomialRoot(

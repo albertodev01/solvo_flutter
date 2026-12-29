@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_bloc.dart';
 import 'package:solvo_app/features/nonlinear/model/nonlinear_field.dart';
-import 'package:solvo_app/features/nonlinear/model/root_method.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template nonlinear_event}
 /// Base event class for the [NonlinearBloc] bloc.
@@ -40,7 +40,7 @@ class NonlinearMethodSelected extends NonlinearEvent {
     required this.method,
   });
 
-  /// {@macro root_method}
+  /// How the root is found.
   final RootMethod method;
 
   @override

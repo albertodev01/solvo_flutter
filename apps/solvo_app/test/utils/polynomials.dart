@@ -1,4 +1,3 @@
-import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// The coefficients of an equation of degree seven with three real roots and

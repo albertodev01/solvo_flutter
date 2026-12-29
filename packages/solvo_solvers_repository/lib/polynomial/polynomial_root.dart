@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:equations/equations.dart' show Complex;
-import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:solvo_solvers_repository/common/complex_extension.dart';
+import 'package:solvo_solvers_repository/common/int_extension.dart';
 
 /// {@template polynomial_root}
 /// A root of a polynomial.

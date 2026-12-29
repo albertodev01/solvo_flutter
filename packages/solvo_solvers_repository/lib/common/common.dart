@@ -5,4 +5,5 @@ export 'expression_evaluator.dart';
 export 'int_extension.dart';
 export 'matrix_factor.dart';
 export 'plane_bounds.dart';
+export 'plane_point.dart';
 export 'string_extension.dart';

@@ -4,8 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
 import 'package:solvo_app/features/polynomial/bloc/polynomial_event.dart';
 import 'package:solvo_app/features/polynomial/bloc/polynomial_state.dart';
-import 'package:solvo_app/features/polynomial/model/polynomial_solver.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template polynomial_bloc}
 /// Reads the coefficients of a polynomial equation and solves it.
@@ -112,7 +112,7 @@ class PolynomialBloc extends Bloc<PolynomialEvent, PolynomialState> {
       await _historyRepository.add(
         HistoryEntry(
           tool: AppDestination.polynomial.name,
-          input: solution.equation,
+          input: solution.equationText,
           result: solution.summary,
           parameters: state.toParameters(),
         ),
