@@ -26,7 +26,7 @@ file under `melos:` (there is no separate `melos.yaml`).
 |--------|--------------|
 | `melos run test-all` | `test-apps` then `test-packages` |
 | `melos run test-apps` | Tests `solvo_app`, `solvo_ui_example` and `solvo_equations_painter_example` via `solvo_test_optimizer` |
-| `melos run test-packages` | Tests the 5 packages via the optimizer |
+| `melos run test-packages` | Tests the 6 packages via the optimizer |
 | `melos run upgrade-deps` | Bumps deps to the latest resolvable versions |
 
 Both test scripts run `dart run solvo_test_optimizer:test --no-pub
@@ -49,7 +49,7 @@ GitHub Actions, three workflows in `.github/workflows/`:
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
 | `solvo_apps_ci.yaml` | Pull requests | `solvo_app`, `solvo_equations_painter_example`, `solvo_ui_example` |
-| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_history_repository`, `solvo_test_optimizer`, `solvo_test_utils`, `solvo_ui` |
+| `solvo_packages_ci.yaml` | Pull requests | `solvo_equations_painter`, `solvo_history_repository`, `solvo_solvers_repository`, `solvo_test_optimizer`, `solvo_test_utils`, `solvo_ui` |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
 
 Both pull request workflows run one job per member, then a single job

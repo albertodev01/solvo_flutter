@@ -11,10 +11,6 @@ import 'package:equations/equations.dart'
         SORSolver,
         SystemSolver,
         SystemSolverException;
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
-import 'package:solvo_app/features/app/extensions/complex_matrix_extension.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
-import 'package:solvo_app/features/app/model/matrix_factor.dart';
 import 'package:solvo_app/features/system/formatter/system_formatter.dart';
 import 'package:solvo_app/features/system/model/iteration_settings.dart';
 import 'package:solvo_app/features/system/model/iteration_step.dart';
@@ -25,6 +21,7 @@ import 'package:solvo_app/features/system/model/system_result.dart';
 import 'package:solvo_app/features/system/model/system_work.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart'
     show GraphViewport;
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template linear_system_solver}
 /// Solves a [LinearSystem] with one of the [SystemMethod]s, and keeps how it

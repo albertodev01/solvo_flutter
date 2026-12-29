@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template empty_result}

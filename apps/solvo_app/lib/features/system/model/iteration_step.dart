@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template iteration_step}
 /// The values of the unknowns after a step of an iterative method.

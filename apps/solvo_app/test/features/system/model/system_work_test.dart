@@ -3,8 +3,8 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/system/system.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 void main() {
   const factor = MatrixFactor(

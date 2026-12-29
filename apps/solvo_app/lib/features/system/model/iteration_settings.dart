@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template iteration_settings}
 /// What the iterative methods need besides the system.

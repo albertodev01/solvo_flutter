@@ -1,9 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:equations/equations.dart' show Complex, ComplexMatrix;
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
-import 'package:solvo_app/features/app/extensions/complex_matrix_extension.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
 import 'package:solvo_app/features/system/formatter/system_formatter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template linear_system}
 /// As many linear equations as unknowns: `A · x = b`.

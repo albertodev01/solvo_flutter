@@ -24,6 +24,8 @@ dependencies:
     path: ../../packages/solvo_equations_painter
   solvo_history_repository:
     path: ../../packages/solvo_history_repository
+  solvo_solvers_repository:
+    path: ../../packages/solvo_solvers_repository
   solvo_ui:
     path: ../../packages/solvo_ui
 

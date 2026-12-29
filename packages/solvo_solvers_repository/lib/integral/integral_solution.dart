@@ -1,9 +1,8 @@
-import 'dart:ui' show Rect;
-
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
-import 'package:solvo_app/features/integral/model/definite_integral.dart';
-import 'package:solvo_app/features/integral/model/integration_rule.dart';
+import 'package:solvo_solvers_repository/common/double_extension.dart';
+import 'package:solvo_solvers_repository/common/plane_bounds.dart';
+import 'package:solvo_solvers_repository/integral/definite_integral.dart';
+import 'package:solvo_solvers_repository/integral/integration_rule.dart';
 
 /// {@template integral_solution}
 /// The value of an integral according to every [IntegrationRule].
@@ -38,8 +37,8 @@ class IntegralSolution extends Equatable {
   final double noise;
 
   /// The part of the plane with the curve, from the lower to the upper bound,
-  /// and the x axis. Its `top` is the smallest y value.
-  final Rect bounds;
+  /// and the x axis.
+  final PlaneBounds bounds;
 
   /// Whether the results can be trusted.
   ///

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/model/matrix_factor.dart';
 import 'package:solvo_app/features/system/model/iteration_step.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template system_work}
 /// How a method got to the solution of a system.
