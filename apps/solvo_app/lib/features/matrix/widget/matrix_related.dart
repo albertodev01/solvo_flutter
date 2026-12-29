@@ -30,11 +30,8 @@ class MatrixRelated extends StatelessWidget {
         children: [
           MatrixFactors(factors: [transpose, ?inverse]),
           if (inverse == null)
-            Text(
+            SolvoNote(
               context.l10n.matrixInverseMissing,
-              style: context.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
             ),
         ],
       ),

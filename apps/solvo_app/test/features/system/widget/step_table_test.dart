@@ -19,8 +19,11 @@ void main() {
       TestMaterialApp(
         child: StepTable(
           steps: [
-            IterationStep(values: List.filled(size, 0)),
-            IterationStep(values: List.filled(size, 1 / 3), change: 1 / 3),
+            IterationStep(values: List.filled(size, const Complex.zero())),
+            IterationStep(
+              values: List.filled(size, const Complex.fromReal(1 / 3)),
+              change: 1 / 3,
+            ),
           ],
           scrollable: scrollable,
         ),

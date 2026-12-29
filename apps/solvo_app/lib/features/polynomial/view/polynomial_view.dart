@@ -116,12 +116,9 @@ class _GraphSection extends StatelessWidget {
 
     if (solution != null && solution.plot == null) {
       return SolvoSectionCard(
-        child: Text(
+        child: SolvoNote(
           context.l10n.polynomialGraphMissing,
           textAlign: TextAlign.center,
-          style: context.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
         ),
       );
     }

@@ -1002,10 +1002,6 @@
       }
     }
   },
-  "systemNotRealMessage": "Iterative methods only work with real values. Choose a direct one.",
-  "@systemNotRealMessage": {
-    "description": "Explains why an iterative method can't solve a system with complex values"
-  },
   "systemOneSolution": "Exactly one",
   "@systemOneSolution": {
     "description": "Number of solutions of a system that was solved"

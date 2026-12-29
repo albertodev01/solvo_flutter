@@ -43,7 +43,7 @@ void main() {
   /// How many fields there are in each row.
   List<int> rowsOf(WidgetTester tester) {
     final counts = <double, int>{};
-    for (final element in find.byType(CoefficientField).evaluate()) {
+    for (final element in find.byType(SolvoCompactTextField).evaluate()) {
       final top = tester.getTopLeft(find.byWidget(element.widget)).dy;
       counts[top] = (counts[top] ?? 0) + 1;
     }
@@ -54,7 +54,7 @@ void main() {
     testWidgets('has a field for each coefficient', (tester) async {
       await pumpForm(tester, degree: 3, texts: {3: '4', 0: '7'});
       final fields = tester
-          .widgetList<CoefficientField>(find.byType(CoefficientField))
+          .widgetList<SolvoCompactTextField>(find.byType(SolvoCompactTextField))
           .map((field) => (field.label, field.text, field.hintText));
 
       expect(fields, [
@@ -131,8 +131,8 @@ void main() {
 
       await pumpForm(tester, invalidPowers: {2});
       final fields = tester
-          .widgetList<CoefficientField>(find.byType(CoefficientField))
-          .map((field) => field.isInvalid);
+          .widgetList<SolvoCompactTextField>(find.byType(SolvoCompactTextField))
+          .map((field) => field.errorText != null);
 
       expect(fields, [true, false, false]);
       expect(find.text(tester.l10n.polynomialInputHint), findsNothing);

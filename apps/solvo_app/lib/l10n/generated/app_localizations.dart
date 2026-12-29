@@ -1386,12 +1386,6 @@ abstract class AppLocalizations {
   /// **'{method} does not converge'**
   String systemNotConvergedTitle(String method);
 
-  /// Explains why an iterative method can't solve a system with complex values
-  ///
-  /// In en, this message translates to:
-  /// **'Iterative methods only work with real values. Choose a direct one.'**
-  String get systemNotRealMessage;
-
   /// Number of solutions of a system that was solved
   ///
   /// In en, this message translates to:

@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_button_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_chip_showcase.dart';
+import 'package:solvo_ui_example/src/widgets/solvo_compact_text_field_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_feedback_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_icons_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_loading_indicator_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_matrix_frame_showcase.dart';
+import 'package:solvo_ui_example/src/widgets/solvo_note_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_section_card_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_segmented_control_showcase.dart';
 import 'package:solvo_ui_example/src/widgets/solvo_text_field_showcase.dart';
@@ -31,10 +33,12 @@ class _SolvoUiExampleState extends State<SolvoUiExample> {
     const Text('Tokens'): const SolvoTokensShowcase(),
     const Text('SolvoButton'): const SolvoButtonShowcase(),
     const Text('SolvoChip'): const SolvoChipShowcase(),
+    const Text('SolvoCompactTextField'): const SolvoCompactTextFieldShowcase(),
     const Text('SolvoFeedback'): const SolvoFeedbackShowcase(),
     const Text('SolvoIcons'): const SolvoIconsShowcase(),
     const Text('SolvoLoadingIndicator'): const SolvoLoadingIndicatorShowcase(),
     const Text('SolvoMatrixFrame'): const SolvoMatrixFrameShowcase(),
+    const Text('SolvoNote'): const SolvoNoteShowcase(),
     const Text('SolvoSectionCard'): const SolvoSectionCardShowcase(),
     const Text('SolvoSegmentedControl'): const SolvoSegmentedControlShowcase(),
     const Text('SolvoTextField'): const SolvoTextFieldShowcase(),

@@ -65,11 +65,8 @@ class _MatrixDecompositionsState extends State<MatrixDecompositions> {
               message: description,
             )
           else
-            Text(
+            SolvoNote(
               description,
-              style: context.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
             ),
         ],
       ),

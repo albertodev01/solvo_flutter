@@ -189,10 +189,10 @@ packages:
     dependency: transitive
     description:
       name: equations
-      sha256: c305829a03141537480a9604b1e4f7f3a0f6f1b274c06c5de54e057933a54615
+      sha256: e774c1fc674e77fbc271495099b8a732c3b5bed0c81070e3d29bc2a118e9b40a
       url: "https://pub.dev"
     source: hosted
-    version: "7.4.0"
+    version: "7.5.0"
   fake_async:
     dependency: transitive
     description:
@@ -518,7 +518,7 @@ packages:
     source: hosted
     version: "3.0.0"
   path:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: path
       sha256: "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
@@ -875,7 +875,7 @@ packages:
     source: hosted
     version: "7.2.0"
   yaml:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: yaml
       sha256: f67cdd8e07d3c6329146aaef1ba043542b3134c12489f553ca9a7435d1068aea

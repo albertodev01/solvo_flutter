@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template matrix_cell}
 /// A value of a matrix typed by the user, in a [MatrixGrid].
@@ -51,13 +53,16 @@ class MatrixCell extends StatelessWidget {
     final onSelected = this.onSelected;
 
     if (onSelected == null) {
-      return MatrixCellField(
+      return SolvoCompactTextField(
         label: label,
         text: text,
-        isInvalid: isInvalid,
-        onEdited: onEdited,
-        onSubmitted: onSubmitted,
+        showLabel: false,
+        isNarrow: true,
+        hintText: '0',
+        errorText: isInvalid ? context.l10n.matrixInvalidCell : null,
         fillColor: fillColor,
+        onChanged: onEdited,
+        onSubmitted: (_) => onSubmitted(),
       );
     }
 

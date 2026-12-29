@@ -72,6 +72,18 @@ void main() {
       expect(failed.efficiency, isNaN);
     });
 
+    test('does not look beyond the last step', () {
+      NonlinearSolution solve(String maxSteps) => solveEquation(
+        function: 'e^x - 1e9',
+        starts: ['0'],
+        maxSteps: maxSteps,
+      );
+
+      // The first step goes so far that the function is infinite there.
+      expect(solve('1').failure, RootFailure.outOfSteps);
+      expect(solve('2').failure, RootFailure.stopped);
+    });
+
     test('notices when there is no root', () {
       final solution = solveEquation(function: 'x^2 + 1');
 

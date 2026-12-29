@@ -29,7 +29,7 @@ final class MatrixAnalyzer {
       data: rows,
     );
     final isComplex = !matrix.isReal;
-    final isHermitian = matrix.isHermitian;
+    final isHermitian = matrix.isHermitian();
     final rank = matrix.rank();
     final isReal = !isComplex || isHermitian;
     final determinant = _determinant(matrix, rank: rank, isReal: isReal);

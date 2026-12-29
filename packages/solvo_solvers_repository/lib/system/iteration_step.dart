@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:equatable/equatable.dart';
+import 'package:equations/equations.dart' show Complex;
+import 'package:solvo_solvers_repository/common/complex_extension.dart';
 import 'package:solvo_solvers_repository/common/double_extension.dart';
 
 /// {@template iteration_step}
@@ -15,15 +19,25 @@ class IterationStep extends Equatable {
   static const _changeDigits = 2;
 
   /// The value of each unknown.
-  final List<double> values;
+  final List<Complex> values;
 
   /// The largest difference from the values of the previous step, or null for
   /// the starting values.
   final double? change;
 
   /// The [values], rounded to [digits].
+  ///
+  /// The real or the imaginary part is left out when it is too small to change
+  /// the digits of the other one. While the values get closer to a real number,
+  /// it would only make the text longer: `1-2.3×10⁻¹¹i`.
   List<String> formatValues({int digits = resultDigits}) {
-    return values.map((value) => value.format(digits: digits)).toList();
+    final precision = math.pow(10, -digits);
+
+    return values.map((value) {
+      return value
+          .withoutNoise(value.abs() * precision)
+          .format(digits: digits, compact: true);
+    }).toList();
   }
 
   /// The [change], formatted.

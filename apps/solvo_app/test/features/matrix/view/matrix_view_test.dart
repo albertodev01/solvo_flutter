@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 import '../../../utils/test_material_app.dart';
 import '../../../utils/tester_extension.dart';
@@ -92,8 +93,8 @@ void main() {
 
       await tapVisible(tester, find.text('3 x 3'));
       expect(find.byType(MatrixDecompositions), findsNothing);
-      expect(find.byType(MatrixCellField), findsNWidgets(9));
-      expect(find.widgetWithText(MatrixCellField, '5'), findsOneWidget);
+      expect(find.byType(SolvoCompactTextField), findsNWidgets(9));
+      expect(find.widgetWithText(SolvoCompactTextField, '5'), findsOneWidget);
     });
 
     testWidgets('shows the tapped decomposition', (tester) async {

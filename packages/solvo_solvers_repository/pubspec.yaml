@@ -10,7 +10,7 @@ environment:
 
 dependencies:
   equatable: ^3.0.0
-  equations: ^7.4.0
+  equations: ^7.5.0
 
 dev_dependencies:
   test: ^1.32.0

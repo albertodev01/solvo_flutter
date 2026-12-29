@@ -753,10 +753,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get systemNotRealMessage =>
-      'Iterative methods only work with real values. Choose a direct one.';
-
-  @override
   String get systemOneSolution => 'Exactly one';
 
   @override
