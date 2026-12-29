@@ -211,6 +211,86 @@ void main() {
       );
     });
 
+    group('SolvoCompactTextField', () {
+      testWidgets(
+        'empty, with values of every length and with an error ($mode)',
+        (
+          tester,
+        ) async {
+          await pumpGallery(tester, theme, [
+            const Row(
+              spacing: SolvoSpacing.s8,
+              children: [
+                Expanded(
+                  child: SolvoCompactTextField(
+                    label: 'Empty',
+                    text: '',
+                    hintText: '0',
+                  ),
+                ),
+                Expanded(
+                  child: SolvoCompactTextField(label: 'Short', text: '-1.25'),
+                ),
+                Expanded(
+                  child: SolvoCompactTextField(label: 'Long', text: '1.5+2i'),
+                ),
+              ],
+            ),
+            Row(
+              spacing: SolvoSpacing.s8,
+              children: [
+                const Expanded(
+                  child: SolvoCompactTextField(
+                    label: 'Longer',
+                    text: '1.25+3.75i',
+                  ),
+                ),
+                const Expanded(
+                  child: SolvoCompactTextField(
+                    label: 'Error',
+                    text: '2+',
+                    errorText: 'Not a valid value',
+                  ),
+                ),
+                Expanded(
+                  child: SolvoCompactTextField(
+                    label: 'Background',
+                    text: '5',
+                    fillColor: theme.colors.surfaceFocused,
+                  ),
+                ),
+              ],
+            ),
+          ]);
+
+          await expectLater(
+            find.byKey(galleryKey),
+            matchesGoldenFile('golden/solvo_compact_text_field$suffix.png'),
+          );
+        },
+      );
+    });
+
+    group('SolvoNote', () {
+      testWidgets('at the start and in the middle ($mode)', (tester) async {
+        await pumpGallery(tester, theme, const [
+          SolvoNote('A = P · L · U, where P sorts the rows of the matrix.'),
+          SizedBox(
+            width: double.infinity,
+            child: SolvoNote(
+              'You can also type complex values, such as 3+2i.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ]);
+
+        await expectLater(
+          find.byKey(galleryKey),
+          matchesGoldenFile('golden/solvo_note$suffix.png'),
+        );
+      });
+    });
+
     group('SolvoMatrixFrame', () {
       testWidgets('around dense fields ($mode)', (tester) async {
         await pumpGallery(tester, theme, [

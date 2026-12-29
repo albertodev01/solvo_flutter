@@ -359,12 +359,17 @@ class _Starts extends StatelessWidget {
           spacing: SolvoSpacing.s8,
           children: List.generate(form.size, (index) {
             return Expanded(
-              child: MatrixCellField(
+              child: SolvoCompactTextField(
                 label: l10n.systemStartLabel(formatUnknown(index)),
                 text: form.starts[index] ?? '',
-                isInvalid: form.invalidStarts.contains(index),
-                onEdited: (text) => form.onStartEdited(index, text),
-                onSubmitted: form.onSubmitted,
+                showLabel: false,
+                isNarrow: true,
+                hintText: '0',
+                errorText: form.invalidStarts.contains(index)
+                    ? l10n.matrixInvalidCell
+                    : null,
+                onChanged: (text) => form.onStartEdited(index, text),
+                onSubmitted: (_) => form.onSubmitted(),
               ),
             );
           }),

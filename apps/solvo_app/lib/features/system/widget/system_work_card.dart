@@ -177,11 +177,8 @@ class _IterativeContent extends StatelessWidget {
           ),
           SystemWorkLayout.phone => table,
         },
-        Text(
+        SolvoNote(
           context.l10n.systemStepsNote,
-          style: context.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ],
     );

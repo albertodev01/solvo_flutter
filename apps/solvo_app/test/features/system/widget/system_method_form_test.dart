@@ -139,10 +139,10 @@ void main() {
         find.text(l10n.systemInvalidMaxSteps(maxStepsLimit)),
         findsOneWidget,
       );
-      final cells = tester.widgetList<MatrixCellField>(
-        find.byType(MatrixCellField),
+      final cells = tester.widgetList<SolvoCompactTextField>(
+        find.byType(SolvoCompactTextField),
       );
-      expect(cells.map((cell) => cell.isInvalid), [false, true]);
+      expect(cells.map((cell) => cell.errorText != null), [false, true]);
       expect(cells.map((cell) => cell.text), ['', '7']);
     });
 

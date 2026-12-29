@@ -69,7 +69,7 @@ void main() {
     testWidgets('opens the equation of its parameters', (tester) async {
       await pumpView(tester, coefficients: longEquation);
 
-      expect(find.byType(CoefficientField), findsNWidgets(8));
+      expect(find.byType(SolvoCompactTextField), findsNWidgets(8));
       expect(find.text('7'), findsOneWidget);
       expect(find.text('3 real, 4 complex'), findsOneWidget);
     });

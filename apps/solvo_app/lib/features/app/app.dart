@@ -24,7 +24,6 @@ export 'widget/graph_frame.dart';
 export 'widget/limited_width.dart';
 export 'widget/matrix_cell.dart';
 export 'widget/matrix_cell_button.dart';
-export 'widget/matrix_cell_field.dart';
 export 'widget/matrix_entry_bar.dart';
 export 'widget/matrix_factors.dart';
 export 'widget/matrix_grid.dart';
