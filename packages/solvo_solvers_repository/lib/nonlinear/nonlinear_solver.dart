@@ -21,9 +21,9 @@ import 'package:solvo_solvers_repository/nonlinear/root_method.dart';
 /// {@template nonlinear_solver}
 /// Finds a root of a function with any [RootMethod].
 ///
-/// The `equations` package returns the last guess even when it isn't a root,
-/// so this also checks that the method converged, and that it did so to a point
-/// where the function is zero.
+/// The methods of the `equations` package can also converge to a point that
+/// isn't a root, such as an asymptote, so this checks that the function is zero
+/// there.
 /// {@endtemplate}
 class NonlinearSolver {
   /// {@macro nonlinear_solver}
@@ -39,7 +39,7 @@ class NonlinearSolver {
 
   /// Finds a root of [equation], or why there isn't one.
   NonlinearSolution solve(NonlinearEquation equation) {
-    final NonlinearEquation(:evaluator, :method, :starts, :maxSteps) = equation;
+    final NonlinearEquation(:evaluator, :method, :starts) = equation;
     final startPoints = starts
         .map((x) => (x: x, y: evaluator.evaluate(x)))
         .toList();
@@ -70,27 +70,27 @@ class NonlinearSolver {
       return failWith(RootFailure.sameSign);
     }
 
-    // The package doesn't tell whether the method converged. With one more
-    // step than allowed, it did unless it used that step too.
-    final List<double> values;
+    final List<double> steps;
     final double convergence;
     final double efficiency;
+    final bool converged;
+    final double residual;
     try {
-      (guesses: values, :convergence, :efficiency) = _methodOf(
-        equation,
-        maxSteps: maxSteps + 1,
-      ).solve();
+      (
+        guesses: steps,
+        :convergence,
+        :efficiency,
+        :converged,
+        :residual,
+      ) = _methodOf(equation)
+          .solveWithStatus();
     } on NonlinearException {
       return failWith(RootFailure.stopped);
     }
 
-    // Bisection has no guesses in an interval smaller than the tolerance.
-    final steps = values.isEmpty
-        ? [(starts.first + starts.last) / 2]
-        : values.take(maxSteps).toList();
-    final failure = values.length > maxSteps
+    final failure = !converged
         ? RootFailure.outOfSteps
-        : _isRoot(equation, steps.last)
+        : _isRoot(equation, steps.last, size: residual)
         ? null
         : RootFailure.notZero;
     final isSolved = failure == null;
@@ -107,11 +107,9 @@ class NonlinearSolver {
     );
   }
 
-  static NonLinear _methodOf(
-    NonlinearEquation equation, {
-    required int maxSteps,
-  }) {
-    final NonlinearEquation(:evaluator, :starts, :tolerance) = equation;
+  static NonLinear _methodOf(NonlinearEquation equation) {
+    final NonlinearEquation(:evaluator, :starts, :tolerance, :maxSteps) =
+        equation;
     final function = evaluator.expression;
     final first = starts.first;
     final last = starts.last;
@@ -193,15 +191,18 @@ class NonlinearSolver {
     }).toList();
   }
 
-  /// Whether the function is zero at [x], except for the precision of the
-  /// method.
+  /// Whether the function, whose absolute value at [x] is [size], is zero
+  /// there, except for the precision of the method.
   ///
   /// Where the function jumps or goes to infinity, the guesses can converge as
   /// they do for a root. There, unlike near a root, the function isn't much
   /// smaller than at the points nearby.
-  static bool _isRoot(NonlinearEquation equation, double x) {
+  static bool _isRoot(
+    NonlinearEquation equation,
+    double x, {
+    required double size,
+  }) {
     final NonlinearEquation(:evaluator, :tolerance) = equation;
-    final size = evaluator.evaluate(x).abs();
     if (size <= tolerance) {
       return true;
     }

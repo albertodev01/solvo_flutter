@@ -98,13 +98,13 @@ matrices and the integrals.
   inside `PolynomialResult`, which is as tall as the form, except on phones.
   With complex coefficients, a message replaces the graph.
 - **Nonlinear equations** — `NonlinearBloc` keeps the texts and the method, and
-  removes the solution on every change. The `equations` package doesn't tell
-  when a method runs out of steps, or when it converges to an asymptote or a
-  jump: `NonlinearSolver` allows one more step to notice the first, and looks
-  at the function nearby to notice the second. `RootFailure` has the reasons
-  shown to the user. The guesses scroll inside the results card, which is as
-  tall as the form, except on phones, where they are all below the graph.
-  `NonlinearGraph` links the guesses with dashed lines.
+  removes the solution on every change. The `equations` package tells when a
+  method runs out of steps, but not when it converges to an asymptote or a
+  jump: `NonlinearSolver` looks at the function nearby to notice it.
+  `RootFailure` has the reasons shown to the user. The guesses scroll inside
+  the results card, which is as tall as the form, except on phones, where they
+  are all below the graph. `NonlinearGraph` links the guesses with dashed
+  lines.
 - **Function plot** — `PlotBloc` keeps the functions and the traced point.
   `ExpressionEvaluator.tryParse`, in `solvo_solvers_repository`, reads what
   people type, which `String.toExpression` first rewrites in the syntax of the
@@ -116,11 +116,12 @@ matrices and the integrals.
   intervals. `IntegralSolver`, in `solvo_solvers_repository`, calculates every
   rule at once, so choosing another one only changes what is highlighted.
   Editing a text or moving the slider removes the solution, and only the button
-  (or submitting a field) calculates a new one. The adaptive rule is skipped for functions that
-  oscillate too much, because it would freeze the application; without its
-  result, the page warns that the others may be wrong. Desktops have
-  `RuleSelector` and `RuleTable`, smaller windows have `RuleList`.
-  `IntegralGraph` moves the view to the area of each new integral.
+  (or submitting a field) calculates a new one. The adaptive rule has a limit
+  on how many times it evaluates the function, because those that oscillate too
+  much would freeze the application; without its result, the page warns that
+  the others may be wrong. Desktops have `RuleSelector` and `RuleTable`,
+  smaller windows have `RuleList`. `IntegralGraph` moves the view to the area
+  of each new integral.
 - **Matrices** — `MatrixBloc` keeps the text of each cell, also of those hidden
   by a smaller size, and removes the analysis on every change.
   `MatrixAnalyzer` calculates everything at once and formats it. It uses
@@ -131,13 +132,12 @@ matrices and the integrals.
   keyboard. `MatrixFactors` draws the transpose, the inverse and the factors.
 - **Linear systems** — `SystemBloc` keeps the text of each cell, with the known
   values always in column `SystemState.knownColumn`, so they stay in place when
-  the size changes. The solvers of the `equations` package only take real
-  values, so `LinearSystemSolver` calculates the direct methods from the
-  decompositions of `ComplexMatrix`; the iterative ones show an error with
-  complex values. It runs the package's iterative solvers one step at a time,
-  to keep every step, and compares the rank of the coefficients with the one of
-  the augmented matrix to tell no solution from infinitely many.
-  `SystemFailureReason` has the reasons shown to the user in
+  the size changes. `LinearSystemSolver` calculates the direct methods from the
+  decompositions of `ComplexMatrix`, because the page shows the factors, and
+  gets every step of the iterative ones from the `equations` package. Both use
+  complex numbers also for real values. It compares the rank of the
+  coefficients with the one of the augmented matrix to tell no solution from
+  infinitely many. `SystemFailureReason` has the reasons shown to the user in
   `SystemMethodForm`, whose settings scroll above the button. `SystemWorkCard`
   shows the matrices or the steps. `SystemGraph` is there with two unknowns and
   real values; its vertical lines are solid guides, because they aren't

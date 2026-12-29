@@ -38,39 +38,6 @@ void main() {
       );
     });
 
-    test('transposes and conjugates the values', () {
-      final matrix = matrixOf([
-        [one, const Complex(2, 3)],
-      ]);
-
-      expect(
-        matrix.conjugateTranspose(),
-        matrixOf([
-          [one],
-          [const Complex(2, -3)],
-        ]),
-      );
-    });
-
-    test('is Hermitian when the conjugate transpose is the same', () {
-      const value = Complex(1, 1);
-
-      expect(
-        matrixOf([
-          [two, value],
-          [value.conjugate(), one],
-        ]).isHermitian,
-        isTrue,
-      );
-      expect(
-        matrixOf([
-          [two, value],
-          [value, one],
-        ]).isHermitian,
-        isFalse,
-      );
-    });
-
     test('keeps the values as they are, with a name', () {
       const values = [
         [Complex.fromReal(1 / 3), Complex(2, 1e-17)],

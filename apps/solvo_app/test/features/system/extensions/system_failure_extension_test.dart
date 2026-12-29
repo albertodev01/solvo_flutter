@@ -32,7 +32,7 @@ void main() {
         'The values still change after 50 steps. Try a direct method.',
       );
       expect(
-        build(SystemFailureReason.notReal).title(l10n),
+        build(SystemFailureReason.zeroOnDiagonal).title(l10n),
         'Jacobi unavailable',
       );
       expect(

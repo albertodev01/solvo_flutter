@@ -152,19 +152,41 @@ void main() {
       final l10n = tester.l10n;
       await pumpView(tester, desktopSize);
       await enterRows(tester, const [
-        ['1', '2', '3'],
         ['0', 'i', '1'],
+        ['1', '2', '3'],
       ]);
 
       await tapText(tester, SystemMethod.jacobi.label);
       await solve(tester);
-      expect(find.text(l10n.systemNotRealMessage), findsOneWidget);
+      expect(find.text(l10n.systemZeroOnDiagonalMessage), findsOneWidget);
 
       await tapText(tester, SystemMethod.gauss.label);
       expect(find.byType(SolvoFeedback), findsNothing);
       await solve(tester);
       expect(find.byType(ResultTile), findsNWidgets(2));
       expect(find.byType(SystemGraph), findsNothing);
+    });
+
+    testWidgets('shows the steps of a system with complex values', (
+      tester,
+    ) async {
+      for (final size in [desktopSize, phoneSize]) {
+        await pumpView(
+          tester,
+          size,
+          parameters: {
+            ...parametersOf(const [
+              ['4', 'i', '3'],
+              ['i', '4', '5i'],
+            ]),
+            'method': SystemMethod.jacobi.name,
+          },
+        );
+
+        final table = tester.widget<StepTable>(find.byType(StepTable));
+        expect(table.steps[1].formatValues(), ['0.75', '1.25i']);
+        expect(find.byType(ResultTile), findsNWidgets(2));
+      }
     });
 
     testWidgets('removes the solution when the size changes', (tester) async {

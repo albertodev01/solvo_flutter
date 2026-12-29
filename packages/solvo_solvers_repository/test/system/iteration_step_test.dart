@@ -6,7 +6,10 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:test/test.dart';
 
 void main() {
-  IterationStep build() => IterationStep(values: [1 / 3, 2], change: 0.0123);
+  const third = Complex.fromReal(1 / 3);
+  const two = Complex.fromReal(2);
+
+  IterationStep build() => IterationStep(values: [third, two], change: 0.0123);
 
   group('IterationStep', () {
     test('supports value equality', () {
@@ -15,7 +18,7 @@ void main() {
 
     test('props are correct', () {
       expect(build().props, [
-        [1 / 3, 2],
+        [third, two],
         0.0123,
       ]);
     });
@@ -25,9 +28,22 @@ void main() {
       expect(build().formatValues(digits: 3), ['0.333', '2']);
     });
 
+    test('leaves out the part that is too small to matter', () {
+      final step = IterationStep(
+        values: [
+          Complex(1 / 3, -2),
+          Complex(1, 1e-9),
+          Complex(1e-9, 1),
+          Complex.fromReal(1e-9),
+        ],
+      );
+
+      expect(step.formatValues(), ['0.333333-2i', '1', 'i', '1×10⁻⁹']);
+    });
+
     test('formats the change, which is missing before the first step', () {
       expect(build().changeText, '0.012');
-      expect(IterationStep(values: [0, 0]).changeText, '—');
+      expect(IterationStep(values: [Complex.zero()]).changeText, '—');
     });
   });
 }
