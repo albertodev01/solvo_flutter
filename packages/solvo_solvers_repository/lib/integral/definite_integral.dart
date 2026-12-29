@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
-import 'package:solvo_app/features/app/model/expression_evaluator.dart';
+import 'package:solvo_solvers_repository/common/expression_evaluator.dart';
+import 'package:solvo_solvers_repository/common/string_extension.dart';
 
 /// {@template definite_integral}
 /// An integral to calculate, with the texts that show it on the page.

@@ -1,6 +1,6 @@
 # Packages
 
-5 workspace packages in `packages/`, two of which have an example app. For
+6 workspace packages in `packages/`, two of which have an example app. For
 the full edge list see [dependency-graph.md](dependency-graph.md).
 
 Layers, from the bottom up:
@@ -8,7 +8,7 @@ Layers, from the bottom up:
 - **design system** — theme, tokens, and shared widgets
 - **feature UI** — self-contained widgets for a specific feature, such as
   plotting functions
-- **data** — repositories, without any user interface
+- **data** — repositories and calculations, without any user interface
 - **tooling** — developer and CI tooling
 
 ## Design system
@@ -28,6 +28,7 @@ Layers, from the bottom up:
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
 | `solvo_history_repository` | data | Dart package that keeps the 10 most recent calculations and saves them on the device (`HistoryRepository`, `HistoryEntry`), in the `Storage` of `hydrated_bloc`. An entry only has strings: the tool, the input and the result as shown to the user, and the parameters to repeat the calculation. The same input in the same tool replaces the old entry, and saved entries that can't be read are skipped. | — |
+| `solvo_solvers_repository` | data | Dart package with the calculations, on top of `equations`. `common/` reads and formats numbers and expressions (`ExpressionEvaluator`, the extensions on `String`, `double`, `int`, `Complex` and `Matrix`) and has `MatrixFactor` and `PlaneBounds`, the part of the plane that a graph shows. `integral/` has `IntegralSolver`, `DefiniteIntegral`, `IntegralSolution` and `IntegrationRule`. No Flutter, `dart:ui` or localized strings. The names of the values of `IntegrationRule` are in saved calculations and must not change. | — |
 
 ## Tooling
 

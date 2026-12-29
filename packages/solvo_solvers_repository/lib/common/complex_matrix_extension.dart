@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:equations/equations.dart' show Complex, ComplexMatrix, Matrix;
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
-import 'package:solvo_app/features/app/model/matrix_factor.dart';
+import 'package:solvo_solvers_repository/common/complex_extension.dart';
+import 'package:solvo_solvers_repository/common/matrix_factor.dart';
 
 /// Values this small, compared to the largest one of the same matrix, are
 /// rounding errors.

@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/integral/bloc/integral_bloc.dart';
 import 'package:solvo_app/features/integral/model/integral_field.dart';
-import 'package:solvo_app/features/integral/model/integration_rule.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template integral_event}
 /// Base event class for the [IntegralBloc] bloc.
@@ -40,7 +40,7 @@ class IntegralRuleSelected extends IntegralEvent {
     required this.rule,
   });
 
-  /// {@macro integration_rule}
+  /// How the integral is approximated.
   final IntegrationRule rule;
 
   @override

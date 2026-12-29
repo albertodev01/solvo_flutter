@@ -7,13 +7,9 @@ import 'package:equations/equations.dart'
         MatrixException,
         RealMatrix,
         SystemSolverException;
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
-import 'package:solvo_app/features/app/extensions/complex_matrix_extension.dart';
-import 'package:solvo_app/features/app/extensions/int_extension.dart';
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
-import 'package:solvo_app/features/app/model/matrix_factor.dart';
 import 'package:solvo_app/features/matrix/model/decomposition.dart';
 import 'package:solvo_app/features/matrix/model/matrix_analysis.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template matrix_analyzer}
 /// Calculates the [MatrixAnalysis] of a square matrix.

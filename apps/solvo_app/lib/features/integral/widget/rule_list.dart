@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template rule_list}

@@ -1,0 +1,29 @@
+import 'package:equatable/equatable.dart';
+
+/// {@template plane_bounds}
+/// A part of the Cartesian plane, where y values grow upwards.
+/// {@endtemplate}
+class PlaneBounds extends Equatable {
+  /// {@macro plane_bounds}
+  const new({
+    required this.left,
+    required this.right,
+    required this.bottom,
+    required this.top,
+  });
+
+  /// The smallest x value.
+  final double left;
+
+  /// The largest x value.
+  final double right;
+
+  /// The smallest y value.
+  final double bottom;
+
+  /// The largest y value.
+  final double top;
+
+  @override
+  List<Object?> get props => [left, right, bottom, top];
+}

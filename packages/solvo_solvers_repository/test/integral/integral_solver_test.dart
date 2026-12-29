@@ -3,8 +3,8 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
 void main() {
   final solver = IntegralSolver();
@@ -38,10 +38,10 @@ void main() {
     test('finds the part of the plane with the area', () {
       final above = solve('x^2 + 1', '1', '2').bounds;
       expect((above.left, above.right), (1, 2));
-      expect((above.top, above.bottom), (0, 5));
+      expect((above.bottom, above.top), (0, 5));
 
       final below = solve('-x', '0', '3').bounds;
-      expect((below.top, below.bottom), (-3, 0));
+      expect((below.bottom, below.top), (-3, 0));
     });
 
     test('changes sign when the bounds are swapped', () {
@@ -73,7 +73,7 @@ void main() {
       final solution = solve('ln(x)', '-2', '-1');
 
       expect(solution.values, isEmpty);
-      expect(solution.bounds.height, 0);
+      expect((solution.bounds.bottom, solution.bounds.top), (0, 0));
     });
 
     test('skips the adaptive rule for too many oscillations', () {

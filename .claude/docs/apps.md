@@ -35,6 +35,10 @@ matrices and the integrals.
   file and, as needed, the `bloc/`, `model/`, `router/`, `view/` and `widget/`
   subfolders. `app/` has the router, the shell and what the tools share;
   `home/` has the home page.
+- **Solvers** — they are moving to `solvo_solvers_repository`, which has no
+  localized strings and no Flutter types. The app adds what it needs with
+  extensions, such as `IntegrationRuleExtension.label` and
+  `PlaneBoundsExtension.toRect`. Only the integrals have moved so far.
 - **Pages** — `<Feature>View` creates the bloc, with the repositories it reads
   from the context, above `<Feature>ViewWidget`, which has the content and is
   only public for the tests.
@@ -101,16 +105,17 @@ matrices and the integrals.
   tall as the form, except on phones, where they are all below the graph.
   `NonlinearGraph` links the guesses with dashed lines.
 - **Function plot** — `PlotBloc` keeps the functions and the traced point.
-  `ExpressionEvaluator.tryParse` reads what people type, which
-  `String.toExpression` first rewrites in the syntax of the `equations`
-  package. Tapping the graph traces the closest curve. The functions are in
-  `FunctionsCard` beside or below the graph, and in `FunctionsSheet` on phones.
-  The visible part of the plane is not in the bloc: `PlotGraph` owns it.
+  `ExpressionEvaluator.tryParse`, in `solvo_solvers_repository`, reads what
+  people type, which `String.toExpression` first rewrites in the syntax of the
+  `equations` package. Tapping the graph traces the closest curve. The
+  functions are in `FunctionsCard` beside or below the graph, and in
+  `FunctionsSheet` on phones. The visible part of the plane is not in the bloc:
+  `PlotGraph` owns it.
 - **Integrals** — `IntegralBloc` keeps the texts, the rule and the number of
-  intervals. `IntegralSolver` calculates every rule at once, so choosing
-  another one only changes what is highlighted. Editing a text or moving the
-  slider removes the solution, and only the button (or submitting a field)
-  calculates a new one. The adaptive rule is skipped for functions that
+  intervals. `IntegralSolver`, in `solvo_solvers_repository`, calculates every
+  rule at once, so choosing another one only changes what is highlighted.
+  Editing a text or moving the slider removes the solution, and only the button
+  (or submitting a field) calculates a new one. The adaptive rule is skipped for functions that
   oscillate too much, because it would freeze the application; without its
   result, the page warns that the others may be wrong. Desktops have
   `RuleSelector` and `RuleTable`, smaller windows have `RuleList`.
@@ -146,6 +151,6 @@ matrices and the integrals.
   blocs and the history in a `MemoryStorage`. `createHistory`,
   `solveIntegral`, `solveEquation`, `solvePolynomial`, `solveSystem` and
   `analyzeMatrix` create the data to show.
-- Depends on `solvo_ui`, `solvo_equations_painter` and
-  `solvo_history_repository`.
+- Depends on `solvo_ui`, `solvo_equations_painter`,
+  `solvo_history_repository` and `solvo_solvers_repository`.
 - No flavors.

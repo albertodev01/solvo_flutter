@@ -2,15 +2,13 @@ import 'dart:async';
 
 import 'package:equations/equations.dart' show Complex;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:solvo_app/features/app/extensions/complex_extension.dart';
-import 'package:solvo_app/features/app/extensions/double_extension.dart';
-import 'package:solvo_app/features/app/extensions/string_extension.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
 import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_event.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_state.dart';
 import 'package:solvo_app/features/matrix/model/matrix_analyzer.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template matrix_bloc}
 /// Reads a square matrix typed by the user and analyzes it.

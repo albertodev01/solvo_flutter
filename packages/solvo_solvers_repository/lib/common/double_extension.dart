@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:solvo_app/features/app/extensions/int_extension.dart';
+import 'package:solvo_solvers_repository/common/int_extension.dart';
 
 /// How many digits results are rounded to, counting from the first one that
 /// isn't zero.

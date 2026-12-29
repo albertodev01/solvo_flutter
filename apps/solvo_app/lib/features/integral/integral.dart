@@ -1,11 +1,8 @@
 export 'bloc/integral_bloc.dart';
 export 'bloc/integral_event.dart';
 export 'bloc/integral_state.dart';
-export 'model/definite_integral.dart';
+export 'extensions/integration_rule_extension.dart';
 export 'model/integral_field.dart';
-export 'model/integral_solution.dart';
-export 'model/integral_solver.dart';
-export 'model/integration_rule.dart';
 export 'view/integral_view.dart';
 export 'widget/integral_form.dart';
 export 'widget/integral_graph.dart';
