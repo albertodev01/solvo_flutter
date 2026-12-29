@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:equations/equations.dart' show Algebraic, Complex;
+import 'package:solvo_solvers_repository/common/complex_extension.dart';
 import 'package:solvo_solvers_repository/common/plane_bounds.dart';
 import 'package:solvo_solvers_repository/polynomial/polynomial_plot.dart';
 import 'package:solvo_solvers_repository/polynomial/polynomial_root.dart';
@@ -75,13 +76,9 @@ class PolynomialSolver {
     return value.real.isFinite && value.imaginary.isFinite;
   }
 
+  /// Removes the part of [value] that is tiny compared to the other one.
   Complex _withoutNoise(Complex value) {
-    final limit = value.abs() * _noise;
-
-    return Complex(
-      value.real.abs() <= limit ? 0 : value.real,
-      value.imaginary.abs() <= limit ? 0 : value.imaginary,
-    );
+    return value.withoutNoise(value.abs() * _noise);
   }
 
   /// Groups the roots that are one repeated root, which the solver returns as
