@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/layout/layout.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/l10n/l10n.dart';

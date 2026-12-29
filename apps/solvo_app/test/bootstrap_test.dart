@@ -4,8 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:solvo_app/app/app.dart';
 import 'package:solvo_app/bootstrap.dart';
-import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 void main() {

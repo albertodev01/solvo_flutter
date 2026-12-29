@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/layout/layout.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
+import 'package:solvo_app/core/theme/theme.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
@@ -11,8 +13,8 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// calculations.
 ///
 /// The content is centered when the window is taller than it, and scrolls
-/// otherwise. The navigation around the page comes from [AppShell], except for
-/// the [ThemeModeToggle] on phones, because [AppBottomBar] has no room for it.
+/// otherwise. The navigation around the page comes from the shell, except for
+/// the [ThemeModeToggle] on phones, because the bottom bar has no room for it.
 /// {@endtemplate}
 class HomeView extends StatelessWidget {
   /// {@macro home_view}

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:solvo_app/features/app/model/app_destination.dart';
-import 'package:solvo_app/features/app/model/matrix_position.dart';
+import 'package:solvo_app/core/matrices/matrix_position.dart';
+import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_event.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_state.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';

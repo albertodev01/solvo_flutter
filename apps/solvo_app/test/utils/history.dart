@@ -1,4 +1,5 @@
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/app/app.dart';
+import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 /// Creates a past calculation, which is different for every [index].

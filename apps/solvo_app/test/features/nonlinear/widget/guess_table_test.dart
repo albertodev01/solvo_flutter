@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/core/result/result.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 
 import '../../../utils/nonlinear.dart';

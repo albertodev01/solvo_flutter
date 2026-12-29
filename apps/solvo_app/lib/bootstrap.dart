@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:solvo_app/features/app/app.dart';
+import 'package:solvo_app/app/app.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 /// Creates the objects shared by the whole application, provides them above

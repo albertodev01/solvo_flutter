@@ -1,14 +1,8 @@
 # Bloc examples
 
-Canonical bloc event and state code for this monorepo. The rules these
-illustrate are in
-[../rules/state-management-bloc.md](../rules/state-management-bloc.md) — read
-this file when you need a full worked example to copy.
+Canonical bloc code to copy.
 
 ## Event classes
-
-A sealed base class extending `Equatable` that does **not** override `props`;
-each variant overrides `props` with its own fields.
 
 ```dart
 /// {@template my_base_event}
@@ -32,9 +26,6 @@ class MyBaseInitialized extends MyBaseEvent {
 ```
 
 ## State class
-
-Extends `Equatable`, defines `copyWith`, and exposes ready-to-use values for
-the UI.
 
 ```dart
 /// {@template my_state}

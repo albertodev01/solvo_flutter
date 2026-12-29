@@ -18,8 +18,3 @@
 17. **Formatters/sanitizers/validation** — Define and reuse for fields centrally.
 
 Bloc events should be modeled as **sealed classes** extending `Equatable`. The top-level sealed event class must not override `props`; each concrete event subclass overrides `props` with its own fields. The state class of a bloc must extend `Equatable` and define a `copyWith` method.
-
-## Examples
-
-Canonical event and state code: [../examples/bloc.md](../examples/bloc.md).
-Read it before writing a new bloc's event or state classes.

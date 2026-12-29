@@ -8,6 +8,5 @@
 - **Functions:** Short, single-purpose (aim for around 20-25 lines). Use arrow syntax for one-line functions.
 - **Immutability:** Prefer immutable data; widgets (especially `StatelessWidget`) must be immutable.
 - **Errors:** Handle errors explicitly; do not fail silently.
-- **Widgets:** Use standalone widget classes and avoid functions that return widgets.
 
 Style and lint are enforced by the root `analysis_options.yaml`.
