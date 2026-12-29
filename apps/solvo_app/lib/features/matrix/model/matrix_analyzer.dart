@@ -4,15 +4,16 @@ import 'package:equations/equations.dart'
     show
         Complex,
         ComplexMatrix,
-        Matrix,
         MatrixException,
         RealMatrix,
         SystemSolverException;
 import 'package:solvo_app/features/app/extensions/complex_extension.dart';
+import 'package:solvo_app/features/app/extensions/complex_matrix_extension.dart';
 import 'package:solvo_app/features/app/extensions/int_extension.dart';
+import 'package:solvo_app/features/app/extensions/string_extension.dart';
+import 'package:solvo_app/features/app/model/matrix_factor.dart';
 import 'package:solvo_app/features/matrix/model/decomposition.dart';
 import 'package:solvo_app/features/matrix/model/matrix_analysis.dart';
-import 'package:solvo_app/features/matrix/model/matrix_factor.dart';
 
 /// {@template matrix_analyzer}
 /// Calculates the [MatrixAnalysis] of a square matrix.
@@ -21,15 +22,7 @@ final class MatrixAnalyzer {
   /// {@macro matrix_analyzer}
   const new();
 
-  /// The largest value a matrix can have. With larger ones, the determinant
-  /// may be too big for a [double].
-  static const maxValue = 1e50;
-
-  /// Values this small, compared to the largest one of the same matrix, are
-  /// rounding errors.
-  static const _noise = 1e-13;
-
-  /// The same as [_noise], for the coefficients of the characteristic
+  /// The same as [matrixNoise], for the coefficients of the characteristic
   /// polynomial. It is smaller because their sizes can be very different.
   static const _coefficientNoise = 1e-15;
 
@@ -38,15 +31,8 @@ final class MatrixAnalyzer {
   /// the rest.
   static const _eigenvalueNoise = 1e-7;
 
-  /// How many digits the values of real matrices are rounded to.
-  static const _realDigits = 5;
-
-  /// How many digits the values of complex matrices are rounded to. There are
-  /// fewer because each value has two parts.
-  static const _complexDigits = 3;
-
   /// Analyzes the square matrix with the given [rows], whose values must not
-  /// be larger than [maxValue].
+  /// be larger than [maxCellValue].
   MatrixAnalysis analyze(List<List<Complex>> rows) {
     final size = rows.length;
     final matrix = ComplexMatrix.fromData(
@@ -54,8 +40,8 @@ final class MatrixAnalyzer {
       columns: size,
       data: rows,
     );
-    final isComplex = matrix.flattenData.any((value) => value.imaginary != 0);
-    final isHermitian = matrix == _conjugateTranspose(matrix);
+    final isComplex = !matrix.isReal;
+    final isHermitian = matrix.isHermitian;
     final rank = matrix.rank();
     final determinant = rank < size
         ? const Complex.zero()
@@ -77,7 +63,7 @@ final class MatrixAnalyzer {
         determinant: determinant,
         isReal: !isComplex || isHermitian,
       ),
-      transpose: _factor('Aᵀ', matrix.transpose()),
+      transpose: matrix.transpose().toFactor('Aᵀ'),
       inverse: _inverse(matrix),
       decompositions: _decompositions(
         matrix,
@@ -88,7 +74,7 @@ final class MatrixAnalyzer {
   }
 
   List<String> _eigenvalues(ComplexMatrix matrix) {
-    final noise = _largest(matrix) * _noise;
+    final noise = matrix.largestSize * matrixNoise;
     final values =
         matrix.eigenvalues().map((value) {
           final size = value.abs() * _eigenvalueNoise;
@@ -113,7 +99,7 @@ final class MatrixAnalyzer {
     required bool isReal,
   }) {
     final degree = matrix.rowCount;
-    final largest = _largest(matrix);
+    final largest = matrix.largestSize;
     final coefficients = matrix.characteristicPolynomial().coefficients;
     final buffer = StringBuffer(_power(degree));
 
@@ -152,7 +138,7 @@ final class MatrixAnalyzer {
 
   MatrixFactor? _inverse(ComplexMatrix matrix) {
     try {
-      return _factor('A⁻¹', matrix.inverse());
+      return matrix.inverse().toFactor('A⁻¹');
     } on MatrixException {
       return null;
     }
@@ -170,13 +156,13 @@ final class MatrixAnalyzer {
 
     return {
       Decomposition.lu: [
-        _factor('P', permutation),
-        _factor('L', lower),
-        _factor('U', upper),
+        permutation.toFactor('P'),
+        lower.toFactor('L'),
+        upper.toFactor('U'),
       ],
       Decomposition.qr: [
-        _factor('Q', q),
-        _factor('R', r),
+        q.toFactor('Q'),
+        r.toFactor('R'),
       ],
       Decomposition.cholesky: ?_cholesky(
         matrix,
@@ -184,9 +170,9 @@ final class MatrixAnalyzer {
         isHermitian: isHermitian,
       ),
       Decomposition.svd: [
-        _factor('U', u),
-        _factor('Σ', sigma),
-        _factor('V$symbol', _conjugateTranspose(v)),
+        u.toFactor('U'),
+        sigma.toFactor('Σ'),
+        v.conjugateTranspose().toFactor('V$symbol'),
       ],
       Decomposition.eigen: ?_eigen(matrix, isComplex: isComplex),
     };
@@ -205,7 +191,7 @@ final class MatrixAnalyzer {
 
     try {
       final [lower, upper] = matrix.choleskyDecomposition();
-      return [_factor('L', lower), _factor('L$symbol', upper)];
+      return [lower.toFactor('L'), upper.toFactor('L$symbol')];
     } on SystemSolverException {
       return null;
     }
@@ -215,7 +201,7 @@ final class MatrixAnalyzer {
     try {
       final realFactors = isComplex ? null : _realEigen(matrix);
       final [v, d, inverse] = realFactors ?? matrix.eigenDecomposition();
-      return [_factor('V', v), _factor('D', d), _factor('V⁻¹', inverse)];
+      return [v.toFactor('V'), d.toFactor('D'), inverse.toFactor('V⁻¹')];
     } on MatrixException {
       return null;
     }
@@ -248,54 +234,11 @@ final class MatrixAnalyzer {
         .toList();
   }
 
-  ComplexMatrix _conjugateTranspose(Matrix<Complex> matrix) {
-    return ComplexMatrix.fromFlattenedData(
-      rows: matrix.columnCount,
-      columns: matrix.rowCount,
-      data: matrix
-          .transpose()
-          .flattenData
-          .map((value) => value.conjugate())
-          .toList(),
-    );
-  }
-
-  MatrixFactor _factor(String name, Matrix<Complex> matrix) {
-    final noise = _largest(matrix) * _noise;
-    final rows = matrix.toListOfList().map(
-      (row) => row.map((value) => _clean(value, noise: noise)).toList(),
-    );
-    final isReal = rows.every((row) => row.every((v) => v.imaginary == 0));
-
-    return MatrixFactor(
-      name: name,
-      rows: rows
-          .map(
-            (row) => row
-                .map(
-                  (value) => value.format(
-                    digits: isReal ? _realDigits : _complexDigits,
-                    compact: true,
-                  ),
-                )
-                .toList(),
-          )
-          .toList(),
-    );
-  }
-
-  /// The size of the largest value of [matrix].
-  double _largest(Matrix<Complex> matrix) {
-    return matrix.flattenData.map((value) => value.abs()).reduce(math.max);
-  }
-
-  /// Removes the parts of [value] that are only rounding errors.
+  /// Removes the parts of [value] that are only rounding errors. When the exact
+  /// value [isReal], the whole imaginary part is one.
   Complex _clean(Complex value, {double noise = 0, bool isReal = false}) {
     final Complex(:real, :imaginary) = value;
 
-    return Complex(
-      real.abs() <= noise ? 0 : real,
-      isReal || imaginary.abs() <= noise ? 0 : imaginary,
-    );
+    return Complex(real, isReal ? 0 : imaginary).withoutNoise(noise);
   }
 }

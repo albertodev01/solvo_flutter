@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_bloc.dart';
 import 'package:solvo_app/features/matrix/model/decomposition.dart';
-import 'package:solvo_app/features/matrix/model/matrix_position.dart';
 
 /// {@template matrix_event}
 /// Base event class for the [MatrixBloc] bloc.

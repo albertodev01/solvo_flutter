@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
@@ -95,7 +96,7 @@ class _NonlinearFormState extends State<NonlinearForm> {
         label: l10n.nonlinearMaxStepsLabel,
         hintText: '50',
         errorText: l10n.nonlinearInvalidMaxSteps(
-          NonlinearEquation.maxStepsLimit,
+          maxStepsLimit,
         ),
         controller: _controllers[NonlinearField.maxSteps],
         form: widget,

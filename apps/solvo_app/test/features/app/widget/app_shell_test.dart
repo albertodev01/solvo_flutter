@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/home/home.dart';
+import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 import '../../../utils/test_material_app.dart';
@@ -104,10 +105,7 @@ void main() {
       await tester.tap(find.text(tester.l10n.solverTabSystem));
       await tester.pumpAndSettle();
 
-      expect(
-        tester.widget<ComingSoonView>(find.byType(ComingSoonView)).destination,
-        AppDestination.system,
-      );
+      expect(find.byType(SystemView), findsOneWidget);
     });
   });
 }

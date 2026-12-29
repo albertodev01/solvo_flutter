@@ -3,6 +3,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 
 import '../../../utils/test_material_app.dart';

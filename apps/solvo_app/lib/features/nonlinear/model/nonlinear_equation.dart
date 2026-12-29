@@ -19,9 +19,6 @@ class NonlinearEquation extends Equatable {
     required this.startLabels,
   });
 
-  /// The largest number of steps that the user can ask for.
-  static const maxStepsLimit = 100;
-
   /// Evaluates the function, which is equal to zero in the equation.
   final ExpressionEvaluator evaluator;
 
@@ -62,20 +59,6 @@ class NonlinearEquation extends Equatable {
     }).toList();
   }
 
-  /// Reads a tolerance typed by the user, or returns null when [text] isn't a
-  /// positive number.
-  static double? parseTolerance(String text) {
-    final value = text.toNumber();
-    return value != null && value > 0 ? value : null;
-  }
-
-  /// Reads a number of steps typed by the user, or returns null when [text]
-  /// isn't a whole number between 1 and [maxStepsLimit].
-  static int? parseMaxSteps(String text) {
-    final value = int.tryParse(text.trim());
-    return value != null && value >= 1 && value <= maxStepsLimit ? value : null;
-  }
-
   /// Reads an equation typed by the user, or returns null when any of the
   /// texts is not valid.
   ///
@@ -89,8 +72,8 @@ class NonlinearEquation extends Equatable {
   }) {
     final evaluator = ExpressionEvaluator.tryParse(functionText);
     final starts = startTexts.map((text) => text.toNumber()).nonNulls.toList();
-    final tolerance = parseTolerance(toleranceText);
-    final maxSteps = parseMaxSteps(maxStepsText);
+    final tolerance = toleranceText.toTolerance();
+    final maxSteps = maxStepsText.toMaxSteps();
     if (evaluator == null ||
         starts.length != startTexts.length ||
         tolerance == null ||

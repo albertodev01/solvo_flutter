@@ -7,6 +7,7 @@ import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
+import 'package:solvo_app/features/system/system.dart';
 
 /// {@template app_router}
 /// The router of the Solvo application.
@@ -75,7 +76,10 @@ class AppRouter {
               key: _keyOf(state),
               parameters: state.uri.queryParameters,
             ),
-            _ => ComingSoonView(destination: destination),
+            AppDestination.system => SystemView(
+              key: _keyOf(state),
+              parameters: state.uri.queryParameters,
+            ),
           },
         ),
       ],

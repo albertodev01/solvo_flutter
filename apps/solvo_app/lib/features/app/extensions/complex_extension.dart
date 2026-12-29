@@ -1,8 +1,20 @@
 import 'package:equations/equations.dart' show Complex;
 import 'package:solvo_app/features/app/extensions/double_extension.dart';
 
-/// Extension method on [Complex].
+/// Extension methods on [Complex].
 extension ComplexExtension on Complex {
+  /// Whether neither the real nor the imaginary part is zero.
+  bool get hasTwoParts => real != 0 && imaginary != 0;
+
+  /// Removes the parts of this number that are not larger than [noise], because
+  /// they are only rounding errors.
+  Complex withoutNoise(double noise) {
+    return Complex(
+      real.abs() <= noise ? 0 : real,
+      imaginary.abs() <= noise ? 0 : imaginary,
+    );
+  }
+
   /// Formats this number as `a + bi`, leaving out the parts that are zero.
   ///
   /// Each part is rounded to [digits] like in [DoubleExtension.format]. Where

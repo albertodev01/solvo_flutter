@@ -48,22 +48,6 @@ void main() {
       expect(parse(maxSteps: ''), isNull);
     });
 
-    test('only accepts positive tolerances', () {
-      expect(NonlinearEquation.parseTolerance('1e-10'), 1e-10);
-      expect(NonlinearEquation.parseTolerance('0,01'), 0.01);
-      for (final text in ['', '0', '-1', 'x']) {
-        expect(NonlinearEquation.parseTolerance(text), isNull);
-      }
-    });
-
-    test('only accepts a whole number of steps up to the limit', () {
-      expect(NonlinearEquation.parseMaxSteps('1'), 1);
-      expect(NonlinearEquation.parseMaxSteps('100'), 100);
-      for (final text in ['', '0', '-1', '1.5', '101', 'x']) {
-        expect(NonlinearEquation.parseMaxSteps(text), isNull);
-      }
-    });
-
     test('describes the equation with its starting points', () {
       expect(createEquation().label, 'cos(x) - x = 0, x₀ = 2');
       expect(

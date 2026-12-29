@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template section_pair}
@@ -11,6 +10,8 @@ class SectionPair extends StatelessWidget {
   const new({
     required this.first,
     required this.second,
+    this.firstFlex = 1,
+    this.secondFlex = 1,
     super.key,
   });
 
@@ -20,6 +21,12 @@ class SectionPair extends StatelessWidget {
   /// The section on the right, or below.
   final Widget second;
 
+  /// How wide [first] is compared to [second], when they are side by side.
+  final int firstFlex;
+
+  /// How wide [second] is compared to [first], when they are side by side.
+  final int secondFlex;
+
   /// The smallest width with the sections side by side.
   static const minWidth = 760.0;
 
@@ -28,10 +35,15 @@ class SectionPair extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth >= minWidth) {
-          return EqualHeightGrid(
-            columns: 2,
-            gap: SolvoSpacing.s16,
-            children: [first, second],
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: SolvoSpacing.s16,
+              children: [
+                Expanded(flex: firstFlex, child: first),
+                Expanded(flex: secondFlex, child: second),
+              ],
+            ),
           );
         }
         return Column(

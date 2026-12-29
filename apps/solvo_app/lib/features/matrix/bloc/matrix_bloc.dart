@@ -6,10 +6,10 @@ import 'package:solvo_app/features/app/extensions/complex_extension.dart';
 import 'package:solvo_app/features/app/extensions/double_extension.dart';
 import 'package:solvo_app/features/app/extensions/string_extension.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
+import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_event.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_state.dart';
 import 'package:solvo_app/features/matrix/model/matrix_analyzer.dart';
-import 'package:solvo_app/features/matrix/model/matrix_position.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 /// {@template matrix_bloc}
@@ -155,16 +155,6 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
     );
   }
 
-  /// The value of a cell, which is zero when it is empty or was never edited,
-  /// or null when it can't be used.
-  static Complex? _read(String? text) {
-    if (text == null || text.trim().isEmpty) {
-      return const Complex.zero();
-    }
-
-    final value = text.toComplex();
-    return value == null || value.abs() > MatrixAnalyzer.maxValue
-        ? null
-        : value;
-  }
+  /// The value of a cell, which has no text when it was never edited.
+  static Complex? _read(String? text) => (text ?? '').toCellValue();
 }

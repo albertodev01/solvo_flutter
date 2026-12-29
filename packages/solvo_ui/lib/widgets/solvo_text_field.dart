@@ -41,6 +41,7 @@ class SolvoTextField extends StatelessWidget {
     this.autofocus = false,
     this.dense = false,
     this.fontSize = _defaultFontSize,
+    this.fillColor,
     super.key,
   });
 
@@ -103,6 +104,12 @@ class SolvoTextField extends StatelessWidget {
   /// of a row are equally tall.
   final double fontSize;
 
+  /// The background while the field doesn't have the focus, to tell apart some
+  /// of the fields in a grid.
+  ///
+  /// When null, it is the one of all the other fields.
+  final Color? fillColor;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -164,7 +171,7 @@ class SolvoTextField extends StatelessWidget {
       fillColor: WidgetStateColor.resolveWith(
         (states) => states.contains(WidgetState.focused)
             ? colors.surfaceFocused
-            : colors.background,
+            : fillColor ?? colors.background,
       ),
       hoverColor: Colors.transparent,
       isDense: true,

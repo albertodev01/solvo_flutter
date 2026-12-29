@@ -64,6 +64,21 @@ void main() {
       }
     });
 
+    test('draws the visible part of a solid guide as one line', () {
+      final canvas = paintGuides([
+        guide(
+          const Offset(2, -1000000),
+          const Offset(2, 1000000),
+        ).copyWith(isDashed: false),
+      ]);
+
+      final (path, _) = canvas.paths.single;
+      expect(path.computeMetrics(), hasLength(1));
+      expect(path.getBounds().left, closeTo(120, 1e-3));
+      // The line continues for its own width outside the graph.
+      expect(path.getBounds().height, closeTo(203, 1e-3));
+    });
+
     test('skips the guides that are not visible', () {
       final canvas = paintGuides([
         guide(const Offset(20, 0), const Offset(30, 0)),

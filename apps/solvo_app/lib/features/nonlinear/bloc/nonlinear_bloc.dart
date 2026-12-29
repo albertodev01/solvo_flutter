@@ -119,10 +119,8 @@ class NonlinearBloc extends Bloc<NonlinearEvent, NonlinearState> {
         if (ExpressionEvaluator.tryParse(functionText) == null)
           NonlinearField.function,
         ...startFields.where((field) => state.textOf(field).toNumber() == null),
-        if (NonlinearEquation.parseTolerance(toleranceText) == null)
-          NonlinearField.tolerance,
-        if (NonlinearEquation.parseMaxSteps(maxStepsText) == null)
-          NonlinearField.maxSteps,
+        if (toleranceText.toTolerance() == null) NonlinearField.tolerance,
+        if (maxStepsText.toMaxSteps() == null) NonlinearField.maxSteps,
       },
       solution: () => solution,
     );

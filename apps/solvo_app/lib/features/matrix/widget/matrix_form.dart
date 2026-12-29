@@ -1,13 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
-
-/// Called when the user types [text] in the cell at [position].
-typedef MatrixCellCallback = void Function(
-  MatrixPosition position,
-  String text,
-);
 
 /// {@template matrix_form}
 /// The size and the cells of the matrix, with the button that analyzes it.
@@ -64,21 +59,14 @@ class MatrixForm extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: SolvoSpacing.s16,
         children: [
-          SolvoSegmentedControl<int>(
-            segments: List.generate(
-              MatrixState.maxSize - MatrixState.minSize + 1,
-              (index) {
-                final value = MatrixState.minSize + index;
-                return SolvoSegment(value: value, label: '$value x $value');
-              },
-            ),
-            selected: size,
+          MatrixSizeControl(
+            size: size,
+            minSize: MatrixState.minSize,
+            maxSize: MatrixState.maxSize,
             onChanged: onSizeChanged,
-            expanded: true,
-            semanticsLabel: l10n.matrixSizeLabel,
           ),
           MatrixGrid(
-            size: size,
+            columnCount: size,
             gap: hasButtons ? SolvoSpacing.s4 : SolvoSpacing.s8,
             cells: List.generate(size * size, (index) {
               final position = (row: index ~/ size, column: index % size);
@@ -89,20 +77,10 @@ class MatrixForm extends StatelessWidget {
               );
             }),
           ),
-          if (invalidCells.isEmpty)
-            Text(
-              hasButtons ? l10n.matrixTapHint : l10n.matrixInputHint,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            )
-          else
-            SolvoFeedback(
-              variant: SolvoFeedbackVariant.error,
-              title: l10n.matrixInvalidTitle,
-              message: l10n.matrixInvalidMessage,
-            ),
+          MatrixInputMessage(
+            hasInvalidCells: invalidCells.isNotEmpty,
+            hasButtons: hasButtons,
+          ),
           SolvoButton(
             label: l10n.matrixSubmitAction,
             variant: SolvoButtonVariant.accent,
@@ -128,29 +106,20 @@ class _Cell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onCellSelected = form.onCellSelected;
-    final label = context.l10n.matrixCellLabel(
-      position.row + 1,
-      position.column + 1,
-    );
-    final text = form.cells[position] ?? '';
-    final isInvalid = form.invalidCells.contains(position);
 
-    if (onCellSelected == null) {
-      return MatrixCellField(
-        label: label,
-        text: text,
-        isInvalid: isInvalid,
-        onEdited: (text) => form.onCellEdited(position, text),
-        onSubmitted: form.onSubmitted,
-      );
-    }
-
-    return MatrixCellButton(
-      label: label,
-      text: text,
+    return MatrixCell(
+      label: context.l10n.matrixCellLabel(
+        position.row + 1,
+        position.column + 1,
+      ),
+      text: form.cells[position] ?? '',
       isSelected: position == form.selectedCell,
-      isInvalid: isInvalid,
-      onPressed: () => onCellSelected(position),
+      isInvalid: form.invalidCells.contains(position),
+      onEdited: (text) => form.onCellEdited(position, text),
+      onSelected: onCellSelected == null
+          ? null
+          : () => onCellSelected(position),
+      onSubmitted: form.onSubmitted,
     );
   }
 }

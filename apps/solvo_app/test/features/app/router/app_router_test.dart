@@ -8,6 +8,7 @@ import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
+import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 
 import '../../../utils/tester_extension.dart';
@@ -104,34 +105,10 @@ void main() {
       expect(find.byType(IntegralView), findsOneWidget);
     });
 
-    testWidgets('opens the tools to come from their link', (tester) async {
-      const ready = {
-        AppDestination.home,
-        AppDestination.polynomial,
-        AppDestination.nonlinear,
-        AppDestination.plot,
-        AppDestination.matrix,
-        AppDestination.integral,
-      };
-      final tools = AppDestination.values.where(
-        (value) => !ready.contains(value),
-      );
+    testWidgets('opens the systems from their link', (tester) async {
+      await tester.pumpSolvoApp(location: systemPagePath);
 
-      for (final tool in tools) {
-        await tester.pumpSolvoApp(location: tool.path);
-
-        expect(
-          tester.widget<ComingSoonView>(find.byType(ComingSoonView)),
-          isA<ComingSoonView>().having(
-            (view) => view.destination,
-            'destination',
-            tool,
-          ),
-        );
-
-        // Starts the next iteration with a new application and router.
-        await tester.pumpWidget(const SizedBox.shrink());
-      }
+      expect(find.byType(SystemView), findsOneWidget);
     });
 
     testWidgets('opens a tool from its card on the home page', (tester) async {
@@ -200,6 +177,38 @@ void main() {
       final texts = List.generate(4, (index) => textAt(tester, index));
       expect(texts, ['1/2', '2,5', '', '3+2i']);
       expect(find.byType(MatrixDecompositions), findsOneWidget);
+    });
+
+    testWidgets('opens a past system with its results', (tester) async {
+      tester.setWindowSize(desktopSize);
+      await pumpHistory(
+        tester,
+        const HistoryEntry(
+          tool: 'system',
+          input: '[4, 1 | 5; 1, 3 | 4]',
+          result: 'x = (1, 1)',
+          parameters: {
+            'size': '2',
+            'cells': '4;1;5;1;3;4',
+            'method': 'sor',
+            'w': '1.2',
+            'tol': '1e-12',
+            'n': '30',
+            'x0': ';2',
+          },
+        ),
+      );
+
+      await openEntry(tester);
+
+      final texts = List.generate(11, (index) => textAt(tester, index));
+      expect(texts, [
+        ...['4', '1', '5', '1', '3', '4'],
+        ...['1.2', '1e-12', '30'],
+        ...['', '2'],
+      ]);
+      expect(find.text('x₁ = 1'), findsOneWidget);
+      expect(find.byType(StepTable), findsOneWidget);
     });
 
     testWidgets('opens a past polynomial equation with its results', (

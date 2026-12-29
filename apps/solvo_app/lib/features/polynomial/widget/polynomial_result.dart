@@ -100,105 +100,41 @@ class _Solution extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s8,
       children: [
-        ...solution.roots.map((root) => _RootTile(root: root)),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: SolvoSpacing.s8),
-          child: Divider(
-            height: SolvoSpacing.s2,
-            thickness: SolvoSpacing.s2,
-            color: context.colors.border,
+        ...solution.roots.map(
+          (root) => ResultTile(
+            text: root.text,
+            trailing: root.multiplicity > 1
+                ? _MultiplicityPill(text: root.multiplicityText)
+                : null,
           ),
+        ),
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: SolvoSpacing.s8),
+          child: SectionDivider(),
         ),
         EqualHeightGrid(
           columns: 2,
           gap: SolvoSpacing.s8,
           children: [
-            _PropertyTile(
+            PropertyTile(
               label: l10n.polynomialRootsLabel,
               value: rootCounts.join(', '),
             ),
-            _PropertyTile(
+            PropertyTile(
               label: l10n.polynomialDiscriminantLabel,
               value: solution.discriminant ?? l10n.polynomialNotDefined,
             ),
           ],
         ),
-        _PropertyTile(
+        PropertyTile(
           label: l10n.polynomialFactorsLabel,
           value: solution.factors,
         ),
-        _PropertyTile(
+        PropertyTile(
           label: l10n.polynomialDerivativeLabel,
           value: solution.derivative,
         ),
       ],
-    );
-  }
-}
-
-/// The background of the tiles.
-class _Tile extends StatelessWidget {
-  const new({required this.child});
-
-  final Widget child;
-
-  /// The style of the values.
-  static TextStyle? valueStyleOf(BuildContext context) {
-    return context.textTheme.titleMedium?.copyWith(
-      color: context.colors.textHeading,
-      fontSize: 18,
-      fontWeight: FontWeight.w800,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: context.colors.background,
-          borderRadius: SolvoBorderRadius.r12,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: SolvoSpacing.s16,
-            vertical: SolvoSpacing.s12,
-          ),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-/// A root on one line, which shrinks when it is too long.
-class _RootTile extends StatelessWidget {
-  const new({required this.root});
-
-  final PolynomialRoot root;
-
-  @override
-  Widget build(BuildContext context) {
-    return _Tile(
-      child: Row(
-        spacing: SolvoSpacing.s12,
-        children: [
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                root.text,
-                maxLines: 1,
-                style: _Tile.valueStyleOf(context),
-              ),
-            ),
-          ),
-          if (root.multiplicity > 1)
-            _MultiplicityPill(text: root.multiplicityText),
-        ],
-      ),
     );
   }
 }
@@ -231,31 +167,6 @@ class _MultiplicityPill extends StatelessWidget {
             fontWeight: FontWeight.w800,
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// A property with its name, on as many lines as it needs.
-class _PropertyTile extends StatelessWidget {
-  const new({
-    required this.label,
-    required this.value,
-  });
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return _Tile(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: SolvoSpacing.s4,
-        children: [
-          SolvoFieldLabel(label),
-          Text(value, style: _Tile.valueStyleOf(context)),
-        ],
       ),
     );
   }

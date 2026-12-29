@@ -4,14 +4,6 @@
   "@appName": {
     "description": "The name of the app"
   },
-  "comingSoonMessage": "We're still working on this tool.",
-  "@comingSoonMessage": {
-    "description": "Shown on the page of a tool that is not available yet"
-  },
-  "comingSoonTitle": "Coming soon",
-  "@comingSoonTitle": {
-    "description": "Title shown on the page of a tool that is not available yet"
-  },
   "darkMode": "Dark mode",
   "@darkMode": {
     "description": "What screen readers announce for the toggle between the light and the dark theme"
@@ -882,6 +874,18 @@
   "@solverTabSystem": {
     "description": "Tab of the systems of equations tool on phones"
   },
+  "systemBackSubstitutionTitle": "Back substitution",
+  "@systemBackSubstitutionTitle": {
+    "description": "Title of the calculations of each unknown, from the last to the first, after the Gauss method"
+  },
+  "systemChangeHeader": "Change",
+  "@systemChangeHeader": {
+    "description": "Header of the column with the largest change of the values in each step of an iterative method"
+  },
+  "systemCholeskyFactorsTitle": "Cholesky factors",
+  "@systemCholeskyFactorsTitle": {
+    "description": "Title of the card with the matrices of the Cholesky method"
+  },
   "systemDescription": "Gauss, LU, Cholesky, Jacobi, Gauss–Seidel, SOR.",
   "@systemDescription": {
     "description": "Description of the systems of equations tool on its home card"
@@ -890,8 +894,198 @@
   "@systemDescriptionShort": {
     "description": "Description of the systems of equations tool on its home card, on phones"
   },
+  "systemDirectLabel": "Direct",
+  "@systemDirectLabel": {
+    "description": "Label of the group of methods that calculate the solution directly"
+  },
+  "systemDominantLabel": "Diagonally dominant",
+  "@systemDominantLabel": {
+    "description": "Name of the property of a matrix whose diagonal has the largest values"
+  },
+  "systemEliminationTitle": "After elimination",
+  "@systemEliminationTitle": {
+    "description": "Title of the card with the matrix calculated by the Gauss method"
+  },
+  "systemEmptyMessage": "Solve the system to see its solution",
+  "@systemEmptyMessage": {
+    "description": "Shown in place of the solution before the first calculation"
+  },
+  "systemFormTitle": "Augmented matrix [A | b]",
+  "@systemFormTitle": {
+    "description": "Title of the card with the coefficients and the known values of the system"
+  },
+  "systemGraphLabel": "Graph of {first} and {second}, which cross at the solution",
+  "@systemGraphLabel": {
+    "description": "Description of the graph of a system with two unknowns, for screen readers",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "systemInvalidMaxSteps": "From 1 to {max}",
+  "@systemInvalidMaxSteps": {
+    "description": "Error below the field of the maximum number of steps",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "systemInvalidRelaxation": "Between 0 and 2",
+  "@systemInvalidRelaxation": {
+    "description": "Error below the field of the relaxation, which can't be 0 or 2"
+  },
+  "systemInvalidTolerance": "Not a positive number",
+  "@systemInvalidTolerance": {
+    "description": "Error below the field of the tolerance"
+  },
+  "systemIterativeLabel": "Iterative",
+  "@systemIterativeLabel": {
+    "description": "Label of the group of methods that improve the solution step by step"
+  },
+  "systemKnownValueLabel": "Known value {row}",
+  "@systemKnownValueLabel": {
+    "description": "Name of a cell of the known values of the system, read by screen readers and shown while editing it on phones",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "systemLuFactorsTitle": "LU factors",
+  "@systemLuFactorsTitle": {
+    "description": "Title of the card with the matrices of the LU method"
+  },
+  "systemManySolutionsMessage": "Some of the equations follow from the others, so they are not enough to find every unknown.",
+  "@systemManySolutionsMessage": {
+    "description": "Explains why the system has infinitely many solutions"
+  },
+  "systemManySolutionsTitle": "Infinitely many solutions",
+  "@systemManySolutionsTitle": {
+    "description": "Headline shown when the system has infinitely many solutions"
+  },
+  "systemMaxStepsLabel": "Max steps",
+  "@systemMaxStepsLabel": {
+    "description": "Label of the field of the maximum number of steps"
+  },
+  "systemMethodTitle": "Method",
+  "@systemMethodTitle": {
+    "description": "Title of the card where the user chooses the method"
+  },
+  "systemNoSolutionMessage": "The equations contradict each other, so no values can satisfy all of them.",
+  "@systemNoSolutionMessage": {
+    "description": "Explains why the system has no solution"
+  },
+  "systemNoSolutionTitle": "No solution",
+  "@systemNoSolutionTitle": {
+    "description": "Headline shown when the system has no solution"
+  },
+  "systemNotConvergedMessage": "{count, plural, one{The values still change after 1 step. Try a direct method.} other{The values still change after {count} steps. Try a direct method.}}",
+  "@systemNotConvergedMessage": {
+    "description": "Explains why an iterative method failed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemNotConvergedTitle": "{method} does not converge",
+  "@systemNotConvergedTitle": {
+    "description": "Headline shown when an iterative method used all of its steps",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "systemNotRealMessage": "Iterative methods only work with real values. Choose a direct one.",
+  "@systemNotRealMessage": {
+    "description": "Explains why an iterative method can't solve a system with complex values"
+  },
+  "systemOneSolution": "Exactly one",
+  "@systemOneSolution": {
+    "description": "Number of solutions of a system that was solved"
+  },
+  "systemRelaxationLabel": "Relaxation ω",
+  "@systemRelaxationLabel": {
+    "description": "Label of the field of the relaxation of the SOR method"
+  },
+  "systemResidualLabel": "Residual ‖Ax − b‖",
+  "@systemResidualLabel": {
+    "description": "Name of the distance between the two sides of the equations"
+  },
+  "systemRowOrder": "{formula}, with rows in the order {order}",
+  "@systemRowOrder": {
+    "description": "The formula of a decomposition that changes the order of the rows, such as 2, 1, 3",
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "systemSolutionTitle": "Solution",
+  "@systemSolutionTitle": {
+    "description": "Title of the card with the unknowns and the properties of the system"
+  },
+  "systemSolutionsLabel": "Solutions",
+  "@systemSolutionsLabel": {
+    "description": "Label of the number of solutions"
+  },
+  "systemStartLabel": "Starting value of {name}",
+  "@systemStartLabel": {
+    "description": "Name of the field of the starting value of an unknown, for screen readers",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "systemStartsLabel": "Starting values",
+  "@systemStartsLabel": {
+    "description": "Label of the fields of the starting values of an iterative method"
+  },
+  "systemStepsLabel": "Steps",
+  "@systemStepsLabel": {
+    "description": "Label of the number of steps made by an iterative method, and title of the card that lists them"
+  },
+  "systemStepsNote": "It stops when no value changes by more than the tolerance.",
+  "@systemStepsNote": {
+    "description": "Explains when an iterative method stops"
+  },
+  "systemSubmitAction": "Solve",
+  "@systemSubmitAction": {
+    "description": "Button that solves the system"
+  },
   "systemTitle": "Systems of equations",
   "@systemTitle": {
     "description": "Title of the systems of equations page"
+  },
+  "systemToleranceLabel": "Tolerance",
+  "@systemToleranceLabel": {
+    "description": "Label of the field of the tolerance"
+  },
+  "systemUnavailableTitle": "{method} unavailable",
+  "@systemUnavailableTitle": {
+    "description": "Headline shown when a method can't solve the system",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "systemWorkEmptyMessage": "How the method gets there",
+  "@systemWorkEmptyMessage": {
+    "description": "Shown in place of the steps of a method before the first calculation"
+  },
+  "systemZeroOnDiagonalMessage": "It divides by the values on the diagonal of A, and one of them is zero. Reorder the equations, or choose a direct method.",
+  "@systemZeroOnDiagonalMessage": {
+    "description": "Explains why an iterative method can't solve a system with a zero on the diagonal"
   }
 }
