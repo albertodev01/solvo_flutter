@@ -152,6 +152,16 @@ matrices and the integrals.
   blocs and the history in a `MemoryStorage`. `createHistory`,
   `solveIntegral`, `solveEquation`, `solvePolynomial`, `solveSystem` and
   `analyzeMatrix` create the data to show.
+- **Goldens** — `test/solvo_app_golden_test.dart` compares every page, with a
+  result on screen, at the three window sizes, plus a few in dark mode and with
+  large text. It opens the tools from links with their parameters. The file
+  stays at the root of `test/`, so that the paths of the images in
+  `test/golden/` resolve under `solvo_test_optimizer`. Texts are blocks, because
+  tests don't load the fonts. A refactor must not change any image; after
+  changing the interface on purpose, run
+  `fvm flutter test --no-pub --update-goldens test/solvo_app_golden_test.dart`
+  on macOS and look at the new ones.
 - Depends on `solvo_ui`, `solvo_equations_painter`,
-  `solvo_history_repository` and `solvo_solvers_repository`.
+  `solvo_history_repository` and `solvo_solvers_repository`, and on
+  `solvo_test_utils` for the tests.
 - No flavors.

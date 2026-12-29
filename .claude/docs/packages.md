@@ -35,7 +35,7 @@ Layers, from the bottom up:
 | Package | Layer | Purpose | Workspace deps |
 |---------|-------|---------|----------------|
 | `solvo_test_optimizer` | tooling | Concatenates every `*_test.dart` under `test/` into one generated entry point so CI runners finish faster. This is what `melos run test-*` invokes. | — |
-| `solvo_test_utils` | tooling | Shared test helpers, added only under `dev_dependencies`. `TolerantGoldenFileComparator` passes a golden when at most `maxDifferentPixels` pixels differ (32 by default), so anti-aliasing differences between developer machines and the CI runner don't fail goldens; `TolerantGoldenFileComparator.use()` enables it from a package's `test/flutter_test_config.dart`. | — |
+| `solvo_test_utils` | tooling | Shared test helpers, added only under `dev_dependencies`. `TolerantGoldenFileComparator` passes a golden when at most `maxDifferentPixels` pixels differ (32 by default), so anti-aliasing differences between developer machines and the CI runner don't fail goldens; `TolerantGoldenFileComparator.use()` enables it from a package's `test/flutter_test_config.dart`. `WidgetTester.loadSvgPictures()` loads the SVGs on screen, which would otherwise be missing from goldens. | — |
 
 ## Example apps
 

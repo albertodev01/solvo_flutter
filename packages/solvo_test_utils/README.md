@@ -1,6 +1,6 @@
 # Solvo Test Utils
 
-Shared test helpers for the Solvo workspace. Add it under `dev_dependencies` only; it depends on `flutter_test` and must never reach production code.
+Shared test helpers for the Solvo workspace. Add it under `dev_dependencies` only; it depends on `flutter_test` and `flutter_svg`, and must never reach production code.
 
 ```yaml
 dev_dependencies:
@@ -26,3 +26,16 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
 ```
 
 Pass `maxDifferentPixels` to `TolerantGoldenFileComparator.use` to change the tolerance. Golden paths keep resolving from the folder `flutter test` chose, so they work the same when a file runs alone and through `solvo_test_optimizer`.
+
+## SVG pictures in goldens
+
+Assets are read outside of the fake time of the tests, so the SVG pictures of a golden would be missing. Call `loadSvgPictures` before comparing it:
+
+```dart
+await tester.loadSvgPictures();
+
+await expectLater(
+  find.byType(MyWidget),
+  matchesGoldenFile('golden/my_widget.png'),
+);
+```

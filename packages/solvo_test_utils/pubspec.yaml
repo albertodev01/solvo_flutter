@@ -12,5 +12,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: ^2.6.0
   flutter_test:
     sdk: flutter
