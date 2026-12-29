@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:equations/equations.dart' show Complex;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
 import 'package:solvo_app/features/system/bloc/system_event.dart';

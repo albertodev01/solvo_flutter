@@ -99,9 +99,11 @@ solvo_test_utils                → flutter_test (external)
   calculations and saves them in the `Storage` of `hydrated_bloc`
   (`HistoryRepository`, `HistoryEntry`).
 - **`solvo_solvers_repository`** — pure Dart: reads what the user types,
-  calculates and formats the results. It has no localized strings: the app adds
-  them with extensions on its enums. The integrals are there, while the other
-  solvers are still in `solvo_app`.
+  calculates and formats the results. They store the values, and their texts
+  are getters with `Text` at the end. It has no localized strings: the app adds
+  them with extensions on its enums. The integrals, the nonlinear and the
+  polynomial equations are there, while matrices and systems are still in
+  `solvo_app`.
 - **`solvo_test_optimizer`** — concatenates every `*_test.dart` under
   `test/` into one generated entry point so CI finishes faster.
 - **`solvo_test_utils`** — shared test helpers, used only as a

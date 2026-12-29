@@ -1,6 +1,8 @@
 import 'package:equations/equations.dart' show Complex;
-import 'package:solvo_app/features/polynomial/model/polynomial_root.dart';
-import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:solvo_solvers_repository/common/complex_extension.dart';
+import 'package:solvo_solvers_repository/common/double_extension.dart';
+import 'package:solvo_solvers_repository/common/int_extension.dart';
+import 'package:solvo_solvers_repository/polynomial/polynomial_root.dart';
 
 /// The highest degree whose coefficients are named with letters: `a` to `e`.
 const _maxLetteredDegree = 4;

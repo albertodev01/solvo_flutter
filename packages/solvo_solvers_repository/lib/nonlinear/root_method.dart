@@ -1,7 +1,7 @@
-import 'package:solvo_app/l10n/generated/app_localizations.dart';
-
 /// {@template root_method}
 /// The ways to find a root of a function, in the order they are shown.
+///
+/// The names are in the saved calculations: changing them loses the choice.
 /// {@endtemplate}
 enum RootMethod {
   /// Follows the tangent of the curve.
@@ -53,31 +53,4 @@ enum RootMethod {
 
   /// Whether there are two starting points.
   bool get hasTwoStarts => startNames.length == 2;
-
-  /// The localized name.
-  String label(AppLocalizations l10n) => switch (this) {
-    newton => l10n.nonlinearNewtonMethod,
-    secant => l10n.nonlinearSecantMethod,
-    steffensen => l10n.nonlinearSteffensenMethod,
-    bisection => l10n.nonlinearBisectionMethod,
-    brent => l10n.nonlinearBrentMethod,
-    regulaFalsi => l10n.nonlinearRegulaFalsiMethod,
-    chords => l10n.nonlinearChordsMethod,
-    ridders => l10n.nonlinearRiddersMethod,
-  };
-
-  /// What the method needs to start.
-  String hint(AppLocalizations l10n) {
-    if (needsInterval) {
-      return l10n.nonlinearIntervalHint;
-    }
-    return hasTwoStarts ? l10n.nonlinearTwoPointsHint : l10n.nonlinearPointHint;
-  }
-
-  /// The localized names of the fields with the starting points.
-  List<String> startLabels(AppLocalizations l10n) {
-    return needsInterval
-        ? [l10n.nonlinearLowerBoundLabel, l10n.nonlinearUpperBoundLabel]
-        : startNames.map(l10n.nonlinearStartLabel).toList();
-  }
 }

@@ -1,10 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
-import '../../../utils/nonlinear.dart';
+import '../utils/nonlinear.dart';
 
 void main() {
   group('NonlinearEquation', () {

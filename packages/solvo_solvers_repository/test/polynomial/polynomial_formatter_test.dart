@@ -1,6 +1,5 @@
-import 'package:equations/equations.dart' show Complex;
-import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_app/features/polynomial/polynomial.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
+import 'package:test/test.dart';
 
 void main() {
   List<Complex> real(List<double> values) {

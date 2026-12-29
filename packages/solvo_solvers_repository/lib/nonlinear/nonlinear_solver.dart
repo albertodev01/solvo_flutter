@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' show Offset;
 
 import 'package:equations/equations.dart'
     show
@@ -13,11 +12,11 @@ import 'package:equations/equations.dart'
         Ridders,
         Secant,
         Steffensen;
-import 'package:solvo_app/features/nonlinear/model/nonlinear_equation.dart';
-import 'package:solvo_app/features/nonlinear/model/nonlinear_solution.dart';
-import 'package:solvo_app/features/nonlinear/model/root_failure.dart';
-import 'package:solvo_app/features/nonlinear/model/root_guess.dart';
-import 'package:solvo_app/features/nonlinear/model/root_method.dart';
+import 'package:solvo_solvers_repository/nonlinear/nonlinear_equation.dart';
+import 'package:solvo_solvers_repository/nonlinear/nonlinear_solution.dart';
+import 'package:solvo_solvers_repository/nonlinear/root_failure.dart';
+import 'package:solvo_solvers_repository/nonlinear/root_guess.dart';
+import 'package:solvo_solvers_repository/nonlinear/root_method.dart';
 
 /// {@template nonlinear_solver}
 /// Finds a root of a function with any [RootMethod].
@@ -42,7 +41,7 @@ class NonlinearSolver {
   NonlinearSolution solve(NonlinearEquation equation) {
     final NonlinearEquation(:evaluator, :method, :starts, :maxSteps) = equation;
     final startPoints = starts
-        .map((x) => Offset(x, evaluator.evaluate(x)))
+        .map((x) => (x: x, y: evaluator.evaluate(x)))
         .toList();
 
     NonlinearSolution failWith(RootFailure failure) {
@@ -53,21 +52,21 @@ class NonlinearSolver {
       );
     }
 
-    final exact = startPoints.where((point) => point.dy == 0).firstOrNull;
+    final exact = startPoints.where((point) => point.y == 0).firstOrNull;
     if (exact != null) {
       return NonlinearSolution(
         equation: equation,
         startPoints: startPoints,
-        guesses: [(index: 0, x: exact.dx, y: 0)],
-        root: exact.dx,
+        guesses: [(index: 0, x: exact.x, y: 0)],
+        root: exact.x,
       );
     }
 
-    if (startPoints.any((point) => !point.dy.isFinite)) {
+    if (startPoints.any((point) => !point.y.isFinite)) {
       return failWith(RootFailure.stopped);
     }
     if (method.needsInterval &&
-        startPoints.first.dy.sign == startPoints.last.dy.sign) {
+        startPoints.first.y.sign == startPoints.last.y.sign) {
       return failWith(RootFailure.sameSign);
     }
 

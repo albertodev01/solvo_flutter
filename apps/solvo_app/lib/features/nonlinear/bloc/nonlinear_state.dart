@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_bloc.dart';
 import 'package:solvo_app/features/nonlinear/model/nonlinear_field.dart';
-import 'package:solvo_app/features/nonlinear/model/nonlinear_solution.dart';
-import 'package:solvo_app/features/nonlinear/model/root_method.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template nonlinear_state}
 /// The state of the [NonlinearBloc] bloc.
@@ -56,13 +55,13 @@ class NonlinearState extends Equatable {
   /// What the user typed in each field. Empty fields can be missing.
   final Map<NonlinearField, String> texts;
 
-  /// {@macro root_method}
+  /// How the root is found.
   final RootMethod method;
 
   /// The fields that couldn't be read when the user asked for the root.
   final Set<NonlinearField> invalidFields;
 
-  /// {@macro nonlinear_solution}
+  /// What the method found.
   ///
   /// It is null until the user asks for it, and after every change to the
   /// texts or to the method.

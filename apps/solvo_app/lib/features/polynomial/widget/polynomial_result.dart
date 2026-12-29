@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template polynomial_result}
@@ -122,17 +122,17 @@ class _Solution extends StatelessWidget {
             ),
             PropertyTile(
               label: l10n.polynomialDiscriminantLabel,
-              value: solution.discriminant ?? l10n.polynomialNotDefined,
+              value: solution.discriminantText ?? l10n.polynomialNotDefined,
             ),
           ],
         ),
         PropertyTile(
           label: l10n.polynomialFactorsLabel,
-          value: solution.factors,
+          value: solution.factorsText,
         ),
         PropertyTile(
           label: l10n.polynomialDerivativeLabel,
-          value: solution.derivative,
+          value: solution.derivativeText,
         ),
       ],
     );

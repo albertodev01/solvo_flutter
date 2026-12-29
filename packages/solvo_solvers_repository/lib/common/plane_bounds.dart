@@ -24,6 +24,11 @@ class PlaneBounds extends Equatable {
   /// The largest y value.
   final double top;
 
+  /// Whether none of the sides is infinitely far or undefined.
+  bool get isFinite {
+    return left.isFinite && right.isFinite && bottom.isFinite && top.isFinite;
+  }
+
   @override
   List<Object?> get props => [left, right, bottom, top];
 }

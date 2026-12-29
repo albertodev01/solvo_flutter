@@ -35,10 +35,11 @@ matrices and the integrals.
   file and, as needed, the `bloc/`, `model/`, `router/`, `view/` and `widget/`
   subfolders. `app/` has the router, the shell and what the tools share;
   `home/` has the home page.
-- **Solvers** — they are moving to `solvo_solvers_repository`, which has no
-  localized strings and no Flutter types. The app adds what it needs with
-  extensions, such as `IntegrationRuleExtension.label` and
-  `PlaneBoundsExtension.toRect`. Only the integrals have moved so far.
+- **Solvers** — those of the integrals and of the nonlinear and polynomial
+  equations are in `solvo_solvers_repository`, which has no localized strings
+  and no Flutter types; matrices and systems have yet to move. The app adds
+  what it needs with extensions, such as `IntegrationRuleExtension.label`,
+  `RootFailureExtension.message` and `PlaneBoundsExtension.toRect`.
 - **Pages** — `<Feature>View` creates the bloc, with the repositories it reads
   from the context, above `<Feature>ViewWidget`, which has the content and is
   only public for the tests.

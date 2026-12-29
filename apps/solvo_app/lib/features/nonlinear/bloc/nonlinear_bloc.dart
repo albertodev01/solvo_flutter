@@ -4,9 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_event.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_state.dart';
-import 'package:solvo_app/features/nonlinear/model/nonlinear_equation.dart';
 import 'package:solvo_app/features/nonlinear/model/nonlinear_field.dart';
-import 'package:solvo_app/features/nonlinear/model/nonlinear_solver.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
