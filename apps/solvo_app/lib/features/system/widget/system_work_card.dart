@@ -3,6 +3,7 @@ import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template system_work_card}

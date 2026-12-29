@@ -71,30 +71,15 @@ void main() {
       );
     });
 
-    test('formats the values without the rounding errors', () {
-      final factor = matrixOf([
-        [const Complex.fromReal(1 / 3), const Complex(2, 1e-17)],
-      ]).toFactor('L');
+    test('keeps the values as they are, with a name', () {
+      const values = [
+        [Complex.fromReal(1 / 3), Complex(2, 1e-17)],
+      ];
 
       expect(
-        factor,
-        const MatrixFactor(
-          name: 'L',
-          rows: [
-            ['0.33333', '2'],
-          ],
-        ),
+        matrixOf(values).toFactor('L'),
+        const MatrixFactor(name: 'L', values: values),
       );
-    });
-
-    test('has fewer digits when some of the values are complex', () {
-      final factor = matrixOf([
-        [const Complex.fromReal(1 / 3), const Complex(2, 1)],
-      ]).toFactor('L');
-
-      expect(factor.rows, [
-        ['0.333', '2+i'],
-      ]);
     });
   });
 }

@@ -4,11 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/features/app/model/app_destination.dart';
 import 'package:solvo_app/features/system/bloc/system_event.dart';
 import 'package:solvo_app/features/system/bloc/system_state.dart';
-import 'package:solvo_app/features/system/model/iteration_settings.dart';
-import 'package:solvo_app/features/system/model/linear_system.dart';
-import 'package:solvo_app/features/system/model/linear_system_solver.dart';
 import 'package:solvo_app/features/system/model/system_field.dart';
-import 'package:solvo_app/features/system/model/system_result.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 

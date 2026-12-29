@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 import '../../../utils/matrices.dart';
 
@@ -154,7 +155,7 @@ void main() {
       act: (bloc) => bloc.add(const MatrixSubmitted()),
       verify: (bloc) {
         expect(bloc.state.invalidCells, isEmpty);
-        expect(bloc.state.analysis?.rank, '0');
+        expect(bloc.state.analysis?.rank, 0);
       },
     );
 

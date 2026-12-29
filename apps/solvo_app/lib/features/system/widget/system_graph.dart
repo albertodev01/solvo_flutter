@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template system_graph}
@@ -16,7 +16,7 @@ class SystemGraph extends StatelessWidget {
     super.key,
   });
 
-  /// {@macro system_plot}
+  /// What to draw to show the system.
   final SystemPlot plot;
 
   static const _strokeWidth = 3.0;
@@ -27,7 +27,8 @@ class SystemGraph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final SystemPlot(:lines, :solution, :solutionLabel) = plot;
+    final SystemPlot(:lines, :solutionLabel) = plot;
+    final solution = plot.solution.toOffset();
     final coloredLines = [
       (line: lines.first, color: colors.accent),
       (line: lines.last, color: colors.onSuccessContainer),
@@ -37,7 +38,7 @@ class SystemGraph extends StatelessWidget {
       children: [
         Positioned.fill(
           child: FittedGraph(
-            bounds: plot.bounds,
+            bounds: plot.bounds.toRect(),
             semanticsLabel: context.l10n.systemGraphLabel(
               lines.first.equation,
               lines.last.equation,

@@ -11,7 +11,8 @@ void main() {
   Future<void> pumpFactors(
     WidgetTester tester, {
     required Size size,
-    String value = '2',
+    Complex value = const Complex.fromReal(2),
+    int columns = 2,
   }) {
     tester.setWindowSize(size);
     return tester.pumpWidget(
@@ -22,9 +23,12 @@ void main() {
                 .map(
                   (name) => MatrixFactor(
                     name: name,
-                    rows: [
-                      [value, '0'],
-                      [value, value],
+                    values: [
+                      [
+                        ...List.filled(columns - 1, value),
+                        const Complex.zero(),
+                      ],
+                      List.filled(columns, value),
                     ],
                   ),
                 )
@@ -54,7 +58,8 @@ void main() {
       await pumpFactors(
         tester,
         size: phoneSize,
-        value: '-0.00811+0.00705i -0.00811+0.00705i',
+        value: const Complex(-0.00811, 0.00705),
+        columns: 5,
       );
       final frames = find.byType(SolvoMatrixFrame);
       final name = tester.getRect(find.text('L ='));
@@ -95,9 +100,13 @@ void main() {
             factors: [
               MatrixFactor(
                 name: 'U | c',
-                rows: [
-                  ['2', '1', '5'],
-                  ['0', '3', '6'],
+                values: [
+                  [
+                    Complex.fromReal(2),
+                    Complex.fromReal(1),
+                    Complex.fromReal(5),
+                  ],
+                  [Complex.zero(), Complex.fromReal(3), Complex.fromReal(6)],
                 ],
                 isAugmented: true,
               ),

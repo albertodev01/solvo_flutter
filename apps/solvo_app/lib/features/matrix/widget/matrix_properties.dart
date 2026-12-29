@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
-import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/l10n/l10n.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template matrix_properties}
@@ -37,9 +37,9 @@ class MatrixProperties extends StatelessWidget {
     }
 
     final tiles = {
-      l10n.matrixDeterminant: analysis.determinant,
-      l10n.matrixRank: analysis.rank,
-      l10n.matrixTrace: analysis.trace,
+      l10n.matrixDeterminant: analysis.determinantText,
+      l10n.matrixRank: '${analysis.rank}',
+      l10n.matrixTrace: analysis.traceText,
       if (analysis.isComplex)
         l10n.matrixHermitian: answer(value: analysis.isSymmetric)
       else
@@ -81,7 +81,7 @@ class MatrixProperties extends StatelessWidget {
             // Complex eigenvalues are too long for narrower tiles.
             columns: 2,
             gap: SolvoSpacing.s8,
-            children: analysis.eigenvalues
+            children: analysis.eigenvalueTexts
                 .map((value) => _EigenvalueTile(value: value))
                 .toList(),
           ),
@@ -90,7 +90,7 @@ class MatrixProperties extends StatelessWidget {
             thickness: SolvoSpacing.s2,
             color: context.colors.border,
           ),
-          _Polynomial(polynomial: analysis.characteristicPolynomial),
+          _Polynomial(polynomial: analysis.characteristicPolynomialText),
         ],
       ),
     );

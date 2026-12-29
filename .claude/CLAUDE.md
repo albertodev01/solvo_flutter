@@ -69,7 +69,7 @@ solvo_app                       → solvo_ui, solvo_equations_painter,
                                   solvo_history_repository,
                                   solvo_solvers_repository, material_ui,
                                   flutter_bloc, hydrated_bloc,
-                                  path_provider, equatable, equations,
+                                  path_provider, equatable,
                                   go_router (external)
 solvo_ui_example                → solvo_ui, material_ui (external)
 solvo_equations_painter_example → solvo_equations_painter, solvo_ui,
@@ -101,9 +101,8 @@ solvo_test_utils                → flutter_test (external)
 - **`solvo_solvers_repository`** — pure Dart: reads what the user types,
   calculates and formats the results. They store the values, and their texts
   are getters with `Text` at the end. It has no localized strings: the app adds
-  them with extensions on its enums. The integrals, the nonlinear and the
-  polynomial equations are there, while matrices and systems are still in
-  `solvo_app`.
+  them with extensions. It exports `Complex`, so the app doesn't depend on
+  `equations`.
 - **`solvo_test_optimizer`** — concatenates every `*_test.dart` under
   `test/` into one generated entry point so CI finishes faster.
 - **`solvo_test_utils`** — shared test helpers, used only as a

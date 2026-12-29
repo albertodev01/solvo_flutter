@@ -3,6 +3,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 void main() {
   const position = (row: 1, column: 0);

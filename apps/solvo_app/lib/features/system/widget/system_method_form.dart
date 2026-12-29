@@ -37,7 +37,7 @@ class SystemMethodForm extends StatelessWidget {
   /// The number of unknowns.
   final int size;
 
-  /// {@macro system_method}
+  /// How the system is solved.
   final SystemMethod method;
 
   /// What the user typed in each of the settings.
@@ -52,7 +52,7 @@ class SystemMethodForm extends StatelessWidget {
   /// The unknowns whose starting value shows an error.
   final Set<int> invalidStarts;
 
-  /// {@macro system_failure}
+  /// Why there isn't a solution to show.
   ///
   /// It is null when the method didn't fail.
   final SystemFailure? failure;
