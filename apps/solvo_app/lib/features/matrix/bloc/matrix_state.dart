@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:solvo_app/features/app/model/matrix_position.dart';
 import 'package:solvo_app/features/matrix/bloc/matrix_bloc.dart';
 import 'package:solvo_app/features/matrix/model/decomposition.dart';
 import 'package:solvo_app/features/matrix/model/matrix_analysis.dart';
-import 'package:solvo_app/features/matrix/model/matrix_position.dart';
 
 /// {@template matrix_state}
 /// The state of the [MatrixBloc] bloc.
@@ -78,12 +78,17 @@ class MatrixState extends Equatable {
   /// matrix.
   final MatrixAnalysis? analysis;
 
+  /// The places of all the cells, row by row.
+  List<MatrixPosition> get positions {
+    return List.generate(
+      size * size,
+      (index) => (row: index ~/ size, column: index % size),
+    );
+  }
+
   /// The matrix typed by the user, row by row, in a form that can go in a link.
   Map<String, String> toParameters() {
-    final texts = List.generate(
-      size * size,
-      (index) => cells[(row: index ~/ size, column: index % size)] ?? '',
-    );
+    final texts = positions.map((position) => cells[position] ?? '');
 
     return {
       _sizeKey: '$size',

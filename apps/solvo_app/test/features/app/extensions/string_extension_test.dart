@@ -62,6 +62,35 @@ void main() {
       }
     });
 
+    test('toCellValue reads empty cells as zero', () {
+      expect(''.toCellValue(), const Complex.zero());
+      expect('  '.toCellValue(), const Complex.zero());
+      expect('3+2i'.toCellValue(), const Complex(3, 2));
+    });
+
+    test('toCellValue returns null for what a matrix can not have', () {
+      expect('1e50'.toCellValue(), const Complex.fromReal(maxCellValue));
+      for (final text in ['x', '3+', '1e51', '-1e51i']) {
+        expect(text.toCellValue(), isNull, reason: text);
+      }
+    });
+
+    test('toTolerance only reads positive numbers', () {
+      expect('1e-10'.toTolerance(), 1e-10);
+      expect('0,01'.toTolerance(), 0.01);
+      for (final text in ['', '0', '-1', 'x']) {
+        expect(text.toTolerance(), isNull, reason: text);
+      }
+    });
+
+    test('toMaxSteps only reads whole numbers up to the limit', () {
+      expect('1'.toMaxSteps(), 1);
+      expect(' 100 '.toMaxSteps(), maxStepsLimit);
+      for (final text in ['', '0', '-1', '1.5', '101', 'x']) {
+        expect(text.toMaxSteps(), isNull, reason: text);
+      }
+    });
+
     test('toMathText writes products and pi by hand', () {
       expect(' x * sin(x) '.toMathText(), 'x·sin(x)');
       expect('2*pi + 1'.toMathText(), '2·π + 1');

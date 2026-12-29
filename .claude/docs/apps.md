@@ -22,9 +22,9 @@ fvm flutter run
 
 ## solvo_app
 
-The Solvo application. Home, the navigation, the polynomial and nonlinear
-equations, the function plot, the matrices and the integrals are in place; the
-linear systems still show `ComingSoonView`.
+The Solvo application. Home, the navigation and every tool are in place: the
+polynomial and nonlinear equations, the linear systems, the function plot, the
+matrices and the integrals.
 
 - **Startup** — `main.dart` calls `bootstrap()`, which opens the storage of
   the hydrated blocs and provides the `AppRouter` and the `HistoryRepository`,
@@ -55,9 +55,10 @@ linear systems still show `ComingSoonView`.
   numbered from the newest, with `ClearHistoryButton`, which asks for
   confirmation. A mouse highlights the row below it, but only the button of
   the row opens the calculation.
-- **History** — `IntegralBloc`, `MatrixBloc`, `NonlinearBloc` and
-  `PolynomialBloc` add a `HistoryEntry` to the `HistoryRepository` after each
-  successful calculation, except for integrals that may be wrong.
+- **History** — `IntegralBloc`, `MatrixBloc`, `NonlinearBloc`,
+  `PolynomialBloc` and `SystemBloc` add a `HistoryEntry` to the
+  `HistoryRepository` after each successful calculation, except for integrals
+  that may be wrong.
   `HistoryBloc`, on the home page, follows the repository and turns the name
   of the tool into an `AppDestination`, skipping unknown tools: renaming a
   value of `AppDestination` hides its saved entries. The texts must not have
@@ -66,8 +67,8 @@ linear systems still show `ComingSoonView`.
 - **Links** — the button of each past calculation opens its tool with the
   `parameters` of the entry in the link, such as `/integrals?f=x&a=0&b=1`.
   `toParameters` and `tryFromParameters`, in `IntegralState`, `MatrixState`,
-  `NonlinearState` and `PolynomialState`, write and read them: saved entries
-  depend on their names. A bloc with an initial state calculates it in its
+  `NonlinearState`, `PolynomialState` and `SystemState`, write and read them:
+  saved entries depend on their names. A bloc with an initial state calculates it in its
   constructor, not in an event: otherwise the page blinks, because it appears
   without results for one frame. The router gives the page another key each
   time an entry is opened, because the text fields only read their initial
@@ -78,6 +79,10 @@ linear systems still show `ComingSoonView`.
   `ScrollPanel` is content that scrolls inside a card.
   `EmptyResult` takes the place of a result before the first calculation.
   `WideGraphBox` makes the graphs below the results half as tall as wide.
+  `SectionPair` puts two cards side by side, or in a column when narrow.
+  `ResultTile` and `PropertyTile` are the rows of a result. `MatrixGrid`,
+  `MatrixCell`, `MatrixEntryBar` and `MatrixFactors` type and draw matrices,
+  also augmented ones, with a line before the last column.
 - **Polynomial equations** — `PolynomialBloc` keeps the text of each
   coefficient by its power, also of those above the current degree, and removes
   the solution on every change. "Any" changes the degree one at a time, from 1
@@ -118,6 +123,19 @@ linear systems still show `ComingSoonView`.
   Hermitian before the Cholesky decomposition, so the analyzer does. Cells are
   text fields, except on phones, where they open `MatrixEntryBar` above the
   keyboard. `MatrixFactors` draws the transpose, the inverse and the factors.
+- **Linear systems** — `SystemBloc` keeps the text of each cell, with the known
+  values always in column `SystemState.knownColumn`, so they stay in place when
+  the size changes. The solvers of the `equations` package only take real
+  values, so `LinearSystemSolver` calculates the direct methods from the
+  decompositions of `ComplexMatrix`; the iterative ones show an error with
+  complex values. It runs the package's iterative solvers one step at a time,
+  to keep every step, and compares the rank of the coefficients with the one of
+  the augmented matrix to tell no solution from infinitely many.
+  `SystemFailureReason` has the reasons shown to the user in
+  `SystemMethodForm`, whose settings scroll above the button. `SystemWorkCard`
+  shows the matrices or the steps. `SystemGraph` is there with two unknowns and
+  real values; its vertical lines are solid guides, because they aren't
+  functions of x.
 - **Languages** — English (the fallback) and Italian, following the device.
   Strings are in `lib/l10n/arb/`, sorted by key, and are read with
   `context.l10n`. Run `fvm flutter gen-l10n` in the app folder after changing
@@ -126,8 +144,8 @@ linear systems still show `ComingSoonView`.
 - **Tests** — `test/utils/` has `TestMaterialApp` for a single widget and
   `pumpSolvoApp` for the whole application. Both keep the state of hydrated
   blocs and the history in a `MemoryStorage`. `createHistory`,
-  `solveIntegral`, `solveEquation`, `solvePolynomial` and `analyzeMatrix`
-  create the data to show.
+  `solveIntegral`, `solveEquation`, `solvePolynomial`, `solveSystem` and
+  `analyzeMatrix` create the data to show.
 - Depends on `solvo_ui`, `solvo_equations_painter` and
   `solvo_history_repository`.
 - No flavors.

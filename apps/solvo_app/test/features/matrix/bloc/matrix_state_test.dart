@@ -37,6 +37,16 @@ void main() {
       ]);
     });
 
+    test('has the positions of the cells row by row', () {
+      expect(MatrixState().positions, [
+        (row: 0, column: 0),
+        (row: 0, column: 1),
+        (row: 1, column: 0),
+        (row: 1, column: 1),
+      ]);
+      expect(MatrixState(size: 5).positions, hasLength(25));
+    });
+
     test('copyWith without arguments returns an equal copy', () {
       expect(build().copyWith(), equals(build()));
     });

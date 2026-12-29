@@ -53,7 +53,7 @@ EquationsGraph(
 )
 ```
 
-Guides are painted below every curve, and their dashes have the same length at every zoom level. Guides with a non-finite coordinate are not drawn.
+Guides are painted below every curve. With `isDashed: false` they are solid, for example to draw a vertical line, which isn't a function of x. Dashes have the same length at every zoom level. Guides with a non-finite coordinate are not drawn.
 
 ## Areas
 

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/app/app.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
@@ -104,8 +105,12 @@ class MatrixViewWidget extends StatelessWidget {
             ),
             if (isCompact && selectedCell != null)
               MatrixEntryBar(
-                size: state.size,
+                cells: state.positions,
                 position: selectedCell,
+                label: context.l10n.matrixCellLabel(
+                  selectedCell.row + 1,
+                  selectedCell.column + 1,
+                ),
                 text: state.cells[selectedCell] ?? '',
                 onEdited: (text) => editCell(selectedCell, text),
                 onSelected: selectCell,

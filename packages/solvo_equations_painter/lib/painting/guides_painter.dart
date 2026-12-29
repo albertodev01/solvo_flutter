@@ -48,14 +48,22 @@ class GuidesPainter extends CustomPainter {
 
     final (first, last) = visible;
     final direction = delta / length;
-    final firstDash = (first * length / (dash + gap)).floor() * (dash + gap);
     final path = Path();
-    for (var at = firstDash; at < last * length; at += dash + gap) {
-      final from = start + direction * at;
-      final to = start + direction * math.min(at + dash, length);
+    void addLine(double from, double to) {
+      final lineStart = start + direction * from;
+      final lineEnd = start + direction * to;
       path
-        ..moveTo(from.dx, from.dy)
-        ..lineTo(to.dx, to.dy);
+        ..moveTo(lineStart.dx, lineStart.dy)
+        ..lineTo(lineEnd.dx, lineEnd.dy);
+    }
+
+    if (guide.isDashed) {
+      final firstDash = (first * length / (dash + gap)).floor() * (dash + gap);
+      for (var at = firstDash; at < last * length; at += dash + gap) {
+        addLine(at, math.min(at + dash, length));
+      }
+    } else {
+      addLine(first * length, last * length);
     }
 
     canvas.drawPath(

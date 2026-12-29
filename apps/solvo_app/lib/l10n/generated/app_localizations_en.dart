@@ -15,12 +15,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Solvo';
 
   @override
-  String get comingSoonMessage => 'We\'re still working on this tool.';
-
-  @override
-  String get comingSoonTitle => 'Coming soon';
-
-  @override
   String get darkMode => 'Dark mode';
 
   @override
@@ -665,6 +659,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get solverTabSystem => 'System';
 
   @override
+  String get systemBackSubstitutionTitle => 'Back substitution';
+
+  @override
+  String get systemChangeHeader => 'Change';
+
+  @override
+  String get systemCholeskyFactorsTitle => 'Cholesky factors';
+
+  @override
   String get systemDescription =>
       'Gauss, LU, Cholesky, Jacobi, Gauss–Seidel, SOR.';
 
@@ -672,5 +675,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemDescriptionShort => 'Direct, iterative';
 
   @override
+  String get systemDirectLabel => 'Direct';
+
+  @override
+  String get systemDominantLabel => 'Diagonally dominant';
+
+  @override
+  String get systemEliminationTitle => 'After elimination';
+
+  @override
+  String get systemEmptyMessage => 'Solve the system to see its solution';
+
+  @override
+  String get systemFormTitle => 'Augmented matrix [A | b]';
+
+  @override
+  String systemGraphLabel(String first, String second) {
+    return 'Graph of $first and $second, which cross at the solution';
+  }
+
+  @override
+  String systemInvalidMaxSteps(int max) {
+    return 'From 1 to $max';
+  }
+
+  @override
+  String get systemInvalidRelaxation => 'Between 0 and 2';
+
+  @override
+  String get systemInvalidTolerance => 'Not a positive number';
+
+  @override
+  String get systemIterativeLabel => 'Iterative';
+
+  @override
+  String systemKnownValueLabel(int row) {
+    return 'Known value $row';
+  }
+
+  @override
+  String get systemLuFactorsTitle => 'LU factors';
+
+  @override
+  String get systemManySolutionsMessage =>
+      'Some of the equations follow from the others, so they are not enough to find every unknown.';
+
+  @override
+  String get systemManySolutionsTitle => 'Infinitely many solutions';
+
+  @override
+  String get systemMaxStepsLabel => 'Max steps';
+
+  @override
+  String get systemMethodTitle => 'Method';
+
+  @override
+  String get systemNoSolutionMessage =>
+      'The equations contradict each other, so no values can satisfy all of them.';
+
+  @override
+  String get systemNoSolutionTitle => 'No solution';
+
+  @override
+  String systemNotConvergedMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The values still change after $count steps. Try a direct method.',
+      one: 'The values still change after 1 step. Try a direct method.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String systemNotConvergedTitle(String method) {
+    return '$method does not converge';
+  }
+
+  @override
+  String get systemNotRealMessage =>
+      'Iterative methods only work with real values. Choose a direct one.';
+
+  @override
+  String get systemOneSolution => 'Exactly one';
+
+  @override
+  String get systemRelaxationLabel => 'Relaxation ω';
+
+  @override
+  String get systemResidualLabel => 'Residual ‖Ax − b‖';
+
+  @override
+  String systemRowOrder(String formula, String order) {
+    return '$formula, with rows in the order $order';
+  }
+
+  @override
+  String get systemSolutionTitle => 'Solution';
+
+  @override
+  String get systemSolutionsLabel => 'Solutions';
+
+  @override
+  String systemStartLabel(String name) {
+    return 'Starting value of $name';
+  }
+
+  @override
+  String get systemStartsLabel => 'Starting values';
+
+  @override
+  String get systemStepsLabel => 'Steps';
+
+  @override
+  String get systemStepsNote =>
+      'It stops when no value changes by more than the tolerance.';
+
+  @override
+  String get systemSubmitAction => 'Solve';
+
+  @override
   String get systemTitle => 'Systems of equations';
+
+  @override
+  String get systemToleranceLabel => 'Tolerance';
+
+  @override
+  String systemUnavailableTitle(String method) {
+    return '$method unavailable';
+  }
+
+  @override
+  String get systemWorkEmptyMessage => 'How the method gets there';
+
+  @override
+  String get systemZeroOnDiagonalMessage =>
+      'It divides by the values on the diagonal of A, and one of them is zero. Reorder the equations, or choose a direct method.';
 }

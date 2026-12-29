@@ -9,6 +9,7 @@ void main() {
     WidgetTester tester, {
     int rowCount = 3,
     bool scrollable = false,
+    bool dense = false,
   }) {
     return tester.pumpWidget(
       TestMaterialApp(
@@ -27,6 +28,7 @@ void main() {
                 ],
               ),
               scrollable: scrollable,
+              dense: dense,
             ),
           ),
         ),
@@ -35,6 +37,18 @@ void main() {
   }
 
   group('ResultTable', () {
+    testWidgets('has smaller text when dense', (tester) async {
+      double? fontSize() {
+        return tester.widget<Text>(find.text('row 0')).style?.fontSize;
+      }
+
+      await pumpTable(tester);
+      expect(fontSize(), 15);
+
+      await pumpTable(tester, dense: true);
+      expect(fontSize(), 12);
+    });
+
     testWidgets('shows the header above the rows', (tester) async {
       await pumpTable(tester);
 

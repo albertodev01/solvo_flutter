@@ -20,7 +20,13 @@ void main() {
     });
 
     test('props are correct', () {
-      expect(createGuide().props, [Offset(1, 2), Offset(3, 4), blue, 1.5]);
+      expect(createGuide().props, [
+        Offset(1, 2),
+        Offset(3, 4),
+        blue,
+        1.5,
+        true,
+      ]);
     });
 
     test('copyWith without arguments returns an equal copy', () {
@@ -34,12 +40,14 @@ void main() {
           end: Offset(7, 8),
           color: red,
           strokeWidth: 3,
+          isDashed: false,
         ),
         GraphGuide(
           start: Offset(5, 6),
           end: Offset(7, 8),
           color: red,
           strokeWidth: 3,
+          isDashed: false,
         ),
       );
     });

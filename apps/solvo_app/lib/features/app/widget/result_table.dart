@@ -19,6 +19,7 @@ class ResultTable extends StatelessWidget {
     required this.headers,
     required this.rows,
     this.scrollable = false,
+    this.dense = false,
     super.key,
   });
 
@@ -37,9 +38,12 @@ class ResultTable extends StatelessWidget {
   /// When false, the table is as tall as its content.
   final bool scrollable;
 
+  /// Whether the text is smaller, to fit many columns.
+  final bool dense;
+
   @override
   Widget build(BuildContext context) {
-    final body = _Rows(columnFlexes: columnFlexes, rows: rows);
+    final body = _Rows(columnFlexes: columnFlexes, rows: rows, dense: dense);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -51,6 +55,7 @@ class ResultTable extends StatelessWidget {
             headers.map((text) => (text: text, emphasized: false)).toList(),
           ],
           isHeader: true,
+          dense: dense,
         ),
         if (scrollable) Flexible(child: ScrollPanel(child: body)) else body,
       ],
@@ -64,11 +69,13 @@ class _Rows extends StatelessWidget {
   const new({
     required this.columnFlexes,
     required this.rows,
+    required this.dense,
     this.isHeader = false,
   });
 
   final List<int> columnFlexes;
   final List<List<ResultCell>> rows;
+  final bool dense;
   final bool isHeader;
 
   @override
@@ -101,6 +108,7 @@ class _Rows extends StatelessWidget {
               cell: cell,
               isHeader: isHeader,
               isFirst: columnIndex == 0,
+              dense: dense,
             );
           }).toList(),
         );
@@ -115,11 +123,13 @@ class _Cell extends StatelessWidget {
     required this.cell,
     required this.isHeader,
     required this.isFirst,
+    required this.dense,
   });
 
   final ResultCell cell;
   final bool isHeader;
   final bool isFirst;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +137,10 @@ class _Cell extends StatelessWidget {
     final isStrong = isHeader || emphasized;
 
     return Padding(
-      padding: const EdgeInsets.all(SolvoSpacing.s8),
+      padding: EdgeInsets.symmetric(
+        horizontal: dense ? SolvoSpacing.s4 : SolvoSpacing.s8,
+        vertical: SolvoSpacing.s8,
+      ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: isFirst
@@ -137,7 +150,7 @@ class _Cell extends StatelessWidget {
           text,
           style: context.textTheme.titleSmall?.copyWith(
             color: emphasized ? context.colors.textHeading : null,
-            fontSize: isHeader ? 12 : 15,
+            fontSize: isHeader || dense ? 12 : 15,
             fontWeight: isStrong ? FontWeight.w800 : FontWeight.w700,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),

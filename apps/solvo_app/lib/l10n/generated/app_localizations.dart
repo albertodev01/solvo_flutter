@@ -102,18 +102,6 @@ abstract class AppLocalizations {
   /// **'Solvo'**
   String get appName;
 
-  /// Shown on the page of a tool that is not available yet
-  ///
-  /// In en, this message translates to:
-  /// **'We\'re still working on this tool.'**
-  String get comingSoonMessage;
-
-  /// Title shown on the page of a tool that is not available yet
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoonTitle;
-
   /// What screen readers announce for the toggle between the light and the dark theme
   ///
   /// In en, this message translates to:
@@ -1248,6 +1236,24 @@ abstract class AppLocalizations {
   /// **'System'**
   String get solverTabSystem;
 
+  /// Title of the calculations of each unknown, from the last to the first, after the Gauss method
+  ///
+  /// In en, this message translates to:
+  /// **'Back substitution'**
+  String get systemBackSubstitutionTitle;
+
+  /// Header of the column with the largest change of the values in each step of an iterative method
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get systemChangeHeader;
+
+  /// Title of the card with the matrices of the Cholesky method
+  ///
+  /// In en, this message translates to:
+  /// **'Cholesky factors'**
+  String get systemCholeskyFactorsTitle;
+
   /// Description of the systems of equations tool on its home card
   ///
   /// In en, this message translates to:
@@ -1260,11 +1266,227 @@ abstract class AppLocalizations {
   /// **'Direct, iterative'**
   String get systemDescriptionShort;
 
+  /// Label of the group of methods that calculate the solution directly
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get systemDirectLabel;
+
+  /// Name of the property of a matrix whose diagonal has the largest values
+  ///
+  /// In en, this message translates to:
+  /// **'Diagonally dominant'**
+  String get systemDominantLabel;
+
+  /// Title of the card with the matrix calculated by the Gauss method
+  ///
+  /// In en, this message translates to:
+  /// **'After elimination'**
+  String get systemEliminationTitle;
+
+  /// Shown in place of the solution before the first calculation
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the system to see its solution'**
+  String get systemEmptyMessage;
+
+  /// Title of the card with the coefficients and the known values of the system
+  ///
+  /// In en, this message translates to:
+  /// **'Augmented matrix [A | b]'**
+  String get systemFormTitle;
+
+  /// Description of the graph of a system with two unknowns, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Graph of {first} and {second}, which cross at the solution'**
+  String systemGraphLabel(String first, String second);
+
+  /// Error below the field of the maximum number of steps
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to {max}'**
+  String systemInvalidMaxSteps(int max);
+
+  /// Error below the field of the relaxation, which can't be 0 or 2
+  ///
+  /// In en, this message translates to:
+  /// **'Between 0 and 2'**
+  String get systemInvalidRelaxation;
+
+  /// Error below the field of the tolerance
+  ///
+  /// In en, this message translates to:
+  /// **'Not a positive number'**
+  String get systemInvalidTolerance;
+
+  /// Label of the group of methods that improve the solution step by step
+  ///
+  /// In en, this message translates to:
+  /// **'Iterative'**
+  String get systemIterativeLabel;
+
+  /// Name of a cell of the known values of the system, read by screen readers and shown while editing it on phones
+  ///
+  /// In en, this message translates to:
+  /// **'Known value {row}'**
+  String systemKnownValueLabel(int row);
+
+  /// Title of the card with the matrices of the LU method
+  ///
+  /// In en, this message translates to:
+  /// **'LU factors'**
+  String get systemLuFactorsTitle;
+
+  /// Explains why the system has infinitely many solutions
+  ///
+  /// In en, this message translates to:
+  /// **'Some of the equations follow from the others, so they are not enough to find every unknown.'**
+  String get systemManySolutionsMessage;
+
+  /// Headline shown when the system has infinitely many solutions
+  ///
+  /// In en, this message translates to:
+  /// **'Infinitely many solutions'**
+  String get systemManySolutionsTitle;
+
+  /// Label of the field of the maximum number of steps
+  ///
+  /// In en, this message translates to:
+  /// **'Max steps'**
+  String get systemMaxStepsLabel;
+
+  /// Title of the card where the user chooses the method
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get systemMethodTitle;
+
+  /// Explains why the system has no solution
+  ///
+  /// In en, this message translates to:
+  /// **'The equations contradict each other, so no values can satisfy all of them.'**
+  String get systemNoSolutionMessage;
+
+  /// Headline shown when the system has no solution
+  ///
+  /// In en, this message translates to:
+  /// **'No solution'**
+  String get systemNoSolutionTitle;
+
+  /// Explains why an iterative method failed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The values still change after 1 step. Try a direct method.} other{The values still change after {count} steps. Try a direct method.}}'**
+  String systemNotConvergedMessage(int count);
+
+  /// Headline shown when an iterative method used all of its steps
+  ///
+  /// In en, this message translates to:
+  /// **'{method} does not converge'**
+  String systemNotConvergedTitle(String method);
+
+  /// Explains why an iterative method can't solve a system with complex values
+  ///
+  /// In en, this message translates to:
+  /// **'Iterative methods only work with real values. Choose a direct one.'**
+  String get systemNotRealMessage;
+
+  /// Number of solutions of a system that was solved
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly one'**
+  String get systemOneSolution;
+
+  /// Label of the field of the relaxation of the SOR method
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation ω'**
+  String get systemRelaxationLabel;
+
+  /// Name of the distance between the two sides of the equations
+  ///
+  /// In en, this message translates to:
+  /// **'Residual ‖Ax − b‖'**
+  String get systemResidualLabel;
+
+  /// The formula of a decomposition that changes the order of the rows, such as 2, 1, 3
+  ///
+  /// In en, this message translates to:
+  /// **'{formula}, with rows in the order {order}'**
+  String systemRowOrder(String formula, String order);
+
+  /// Title of the card with the unknowns and the properties of the system
+  ///
+  /// In en, this message translates to:
+  /// **'Solution'**
+  String get systemSolutionTitle;
+
+  /// Label of the number of solutions
+  ///
+  /// In en, this message translates to:
+  /// **'Solutions'**
+  String get systemSolutionsLabel;
+
+  /// Name of the field of the starting value of an unknown, for screen readers
+  ///
+  /// In en, this message translates to:
+  /// **'Starting value of {name}'**
+  String systemStartLabel(String name);
+
+  /// Label of the fields of the starting values of an iterative method
+  ///
+  /// In en, this message translates to:
+  /// **'Starting values'**
+  String get systemStartsLabel;
+
+  /// Label of the number of steps made by an iterative method, and title of the card that lists them
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get systemStepsLabel;
+
+  /// Explains when an iterative method stops
+  ///
+  /// In en, this message translates to:
+  /// **'It stops when no value changes by more than the tolerance.'**
+  String get systemStepsNote;
+
+  /// Button that solves the system
+  ///
+  /// In en, this message translates to:
+  /// **'Solve'**
+  String get systemSubmitAction;
+
   /// Title of the systems of equations page
   ///
   /// In en, this message translates to:
   /// **'Systems of equations'**
   String get systemTitle;
+
+  /// Label of the field of the tolerance
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerance'**
+  String get systemToleranceLabel;
+
+  /// Headline shown when a method can't solve the system
+  ///
+  /// In en, this message translates to:
+  /// **'{method} unavailable'**
+  String systemUnavailableTitle(String method);
+
+  /// Shown in place of the steps of a method before the first calculation
+  ///
+  /// In en, this message translates to:
+  /// **'How the method gets there'**
+  String get systemWorkEmptyMessage;
+
+  /// Explains why an iterative method can't solve a system with a zero on the diagonal
+  ///
+  /// In en, this message translates to:
+  /// **'It divides by the values on the diagonal of A, and one of them is zero. Reorder the equations, or choose a direct method.'**
+  String get systemZeroOnDiagonalMessage;
 }
 
 class _AppLocalizationsDelegate

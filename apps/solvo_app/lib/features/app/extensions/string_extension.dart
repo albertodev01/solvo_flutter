@@ -1,6 +1,13 @@
 import 'package:equations/equations.dart'
     show Complex, ExpressionParser, ExpressionParserX;
 
+/// The largest size of a value in a matrix. With larger ones, the determinant
+/// may be too big for a [double].
+const maxCellValue = 1e50;
+
+/// The largest number of steps that the user can ask a method to make.
+const maxStepsLimit = 100;
+
 /// Extension methods on [String].
 extension StringExtension on String {
   /// Rewrites this text in the syntax of the `equations` package, without
@@ -52,6 +59,33 @@ extension StringExtension on String {
 
     final isFinite = complex.real.isFinite && complex.imaginary.isFinite;
     return isFinite ? complex : null;
+  }
+
+  /// Reads the value of a cell in a matrix, which is zero when it is empty.
+  ///
+  /// Returns null when this text isn't a complex number, or when the number is
+  /// larger than [maxCellValue].
+  Complex? toCellValue() {
+    if (trim().isEmpty) {
+      return const Complex.zero();
+    }
+
+    final value = toComplex();
+    return value == null || value.abs() > maxCellValue ? null : value;
+  }
+
+  /// Reads how precise a result must be, or returns null when this text isn't
+  /// a positive number.
+  double? toTolerance() {
+    final value = toNumber();
+    return value != null && value > 0 ? value : null;
+  }
+
+  /// Reads how many steps a method can make, or returns null when this text
+  /// isn't a whole number between 1 and [maxStepsLimit].
+  int? toMaxSteps() {
+    final value = int.tryParse(trim());
+    return value != null && value >= 1 && value <= maxStepsLimit ? value : null;
   }
 
   /// Rewrites an expression typed by the user as it is written by hand, such

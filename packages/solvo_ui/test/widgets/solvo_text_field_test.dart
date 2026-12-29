@@ -186,6 +186,16 @@ void main() {
       expect(focusedBorder?.borderSide.color, colors.accent);
     });
 
+    testWidgets('has the given background without the focus', (tester) async {
+      const field = SolvoTextField(label: 'Cell', fillColor: Colors.black);
+      await pumpField(tester, field);
+      expect(fill(tester), Colors.black);
+
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      expect(fill(tester), colors.surfaceFocused);
+    });
+
     testWidgets('has the text of the given size', (tester) async {
       await pumpField(tester, const SolvoTextField(label: 'Cell'));
       final field = find.byType(TextField);
