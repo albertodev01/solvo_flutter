@@ -22,7 +22,6 @@ extension SystemFailureExtension on SystemFailure {
     SystemFailureReason.notPositive => l10n.matrixCholeskyNotPositive,
     SystemFailureReason.notPositiveComplex =>
       l10n.matrixCholeskyNotPositiveComplex,
-    SystemFailureReason.notReal => l10n.systemNotRealMessage,
     SystemFailureReason.zeroOnDiagonal => l10n.systemZeroOnDiagonalMessage,
     SystemFailureReason.notConverged => l10n.systemNotConvergedMessage(
       stepCount,

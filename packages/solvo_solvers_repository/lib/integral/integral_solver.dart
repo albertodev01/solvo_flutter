@@ -24,12 +24,12 @@ class IntegralSolver {
   /// integrating it.
   static const _sampleCount = 2048;
 
-  /// How many times the curve can go from rising to falling, or back, before
-  /// the adaptive rule is skipped.
+  /// How many times the adaptive rule can evaluate the function before it is
+  /// skipped.
   ///
   /// The rule follows every oscillation, however many there are: `sin(x)` up
   /// to `1e7` would freeze the application and use up its memory.
-  static const _maxTurningPoints = 1000;
+  static const _maxEvaluations = 100000;
 
   /// The rounding error of an integral, relative to the area it covers.
   static const _precision = 1e-14;
@@ -50,15 +50,12 @@ class IntegralSolver {
     final size = math.max(largest, -smallest);
     final noise = size * width.abs() * _precision;
 
-    final canAdapt = _turningPoints(samples, size) <= _maxTurningPoints;
-    final adaptive = canAdapt ? _adaptive(integral, noise) : null;
-
     return IntegralSolution(
       integral: integral,
       intervals: intervals,
       values: {
         ..._fixedRules(integral, intervals, noise),
-        IntegrationRule.adaptive: ?adaptive,
+        IntegrationRule.adaptive: ?_adaptive(integral, noise),
       },
       noise: noise,
       bounds: PlaneBounds(
@@ -133,6 +130,7 @@ class IntegralSolver {
           function: integral.evaluator.expression,
           lowerBound: integral.lower,
           upperBound: integral.upper,
+          maxEvaluations: _maxEvaluations,
         ),
         noise,
       );
@@ -150,26 +148,5 @@ class IntegralSolver {
       return null;
     }
     return result.abs() <= noise ? 0 : result;
-  }
-
-  /// Counts how many times [samples] go from rising to falling, or back.
-  ///
-  /// Changes that are tiny compared to [size] are rounding errors.
-  int _turningPoints(List<double> samples, double size) {
-    var count = 0;
-    var direction = 0.0;
-
-    for (var i = 1; i < samples.length; i++) {
-      final change = samples[i] - samples[i - 1];
-      if (change.abs() <= size * _precision) {
-        continue;
-      }
-      if (change.sign == -direction) {
-        count++;
-      }
-      direction = change.sign;
-    }
-
-    return count;
   }
 }

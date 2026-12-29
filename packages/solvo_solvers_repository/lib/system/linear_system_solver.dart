@@ -3,12 +3,11 @@ import 'dart:math' as math;
 import 'package:equations/equations.dart'
     show
         Complex,
+        ComplexGaussSeidelSolver,
+        ComplexJacobiSolver,
         ComplexMatrix,
-        GaussSeidelSolver,
-        JacobiSolver,
-        RealMatrix,
-        SORSolver,
-        SystemSolver,
+        ComplexSORSolver,
+        ComplexSystemSolver,
         SystemSolverException;
 import 'package:solvo_solvers_repository/common/complex_extension.dart';
 import 'package:solvo_solvers_repository/common/complex_matrix_extension.dart';
@@ -27,9 +26,9 @@ import 'package:solvo_solvers_repository/system/system_work.dart';
 /// Solves a [LinearSystem] with one of the [SystemMethod]s, and keeps how it
 /// got there.
 ///
-/// The solvers of the `equations` package only take real values. The direct
-/// methods use its decompositions, which also exist for complex matrices, and
-/// calculate the unknowns from the triangular factors.
+/// The direct methods use the decompositions of the `equations` package instead
+/// of its solvers, which don't return the triangular factors. All the methods
+/// treat real values as complex ones, which gives the same results.
 /// {@endtemplate}
 final class LinearSystemSolver {
   /// {@macro linear_system_solver}
@@ -78,9 +77,6 @@ final class LinearSystemSolver {
   SystemFailureReason? _findProblem(LinearSystem system, SystemMethod method) {
     final LinearSystem(:matrix, :size) = system;
 
-    if (method.isIterative && !system.isReal) {
-      return SystemFailureReason.notReal;
-    }
     if (method == SystemMethod.cholesky) {
       final reason = _findCholeskyProblem(matrix);
       if (reason != null) {
@@ -107,7 +103,7 @@ final class LinearSystemSolver {
   /// would then be wrong.
   SystemFailureReason? _findCholeskyProblem(ComplexMatrix matrix) {
     final isReal = matrix.isReal;
-    if (!matrix.isHermitian) {
+    if (!matrix.isHermitian()) {
       return isReal
           ? SystemFailureReason.notSymmetric
           : SystemFailureReason.notHermitian;
@@ -216,68 +212,100 @@ final class LinearSystemSolver {
     );
   }
 
-  /// Makes one step at a time, to keep the values of all of them.
   SystemResult _iterate(
     LinearSystem system, {
     required SystemMethod method,
     required IterationSettings settings,
   }) {
-    final matrix = _toReal(system.matrix);
-    final steps = [IterationStep(values: settings.starts)];
-
-    for (var count = 1; count <= settings.maxSteps; count++) {
-      final previous = steps.last.values;
-      final values = _nextValues(
-        system,
-        matrix: matrix,
+    final starts = settings.starts.map(Complex.fromReal).toList();
+    final (:steps, :converged) = _stepsOf(
+      system,
+      method: method,
+      settings: settings,
+      starts: starts,
+    );
+    if (!converged) {
+      return SystemFailure(
         method: method,
-        previous: previous,
-        relaxation: settings.relaxation,
+        reason: SystemFailureReason.notConverged,
+        // A step whose values are too large isn't in the list.
+        stepCount: math.min(steps.length + 1, settings.maxSteps),
       );
-      if (values == null) {
-        return SystemFailure(
-          method: method,
-          reason: SystemFailureReason.notConverged,
-          stepCount: count,
-        );
-      }
-
-      final change = values.indexed
-          .map((entry) => (entry.$2 - previous[entry.$1]).abs())
-          .reduce(math.max);
-      final largest = values.map((value) => value.abs()).reduce(math.max);
-      steps.add(IterationStep(values: values, change: change));
-
-      // The package stops in the same way.
-      if (change <= settings.tolerance * math.max(1, largest)) {
-        return _solution(
-          system,
-          method: method,
-          values: _withoutIterationNoise(
-            system,
-            values,
-            noise: math.min(settings.tolerance, _maxIterationNoise),
-          ),
-          work: IterativeWork(
-            steps: steps,
-            isDominant: SystemSolver.isDiagonallyDominant(matrix),
-          ),
-        );
-      }
     }
 
-    return SystemFailure(
+    final previous = [starts, ...steps];
+    return _solution(
+      system,
       method: method,
-      reason: SystemFailureReason.notConverged,
-      stepCount: settings.maxSteps,
+      values: _withoutIterationNoise(
+        system,
+        steps.last,
+        noise: math.min(settings.tolerance, _maxIterationNoise),
+      ),
+      work: IterativeWork(
+        steps: [
+          IterationStep(values: starts),
+          ...steps.indexed.map((entry) {
+            final (index, values) = entry;
+            return IterationStep(
+              values: values,
+              change: _largestChange(previous[index], values),
+            );
+          }),
+        ],
+        isDominant: ComplexSystemSolver.isDiagonallyDominant(system.matrix),
+      ),
     );
+  }
+
+  /// The values after each step from the [starts], and whether they converged.
+  ({List<List<Complex>> steps, bool converged}) _stepsOf(
+    LinearSystem system, {
+    required SystemMethod method,
+    required IterationSettings settings,
+    required List<Complex> starts,
+  }) {
+    final LinearSystem(:matrix, :knownValues) = system;
+    final IterationSettings(:relaxation, :tolerance, :maxSteps) = settings;
+
+    return switch (method) {
+      SystemMethod.jacobi => ComplexJacobiSolver(
+        matrix: matrix,
+        knownValues: knownValues,
+        x0: starts,
+        precision: tolerance,
+        maxSteps: maxSteps,
+      ).solveWithSteps(),
+      SystemMethod.gaussSeidel => ComplexGaussSeidelSolver(
+        matrix: matrix,
+        knownValues: knownValues,
+        x0: starts,
+        precision: tolerance,
+        maxSteps: maxSteps,
+      ).solveWithSteps(),
+      _ => ComplexSORSolver(
+        matrix: matrix,
+        knownValues: knownValues,
+        x0: starts,
+        w: relaxation,
+        precision: tolerance,
+        maxSteps: maxSteps,
+      ).solveWithSteps(),
+    };
+  }
+
+  /// The largest difference between two values of the same unknown.
+  double _largestChange(List<Complex> previous, List<Complex> values) {
+    return values.indexed
+        .map((entry) => (entry.$2 - previous[entry.$1]).abs())
+        .reduce(math.max);
   }
 
   /// Removes the [values] that are rounding errors compared to the terms of
   /// their own equation. The other unknowns can have a very different size.
   List<Complex> _withoutIterationNoise(
     LinearSystem system,
-    List<double> values, {
+    List<Complex> values, {
     required double noise,
   }) {
     return values.indexed.map((entry) {
@@ -288,55 +316,8 @@ final class LinearSystemSolver {
           .map((entry) => entry.$2.abs() * values[entry.$1].abs())
           .fold(system.knownValues[row].abs(), (sum, term) => sum + term);
 
-      return Complex.fromReal(
-        value,
-      ).withoutNoise(noise * scale / coefficients[row].abs());
+      return value.withoutNoise(noise * scale / coefficients[row].abs());
     }).toList();
-  }
-
-  /// The values after one step from the [previous] ones, or null when they are
-  /// too large for a [double].
-  List<double>? _nextValues(
-    LinearSystem system, {
-    required RealMatrix matrix,
-    required SystemMethod method,
-    required List<double> previous,
-    required double relaxation,
-  }) {
-    final known = system.knownValues.map((value) => value.real).toList();
-
-    // With this precision, the solvers always stop after one step.
-    const precision = double.maxFinite;
-    final solver = switch (method) {
-      SystemMethod.jacobi => JacobiSolver(
-        matrix: matrix,
-        knownValues: known,
-        x0: previous,
-        precision: precision,
-        maxSteps: 1,
-      ),
-      SystemMethod.gaussSeidel => GaussSeidelSolver(
-        matrix: matrix,
-        knownValues: known,
-        x0: previous,
-        precision: precision,
-        maxSteps: 1,
-      ),
-      _ => SORSolver(
-        matrix: matrix,
-        knownValues: known,
-        x0: previous,
-        w: relaxation,
-        precision: precision,
-        maxSteps: 1,
-      ),
-    };
-
-    try {
-      return solver.solve();
-    } on SystemSolverException {
-      return null;
-    }
   }
 
   /// Adds to the [values] what the page shows for every method.
@@ -349,7 +330,7 @@ final class LinearSystemSolver {
     final matrix = system.matrix;
     final determinant = matrix.determinant();
     // The one of a Hermitian matrix is always real.
-    final isReal = matrix.isReal || matrix.isHermitian;
+    final isReal = matrix.isReal || matrix.isHermitian();
 
     return SystemSolution(
       method: method,
@@ -488,13 +469,5 @@ final class LinearSystemSolver {
 
   int _digitsOf(LinearSystem system) {
     return system.isReal ? _lineDigits.real : _lineDigits.complex;
-  }
-
-  RealMatrix _toReal(ComplexMatrix matrix) {
-    return RealMatrix.fromFlattenedData(
-      rows: matrix.rowCount,
-      columns: matrix.columnCount,
-      data: matrix.flattenData.map((value) => value.real).toList(),
-    );
   }
 }

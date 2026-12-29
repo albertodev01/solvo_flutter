@@ -119,9 +119,6 @@ enum SystemFailureReason {
   /// The same as [notPositive], when the matrix is complex.
   notPositiveComplex,
 
-  /// The iterative methods can't use complex values.
-  notReal,
-
   /// The iterative methods divide by the values on the diagonal.
   zeroOnDiagonal,
 

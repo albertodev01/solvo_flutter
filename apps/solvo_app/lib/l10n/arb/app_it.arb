@@ -215,7 +215,6 @@
   "systemNoSolutionTitle": "Nessuna soluzione",
   "systemNotConvergedMessage": "{count, plural, one{I valori cambiano ancora dopo 1 passo. Prova un metodo diretto.} other{I valori cambiano ancora dopo {count} passi. Prova un metodo diretto.}}",
   "systemNotConvergedTitle": "{method} non converge",
-  "systemNotRealMessage": "I metodi iterativi funzionano solo con valori reali. Scegline uno diretto.",
   "systemOneSolution": "Una sola",
   "systemRelaxationLabel": "Rilassamento ω",
   "systemResidualLabel": "Residuo ‖Ax − b‖",

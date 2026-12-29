@@ -12,7 +12,7 @@ void main() {
       [Complex.fromReal(1)],
     ],
   );
-  const step = IterationStep(values: [1]);
+  const step = IterationStep(values: [Complex.fromReal(1)]);
 
   group('DirectWork', () {
     DirectWork build() => DirectWork(

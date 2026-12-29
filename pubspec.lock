@@ -189,10 +189,10 @@ packages:
     dependency: transitive
     description:
       name: equations
-      sha256: c305829a03141537480a9604b1e4f7f3a0f6f1b274c06c5de54e057933a54615
+      sha256: e774c1fc674e77fbc271495099b8a732c3b5bed0c81070e3d29bc2a118e9b40a
       url: "https://pub.dev"
     source: hosted
-    version: "7.4.0"
+    version: "7.5.0"
   fake_async:
     dependency: transitive
     description:

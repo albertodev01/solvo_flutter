@@ -202,14 +202,20 @@ void main() {
       );
       final work = solution.work as IterativeWork;
 
-      expect(work.steps.first, const IterationStep(values: [1, 2]));
-      expect(work.steps[1].values, [0.75, 1]);
+      expect(
+        work.steps.first,
+        const IterationStep(values: [Complex.fromReal(1), Complex.fromReal(2)]),
+      );
+      expect(
+        work.steps[1].values,
+        const [Complex.fromReal(0.75), Complex.fromReal(1)],
+      );
       expect(work.steps[1].change, 1);
       expect(work.steps.last.change, lessThan(0.11));
       expect(work.isDominant, isTrue);
     });
 
-    test('gets to the same steps as the package', () {
+    test('gets to the same values as the real solvers of the package', () {
       const tolerance = 1e-10;
       final matrix = RealMatrix.fromData(
         rows: 2,
@@ -250,7 +256,35 @@ void main() {
                 ).work
                 as IterativeWork;
 
-        expect(work.steps.last.values, solver.solve(), reason: method.label);
+        expect(
+          work.steps.last.values,
+          solver.solve().map(Complex.fromReal),
+          reason: method.label,
+        );
+      }
+    });
+
+    test('solves systems with complex values with the iterative methods', () {
+      for (final method in iterative) {
+        final solution = solveSystem(
+          rows: complexRows,
+          method: method,
+          settings: const IterationSettings(starts: [0, 0, 0], maxSteps: 500),
+        );
+        final work = solution.work as IterativeWork;
+
+        expect(work.isDominant, isTrue);
+        for (final (index, expected) in const [
+          Complex(1, 2),
+          Complex(3, -1),
+          Complex(0, -2),
+        ].indexed) {
+          expect(
+            (solution.values[index] - expected).abs(),
+            lessThan(1e-8),
+            reason: method.label,
+          );
+        }
       }
     });
 
@@ -390,12 +424,8 @@ void main() {
       );
     });
 
-    test('has no iterative method for complex values or without diagonal', () {
+    test('has no iterative method with a zero on the diagonal', () {
       for (final method in iterative) {
-        expect(
-          fail(complexRows, method: method).reason,
-          SystemFailureReason.notReal,
-        );
         expect(
           fail([
             ['0', '1', '1'],
