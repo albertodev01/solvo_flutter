@@ -79,11 +79,11 @@ solvo_ui                        → material_ui, flutter_svg, equatable
 solvo_equations_painter         → material_ui, equatable (external)
 solvo_history_repository        → hydrated_bloc, equatable (external)
 solvo_solvers_repository        → equations, equatable (external)
-solvo_test_utils                → flutter_test (external)
+solvo_test_utils                → flutter_test, flutter_svg (external)
 ```
 
-`solvo_ui` and `solvo_equations_painter` use `solvo_test_utils` as a
-`dev_dependency` only.
+`solvo_app`, `solvo_ui` and `solvo_equations_painter` use `solvo_test_utils` as
+a `dev_dependency` only.
 
 - **`solvo_ui`** — design system: theme (Nunito font), tokens (colors,
   spacing, radii, durations), shared widgets, and the logo and tool SVGs
@@ -110,6 +110,7 @@ solvo_test_utils                → flutter_test (external)
   at most 32 pixels differ, because the CI runner anti-aliases slightly
   differently from developer machines. A package with goldens enables it with
   `TolerantGoldenFileComparator.use()` in `test/flutter_test_config.dart`.
+  Goldens with SVGs call `tester.loadSvgPictures()` first.
 
 ## Key patterns
 
