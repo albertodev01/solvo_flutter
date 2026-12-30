@@ -38,6 +38,7 @@ fvm dart format .
 melos run test-all                    # app + packages
 fvm flutter test --no-pub             # single package, from its directory
 fvm flutter test --no-pub test/path/file.dart
+fvm flutter test integration_test -d macos  # from apps/solvo_app
 ```
 
 Flutter version is pinned in `.fvmrc`. Melos scripts and the workspace member

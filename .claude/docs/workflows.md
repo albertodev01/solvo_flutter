@@ -24,7 +24,7 @@ GitHub Actions, four workflows in `.github/workflows/`:
 
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
-| `solvo_ci.yaml` | Pull requests | Calls the next two, then builds the app |
+| `solvo_ci.yaml` | Pull requests | Calls the next two, then builds the app and runs its integration tests |
 | `solvo_apps_ci.yaml` | Called by `solvo_ci.yaml` | The app and the example apps |
 | `solvo_packages_ci.yaml` | Called by `solvo_ci.yaml` | The packages |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
@@ -34,8 +34,9 @@ their results into a single job each, "Apps CI passed" and "Packages CI passed":
 the branch ruleset requires them by name, so don't rename them.
 
 When both pass, "Build solvo_app" builds the app in release mode for the web and
-macOS, without starting it. A new push to a pull request cancels the previous
-run.
+macOS, without starting it. At the same time, "Integration tests" runs
+`flutter test integration_test -d macos` on the app. A new push to a pull
+request cancels the previous run.
 
 Before the gates of each member, the apps and packages workflows run the
 programs in `tools/` on the whole repository, from its root:

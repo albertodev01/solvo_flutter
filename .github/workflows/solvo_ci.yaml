@@ -50,6 +50,37 @@ jobs:
             exit 1
           fi
 
+  integration_tests:
+    needs:
+      - apps_ci_passed
+      - packages_ci_passed
+    name: "Integration tests"
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/solvo_app
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: kuhnroyal/flutter-fvm-config-action@v3
+        id: fvm-config-action
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm-config-action.outputs.FLUTTER_VERSION }}
+          channel: ${{ steps.fvm-config-action.outputs.FLUTTER_CHANNEL }}
+          cache: true
+          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
+          cache-path: "${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:"
+          pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Installing dependencies
+        run: flutter pub get
+
+      - name: Running the integration tests
+        run: flutter test integration_test -d macos
+
   build_app:
     needs:
       - apps_ci_passed
