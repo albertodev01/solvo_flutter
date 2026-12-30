@@ -24,6 +24,8 @@ dev_dependencies:
 flutter:
   assets:
     - assets/svg/
+  licenses:
+    - assets/fonts/OFL.txt
   fonts:
     - family: Nunito
       fonts:

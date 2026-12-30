@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_ui/theme/solvo_colors.dart';
-import 'package:solvo_ui/theme/solvo_theme.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
-import 'package:solvo_ui/widgets/solvo_matrix_frame.dart';
+import 'package:solvo_ui/src/theme/solvo_colors.dart';
+import 'package:solvo_ui/src/theme/solvo_theme.dart';
+import 'package:solvo_ui/src/tokens/solvo_palette.dart';
+import 'package:solvo_ui/src/widgets/solvo_matrix_frame.dart';
 
 void main() {
   Future<void> pumpFrame(WidgetTester tester) {

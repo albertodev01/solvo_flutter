@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/tokens/solvo_durations.dart';
+import 'package:solvo_ui/src/tokens/solvo_durations.dart';
 
 void main() {
   group('SolvoDurations', () {

@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_equations_painter/models/models.dart';
-import 'package:solvo_equations_painter/painting/painting.dart';
-import 'package:solvo_equations_painter/widgets/widgets.dart';
+import 'package:solvo_equations_painter/src/models/models.dart';
+import 'package:solvo_equations_painter/src/painting/painting.dart';
+import 'package:solvo_equations_painter/src/widgets/widgets.dart';
 
 double _line(double x) => x;
 double _throws(double x) => throw StateError('nope');

@@ -1,4 +1,4 @@
-export 'extensions/extensions.dart';
-export 'theme/theme.dart';
-export 'tokens/tokens.dart' hide SolvoPalette;
-export 'widgets/widgets.dart';
+export 'src/extensions/extensions.dart';
+export 'src/theme/theme.dart';
+export 'src/tokens/tokens.dart';
+export 'src/widgets/widgets.dart';

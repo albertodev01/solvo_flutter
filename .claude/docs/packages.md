@@ -3,10 +3,17 @@
 What the packages in `packages/` do, and what isn't obvious from their code. The
 dependencies between them are in [CLAUDE.md](../CLAUDE.md).
 
+The code of a package is in `lib/src/`, and only the libraries directly in
+`lib/` are public. Outside the package, never import from `src/`: export what is
+needed. The tests of a package can, and their folders don't have `src/`.
+
 ## `solvo_ui` — design system
 
 The theme, the design tokens, the `BuildContext` theme extensions and the shared
-widgets, all named `Solvo*`. The Nunito font is bundled in `assets/fonts/`.
+widgets, all named `Solvo*`. The Nunito font is bundled in `assets/fonts/`, with
+its license, which the pubspec adds to the licenses of the apps.
+`solvo_ui.dart` hides `SolvoPalette`: only the showcase needs it, and imports it
+from `solvo_palette.dart`.
 `SolvoIcons` renders the SVGs in `assets/svg/`: the logo, the tools and the
 navigation.
 

@@ -22,6 +22,7 @@ solvo_workspace
 │   └── ...
 ├── tools/
 ├── analysis_options.yaml
+├── LICENSE
 ├── pubspec.yaml
 └── README.md
 ```
@@ -62,3 +63,7 @@ After `melos` has been activated, run `melos bootstrap` and you're done. From no
  - `melos run upgrade-deps`: Upgrades all dependencies to their latest resolvable versions.
 
 All commands are defined in the top-level `pubspec.yaml` file (under the `melos` section), which you can use to add new commands or update existing ones.
+
+# License
+
+The code is under the [MIT license](LICENSE). The Nunito font, in `packages/solvo_ui/assets/fonts/`, is under the [SIL Open Font License](packages/solvo_ui/assets/fonts/OFL.txt).

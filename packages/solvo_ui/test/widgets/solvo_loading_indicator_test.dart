@@ -3,9 +3,9 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_ui/theme/solvo_colors.dart';
-import 'package:solvo_ui/theme/solvo_theme.dart';
-import 'package:solvo_ui/widgets/solvo_loading_indicator.dart';
+import 'package:solvo_ui/src/theme/solvo_colors.dart';
+import 'package:solvo_ui/src/theme/solvo_theme.dart';
+import 'package:solvo_ui/src/widgets/solvo_loading_indicator.dart';
 
 void main() {
   const colors = SolvoColors.light();

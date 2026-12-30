@@ -4,7 +4,9 @@
 
 - Packages and apps should aim for **100% code coverage**.
 - Every `.dart` file in `lib/` needs its `_test.dart` counterpart in `test/`,
-  mirroring the same folder structure.
+  mirroring the same folder structure. In packages, leave out `src/`:
+  `lib/src/theme/solvo_theme.dart` is tested in
+  `test/theme/solvo_theme_test.dart`.
 - Always create a `group` right inside `main` with the same name as the widget
   being tested.
 - Create library-private mocks at the top of the file and initialize them

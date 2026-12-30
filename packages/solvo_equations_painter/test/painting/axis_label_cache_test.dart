@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_equations_painter/painting/painting.dart';
+import 'package:solvo_equations_painter/src/painting/painting.dart';
 
 void main() {
   const style = TextStyle(fontSize: 10);

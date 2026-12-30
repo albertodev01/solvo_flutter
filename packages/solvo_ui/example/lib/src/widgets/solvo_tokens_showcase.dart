@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/solvo_ui.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
 
 /// {@template solvo_tokens_showcase}
 /// A showcase of the core tokens in the Solvo UI design system.

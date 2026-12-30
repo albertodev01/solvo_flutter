@@ -3,7 +3,7 @@
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_equations_painter/models/models.dart';
+import 'package:solvo_equations_painter/src/models/models.dart';
 
 double _line(double x) => x;
 double _parabola(double x) => x * x;
