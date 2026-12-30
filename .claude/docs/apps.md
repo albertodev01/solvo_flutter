@@ -137,3 +137,10 @@ has no flavors, and starts from `lib/main.dart`.
 - **Goldens** — `test/solvo_app_golden_test.dart` compares every page, with a
   result on screen, at the three window sizes, plus a few in dark mode and with
   large text. It opens the tools from links with their parameters.
+- **Integration tests** — `integration_test/app_test.dart` runs the real
+  application on macOS, with the plugins, files and fonts that the other tests
+  replace: `fvm flutter test integration_test -d macos`. Keep every test in that
+  file, because each file is another build, and only add what a widget test
+  can't check. They save in a temporary folder, except for the one that calls
+  `main()`: it opens the real data of the device, so it must not calculate
+  anything. `solvo_test_optimizer` and the coverage don't include them.

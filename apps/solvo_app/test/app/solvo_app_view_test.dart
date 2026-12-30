@@ -55,6 +55,34 @@ void main() {
       expect(brightness(tester), Brightness.light);
     });
 
+    testWidgets('keeps the result when the theme and the language change', (
+      tester,
+    ) async {
+      const result = '≈ 9';
+      final dispatcher = tester.platformDispatcher;
+
+      addTearDown(dispatcher.clearLocalesTestValue);
+      tester.setWindowSize(desktopSize);
+      await tester.pumpSolvoApp(
+        location: '/integrals?f=x^2&a=0&b=3',
+      );
+
+      expect(find.text(tester.l10n.integralSubmitAction), findsOneWidget);
+      expect(find.text(result), findsOneWidget);
+
+      await tester.tap(find.byType(SolvoToggle));
+      await tester.pumpAndSettle();
+
+      final page = tester.element(find.text(result));
+      expect(Theme.of(page).brightness, Brightness.dark);
+
+      dispatcher.localesTestValue = [const Locale('it', 'IT')];
+      await tester.pumpAndSettle();
+
+      expect(find.text('Integra'), findsOneWidget);
+      expect(find.text(result), findsOneWidget);
+    });
+
     testWidgets('remembers the theme after a restart', (tester) async {
       final storage = MemoryStorage();
       await tester.pumpSolvoApp(storage: storage);

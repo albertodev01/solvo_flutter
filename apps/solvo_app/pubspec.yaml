@@ -32,6 +32,8 @@ dev_dependencies:
   bloc_test: ^10.0.2
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   mocktail: ^1.0.5
   solvo_test_utils:
     path: ../../packages/solvo_test_utils
