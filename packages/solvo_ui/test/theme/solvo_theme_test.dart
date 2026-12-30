@@ -130,13 +130,13 @@ void main() {
   });
 
   group('Nunito font assets', () {
-    test('bundles all 16 styles and every file loads', () async {
+    test('bundles all 8 weights and every file loads', () async {
       final manifest = jsonDecode(
         await rootBundle.loadString('FontManifest.json'),
       );
       final assets = _nunitoAssets(manifest);
 
-      expect(assets, hasLength(16));
+      expect(assets, hasLength(8));
 
       for (final asset in assets) {
         final data = await rootBundle.load(asset);

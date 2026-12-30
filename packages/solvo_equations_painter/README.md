@@ -83,7 +83,7 @@ Errors thrown by an evaluator are reported once per function, through `onEvaluat
 
 ## Controlling the view
 
-By default both axes share one scale. `range` is the distance from the middle of the graph to its nearest edge, so a 400×800 graph with a range of 10 shows x from -10 to 10 and y from -20 to 20. Pass an `EquationsGraphController` to move the view from code or to listen to the player's panning and zooming.
+By default both axes share one scale. `range` is the distance from the middle of the graph to its nearest edge, so a 400×800 graph with a range of 10 shows x from -10 to 10 and y from -20 to 20. Pass an `EquationsGraphController` to move the view from code or to listen to the user's panning and zooming.
 
 For example:
 

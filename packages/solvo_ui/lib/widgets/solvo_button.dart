@@ -26,14 +26,14 @@ enum SolvoButtonVariant {
 /// A button with a label, an optional icon and a press animation.
 ///
 /// The button is disabled when [onPressed] is null: it then switches to the
-/// disabled colors whatever its [variant], so a locked action always looks
-/// the same across games.
+/// disabled colors whatever its [variant], so an action that isn't
+/// available always looks the same.
 ///
 /// ```dart
 /// SolvoButton(
-///   label: 'Play again',
+///   label: 'Solve',
 ///   variant: SolvoButtonVariant.accent,
-///   onPressed: restart,
+///   onPressed: solve,
 /// )
 /// ```
 /// {@endtemplate}

@@ -379,6 +379,12 @@ class _RolesSection extends StatelessWidget {
         colors.errorContainer,
         colors.onErrorContainer,
       ),
+      ('tintSand / onTint', colors.tintSand, colors.onTint),
+      ('tintCream / onTint', colors.tintCream, colors.onTint),
+      ('tintWheat / onTint', colors.tintWheat, colors.onTint),
+      ('tintTerracotta / onTint', colors.tintTerracotta, colors.onTint),
+      ('tintGold / onTint', colors.tintGold, colors.onTint),
+      ('tintSage / onTint', colors.tintSage, colors.onTint),
     ];
 
     return Column(
@@ -588,22 +594,14 @@ class _TypeRow extends StatelessWidget {
                 width: 150,
                 child: Text('$weight $name', style: monoStyle),
               ),
-              Text.rich(
-                TextSpan(
-                  text: 'Solvo UI ',
-                  style: TextStyle(
-                    fontFamily: SolvoTheme.fontFamily,
-                    package: SolvoTheme.fontPackage,
-                    fontSize: 26,
-                    fontWeight: fontWeight,
-                    color: colors.textPrimary,
-                  ),
-                  children: const [
-                    TextSpan(
-                      text: 'Text themes',
-                      style: TextStyle(fontStyle: FontStyle.italic),
-                    ),
-                  ],
+              Text(
+                'Solvo UI Text themes',
+                style: TextStyle(
+                  fontFamily: SolvoTheme.fontFamily,
+                  package: SolvoTheme.fontPackage,
+                  fontSize: 26,
+                  fontWeight: fontWeight,
+                  color: colors.textPrimary,
                 ),
               ),
             ],

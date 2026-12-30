@@ -7,7 +7,6 @@ import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
 
 /// {@template tool_grid}
 /// The cards of every tool, in as many columns as they fit.
@@ -44,40 +43,41 @@ class ToolGrid extends StatelessWidget {
   /// Every tool with its tint, description and description for phones.
   static List<(AppDestination, Color, String, String)> _toolsOf(
     AppLocalizations l10n,
+    SolvoColors colors,
   ) => [
     (
       AppDestination.polynomial,
-      SolvoPalette.terracotta100,
+      colors.tintTerracotta,
       l10n.polynomialDescription,
       l10n.polynomialDescriptionShort,
     ),
     (
       AppDestination.nonlinear,
-      SolvoPalette.gold100,
+      colors.tintGold,
       l10n.nonlinearDescription,
       l10n.nonlinearDescriptionShort,
     ),
     (
       AppDestination.system,
-      SolvoPalette.sage100,
+      colors.tintSage,
       l10n.systemDescription,
       l10n.systemDescriptionShort,
     ),
     (
       AppDestination.plot,
-      SolvoPalette.cream,
+      colors.tintCream,
       l10n.plotDescription,
       l10n.plotDescriptionShort,
     ),
     (
       AppDestination.matrix,
-      SolvoPalette.wheat,
+      colors.tintWheat,
       l10n.matrixDescription,
       l10n.matrixDescriptionShort,
     ),
     (
       AppDestination.integral,
-      SolvoPalette.sand200,
+      colors.tintSand,
       l10n.integralDescription,
       l10n.integralDescriptionShort,
     ),
@@ -86,7 +86,7 @@ class ToolGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gap = compact ? SolvoSpacing.s12 : SolvoSpacing.s16;
-    final cards = _toolsOf(context.l10n).map((entry) {
+    final cards = _toolsOf(context.l10n, context.colors).map((entry) {
       final (tool, tint, description, shortDescription) = entry;
 
       return ToolCard(

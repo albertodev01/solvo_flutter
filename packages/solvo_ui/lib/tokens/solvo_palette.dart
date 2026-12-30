@@ -3,7 +3,7 @@ import 'package:solvo_ui/solvo_ui.dart';
 
 /// The raw colors of the Solvo UI design system.
 ///
-/// This class is not exported outisde the package because consumers should read
+/// This class is not exported outside the package because consumers should read
 /// colors from [SolvoColors] via `context.colors`. The palette is warm and
 /// deliberately avoids very bright or very dark values.
 abstract final class SolvoPalette {

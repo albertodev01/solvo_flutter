@@ -1,3 +1,4 @@
+export 'direct_work_formatter.dart';
 export 'iteration_settings.dart';
 export 'iteration_step.dart';
 export 'linear_system.dart';

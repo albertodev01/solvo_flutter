@@ -36,10 +36,10 @@ void main() {
       var taps = 0;
       await pumpButton(
         tester,
-        SolvoButton(label: 'New game', onPressed: () => taps++),
+        SolvoButton(label: 'Solve', onPressed: () => taps++),
       );
 
-      await tester.tap(find.text('New game'));
+      await tester.tap(find.text('Solve'));
 
       expect(taps, 1);
     });
@@ -66,7 +66,7 @@ void main() {
         testWidgets('${variant.name} uses its color roles', (tester) async {
           await pumpButton(
             tester,
-            SolvoButton(label: 'Play', variant: variant, onPressed: () {}),
+            SolvoButton(label: 'Solve', variant: variant, onPressed: () {}),
           );
           final material = buttonMaterial(tester);
 
@@ -103,7 +103,7 @@ void main() {
       await pumpButton(
         tester,
         const SolvoButton(
-          label: 'Locked',
+          label: 'Disabled',
           variant: SolvoButtonVariant.accent,
           onPressed: null,
         ),

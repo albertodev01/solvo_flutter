@@ -22,7 +22,7 @@ void main() {
       expect(find.text('Accent'), findsOneWidget);
       expect(find.text('Secondary'), findsOneWidget);
       expect(find.text('Outline'), findsOneWidget);
-      expect(find.text('Locked'), findsOneWidget);
+      expect(find.text('Disabled'), findsOneWidget);
     });
 
     testWidgets('enabled buttons respond to taps', (tester) async {
@@ -34,15 +34,15 @@ void main() {
       await tester.tap(find.text('Outline'));
     });
 
-    testWidgets('locked button is disabled', (tester) async {
+    testWidgets('last button is disabled', (tester) async {
       await pumpShowcase(tester);
 
       final buttons = tester.widgetList<SolvoButton>(
         find.byType(SolvoButton),
       );
-      final locked = buttons.last;
+      final disabled = buttons.last;
 
-      expect(locked.onPressed, isNull);
+      expect(disabled.onPressed, isNull);
     });
   });
 }

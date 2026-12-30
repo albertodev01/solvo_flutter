@@ -35,7 +35,7 @@ class SolvoLoadingIndicator extends StatefulWidget {
   /// Defaults to `context.colors.accent`.
   final Color? color;
 
-  /// What screen readers announce, such as "Loading level".
+  /// What screen readers announce, such as "Loading".
   ///
   /// Leave it null when a nearby text already says what is loading.
   final String? semanticsLabel;

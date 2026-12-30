@@ -109,14 +109,14 @@ void main() {
         SolvoToggle(
           value: true,
           onChanged: (_) {},
-          semanticsLabel: 'Sound effects',
+          semanticsLabel: 'Dark theme',
         ),
       );
 
       expect(
         tester.getSemantics(find.byType(SolvoToggle)),
         isSemantics(
-          label: 'Sound effects',
+          label: 'Dark theme',
           hasToggledState: true,
           isToggled: true,
           isEnabled: true,

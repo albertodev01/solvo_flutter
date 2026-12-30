@@ -41,7 +41,7 @@ Future<int> program(List<String> args) async {
       try {
         file.deleteSync();
       } on Object catch (e) {
-        stderr.writeln('Cound not delete $tempFilePath: $e');
+        stderr.writeln('Could not delete $tempFilePath: $e');
       }
     }
   }

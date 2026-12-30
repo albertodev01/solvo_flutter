@@ -129,6 +129,16 @@ void main() {
           colors.onWarningContainer,
           bodyText,
         ),
+        'onTint on tintSand': (colors.tintSand, colors.onTint, bodyText),
+        'onTint on tintCream': (colors.tintCream, colors.onTint, bodyText),
+        'onTint on tintWheat': (colors.tintWheat, colors.onTint, bodyText),
+        'onTint on tintTerracotta': (
+          colors.tintTerracotta,
+          colors.onTint,
+          bodyText,
+        ),
+        'onTint on tintGold': (colors.tintGold, colors.onTint, bodyText),
+        'onTint on tintSage': (colors.tintSage, colors.onTint, bodyText),
         'onError on error': (colors.error, colors.onError, largeText),
         'onErrorContainer on errorContainer': (
           colors.errorContainer,

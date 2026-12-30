@@ -160,10 +160,10 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpIndicator(
         tester,
-        const SolvoLoadingIndicator(semanticsLabel: 'Loading level'),
+        const SolvoLoadingIndicator(semanticsLabel: 'Loading'),
       );
 
-      expect(find.bySemanticsLabel('Loading level'), findsOneWidget);
+      expect(find.bySemanticsLabel('Loading'), findsOneWidget);
 
       handle.dispose();
     });

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/app/shell/navigation_divider.dart';
 import 'package:solvo_app/app/shell/navigation_pill.dart';
 import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/core/theme/theme.dart';
@@ -46,7 +47,7 @@ class AppNavigationRail extends StatelessWidget {
                   size: const Size.square(SolvoSpacing.s40),
                 ),
               ),
-              const _Divider(),
+              const NavigationDivider(),
               Expanded(
                 child: Center(
                   child: SingleChildScrollView(
@@ -71,7 +72,7 @@ class AppNavigationRail extends StatelessWidget {
                   ),
                 ),
               ),
-              const _Divider(),
+              const NavigationDivider(),
               const Padding(
                 padding: edgePadding,
                 child: Center(child: ThemeModeToggle()),
@@ -79,22 +80,6 @@ class AppNavigationRail extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Divider extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: SolvoSpacing.s16,
-      ),
-      child: Divider(
-        height: 1,
       ),
     );
   }

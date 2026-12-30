@@ -35,7 +35,7 @@ class SolvoButtonShowcase extends StatelessWidget {
             variant: SolvoButtonVariant.outline,
           ),
           const SolvoButton(
-            label: 'Locked',
+            label: 'Disabled',
             onPressed: null,
           ),
         ],

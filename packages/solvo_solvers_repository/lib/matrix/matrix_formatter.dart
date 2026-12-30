@@ -56,15 +56,14 @@ String _power(int exponent) => switch (exponent) {
 
 /// Writes a term that isn't the first one, with its sign.
 String _term(Complex coefficient, String power) {
-  final Complex(:real, :imaginary) = coefficient;
   if (coefficient.isZero) {
     return '';
   }
-  if (real != 0 && imaginary != 0) {
+  if (coefficient.hasTwoParts) {
     return ' + (${coefficient.format()})$power';
   }
 
-  final isNegative = real < 0 || imaginary < 0;
+  final isNegative = coefficient.real < 0 || coefficient.imaginary < 0;
   final size = (isNegative ? -coefficient : coefficient).format();
   final factor = size == '1' && power.isNotEmpty ? '' : size;
   return ' ${isNegative ? '-' : '+'} $factor$power';

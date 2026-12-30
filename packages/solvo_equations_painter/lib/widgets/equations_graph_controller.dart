@@ -5,7 +5,7 @@ import 'package:solvo_equations_painter/models/models.dart';
 /// Controls which part of the plane an `EquationsGraph` shows.
 ///
 /// Pass one to the graph to move the view from code, for example to focus on
-/// a solution, or to listen to the player's panning and zooming:
+/// a solution, or to listen to the user's panning and zooming:
 ///
 /// ```dart
 /// final controller = EquationsGraphController();
