@@ -25,7 +25,12 @@ Future<void> bootstrap({
       providers: [
         RepositoryProvider<AppRouter>(create: (_) => AppRouter()),
         RepositoryProvider<HistoryRepository>(
-          create: (_) => HistoryRepository(storage: storage),
+          create: (_) => HistoryRepository(
+            storage: storage,
+            onSaveError: (error, stackTrace) {
+              _report(error, stackTrace, 'while saving the history');
+            },
+          ),
           dispose: (repository) => repository.close(),
         ),
       ],
@@ -38,14 +43,20 @@ Future<Storage> _openOrFallback(AsyncValueGetter<Storage> openStorage) async {
   try {
     return await openStorage();
   } on Object catch (error, stackTrace) {
-    FlutterError.reportError(
-      FlutterErrorDetails(
-        exception: error,
-        stack: stackTrace,
-        library: 'solvo_app',
-        context: ErrorDescription('while opening the storage of the device'),
-      ),
-    );
+    _report(error, stackTrace, 'while opening the storage of the device');
     return MemoryStorage();
   }
+}
+
+/// Reports an [error] that doesn't stop the application. The [context] says
+/// when it happened.
+void _report(Object error, StackTrace stackTrace, String context) {
+  FlutterError.reportError(
+    FlutterErrorDetails(
+      exception: error,
+      stack: stackTrace,
+      library: 'solvo_app',
+      context: ErrorDescription(context),
+    ),
+  );
 }

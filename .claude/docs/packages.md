@@ -23,7 +23,9 @@ Keeps the 10 most recent calculations and saves them on the device, in the
 `Storage` of `hydrated_bloc`. A `HistoryEntry` only has strings: the tool, the
 input and the result as shown to the user, and the parameters to repeat the
 calculation. The same input in the same tool replaces the old entry, and saved
-entries that can't be read are skipped.
+entries that can't be read are skipped. When a save fails, the error goes to
+`onSaveError` and the change stays in memory: the futures of `add` and `clear`
+never fail because of the storage.
 
 ## `solvo_solvers_repository` — data
 

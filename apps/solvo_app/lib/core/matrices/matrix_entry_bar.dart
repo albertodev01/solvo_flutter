@@ -53,16 +53,6 @@ class _MatrixEntryBarState extends State<MatrixEntryBar> {
   late final _controller = TextEditingController(text: widget.text);
   final _focusNode = FocusNode();
 
-  late final Iterable<Expanded> symbols = _symbols.map(
-    (symbol) => Expanded(
-      child: _BarKey(
-        label: symbol,
-        onPressed: () => _insert(symbol),
-        child: Text(symbol),
-      ),
-    ),
-  );
-
   @override
   void initState() {
     super.initState();
@@ -173,7 +163,15 @@ class _MatrixEntryBarState extends State<MatrixEntryBar> {
               Row(
                 spacing: SolvoSpacing.s4,
                 children: [
-                  ...symbols,
+                  ..._symbols.map((symbol) {
+                    return Expanded(
+                      child: _BarKey(
+                        label: symbol,
+                        onPressed: () => _insert(symbol),
+                        child: Text(symbol),
+                      ),
+                    );
+                  }),
                   Expanded(
                     flex: 2,
                     child: _BarKey(

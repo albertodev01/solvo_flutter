@@ -58,7 +58,10 @@ class GraphViewport extends Equatable {
   static const minRange = 0.5;
 
   /// The largest [range], which is the most zoomed-out view.
-  static const maxRange = 100.0;
+  ///
+  /// It is larger than [maxCoordinate], so that a single view can have both
+  /// the farthest points and the axes.
+  static const maxRange = 1e7;
 
   /// The largest absolute value of either [center] coordinate, when both axes
   /// have the same scale.
