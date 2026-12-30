@@ -22,7 +22,7 @@ class SystemGraph extends StatelessWidget {
   static const _strokeWidth = 3.0;
 
   /// Where a vertical line starts and ends, far outside of any view.
-  static const double _farAway = 4 * GraphViewport.maxCoordinate;
+  static const double _farAway = 10 * GraphViewport.maxRange;
 
   @override
   Widget build(BuildContext context) {

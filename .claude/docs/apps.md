@@ -11,7 +11,7 @@ has no flavors, and starts from `lib/main.dart`.
 - **Folders** — three layers in `lib/`: `app/` puts the application together,
   with the router and the shell, `features/` has the home page and the tools,
   and `core/` what they share. Each imports only the ones after it, and a
-  feature never imports another one: `tools/import_checks.dart` checks it.
+  feature never imports another one.
   - Each feature has a barrel file and, as needed, the `bloc/`, `extensions/`,
     `model/`, `view/` and `widget/` subfolders.
   - `core/` has one barrel file for each folder: `graph/`, `layout/`,

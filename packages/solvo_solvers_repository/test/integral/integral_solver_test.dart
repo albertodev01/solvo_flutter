@@ -77,11 +77,19 @@ void main() {
     });
 
     test('skips the adaptive rule for too many oscillations', () {
-      for (final upper in ['1e5', '1e7', '2^20 * pi']) {
-        final solution = solve('sin(x)', '0', upper);
+      for (final (function, lower, upper) in const [
+        ('sin(x)', '0', '1e5'),
+        ('sin(x)', '0', '1e7'),
+        ('sin(x)', '0', '2^20 * pi'),
+        // These oscillate faster and faster, so samples can't count how often.
+        ('sin(e^x)', '0', '15'),
+        ('sin(1/x^2)', '0.001', '1'),
+      ]) {
+        final solution = solve(function, lower, upper);
+        final reason = '$function from $lower to $upper';
 
-        expect(solution.isReliable, isFalse, reason: upper);
-        expect(solution.values, hasLength(3), reason: upper);
+        expect(solution.isReliable, isFalse, reason: reason);
+        expect(solution.values, hasLength(3), reason: reason);
       }
     });
 

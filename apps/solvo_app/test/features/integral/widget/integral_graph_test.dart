@@ -120,7 +120,8 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await pumpGraph(tester, solveIntegral(function: 'x', upper: '1e5'));
-      expect(viewport(tester).range, GraphViewport.maxRange);
+      expect(visible(tester).left, lessThan(0));
+      expect(visible(tester).right, greaterThan(1e5));
       expect(tester.takeException(), isNull);
     });
 

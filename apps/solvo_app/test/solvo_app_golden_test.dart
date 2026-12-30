@@ -54,7 +54,10 @@ void main() {
     required Size window,
   }) async {
     final storage = MemoryStorage();
-    final repository = HistoryRepository(storage: storage);
+    final repository = HistoryRepository(
+      storage: storage,
+      onSaveError: Error.throwWithStackTrace,
+    );
     for (final entry in _history) {
       await repository.add(entry);
     }

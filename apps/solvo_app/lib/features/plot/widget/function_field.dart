@@ -7,8 +7,8 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// One function of the plot: the color of its curve, the text to edit and the
 /// buttons that hide and remove it.
 ///
-/// A field that appears empty takes the focus, because the user has just
-/// asked for a new function.
+/// A field that appears empty takes the focus, also from another field, because
+/// the user has just asked for a new function.
 /// {@endtemplate}
 class FunctionField extends StatefulWidget {
   /// {@macro function_field}
@@ -44,15 +44,25 @@ class _FunctionFieldState extends State<FunctionField> {
   late final _controller = TextEditingController(
     text: widget.function.text,
   );
-  final _hasFocus = ValueNotifier<bool>(false);
+  final _focusNode = FocusNode();
 
   /// The height of the field without an error.
   static const double _lineHeight = SolvoSpacing.s48;
 
   @override
+  void initState() {
+    super.initState();
+
+    // `autofocus` does nothing while another field has the focus.
+    if (widget.function.text.isEmpty) {
+      _focusNode.requestFocus();
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
-    _hasFocus.dispose();
+    _focusNode.dispose();
 
     super.dispose();
   }
@@ -77,27 +87,22 @@ class _FunctionFieldState extends State<FunctionField> {
         ),
         const SizedBox(width: SolvoSpacing.s8),
         Expanded(
-          child: Focus(
-            canRequestFocus: false,
-            skipTraversal: true,
-            onFocusChange: (hasFocus) => _hasFocus.value = hasFocus,
-            child: ValueListenableBuilder<bool>(
-              valueListenable: _hasFocus,
-              builder: (context, value, child) {
-                final showError = function.isInvalid && !value;
+          child: ListenableBuilder(
+            listenable: _focusNode,
+            builder: (_, _) {
+              final showError = function.isInvalid && !_focusNode.hasFocus;
 
-                return SolvoTextField(
-                  label: l10n.plotFunctionLabel(number),
-                  showLabel: false,
-                  prefix: 'y =',
-                  controller: _controller,
-                  autofocus: function.text.isEmpty,
-                  textInputAction: TextInputAction.done,
-                  errorText: showError ? l10n.plotInvalidFunction : null,
-                  onChanged: widget.onChanged,
-                );
-              },
-            ),
+              return SolvoTextField(
+                label: l10n.plotFunctionLabel(number),
+                showLabel: false,
+                prefix: 'y =',
+                controller: _controller,
+                focusNode: _focusNode,
+                textInputAction: TextInputAction.done,
+                errorText: showError ? l10n.plotInvalidFunction : null,
+                onChanged: widget.onChanged,
+              );
+            },
           ),
         ),
         SizedBox(

@@ -19,7 +19,10 @@ void main() {
   /// Starts from the home page, with only [entry] in the history.
   Future<void> pumpHistory(WidgetTester tester, HistoryEntry entry) async {
     final storage = MemoryStorage();
-    await HistoryRepository(storage: storage).add(entry);
+    await HistoryRepository(
+      storage: storage,
+      onSaveError: Error.throwWithStackTrace,
+    ).add(entry);
     await tester.pumpSolvoApp(storage: storage);
   }
 

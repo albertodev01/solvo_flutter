@@ -33,7 +33,11 @@ class TestMaterialApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return RepositoryProvider<HistoryRepository>(
       create: (_) =>
-          historyRepository ?? HistoryRepository(storage: MemoryStorage()),
+          historyRepository ??
+          HistoryRepository(
+            storage: MemoryStorage(),
+            onSaveError: Error.throwWithStackTrace,
+          ),
       child: BlocProvider<AppThemeBloc>(
         create: (_) => AppThemeBloc(storage: MemoryStorage()),
         child: MaterialApp(

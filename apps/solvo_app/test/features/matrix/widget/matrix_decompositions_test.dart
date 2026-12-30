@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/core/matrices/matrices.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
+import 'package:solvo_app/l10n/generated/app_localizations_it.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
@@ -38,6 +40,29 @@ void main() {
       }
       expect(find.text(tester.l10n.matrixLuDescription), findsOneWidget);
       expect(find.byType(SolvoFeedback), findsNothing);
+    });
+
+    testWidgets('follows the language of the application', (tester) async {
+      Future<void> pumpIn(Locale locale) {
+        return tester.pumpWidget(
+          TestMaterialApp(
+            locale: locale,
+            child: MatrixDecompositions(
+              analysis: analyzeMatrix(),
+              selected: Decomposition.lu,
+              onSelected: selections.add,
+            ),
+          ),
+        );
+      }
+
+      await pumpIn(const Locale('en'));
+      await pumpIn(const Locale('it'));
+      await tester.pumpAndSettle();
+
+      final label = Decomposition.eigen.label(AppLocalizationsIt());
+      expect(label, isNot(Decomposition.eigen.label(tester.l10n)));
+      expect(find.text(label), findsOneWidget);
     });
 
     testWidgets('warns when Cholesky is not available', (tester) async {

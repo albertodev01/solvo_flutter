@@ -3,7 +3,10 @@
 Keeps the 10 most recent calculations of the Solvo application and saves them on the device. It is a Dart package with no user interface: `solvo_app` shows the history on its home page.
 
 ```dart
-final repository = HistoryRepository(storage: HydratedBloc.storage);
+final repository = HistoryRepository(
+  storage: HydratedBloc.storage,
+  onSaveError: (error, stackTrace) => print('$error\n$stackTrace'),
+);
 
 await repository.add(
   const HistoryEntry(

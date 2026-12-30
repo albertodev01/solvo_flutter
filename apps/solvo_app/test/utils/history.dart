@@ -16,7 +16,10 @@ HistoryEntry createHistoryEntry(int index) {
 Future<HistoryRepository> createHistory({
   int count = HistoryRepository.maxEntries,
 }) async {
-  final repository = HistoryRepository(storage: MemoryStorage());
+  final repository = HistoryRepository(
+    storage: MemoryStorage(),
+    onSaveError: Error.throwWithStackTrace,
+  );
   for (var index = 0; index < count; index++) {
     await repository.add(createHistoryEntry(index));
   }

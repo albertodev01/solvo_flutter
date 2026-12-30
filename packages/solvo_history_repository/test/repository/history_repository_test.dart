@@ -25,8 +25,10 @@ void main() {
 
   group('HistoryRepository', () {
     late Storage storage;
+    late List<Object> saveErrors;
 
     setUp(() {
+      saveErrors = [];
       storage = _MockStorage();
       when(() => storage.read(any())).thenReturn(null);
       when(
@@ -35,7 +37,10 @@ void main() {
     });
 
     HistoryRepository createRepository() {
-      final repository = HistoryRepository(storage: storage);
+      final repository = HistoryRepository(
+        storage: storage,
+        onSaveError: (error, _) => saveErrors.add(error),
+      );
       addTearDown(repository.close);
       return repository;
     }
@@ -148,9 +153,13 @@ void main() {
       ).thenAnswer((_) async => throw error);
       final repository = createRepository();
 
-      await expectLater(repository.add(createEntry(1)), throwsA(error));
-
+      await repository.add(createEntry(1));
       expect(repository.entries, [createEntry(1)]);
+      expect(saveErrors, [error]);
+
+      await repository.clear();
+      expect(repository.entries, isEmpty);
+      expect(saveErrors, [error, error]);
     });
 
     test('restores what was saved on the device after a restart', () async {

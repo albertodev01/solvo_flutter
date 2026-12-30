@@ -37,6 +37,46 @@ void main() {
       );
     });
 
+    testWidgets('shows solutions that are far from the origin', (tester) async {
+      for (final (x, y) in const [
+        ('500', '300'),
+        ('-2', '90000'),
+        ('40000', '1'),
+        ('1e6', '-1e6'),
+      ]) {
+        for (final size in const [Size(343, 300), Size(800, 320)]) {
+          await tester.pumpWidget(
+            TestMaterialApp(
+              child: Center(
+                child: SizedBox.fromSize(
+                  size: size,
+                  child: SystemGraph(
+                    plot: solveSystem(
+                      rows: [
+                        ['1', '0', x],
+                        ['0', '1', y],
+                      ],
+                    ).plot!,
+                  ),
+                ),
+              ),
+            ),
+          );
+
+          final graph = tester.widget<EquationsGraph>(
+            find.byType(EquationsGraph),
+          );
+          final GraphPoint(x: pointX, y: pointY) = graph.points.single;
+          final visible = graph.controller!.value.visibleBounds(size);
+          expect(
+            visible.contains(Offset(pointX, pointY)),
+            isTrue,
+            reason: '($x, $y) in $size',
+          );
+        }
+      }
+    });
+
     testWidgets('has a line for each equation and the solution', (
       tester,
     ) async {

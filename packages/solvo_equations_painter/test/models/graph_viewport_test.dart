@@ -46,7 +46,7 @@ void main() {
 
     test('asserts the range is within bounds', () {
       expect(() => GraphViewport(range: 0.1), throwsAssertionError);
-      expect(() => GraphViewport(range: 1000), throwsAssertionError);
+      expect(() => GraphViewport(range: 100_000_000), throwsAssertionError);
     });
 
     test('asserts yScale is positive', () {
@@ -80,13 +80,13 @@ void main() {
 
     test('fit keeps the center and the height when the width is clamped', () {
       final viewport = GraphViewport.fit(
-        Rect.fromLTRB(-1000, -4, 3000, 6),
+        Rect.fromLTRB(-100_000_000, -4, 300_000_000, 6),
         square,
       );
       final visible = viewport.visibleBounds(square);
 
       expect(viewport.range, GraphViewport.maxRange);
-      expect(viewport.center, Offset(1000, 1));
+      expect(viewport.center, Offset(100_000_000, 1));
       expect(visible.top, closeTo(-4, 1e-9));
       expect(visible.bottom, closeTo(6, 1e-9));
     });
@@ -203,7 +203,7 @@ void main() {
       expect(GraphViewport().zoomBy(2).range, 5);
       expect(GraphViewport().zoomBy(0.5).range, 20);
       expect(GraphViewport().zoomBy(1000).range, GraphViewport.minRange);
-      expect(GraphViewport().zoomBy(0.001).range, GraphViewport.maxRange);
+      expect(GraphViewport().zoomBy(1e-9).range, GraphViewport.maxRange);
       expect(GraphViewport().zoomBy(0).range, GraphViewport.maxRange);
       expect(GraphViewport().zoomBy(double.nan).range, 10);
     });

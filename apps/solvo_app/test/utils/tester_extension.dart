@@ -49,7 +49,10 @@ extension TesterExtension on WidgetTester {
             create: (_) => AppRouter(initialLocation: location),
           ),
           RepositoryProvider<HistoryRepository>(
-            create: (_) => HistoryRepository(storage: appStorage),
+            create: (_) => HistoryRepository(
+              storage: appStorage,
+              onSaveError: Error.throwWithStackTrace,
+            ),
             dispose: (repository) => repository.close(),
           ),
         ],

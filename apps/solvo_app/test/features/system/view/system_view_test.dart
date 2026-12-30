@@ -72,6 +72,25 @@ void main() {
   ];
 
   group('SystemView', () {
+    testWidgets('types in the tapped cell after editing a setting', (
+      tester,
+    ) async {
+      tester.setWindowSize(const Size(390, 2200));
+      await tester.pumpSolvoApp(
+        location: '/systems?size=2&cells=4;1;5;1;3;4&method=jacobi',
+      );
+      await tester.showKeyboard(find.byType(TextField).first);
+
+      await tester.tap(find.byType(MatrixCellButton).first);
+      await tester.pumpAndSettle();
+      tester.testTextInput.enterText('7');
+      await tester.pumpAndSettle();
+
+      final fields = tester.widgetList<EditableText>(find.byType(EditableText));
+      expect(fields.first.controller.text, '1e-10');
+      expect(fields.last.controller.text, '7');
+    });
+
     testWidgets('solves the system that the user types', (tester) async {
       await pumpView(tester, desktopSize);
       expect(find.text(tester.l10n.systemEmptyMessage), findsOneWidget);

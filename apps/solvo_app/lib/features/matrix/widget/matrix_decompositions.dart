@@ -9,7 +9,7 @@ import 'package:solvo_ui/solvo_ui.dart';
 /// The factors of the selected decomposition, or why the matrix doesn't have
 /// it, with a control to choose another one.
 /// {@endtemplate}
-class MatrixDecompositions extends StatefulWidget {
+class MatrixDecompositions extends StatelessWidget {
   /// {@macro matrix_decompositions}
   const new({
     required this.analysis,
@@ -28,28 +28,19 @@ class MatrixDecompositions extends StatefulWidget {
   final ValueChanged<Decomposition> onSelected;
 
   @override
-  State<MatrixDecompositions> createState() => _MatrixDecompositionsState();
-}
-
-class _MatrixDecompositionsState extends State<MatrixDecompositions> {
-  late final List<SolvoSegment<Decomposition>> segments = Decomposition.values
-      .map((value) {
-        return SolvoSegment(value: value, label: value.label(context.l10n));
-      })
-      .toList();
-
-  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final factors = widget.analysis.decompositions[widget.selected];
-    final description = widget.selected.description(l10n, widget.analysis);
+    final factors = analysis.decompositions[selected];
+    final description = selected.description(l10n, analysis);
 
     return SolvoSectionCard(
       title: l10n.matrixDecompositionsTitle,
       trailing: SolvoSegmentedControl<Decomposition>(
-        segments: segments,
-        selected: widget.selected,
-        onChanged: widget.onSelected,
+        segments: Decomposition.values.map((value) {
+          return SolvoSegment(value: value, label: value.label(l10n));
+        }).toList(),
+        selected: selected,
+        onChanged: onSelected,
         semanticsLabel: l10n.matrixDecompositionsTitle,
       ),
       child: Column(
@@ -58,7 +49,7 @@ class _MatrixDecompositionsState extends State<MatrixDecompositions> {
         spacing: SolvoSpacing.s16,
         children: [
           if (factors != null) MatrixFactors(factors: factors),
-          if (widget.selected == Decomposition.cholesky && factors == null)
+          if (selected == Decomposition.cholesky && factors == null)
             SolvoFeedback(
               variant: SolvoFeedbackVariant.warning,
               title: l10n.matrixCholeskyMissingTitle,
