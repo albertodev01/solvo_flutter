@@ -7,6 +7,8 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:test/test.dart';
 
 void main() {
+  // The largest one that the application allows.
+  const maxDegree = 8;
   final solver = PolynomialSolver();
 
   PolynomialSolution? solve(List<double> coefficients) {
@@ -21,6 +23,28 @@ void main() {
               : '${root.shortText} ${root.multiplicityText}',
         )
         .toList();
+  }
+
+  /// Multiplies `x - root` for each of the [roots].
+  List<double> coefficientsOf(List<int> roots) {
+    return roots.fold([1], (coefficients, root) {
+      return List.generate(coefficients.length + 1, (index) {
+        final same = index < coefficients.length ? coefficients[index] : 0.0;
+        final previous = index > 0 ? coefficients[index - 1] : 0.0;
+        return same - root * previous;
+      });
+    });
+  }
+
+  /// The size of the polynomial at [x], relative to the size of its terms.
+  double relativeValue(List<double> coefficients, Complex x) {
+    var value = const Complex.zero();
+    var size = 0.0;
+    for (final coefficient in coefficients) {
+      value = value * x + Complex.fromReal(coefficient);
+      size = size * x.abs() + coefficient.abs();
+    }
+    return size == 0 ? 0 : value.abs() / size;
   }
 
   group('PolynomialSolver', () {
@@ -65,6 +89,27 @@ void main() {
       expect(solve([1, -0.2, 0.01])!.discriminant, const Complex.zero());
     });
 
+    test('joins repeated roots among other ones', () {
+      // (x - 1)²(x - 2)(x - 3)(x - 4)
+      final solution = solve([1, -11, 45, -85, 74, -24])!;
+      expect(solution.summary, '1 (×2), 2, 3, 4');
+      expect(solution.discriminant, const Complex.zero());
+
+      // (x - 1)³(x - 2)³
+      expect(rootsOf([1, -9, 33, -63, 66, -36, 8]), [
+        'x₁ = 1 ×3',
+        'x₄ = 2 ×3',
+      ]);
+
+      // (x + 1)⁵(x + 3)(x + 2)(x - 3)
+      expect(rootsOf([1, 7, 11, -33, -155, -259, -223, -99, -18]), [
+        'x₁ = -3',
+        'x₂ = -2',
+        'x₃ = -1 ×5',
+        'x₈ = 3',
+      ]);
+    });
+
     test('finds roots that are exactly zero', () {
       expect(rootsOf([4, 2, -7, 0]), [
         'x₁ = -1.59629',
@@ -76,6 +121,12 @@ void main() {
 
     test('keeps roots that are close but different', () {
       expect(rootsOf([1, -2, 0.99999999]), ['x₁ = 0.9999', 'x₂ = 1.0001']);
+      // (x + 1.8)(x + 1.799)(x + 1.798)
+      expect(rootsOf([1, 5.397, 9.709202, 5.8222836]), [
+        'x₁ = -1.8',
+        'x₂ = -1.799',
+        'x₃ = -1.798',
+      ]);
     });
 
     test('solves equations with complex coefficients, without a plot', () {
@@ -104,8 +155,7 @@ void main() {
       expect(solution.discriminantText, missingValue);
     });
 
-    test('finds every root of random equations', () {
-      const maxDegree = 8;
+    test('finds values that are roots of random equations', () {
       final random = math.Random(1);
 
       for (var degree = 1; degree <= maxDegree; degree++) {
@@ -114,13 +164,40 @@ void main() {
             1.0 + random.nextInt(9),
             ...List.generate(degree, (_) => random.nextInt(41) - 20.0),
           ];
-          final solution = solve(coefficients);
+          final roots = solve(coefficients)!.roots;
 
-          expect(solution, isNotNull, reason: '$coefficients');
           expect(
-            solution!.realCount + solution.complexCount,
+            roots.map((root) => root.multiplicity).reduce((a, b) => a + b),
             degree,
             reason: '$coefficients',
+          );
+          for (final root in roots) {
+            expect(
+              relativeValue(coefficients, root.value),
+              lessThan(1e-9),
+              reason: '$coefficients at ${root.value}',
+            );
+          }
+        }
+      }
+    });
+
+    test('finds the random roots that equations are made from', () {
+      final random = math.Random(1);
+
+      for (var degree = 1; degree <= maxDegree; degree++) {
+        for (var i = 0; i < 200; i++) {
+          // With so few values, most of the equations have repeated roots.
+          final expected = List.generate(degree, (_) => random.nextInt(7) - 3)
+            ..sort();
+          final roots = solve(coefficientsOf(expected))!.roots;
+
+          expect(
+            roots.expand(
+              (root) => List.filled(root.multiplicity, root.value.format()),
+            ),
+            expected.map((root) => '$root'),
+            reason: '$expected',
           );
         }
       }
