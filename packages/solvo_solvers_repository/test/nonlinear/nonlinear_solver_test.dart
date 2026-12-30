@@ -26,6 +26,43 @@ void main() {
       }
     });
 
+    test('finds values where random functions are zero', () {
+      final random = math.Random(2);
+      final solved = <RootMethod>{};
+      int next() => random.nextInt(9) + 1;
+
+      for (var run = 0; run < 60; run++) {
+        // They all grow from a negative value at -10 to a positive one at 10.
+        final function = switch (run % 3) {
+          0 => '${next()}*x^3 + ${next()}*x - ${next()}',
+          1 => 'e^(x/${next()}) - ${next()}/9',
+          _ => '${next() + 1}*x + sin(x) - ${next()}',
+        };
+        final evaluator = ExpressionEvaluator.tryParse(function)!;
+
+        for (final method in RootMethod.values) {
+          final reason = '${method.name}: $function';
+          final solution = solveEquation(
+            function: function,
+            method: method,
+            starts: method.hasTwoStarts ? ['-10', '10'] : ['1'],
+            maxSteps: '100',
+          );
+          final root = solution.root;
+          // It always gets there, unlike the other methods.
+          if (method == RootMethod.bisection) {
+            expect(root, isNotNull, reason: reason);
+          }
+          if (root != null) {
+            solved.add(method);
+            expect(evaluator.evaluate(root), closeTo(0, 1e-6), reason: reason);
+          }
+        }
+      }
+
+      expect(solved, RootMethod.values.toSet());
+    });
+
     test('counts the starting points of a sequence from 0', () {
       final newton = solveEquation();
       expect(newton.steps, 4);

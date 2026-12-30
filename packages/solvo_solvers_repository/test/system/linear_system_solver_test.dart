@@ -89,6 +89,61 @@ void main() {
       }
     });
 
+    test('finds values that satisfy random systems', () {
+      final random = math.Random(5);
+      final solved = <SystemMethod>{};
+      double next() => random.nextInt(19) - 9.0;
+
+      for (var size = 2; size <= 5; size++) {
+        for (var run = 0; run < 60; run++) {
+          final isComplex = run.isOdd;
+          Complex nextValue() => Complex(next(), isComplex ? next() : 0);
+          final values = List.generate(
+            size,
+            (_) => List.generate(size, (_) => nextValue()),
+          );
+          // The iterative methods need large values on the diagonal, and the
+          // Cholesky decomposition a Hermitian matrix.
+          final coefficients = run % 3 == 0
+              ? List.generate(
+                  size,
+                  (row) => List.generate(
+                    size,
+                    (column) => row == column
+                        ? const Complex.fromReal(200)
+                        : values[row][column] + values[column][row].conjugate(),
+                  ),
+                )
+              : values;
+          final system = LinearSystem(
+            coefficients: coefficients,
+            knownValues: List.generate(size, (_) => nextValue()),
+          );
+
+          for (final method in SystemMethod.values) {
+            final result = solver.solve(system, method: method);
+            if (result is SystemSolution) {
+              solved.add(method);
+              for (final (row, values) in system.coefficients.indexed) {
+                final terms = values.indexed.map(
+                  (entry) => entry.$2 * result.values[entry.$1],
+                );
+                final sum = terms.reduce((sum, term) => sum + term);
+
+                expect(
+                  (sum - system.knownValues[row]).abs(),
+                  lessThan(1e-6),
+                  reason: '${method.name}: ${system.label}',
+                );
+              }
+            }
+          }
+        }
+      }
+
+      expect(solved, SystemMethod.values.toSet());
+    });
+
     test('solves complex systems with the direct methods', () {
       for (final method in direct) {
         final solution = solveSystem(rows: complexRows, method: method);
