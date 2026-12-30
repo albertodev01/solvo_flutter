@@ -5,8 +5,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_equations_painter/models/models.dart';
-import 'package:solvo_equations_painter/sampling/sampling.dart';
+import 'package:solvo_equations_painter/src/models/models.dart';
+import 'package:solvo_equations_painter/src/sampling/sampling.dart';
 
 void main() {
   const square = Size(400, 400);

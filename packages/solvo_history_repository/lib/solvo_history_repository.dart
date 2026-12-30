@@ -1,2 +1,2 @@
-export 'models/models.dart';
-export 'repository/repository.dart';
+export 'src/models/models.dart';
+export 'src/repository/repository.dart';

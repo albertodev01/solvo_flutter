@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_equations_painter/models/models.dart';
-import 'package:solvo_equations_painter/painting/painting.dart';
-import 'package:solvo_equations_painter/sampling/sampling.dart';
+import 'package:solvo_equations_painter/src/models/models.dart';
+import 'package:solvo_equations_painter/src/painting/painting.dart';
+import 'package:solvo_equations_painter/src/sampling/sampling.dart';
 
 import '../helpers/recording_canvas.dart';
 

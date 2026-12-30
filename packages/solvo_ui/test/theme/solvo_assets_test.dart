@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_ui/theme/solvo_assets.dart';
+import 'package:solvo_ui/src/theme/solvo_assets.dart';
 
 const _assets = 'packages/solvo_ui/assets/svg';
 

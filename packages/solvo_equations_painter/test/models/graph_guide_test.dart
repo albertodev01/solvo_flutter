@@ -3,7 +3,7 @@
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_equations_painter/models/models.dart';
+import 'package:solvo_equations_painter/src/models/models.dart';
 
 void main() {
   const blue = Color(0xFF0000FF);

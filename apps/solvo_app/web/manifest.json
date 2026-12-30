@@ -1,11 +1,11 @@
 {
-    "name": "solvo_app",
-    "short_name": "solvo_app",
+    "name": "Solvo",
+    "short_name": "Solvo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAF8F0",
+    "theme_color": "#3F342B",
+    "description": "Solves equations and systems, plots functions, analyses matrices and evaluates integrals.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

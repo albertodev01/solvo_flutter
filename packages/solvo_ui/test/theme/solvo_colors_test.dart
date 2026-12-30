@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/theme/solvo_colors.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
+import 'package:solvo_ui/src/theme/solvo_colors.dart';
+import 'package:solvo_ui/src/tokens/solvo_palette.dart';
 
 void main() {
   const light = SolvoColors.light();

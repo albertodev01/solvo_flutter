@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
+import 'package:solvo_ui/src/tokens/solvo_palette.dart';
 
 void main() {
   const palette = [

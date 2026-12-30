@@ -25,3 +25,28 @@ The application is in English and Italian. It follows the language of the device
  3. Read the string with `context.l10n`
 
 A new language must also be added to `CFBundleLocalizations` in the `Info.plist` files of iOS and macOS.
+
+## Release
+
+The version is in `pubspec.yaml`. Increase the number after the `+` for every upload to a store.
+
+Android releases are signed with your own key, which must never be in the repository. Without it, release builds use the debug key and the Play Store rejects them. To set it up:
+
+ 1. Create the key, and keep a backup of the file and its password:
+
+    ```bash
+    keytool -genkey -v -keystore ~/solvo-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+    ```
+
+ 2. Create `android/key.properties`, which git ignores:
+
+    ```properties
+    storeFile=/absolute/path/to/solvo-upload.jks
+    storePassword=<password>
+    keyAlias=upload
+    keyPassword=<password>
+    ```
+
+ 3. Run `fvm flutter build appbundle`
+
+The icons of every platform are rendered from `packages/solvo_ui/assets/svg/logo.svg`: update them when the logo changes.

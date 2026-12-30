@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_test_utils/goldens/svg_tester_extension.dart';
+import 'package:solvo_test_utils/src/goldens/svg_tester_extension.dart';
 
 const _svg = '''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">

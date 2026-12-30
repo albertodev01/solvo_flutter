@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_equations_painter/axis/axis.dart';
+import 'package:solvo_equations_painter/src/axis/axis.dart';
 
 void main() {
   group('niceStep', () {

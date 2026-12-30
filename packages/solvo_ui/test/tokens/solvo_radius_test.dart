@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/tokens/solvo_radius.dart';
+import 'package:solvo_ui/src/tokens/solvo_radius.dart';
 
 void main() {
   group('SolvoRadius', () {

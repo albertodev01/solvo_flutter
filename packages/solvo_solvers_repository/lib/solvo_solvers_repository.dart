@@ -1,8 +1,8 @@
 export 'package:equations/equations.dart' show Complex;
 
-export 'common/common.dart';
-export 'integral/integral.dart';
-export 'matrix/matrix.dart';
-export 'nonlinear/nonlinear.dart';
-export 'polynomial/polynomial.dart';
-export 'system/system.dart';
+export 'src/common/common.dart';
+export 'src/integral/integral.dart';
+export 'src/matrix/matrix.dart';
+export 'src/nonlinear/nonlinear.dart';
+export 'src/polynomial/polynomial.dart';
+export 'src/system/system.dart';

@@ -9,6 +9,6 @@
 - **UI components:** Use `solvo_ui` when it meets the need before building custom widgets.
 - **Assets:** Never use hard-coded paths to assets.
 
-Use barrel files for features and take `packages/solvo_ui/lib/tokens` as an example. See that there is a `tokens.dart` file with the same name as the feature and it has a series of `export`s for all files in the same folder.
+Use barrel files for features and take `packages/solvo_ui/lib/src/tokens` as an example. See that there is a `tokens.dart` file with the same name as the feature and it has a series of `export`s for all files in the same folder.
 
 In `solvo_app`, the layers in `lib/` are `app` → `features` → `core`, and each imports only the ones after it. A feature never imports another feature: move what they share to `core/`. The files of a feature can import its barrel file. In `app/` and `core/`, a file imports the files of its own folder directly, and other folders through their barrel file. Blocs, events and states import the model files of `core/` directly, because the barrel files also export widgets.

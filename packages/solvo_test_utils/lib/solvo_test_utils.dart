@@ -1,1 +1,1 @@
-export 'goldens/goldens.dart';
+export 'src/goldens/goldens.dart';

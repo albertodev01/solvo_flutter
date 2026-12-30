@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_test_utils/goldens/tolerant_golden_file_comparator.dart';
+import 'package:solvo_test_utils/src/goldens/tolerant_golden_file_comparator.dart';
 
 /// Encodes a white [width] x [height] PNG whose first [blackPixels] pixels
 /// are black.

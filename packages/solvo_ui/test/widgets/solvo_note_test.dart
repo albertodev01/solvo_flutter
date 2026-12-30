@@ -3,8 +3,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_ui/theme/solvo_theme.dart';
-import 'package:solvo_ui/widgets/widgets.dart';
+import 'package:solvo_ui/src/theme/solvo_theme.dart';
+import 'package:solvo_ui/src/widgets/widgets.dart';
 
 void main() {
   Future<Text> pumpNote(WidgetTester tester, SolvoNote note) async {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/tokens/solvo_spacing.dart';
+import 'package:solvo_ui/src/tokens/solvo_spacing.dart';
 
 void main() {
   group('SolvoSpacing', () {

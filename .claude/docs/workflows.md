@@ -68,10 +68,12 @@ files must opt out with `// coverage:ignore-file`. The `l10n.yaml` of
 3. Include the root lint rules from its `analysis_options.yaml` with
    `include: ../../analysis_options.yaml`
 4. Set `version: 1.0.0`
-5. Write tests to 100% coverage
-6. Add it to the matrix in `.github/workflows/solvo_packages_ci.yaml`
-7. If it has goldens, follow [writing-tests.md](../rules/writing-tests.md)
-8. Add it to the table in `packages/README.md`, and to `CLAUDE.md` and
+5. Put the code in `lib/src/` and export the public part from
+   `lib/<package>.dart`
+6. Write tests to 100% coverage
+7. Add it to the matrix in `.github/workflows/solvo_packages_ci.yaml`
+8. If it has goldens, follow [writing-tests.md](../rules/writing-tests.md)
+9. Add it to the table in `packages/README.md`, and to `CLAUDE.md` and
    [packages.md](packages.md)
 
 A package that doesn't need Flutter, such as `solvo_history_repository`, has

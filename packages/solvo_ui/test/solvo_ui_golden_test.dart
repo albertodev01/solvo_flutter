@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_test_utils/solvo_test_utils.dart';
 import 'package:solvo_ui/solvo_ui.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
+import 'package:solvo_ui/src/tokens/solvo_palette.dart';
 
 void main() {
   const themes = [
