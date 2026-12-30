@@ -19,16 +19,16 @@ enum SolvoFeedbackVariant {
 }
 
 /// {@template solvo_feedback}
-/// A banner that tells the player something happened.
+/// A banner that tells the user something happened.
 ///
 /// Screen readers announce the banner when it appears or changes, so it can
-/// be shown in response to a game event without extra wiring.
+/// be shown in response to an event without extra wiring.
 ///
 /// ```dart
 /// const SolvoFeedback(
 ///   variant: SolvoFeedbackVariant.warning,
-///   title: 'One life left',
-///   message: 'Hit another wall and the run ends.',
+///   title: 'Not reliable',
+///   message: 'The result may not be accurate.',
 /// )
 /// ```
 /// {@endtemplate}

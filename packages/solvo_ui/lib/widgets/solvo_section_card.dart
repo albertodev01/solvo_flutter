@@ -4,9 +4,10 @@ import 'package:solvo_ui/tokens/solvo_radius.dart';
 import 'package:solvo_ui/tokens/solvo_spacing.dart';
 
 /// {@template solvo_section_card}
-/// A panel that groups one part of a page, such as the input or the results.The
-/// [title] and the [trailing] widget share the first line, and [trailing] moves
-/// below when there isn't enough room for both.
+/// A panel that groups one part of a page, such as the input or the results.
+///
+/// The [title] and the [trailing] widget share the first line, and [trailing]
+/// moves below when there isn't enough room for both.
 ///
 /// ```dart
 /// SolvoSectionCard(

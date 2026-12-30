@@ -12,11 +12,10 @@ void main() {
   }
 
   SystemPlot buildPlot([PlanePoint solution = (x: 2, y: 1)]) {
-    return SystemPlot.fromSystem(
+    return SystemPlot.tryFromSystem(
       createSystem(),
-      solution: solution,
-      solutionLabel: 'x₁ = 2, x₂ = 1',
-    );
+      [Complex.fromReal(solution.x), Complex.fromReal(solution.y)],
+    )!;
   }
 
   group('PlotLine', () {
@@ -72,6 +71,35 @@ void main() {
           equation: 'x₁ - x₂ = 1',
         ),
       ]);
+    });
+
+    test('needs two unknowns, real values and a close solution', () {
+      const far = maxPlotCoordinate + 1;
+      final values = [Complex.fromReal(1), Complex.fromReal(1)];
+      final threeUnknowns = createSystem(const [
+        ['1', '0', '0', '1'],
+        ['0', '1', '0', '1'],
+        ['0', '0', '1', '1'],
+      ]);
+      final complex = createSystem(const [
+        ['i', '0', 'i'],
+        ['0', '1', '1'],
+      ]);
+
+      expect(
+        SystemPlot.tryFromSystem(threeUnknowns, [...values, values.first]),
+        isNull,
+      );
+      expect(SystemPlot.tryFromSystem(complex, values), isNull);
+      for (final (x, y) in [(far, 1.0), (1.0, -far)]) {
+        expect(
+          SystemPlot.tryFromSystem(
+            createSystem(),
+            [Complex.fromReal(x), Complex.fromReal(y)],
+          ),
+          isNull,
+        );
+      }
     });
 
     test('shows the solution in the middle, and the axes', () {

@@ -15,7 +15,7 @@ import 'package:solvo_ui/tokens/solvo_palette.dart';
 ///     color: context.colors.accent,
 ///   ),
 ///   child: Text(
-///     'Play',
+///     'Solve',
 ///     style: TextStyle(
 ///       color: context.colors.onAccent,
 ///     ),
@@ -62,6 +62,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     required this.onInverseSurface,
     required this.onInverseSurfaceMuted,
     required this.shadow,
+    required this.tintSand,
+    required this.tintCream,
+    required this.tintWheat,
+    required this.tintTerracotta,
+    required this.tintGold,
+    required this.tintSage,
+    required this.onTint,
   });
 
   /// The roles of the light theme.
@@ -102,6 +109,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         onInverseSurface: SolvoPalette.sand50,
         onInverseSurfaceMuted: SolvoPalette.wheat,
         shadow: SolvoPalette.stone700,
+        tintSand: SolvoPalette.sand200,
+        tintCream: SolvoPalette.cream,
+        tintWheat: SolvoPalette.wheat,
+        tintTerracotta: SolvoPalette.terracotta100,
+        tintGold: SolvoPalette.gold100,
+        tintSage: SolvoPalette.sage100,
+        onTint: SolvoPalette.stone800,
       );
 
   /// The roles of the dark theme.
@@ -145,6 +159,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         onInverseSurface: SolvoPalette.stone800,
         onInverseSurfaceMuted: SolvoPalette.stone700,
         shadow: SolvoPalette.ink,
+        tintSand: SolvoPalette.sand200,
+        tintCream: SolvoPalette.cream,
+        tintWheat: SolvoPalette.wheat,
+        tintTerracotta: SolvoPalette.terracotta100,
+        tintGold: SolvoPalette.gold100,
+        tintSage: SolvoPalette.sage100,
+        onTint: SolvoPalette.stone800,
       );
 
   /// The color behind every screen.
@@ -153,7 +174,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The fill of raised areas such as cards and panels.
   final Color surface;
 
-  /// The fill of subtle containers such as score boxes and toolbars.
+  /// The fill of subtle containers such as chips and toolbars.
   final Color surfaceMuted;
 
   /// The fill of the control being edited, such as a focused text field.
@@ -162,7 +183,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of outlines and dividers.
   final Color border;
 
-  /// The fill of the main action on a screen, such as "New game".
+  /// The fill of the main action on a screen, such as "Solve".
   final Color primary;
 
   /// The color of text and icons on [primary].
@@ -176,7 +197,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of text and icons on [secondary].
   final Color onSecondary;
 
-  /// The fill that draws the eye, such as "Play again" or a selected toggle.
+  /// The fill that draws the eye, such as a selected toggle.
   final Color accent;
 
   /// The color of text and icons on [accent].
@@ -206,7 +227,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of text and icons on [disabled].
   final Color onDisabled;
 
-  /// The fill for positive outcomes, such as a bonus badge.
+  /// The fill for positive outcomes, such as a saved change.
   final Color success;
 
   /// The color of text and icons on [success].
@@ -218,7 +239,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of text and icons on [successContainer].
   final Color onSuccessContainer;
 
-  /// The fill for situations that need attention, such as low fuel.
+  /// The fill for situations that need attention, such as a result that
+  /// may not be accurate.
   final Color warning;
 
   /// The color of text and icons on [warning].
@@ -230,7 +252,7 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of text and icons on [warningContainer].
   final Color onWarningContainer;
 
-  /// The fill for failures, such as "Game over" or a failed request.
+  /// The fill for failures, such as an equation without a solution.
   ///
   /// Like [primary], text on it is readable at large or bold sizes only.
   final Color error;
@@ -256,6 +278,28 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
 
   /// The color of shadows, before the opacity each widget applies to it.
   final Color shadow;
+
+  /// A soft fill behind an icon, to tell items of a list apart. All the tints
+  /// are the same in both themes.
+  final Color tintSand;
+
+  /// Like [tintSand], in cream.
+  final Color tintCream;
+
+  /// Like [tintSand], in wheat.
+  final Color tintWheat;
+
+  /// Like [tintSand], in terracotta.
+  final Color tintTerracotta;
+
+  /// Like [tintSand], in gold.
+  final Color tintGold;
+
+  /// Like [tintSand], in sage.
+  final Color tintSage;
+
+  /// The color of icons and text on every tint, such as [tintSand].
+  final Color onTint;
 
   @override
   SolvoColors copyWith({
@@ -294,6 +338,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     Color? onInverseSurface,
     Color? onInverseSurfaceMuted,
     Color? shadow,
+    Color? tintSand,
+    Color? tintCream,
+    Color? tintWheat,
+    Color? tintTerracotta,
+    Color? tintGold,
+    Color? tintSage,
+    Color? onTint,
   }) {
     return SolvoColors(
       background: background ?? this.background,
@@ -332,6 +383,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       onInverseSurfaceMuted:
           onInverseSurfaceMuted ?? this.onInverseSurfaceMuted,
       shadow: shadow ?? this.shadow,
+      tintSand: tintSand ?? this.tintSand,
+      tintCream: tintCream ?? this.tintCream,
+      tintWheat: tintWheat ?? this.tintWheat,
+      tintTerracotta: tintTerracotta ?? this.tintTerracotta,
+      tintGold: tintGold ?? this.tintGold,
+      tintSage: tintSage ?? this.tintSage,
+      onTint: onTint ?? this.onTint,
     );
   }
 
@@ -385,6 +443,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         other.onInverseSurfaceMuted,
       ),
       shadow: blend(shadow, other.shadow),
+      tintSand: blend(tintSand, other.tintSand),
+      tintCream: blend(tintCream, other.tintCream),
+      tintWheat: blend(tintWheat, other.tintWheat),
+      tintTerracotta: blend(tintTerracotta, other.tintTerracotta),
+      tintGold: blend(tintGold, other.tintGold),
+      tintSage: blend(tintSage, other.tintSage),
+      onTint: blend(onTint, other.onTint),
     );
   }
 
@@ -426,6 +491,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     onInverseSurface,
     onInverseSurfaceMuted,
     shadow,
+    tintSand,
+    tintCream,
+    tintWheat,
+    tintTerracotta,
+    tintGold,
+    tintSage,
+    onTint,
   ];
 
   @override

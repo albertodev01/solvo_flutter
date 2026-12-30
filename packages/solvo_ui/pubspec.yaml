@@ -43,28 +43,4 @@ flutter:
           weight: 800
         - asset: assets/fonts/Nunito-Black.ttf
           weight: 900
-        - asset: assets/fonts/Nunito-ExtraLightItalic.ttf
-          weight: 200
-          style: italic
-        - asset: assets/fonts/Nunito-LightItalic.ttf
-          weight: 300
-          style: italic
-        - asset: assets/fonts/Nunito-Italic.ttf
-          weight: 400
-          style: italic
-        - asset: assets/fonts/Nunito-MediumItalic.ttf
-          weight: 500
-          style: italic
-        - asset: assets/fonts/Nunito-SemiBoldItalic.ttf
-          weight: 600
-          style: italic
-        - asset: assets/fonts/Nunito-BoldItalic.ttf
-          weight: 700
-          style: italic
-        - asset: assets/fonts/Nunito-ExtraBoldItalic.ttf
-          weight: 800
-          style: italic
-        - asset: assets/fonts/Nunito-BlackItalic.ttf
-          weight: 900
-          style: italic
   uses-material-design: true

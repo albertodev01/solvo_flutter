@@ -10,7 +10,7 @@ abstract final class SolvoDurations {
   /// 300 milliseconds, for toggles, fades and element movement.
   static const medium = Duration(milliseconds: 300);
 
-  /// 500 milliseconds, for screen-level transitions and celebrations.
+  /// 500 milliseconds, for screen-level transitions.
   static const slow = Duration(milliseconds: 500);
 }
 
@@ -22,7 +22,7 @@ abstract final class SolvoCurves {
   /// A fast start with a gentle stop, for elements entering the screen.
   static const emphasized = Cubic(0.33, 1, 0.68, 1);
 
-  /// A slight overshoot before settling, for playful feedback such as a
-  /// toggle thumb or a score pop.
+  /// A slight overshoot before settling, for playful feedback such as the
+  /// thumb of a toggle.
   static const bounce = Cubic(0.34, 1.56, 0.64, 1);
 }

@@ -206,15 +206,10 @@ class _ExpandedLayout extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s16,
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: SolvoSpacing.s16,
-            children: [
-              Expanded(child: form),
-              Expanded(child: results),
-            ],
-          ),
+        EqualHeightGrid(
+          columns: 2,
+          gap: SolvoSpacing.s16,
+          children: [form, results],
         ),
         WideGraphBox(child: graph),
       ],

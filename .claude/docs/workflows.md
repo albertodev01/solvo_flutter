@@ -20,20 +20,25 @@ is.
 
 ## CI
 
-GitHub Actions, three workflows in `.github/workflows/`:
+GitHub Actions, four workflows in `.github/workflows/`:
 
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
-| `solvo_apps_ci.yaml` | Pull requests | The app and the example apps |
-| `solvo_packages_ci.yaml` | Pull requests | The packages |
+| `solvo_ci.yaml` | Pull requests | Calls the next two, then builds the app |
+| `solvo_apps_ci.yaml` | Called by `solvo_ci.yaml` | The app and the example apps |
+| `solvo_packages_ci.yaml` | Called by `solvo_ci.yaml` | The packages |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
 
-Both pull request workflows run one job per member, then a single job
-("Apps CI passed" and "Packages CI passed") that the branch ruleset can
-require.
+The apps and packages workflows run one job per member. `solvo_ci.yaml` turns
+their results into a single job each, "Apps CI passed" and "Packages CI passed":
+the branch ruleset requires them by name, so don't rename them.
 
-Before the gates of each member, both run the programs in `tools/` on the
-whole repository, from its root:
+When both pass, "Build solvo_app" builds the app in release mode for the web and
+macOS, without starting it. A new push to a pull request cancels the previous
+run.
+
+Before the gates of each member, the apps and packages workflows run the
+programs in `tools/` on the whole repository, from its root:
 
 | Program | What it checks |
 |---------|----------------|
@@ -50,10 +55,10 @@ dart format --set-exit-if-changed .
 flutter analyze --fatal-infos --fatal-warnings
 ```
 
-Coverage is enforced with `coverde` at **100%** for all members. CI filters
-nothing out of the report, so generated files must opt out with
-`// coverage:ignore-file`. The `l10n.yaml` of `solvo_app` already adds it to
-the localization files.
+Coverage is enforced with `coverde` at **100%** for all members. Its version is
+pinned in both workflows. CI filters nothing out of the report, so generated
+files must opt out with `// coverage:ignore-file`. The `l10n.yaml` of
+`solvo_app` already adds it to the localization files.
 
 ## Adding a new package
 

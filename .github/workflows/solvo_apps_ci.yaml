@@ -1,12 +1,7 @@
 name: solvo_apps_ci
 
 on:
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
+  workflow_call:
 
 jobs:
   verify_apps:
@@ -20,7 +15,7 @@ jobs:
           - name: "solvo_ui_example"
             folder: packages/solvo_ui/example
       fail-fast: true
-    name: "Apps CI - ${{ matrix.name }}"
+    name: "${{ matrix.name }}"
     runs-on: macos-latest
 
     steps:
@@ -41,7 +36,7 @@ jobs:
         working-directory: ${{ matrix.folder }}
         run: |
           flutter pub get
-          dart pub global activate coverde
+          dart pub global activate coverde 0.5.0
 
       - name: Workspace and ARB files checks
         run: |
@@ -64,17 +59,3 @@ jobs:
       - name: Making sure that code coverage is 100
         working-directory: ${{ matrix.folder }}
         run: coverde check 100 -i coverage/lcov.info
-
-  apps_ci_passed:
-    name: "Apps CI passed"
-    if: always()
-    needs: verify_apps
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Making sure that every app passed
-        run: |
-          if [ "${{ needs.verify_apps.result }}" != "success" ]; then
-            echo "Apps CI result: ${{ needs.verify_apps.result }}"
-            exit 1
-          fi

@@ -86,11 +86,7 @@ class MatrixProperties extends StatelessWidget {
                 .map((value) => _EigenvalueTile(value: value))
                 .toList(),
           ),
-          Divider(
-            height: SolvoSpacing.s2,
-            thickness: SolvoSpacing.s2,
-            color: context.colors.border,
-          ),
+          const SectionDivider(),
           _Polynomial(polynomial: analysis.characteristicPolynomialText),
         ],
       ),

@@ -12,11 +12,10 @@ import 'package:equations/equations.dart'
 import 'package:solvo_solvers_repository/common/complex_extension.dart';
 import 'package:solvo_solvers_repository/common/complex_matrix_extension.dart';
 import 'package:solvo_solvers_repository/common/matrix_factor.dart';
-import 'package:solvo_solvers_repository/common/plane_bounds.dart';
+import 'package:solvo_solvers_repository/system/direct_work_formatter.dart';
 import 'package:solvo_solvers_repository/system/iteration_settings.dart';
 import 'package:solvo_solvers_repository/system/iteration_step.dart';
 import 'package:solvo_solvers_repository/system/linear_system.dart';
-import 'package:solvo_solvers_repository/system/system_formatter.dart';
 import 'package:solvo_solvers_repository/system/system_method.dart';
 import 'package:solvo_solvers_repository/system/system_plot.dart';
 import 'package:solvo_solvers_repository/system/system_result.dart';
@@ -41,10 +40,6 @@ final class LinearSystemSolver {
   /// The same as [_sumNoise], for the values of the iterative methods, which
   /// are only as precise as the user wants. This is the largest one.
   static const _maxIterationNoise = 1e-9;
-
-  /// How many digits the values in the lines of a [DirectWork] are rounded to,
-  /// when the system is real and when it isn't.
-  static const ({int real, int complex}) _lineDigits = (real: 4, complex: 3);
 
   /// Solves [system] with [method], whose values must not be larger than what
   /// a cell can have.
@@ -145,7 +140,6 @@ final class LinearSystemSolver {
   /// Solves [system] by combining its equations, which is what both the Gauss
   /// and the LU methods do.
   SystemSolution _solveWithRows(LinearSystem system, SystemMethod method) {
-    final size = system.size;
     final [lower, upper, permutation] = system.matrix.luDecomposition();
     final order = permutation
         .toListOfList()
@@ -155,59 +149,43 @@ final class LinearSystemSolver {
     final reduced = _substitute(lower, known, isLower: true);
     final values = _substitute(upper, reduced, isLower: false);
 
-    if (method == SystemMethod.gauss) {
-      return _solution(
-        system,
-        method: method,
-        values: values,
-        work: DirectWork(
-          factors: [_augment(upper, reduced)],
-          lines: _backSubstitution(system, upper, reduced, values),
-        ),
-      );
-    }
-
-    final hasOrder = Iterable<int>.generate(
-      size,
-    ).any((index) => order[index] != index);
-    final digits = _digitsOf(system);
-    final right = hasOrder ? 'P · b' : 'b';
-    final reducedText = formatVector(reduced, digits: digits);
     return _solution(
       system,
       method: method,
       values: values,
-      work: DirectWork(
-        factors: [lower.toFactor('L'), upper.toFactor('U')],
-        formula: hasOrder ? 'P · A = L · U' : 'A = L · U',
-        rowOrder: hasOrder ? order.map((row) => row + 1).join(', ') : null,
-        lines: [
-          'L · y = $right  →  y = $reducedText',
-          'U · x = y  →  x = ${formatVector(values, digits: digits)}',
-        ],
-      ),
+      work: method == SystemMethod.gauss
+          ? describeGauss(
+              system,
+              upper: upper,
+              reduced: reduced,
+              values: values,
+            )
+          : describeLu(
+              system,
+              lower: lower,
+              upper: upper,
+              order: order,
+              reduced: reduced,
+              values: values,
+            ),
     );
   }
 
   SystemSolution _solveWithCholesky(LinearSystem system) {
-    final matrix = system.matrix;
-    final [lower, upper] = matrix.choleskyDecomposition();
+    final [lower, upper] = system.matrix.choleskyDecomposition();
     final reduced = _substitute(lower, system.knownValues, isLower: true);
     final values = _substitute(upper, reduced, isLower: false);
-    final upperName = matrix.isReal ? 'Lᵀ' : 'Lᴴ';
-    final digits = _digitsOf(system);
 
     return _solution(
       system,
       method: SystemMethod.cholesky,
       values: values,
-      work: DirectWork(
-        factors: [lower.toFactor('L'), upper.toFactor(upperName)],
-        formula: 'A = L · $upperName',
-        lines: [
-          'L · y = b  →  y = ${formatVector(reduced, digits: digits)}',
-          '$upperName · x = y  →  x = ${formatVector(values, digits: digits)}',
-        ],
+      work: describeCholesky(
+        system,
+        lower: lower,
+        upper: upper,
+        reduced: reduced,
+        values: values,
       ),
     );
   }
@@ -339,7 +317,7 @@ final class LinearSystemSolver {
       determinant: isReal ? Complex.fromReal(determinant.real) : determinant,
       residual: _residual(system, values),
       work: work,
-      plot: _plot(system, values),
+      plot: SystemPlot.tryFromSystem(system, values),
     );
   }
 
@@ -363,27 +341,6 @@ final class LinearSystemSolver {
 
     final residual = math.sqrt(squares);
     return residual <= largest * matrixNoise ? 0 : residual;
-  }
-
-  SystemPlot? _plot(LinearSystem system, List<Complex> values) {
-    if (system.size != 2 || !system.isReal) {
-      return null;
-    }
-
-    final solution = (x: values.first.real, y: values.last.real);
-    if (solution.x.abs() > maxPlotCoordinate ||
-        solution.y.abs() > maxPlotCoordinate) {
-      return null;
-    }
-
-    final labels = values.indexed.map(
-      (entry) => '${formatUnknown(entry.$1)} = ${entry.$2.format()}',
-    );
-    return SystemPlot.fromSystem(
-      system,
-      solution: solution,
-      solutionLabel: labels.join(', '),
-    );
   }
 
   /// Solves the system with a [triangle] in place of the coefficients, one
@@ -414,60 +371,5 @@ final class LinearSystemSolver {
     }
 
     return values;
-  }
-
-  /// The matrix after the elimination, with the known values beside it.
-  MatrixFactor _augment(ComplexMatrix upper, List<Complex> known) {
-    return MatrixFactor(
-      name: 'U | c',
-      values: upper.toListOfList().indexed.map((entry) {
-        final (row, values) = entry;
-        return [...values, known[row]];
-      }).toList(),
-      isAugmented: true,
-    );
-  }
-
-  /// How each unknown comes from the ones after it, starting from the last,
-  /// such as `x₁ = (5 - x₂) / 2 = 2`.
-  List<String> _backSubstitution(
-    LinearSystem system,
-    ComplexMatrix upper,
-    List<Complex> known,
-    List<Complex> values,
-  ) {
-    final digits = _digitsOf(system);
-    final noise = upper.largestSize * matrixNoise;
-
-    return List.generate(system.size, (index) {
-      final row = system.size - 1 - index;
-      final name = formatUnknown(row);
-      final value = values[row].format(compact: true);
-
-      final terms = <SumTerm>[
-        (known[row], ''),
-        ...Iterable<int>.generate(system.size).skip(row + 1).map((column) {
-          final coefficient = upper(row, column).withoutNoise(noise);
-          return (-coefficient, formatUnknown(column));
-        }),
-      ].where((term) => !term.$1.isZero);
-      final sum = formatSum(terms, digits: digits);
-      final divisor = upper(row, row);
-      final divisorText = divisor.format(digits: digits, compact: true);
-
-      if (divisorText == '1') {
-        final isKnown = terms.every((term) => term.$2.isEmpty);
-        return isKnown ? '$name = $value' : '$name = $sum = $value';
-      }
-
-      final isShort = terms.length <= 1 && !known[row].hasTwoParts;
-      final top = isShort ? sum : '($sum)';
-      final bottom = divisor.imaginary == 0 ? divisorText : '($divisorText)';
-      return '$name = $top / $bottom = $value';
-    });
-  }
-
-  int _digitsOf(LinearSystem system) {
-    return system.isReal ? _lineDigits.real : _lineDigits.complex;
   }
 }

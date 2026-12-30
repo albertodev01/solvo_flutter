@@ -3,7 +3,6 @@ import 'package:solvo_app/core/layout/layout.dart';
 import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
 
 /// {@template tool_card}
 /// A card on the home page that introduces a [tool] and opens it.
@@ -108,7 +107,7 @@ class _TintedIcon extends StatelessWidget {
       ),
       child: icon.toWidget(
         size: const Size.square(SolvoSpacing.s24),
-        color: SolvoPalette.stone800,
+        color: context.colors.onTint,
       ),
     );
   }

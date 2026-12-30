@@ -117,8 +117,7 @@ String _factor(Complex root) {
     return 'x';
   }
 
-  final hasTwoParts = root.real != 0 && root.imaginary != 0;
-  return hasTwoParts
+  return root.hasTwoParts
       ? '(x - (${root.format()}))'
       : '(${_formatFactor([const Complex.fromReal(1), -root])})';
 }
@@ -149,7 +148,7 @@ String _formatCoefficient(
   }
 
   final text = coefficient.format(digits: digits);
-  if (coefficient.real != 0 && coefficient.imaginary != 0) {
+  if (coefficient.hasTwoParts) {
     return '($text)';
   }
 

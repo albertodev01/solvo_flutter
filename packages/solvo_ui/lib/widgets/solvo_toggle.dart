@@ -6,7 +6,7 @@ import 'package:solvo_ui/tokens/solvo_radius.dart';
 import 'package:solvo_ui/tokens/solvo_spacing.dart';
 
 /// {@template solvo_toggle}
-/// An on/off switch for settings such as sound or vibration.
+/// An on/off switch for settings such as the dark theme.
 ///
 /// The toggle doesn't keep its own state: it shows [value] and reports taps
 /// through [onChanged], so the parent widget's state stay the single source of
@@ -18,9 +18,9 @@ import 'package:solvo_ui/tokens/solvo_spacing.dart';
 ///
 /// ```dart
 /// SolvoToggle(
-///   value: settings.sound,
-///   onChanged: (value) => settings.sound = value,
-///   semanticsLabel: 'Sound effects',
+///   value: settings.isDark,
+///   onChanged: (value) => settings.isDark = value,
+///   semanticsLabel: 'Dark theme',
 /// )
 /// ```
 /// {@endtemplate}
@@ -38,7 +38,7 @@ class SolvoToggle extends StatefulWidget {
   /// Whether the toggle is on.
   final bool value;
 
-  /// Called with the new value when the player flips the toggle.
+  /// Called with the new value when the user flips the toggle.
   ///
   /// When `null`, this component is in the disabled state.
   final ValueChanged<bool>? onChanged;
@@ -49,7 +49,7 @@ class SolvoToggle extends StatefulWidget {
   /// The icon on the right side, where the knob is when [value] is true.
   final IconData? onIcon;
 
-  /// What screen readers announce, such as "Sound effects".
+  /// What screen readers announce, such as "Dark theme".
   ///
   /// Leave it null when the toggle is merged with a visible label, for
   /// example inside a `MergeSemantics` row.

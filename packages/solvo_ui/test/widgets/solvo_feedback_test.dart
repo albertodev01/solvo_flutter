@@ -22,14 +22,14 @@ void main() {
         tester,
         const SolvoFeedback(
           variant: SolvoFeedbackVariant.success,
-          title: 'Progress saved',
-          message: 'Your best score is stored on this device.',
+          title: 'History saved',
+          message: 'Your calculations are stored on this device.',
         ),
       );
 
-      expect(find.text('Progress saved'), findsOneWidget);
+      expect(find.text('History saved'), findsOneWidget);
       expect(
-        find.text('Your best score is stored on this device.'),
+        find.text('Your calculations are stored on this device.'),
         findsOneWidget,
       );
     });
@@ -41,7 +41,7 @@ void main() {
         tester,
         const SolvoFeedback(
           variant: SolvoFeedbackVariant.warning,
-          title: 'One life left',
+          title: 'Not reliable',
         ),
       );
 
@@ -96,13 +96,13 @@ void main() {
         tester,
         const SolvoFeedback(
           variant: SolvoFeedbackVariant.error,
-          title: 'Game over',
+          title: 'No solution',
         ),
       );
 
       expect(
-        tester.getSemantics(find.text('Game over')),
-        isSemantics(isLiveRegion: true, label: 'Game over'),
+        tester.getSemantics(find.text('No solution')),
+        isSemantics(isLiveRegion: true, label: 'No solution'),
       );
 
       handle.dispose();

@@ -1,9 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:equatable/equatable.dart';
+import 'package:equations/equations.dart' show Complex;
+import 'package:solvo_solvers_repository/common/complex_extension.dart';
 import 'package:solvo_solvers_repository/common/plane_bounds.dart';
 import 'package:solvo_solvers_repository/common/plane_point.dart';
 import 'package:solvo_solvers_repository/system/linear_system.dart';
+import 'package:solvo_solvers_repository/system/system_formatter.dart';
 
 /// {@template plot_line}
 /// An equation with two unknowns as a line of the plane, where `x₁` is on the
@@ -54,30 +57,6 @@ class SystemPlot extends Equatable {
     required this.solutionLabel,
   });
 
-  /// Creates the plot of a [system] with two unknowns and the given
-  /// [solution].
-  factory fromSystem(
-    LinearSystem system, {
-    required PlanePoint solution,
-    required String solutionLabel,
-  }) {
-    final equations = system.equations;
-
-    return SystemPlot(
-      lines: system.coefficients.indexed.map((entry) {
-        final (row, values) = entry;
-        return PlotLine(
-          horizontal: values.first.real,
-          vertical: values.last.real,
-          known: system.knownValues[row].real,
-          equation: equations[row],
-        );
-      }).toList(),
-      solution: solution,
-      solutionLabel: solutionLabel,
-    );
-  }
-
   /// How much of the plane is visible around the solution, compared to its
   /// distance from the axes.
   static const _margin = 1.25;
@@ -90,6 +69,41 @@ class SystemPlot extends Equatable {
 
   /// The values of the unknowns, such as `x₁ = 2, x₂ = 1`.
   final String solutionLabel;
+
+  /// Creates the plot of a [system] with the given [values] of its unknowns.
+  ///
+  /// Returns null when the system doesn't have two unknowns and real values, or
+  /// when the solution is too far from the axes.
+  static SystemPlot? tryFromSystem(LinearSystem system, List<Complex> values) {
+    if (system.size != 2 || !system.isReal) {
+      return null;
+    }
+
+    final solution = (x: values.first.real, y: values.last.real);
+    if (solution.x.abs() > maxPlotCoordinate ||
+        solution.y.abs() > maxPlotCoordinate) {
+      return null;
+    }
+
+    final equations = system.equations;
+    final labels = values.indexed.map(
+      (entry) => '${formatUnknown(entry.$1)} = ${entry.$2.format()}',
+    );
+
+    return SystemPlot(
+      lines: system.coefficients.indexed.map((entry) {
+        final (row, coefficients) = entry;
+        return PlotLine(
+          horizontal: coefficients.first.real,
+          vertical: coefficients.last.real,
+          known: system.knownValues[row].real,
+          equation: equations[row],
+        );
+      }).toList(),
+      solution: solution,
+      solutionLabel: labels.join(', '),
+    );
+  }
 
   /// The part of the plane to show, with the solution in the middle and the
   /// axes.
