@@ -19,8 +19,13 @@ class PolynomialSolver {
   static const _noise = 1e-10;
 
   /// How close two roots must be, relative to their size, to check whether
-  /// they are a single repeated root.
-  static const _closeRoots = 1e-3;
+  /// they are a single repeated root. The more times it is repeated, the less
+  /// accurate the solver is.
+  static const _closeRoots = 3e-2;
+
+  /// The largest imaginary part of a turning point, relative to its size, that
+  /// is a rounding error.
+  static const _turningPointNoise = 1e-3;
 
   /// How close to zero a polynomial must be at one of its roots, relative to
   /// the size of its terms. With extreme coefficients, the solver can return
@@ -28,8 +33,14 @@ class PolynomialSolver {
   static const _rootTolerance = 1e-6;
 
   /// Like [_rootTolerance], but for the more accurate value of a repeated
-  /// root.
-  static const _repeatedRootTolerance = 1e-11;
+  /// root. It is just above the rounding errors: with a larger one, some of the
+  /// roots that are close but different, such as 1.798, 1.799 and 1.8, would be
+  /// joined.
+  static const _repeatedRootTolerance = 1e-14;
+
+  /// How many steps make a repeated root accurate. Each one doubles the digits
+  /// that are right.
+  static const _refineSteps = 5;
 
   /// The empty space around the points of interest of a plot, relative to the
   /// distance between them.
@@ -81,34 +92,86 @@ class PolynomialSolver {
     return value.withoutNoise(value.abs() * _noise);
   }
 
-  /// Groups the roots that are one repeated root, which the solver returns as
+  /// Joins the roots that are one repeated root, which the solver returns as
   /// several values that are slightly different.
   List<(Complex, int)> _mergeRepeated(
     List<Complex> coefficients,
     List<Complex> values,
   ) {
-    final groups = <List<Complex>>[];
-    for (final value in values) {
-      final group = groups.where(
-        (group) => group.any((other) => _areClose(value, other)),
+    final merged = <(Complex, int)>[];
+    var others = values;
+    while (others.isNotEmpty) {
+      final first = others.first;
+      others = [...others]
+        ..sort((a, b) => (a - first).abs().compareTo((b - first).abs()));
+
+      final root = _repeatedRootOf(coefficients, others) ?? (first, 1);
+      merged.add(root);
+      others = others.sublist(root.$2);
+    }
+
+    return merged;
+  }
+
+  /// The repeated root that the first of [values] belongs to, and how many
+  /// times it is there, or null when it isn't repeated.
+  ///
+  /// The [values] are sorted by their distance from the first one. The largest
+  /// group comes first, because a part of it can also look like a root that is
+  /// repeated fewer times.
+  (Complex, int)? _repeatedRootOf(
+    List<Complex> coefficients,
+    List<Complex> values,
+  ) {
+    final close = values
+        .takeWhile((value) => _areClose(value, values.first))
+        .toList();
+
+    for (var times = close.length; times > 1; times--) {
+      final sum = close.take(times).reduce((sum, value) => sum + value);
+      final root = _withoutNoise(
+        _refine(
+          coefficients,
+          sum / Complex.fromReal(times.toDouble()),
+          times,
+        ),
       );
-      if (group.isEmpty) {
-        groups.add([value]);
-      } else {
-        group.first.add(value);
+      if (_areClose(root, values.first) &&
+          _isRepeatedRoot(coefficients, root, times)) {
+        return (root, times);
       }
     }
 
-    return groups.expand((group) {
-      final sum = group.reduce((sum, value) => sum + value);
-      final middle = _withoutNoise(
-        sum / Complex.fromReal(group.length.toDouble()),
-      );
+    return null;
+  }
 
-      return _isRepeatedRoot(coefficients, middle, group.length)
-          ? [(middle, group.length)]
-          : group.map((value) => (value, 1));
-    }).toList();
+  /// Makes [value], which is close to a root repeated [times] times, more
+  /// accurate.
+  ///
+  /// The root is also a root of the derivatives, and the last one where it is
+  /// has it only once. There, unlike in the polynomial, Newton's method is fast
+  /// and precise. The result isn't finite when the slope is zero, which never
+  /// happens at a root repeated exactly [times] times.
+  Complex _refine(List<Complex> coefficients, Complex value, int times) {
+    var function = coefficients;
+    for (var i = 1; i < times; i++) {
+      function = _derivativeOf(function);
+    }
+    final slope = _derivativeOf(function);
+
+    var result = value;
+    for (var i = 0; i < _refineSteps; i++) {
+      result -= _evaluate(function, result) / _evaluate(slope, result);
+    }
+
+    return result;
+  }
+
+  Complex _evaluate(List<Complex> coefficients, Complex value) {
+    return coefficients.fold(
+      const Complex.zero(),
+      (result, coefficient) => result * value + coefficient,
+    );
   }
 
   bool _areClose(Complex a, Complex b) {
@@ -120,7 +183,7 @@ class PolynomialSolver {
   bool _isRepeatedRoot(List<Complex> coefficients, Complex value, int times) {
     var current = coefficients;
 
-    for (var i = 0; i < times && times > 1; i++) {
+    for (var i = 0; i < times; i++) {
       if (!_isRoot(current, value, _repeatedRootTolerance)) {
         return false;
       }
@@ -131,14 +194,13 @@ class PolynomialSolver {
   }
 
   bool _isRoot(List<Complex> coefficients, Complex value, double tolerance) {
-    var result = const Complex.zero();
-    var size = 0.0;
-    for (final coefficient in coefficients) {
-      result = result * value + coefficient;
-      size = size * value.abs() + coefficient.abs();
-    }
+    final size = coefficients.fold<double>(
+      0,
+      (size, coefficient) => size * value.abs() + coefficient.abs(),
+    );
 
-    return size.isFinite && result.abs() <= size * tolerance;
+    return size.isFinite &&
+        _evaluate(coefficients, value).abs() <= size * tolerance;
   }
 
   /// Sorts the roots and gives each one its position.
@@ -230,7 +292,7 @@ class PolynomialSolver {
     return Algebraic.from(_derivativeOf(coefficients))
         .solutions()
         .where(
-          (value) => value.imaginary.abs() <= _closeRoots * value.abs(),
+          (value) => value.imaginary.abs() <= _turningPointNoise * value.abs(),
         )
         .map((value) => value.real);
   }

@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:equations/equations.dart' show ComplexMatrix;
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:test/test.dart';
 
@@ -306,6 +309,116 @@ void main() {
         ),
       );
       expect(large.determinantText, '1×10²⁵⁰');
+    });
+  });
+
+  group('MatrixAnalyzer with random matrices', () {
+    const maxSize = 5;
+    const runs = 60;
+
+    ComplexMatrix matrixOf(List<List<Complex>> rows) {
+      return ComplexMatrix.fromData(
+        rows: rows.length,
+        columns: rows.length,
+        data: rows,
+      );
+    }
+
+    /// Multiplies the [factors] in order.
+    ComplexMatrix product(Iterable<MatrixFactor> factors) {
+      return factors
+          .map((factor) => matrixOf(factor.values))
+          .reduce((a, b) => a * b);
+    }
+
+    void expectSame(
+      ComplexMatrix actual,
+      ComplexMatrix expected, {
+      required String reason,
+    }) {
+      final size = expected.flattenData.map((value) => value.abs());
+      final tolerance = 1e-6 * math.max(1, size.reduce(math.max));
+
+      for (final (index, value) in actual.flattenData.indexed) {
+        expect(
+          (value - expected.flattenData[index]).abs(),
+          lessThan(tolerance),
+          reason: reason,
+        );
+      }
+    }
+
+    /// Calls [check] with many matrices: real, complex and Hermitian ones.
+    void forEachMatrix(
+      void Function(ComplexMatrix matrix, MatrixAnalysis analysis) check,
+    ) {
+      final random = math.Random(3);
+      double next() => random.nextInt(11) - 5.0;
+
+      for (var size = 1; size <= maxSize; size++) {
+        for (var run = 0; run < runs; run++) {
+          final isComplex = run.isOdd;
+          final values = matrixOf(
+            List.generate(
+              size,
+              (_) => List.generate(
+                size,
+                (_) => Complex(next(), isComplex ? next() : 0),
+              ),
+            ),
+          );
+          // A matrix by its conjugate transpose is Hermitian.
+          final matrix = run % 3 == 0
+              ? values * values.conjugateTranspose()
+              : values;
+
+          check(
+            matrix,
+            const MatrixAnalyzer().analyze(matrix.toListOfList()),
+          );
+        }
+      }
+    }
+
+    test('rebuilds them from the factors of each decomposition', () {
+      final found = <Decomposition>{};
+
+      forEachMatrix((matrix, analysis) {
+        for (final MapEntry(:key, :value) in analysis.decompositions.entries) {
+          found.add(key);
+          // The rows of the LU decomposition are swapped: P · A = L · U.
+          final isLu = key == Decomposition.lu;
+          final expected = isLu
+              ? matrixOf(value.first.values) * matrix
+              : matrix;
+
+          expectSame(
+            product(isLu ? value.skip(1) : value),
+            expected,
+            reason: '${key.name} of $matrix',
+          );
+        }
+      });
+
+      expect(found, Decomposition.values.toSet());
+    });
+
+    test('has the identity as the product with the inverse', () {
+      forEachMatrix((matrix, analysis) {
+        final inverse = analysis.inverse;
+        expect(inverse == null, analysis.rank < matrix.rowCount);
+        if (inverse != null) {
+          expectSame(
+            matrix * matrixOf(inverse.values),
+            ComplexMatrix.diagonal(
+              rows: matrix.rowCount,
+              columns: matrix.rowCount,
+              diagonalValue: const Complex.fromReal(1),
+            ),
+            reason: 'inverse of $matrix',
+          );
+        }
+      });
     });
   });
 }
