@@ -93,6 +93,26 @@ void main() {
       expect(find.text(tester.l10n.systemRelaxationLabel), findsOneWidget);
     });
 
+    testWidgets('keeps the texts in their fields when the method changes', (
+      tester,
+    ) async {
+      List<String?> fieldTexts() {
+        return tester
+            .widgetList<SolvoTextField>(find.byType(SolvoTextField))
+            .map((field) => field.controller?.text)
+            .toList();
+      }
+
+      await pumpForm(tester, method: SystemMethod.jacobi);
+      expect(fieldTexts(), ['1e-10', '50', '', '7']);
+
+      await pumpForm(tester, method: SystemMethod.sor);
+      expect(fieldTexts(), ['1.1', '1e-10', '50', '', '7']);
+
+      await pumpForm(tester, method: SystemMethod.jacobi);
+      expect(fieldTexts(), ['1e-10', '50', '', '7']);
+    });
+
     testWidgets('reports the edits of the settings', (tester) async {
       await pumpForm(tester, method: SystemMethod.sor);
 

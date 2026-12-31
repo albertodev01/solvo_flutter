@@ -129,6 +129,10 @@ class _FittedGraphState extends State<FittedGraph> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final bounds = widget.bounds;
+          // The size is only known here, and waiting for the next frame would
+          // show the wrong view for one. Moving the controller during a build
+          // is safe because only painters listen to it: a listener that
+          // rebuilds a widget would throw.
           if (bounds != null) {
             _fit(bounds, constraints.biggest);
           }

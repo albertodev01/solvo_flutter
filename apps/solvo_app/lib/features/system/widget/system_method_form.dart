@@ -151,17 +151,31 @@ class _Settings extends StatelessWidget {
         _MethodGroup(
           label: l10n.systemDirectLabel,
           isIterative: false,
-          form: form,
+          selected: form.method,
+          onSelected: form.onMethodSelected,
         ),
         _MethodGroup(
           label: l10n.systemIterativeLabel,
           isIterative: true,
-          form: form,
+          selected: form.method,
+          onSelected: form.onMethodSelected,
         ),
         if (failure != null) _FailureMessage(failure: failure),
         if (form.method.isIterative) ...[
-          _Fields(form: form),
-          _Starts(form: form),
+          _Fields(
+            hasRelaxation: form.method.hasRelaxation,
+            texts: form.texts,
+            invalidFields: form.invalidFields,
+            onEdited: form.onFieldEdited,
+            onSubmitted: form.onSubmitted,
+          ),
+          _Starts(
+            size: form.size,
+            starts: form.starts,
+            invalidStarts: form.invalidStarts,
+            onEdited: form.onStartEdited,
+            onSubmitted: form.onSubmitted,
+          ),
         ],
       ],
     );
@@ -173,12 +187,14 @@ class _MethodGroup extends StatelessWidget {
   const new({
     required this.label,
     required this.isIterative,
-    required this.form,
+    required this.selected,
+    required this.onSelected,
   });
 
   final String label;
   final bool isIterative;
-  final SystemMethodForm form;
+  final SystemMethod selected;
+  final ValueChanged<SystemMethod> onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -198,8 +214,8 @@ class _MethodGroup extends StatelessWidget {
           children: methods.map((method) {
             return SolvoChip(
               label: method.label,
-              selected: method == form.method,
-              onPressed: () => form.onMethodSelected(method),
+              selected: method == selected,
+              onPressed: () => onSelected(method),
             );
           }).toList(),
         ),
@@ -247,44 +263,65 @@ class _FailureMessageState extends State<_FailureMessage> {
 
 /// The numbers that an iterative method needs.
 class _Fields extends StatelessWidget {
-  const new({required this.form});
+  const new({
+    required this.hasRelaxation,
+    required this.texts,
+    required this.invalidFields,
+    required this.onEdited,
+    required this.onSubmitted,
+  });
 
-  final SystemMethodForm form;
+  final bool hasRelaxation;
+  final Map<SystemField, String> texts;
+  final Set<SystemField> invalidFields;
+  final SystemFieldCallback onEdited;
+  final VoidCallback onSubmitted;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
+    // Each field keeps its own text: without the keys, the texts would move to
+    // the wrong fields when the relaxation appears or disappears.
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: SolvoSpacing.s8,
       children: [
-        if (form.method.hasRelaxation)
+        if (hasRelaxation)
           Expanded(
+            key: const ValueKey(SystemField.relaxation),
             child: _FormField(
-              field: SystemField.relaxation,
               label: l10n.systemRelaxationLabel,
               hintText: '1.1',
               errorText: l10n.systemInvalidRelaxation,
-              form: form,
+              initialText: texts[SystemField.relaxation] ?? '',
+              isInvalid: invalidFields.contains(SystemField.relaxation),
+              onChanged: (text) => onEdited(SystemField.relaxation, text),
+              onSubmitted: onSubmitted,
             ),
           ),
         Expanded(
+          key: const ValueKey(SystemField.tolerance),
           child: _FormField(
-            field: SystemField.tolerance,
             label: l10n.systemToleranceLabel,
             hintText: '1e-10',
             errorText: l10n.systemInvalidTolerance,
-            form: form,
+            initialText: texts[SystemField.tolerance] ?? '',
+            isInvalid: invalidFields.contains(SystemField.tolerance),
+            onChanged: (text) => onEdited(SystemField.tolerance, text),
+            onSubmitted: onSubmitted,
           ),
         ),
         Expanded(
+          key: const ValueKey(SystemField.maxSteps),
           child: _FormField(
-            field: SystemField.maxSteps,
             label: l10n.systemMaxStepsLabel,
             hintText: '50',
             errorText: l10n.systemInvalidMaxSteps(maxStepsLimit),
-            form: form,
+            initialText: texts[SystemField.maxSteps] ?? '',
+            isInvalid: invalidFields.contains(SystemField.maxSteps),
+            onChanged: (text) => onEdited(SystemField.maxSteps, text),
+            onSubmitted: onSubmitted,
           ),
         ),
       ],
@@ -292,31 +329,37 @@ class _Fields extends StatelessWidget {
   }
 }
 
-/// The field of one of the settings, which starts from the text in the [form]
-/// and then keeps its own.
+/// The field of one of the settings, which starts from the [initialText] and
+/// then keeps its own.
 class _FormField extends StatefulWidget {
   const new({
-    required this.field,
     required this.label,
     required this.hintText,
     required this.errorText,
-    required this.form,
+    required this.initialText,
+    required this.isInvalid,
+    required this.onChanged,
+    required this.onSubmitted,
   });
 
-  final SystemField field;
   final String label;
   final String hintText;
+
+  /// The error to show when the field [isInvalid], unless there is a more
+  /// specific one for its text.
   final String errorText;
-  final SystemMethodForm form;
+
+  final String initialText;
+  final bool isInvalid;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onSubmitted;
 
   @override
   State<_FormField> createState() => _FormFieldState();
 }
 
 class _FormFieldState extends State<_FormField> {
-  late final _controller = TextEditingController(
-    text: widget.form.texts[widget.field],
-  );
+  late final _controller = TextEditingController(text: widget.initialText);
 
   @override
   void dispose() {
@@ -326,12 +369,10 @@ class _FormFieldState extends State<_FormField> {
 
   @override
   Widget build(BuildContext context) {
-    final _FormField(:field, :form) = widget;
-
     return SolvoTextField(
       label: widget.label,
       hintText: widget.hintText,
-      errorText: form.invalidFields.contains(field)
+      errorText: widget.isInvalid
           ? context.l10n.inputErrorOf(
               _controller.text,
               otherwise: widget.errorText,
@@ -339,17 +380,27 @@ class _FormFieldState extends State<_FormField> {
           : null,
       controller: _controller,
       textInputAction: TextInputAction.done,
-      onChanged: (text) => form.onFieldEdited(field, text),
-      onSubmitted: (_) => form.onSubmitted(),
+      onChanged: widget.onChanged,
+      onSubmitted: (_) => widget.onSubmitted(),
     );
   }
 }
 
 /// The value of each unknown before the first step.
 class _Starts extends StatelessWidget {
-  const new({required this.form});
+  const new({
+    required this.size,
+    required this.starts,
+    required this.invalidStarts,
+    required this.onEdited,
+    required this.onSubmitted,
+  });
 
-  final SystemMethodForm form;
+  final int size;
+  final Map<int, String> starts;
+  final Set<int> invalidStarts;
+  final SystemStartCallback onEdited;
+  final VoidCallback onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -363,8 +414,8 @@ class _Starts extends StatelessWidget {
         SolvoFieldLabel(l10n.systemStartsLabel),
         Row(
           spacing: SolvoSpacing.s8,
-          children: List.generate(form.size, (index) {
-            final text = form.starts[index] ?? '';
+          children: List.generate(size, (index) {
+            final text = starts[index] ?? '';
 
             return Expanded(
               child: SolvoCompactTextField(
@@ -373,14 +424,14 @@ class _Starts extends StatelessWidget {
                 showLabel: false,
                 isNarrow: true,
                 hintText: '0',
-                errorText: form.invalidStarts.contains(index)
+                errorText: invalidStarts.contains(index)
                     ? l10n.inputErrorOf(
                         text,
                         otherwise: l10n.matrixInvalidCell,
                       )
                     : null,
-                onChanged: (text) => form.onStartEdited(index, text),
-                onSubmitted: (_) => form.onSubmitted(),
+                onChanged: (text) => onEdited(index, text),
+                onSubmitted: (_) => onSubmitted(),
               ),
             );
           }),
