@@ -13,6 +13,7 @@ class IntegralSolution extends Equatable {
     required this.integral,
     required this.intervals,
     required this.values,
+    required this.reliableRules,
     required this.noise,
     required this.bounds,
   });
@@ -33,6 +34,9 @@ class IntegralSolution extends Equatable {
   /// The result of each rule, without those that didn't find a finite one.
   final Map<IntegrationRule, double> values;
 
+  /// The rules whose result can be trusted. The others may be wrong.
+  final Set<IntegrationRule> reliableRules;
+
   /// The size of the rounding errors: smaller differences mean nothing.
   final double noise;
 
@@ -40,11 +44,11 @@ class IntegralSolution extends Equatable {
   /// and the x axis.
   final PlaneBounds bounds;
 
-  /// Whether the results can be trusted.
+  /// Whether the result of [rule] can be trusted.
   ///
-  /// The adaptive rule is the only one that notices when the function isn't
-  /// finite. The others may still return a number, which is then wrong.
-  bool get isReliable => values.containsKey(IntegrationRule.adaptive);
+  /// No rule is reliable when the adaptive one isn't, because there is nothing
+  /// to compare the others with.
+  bool isReliableFor(IntegrationRule rule) => reliableRules.contains(rule);
 
   /// The value found by [rule], such as `3.1415942768`.
   String valueOf(IntegrationRule rule) {
@@ -73,5 +77,12 @@ class IntegralSolution extends Equatable {
   }
 
   @override
-  List<Object?> get props => [integral, intervals, values, noise, bounds];
+  List<Object?> get props => [
+    integral,
+    intervals,
+    values,
+    reliableRules,
+    noise,
+    bounds,
+  ];
 }

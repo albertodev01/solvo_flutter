@@ -34,6 +34,18 @@ class IntegralSolver {
   /// The rounding error of an integral, relative to the area it covers.
   static const _precision = 1e-14;
 
+  /// How far the adaptive rule can be from the estimate of the samples,
+  /// relative to the area, before it isn't trusted.
+  ///
+  /// It is large because the estimate is rough. When the rule misses the only
+  /// part of the interval where the function isn't zero, as it can do with
+  /// `e^(-x^2)` from -1000 to 1000, the distance is the whole area.
+  static const _maxEstimateGap = 0.5;
+
+  /// How far a rule can be from the adaptive one, relative to the area, before
+  /// it isn't accurate enough.
+  static const _maxRuleGap = 0.01;
+
   /// Calculates [integral] with the given number of [intervals], which must be
   /// positive and even.
   IntegralSolution solve(DefiniteIntegral integral, {required int intervals}) {
@@ -49,14 +61,20 @@ class IntegralSolver {
     final largest = samples.fold<double>(0, math.max);
     final size = math.max(largest, -smallest);
     final noise = size * width.abs() * _precision;
+    final values = {
+      ..._fixedRules(integral, intervals, noise),
+      IntegrationRule.adaptive: ?_adaptive(integral, noise),
+    };
 
     return IntegralSolution(
       integral: integral,
       intervals: intervals,
-      values: {
-        ..._fixedRules(integral, intervals, noise),
-        IntegrationRule.adaptive: ?_adaptive(integral, noise),
-      },
+      values: values,
+      reliableRules: _reliableRules(
+        values,
+        samples: samples,
+        width: width,
+      ),
       noise: noise,
       bounds: PlaneBounds(
         left: math.min(lower, upper),
@@ -82,6 +100,43 @@ class IntegralSolver {
         (index) => lower + width * (index + random.nextDouble()) / _sampleCount,
       ),
     ];
+  }
+
+  /// The rules of [values] that can be trusted.
+  ///
+  /// The adaptive rule is the most accurate and the only one that notices when
+  /// the function isn't finite, so the others are compared with it. It can
+  /// still miss a narrow peak, so it is first compared with the [samples].
+  ///
+  /// The distances are relative to the area between the curve and the x axis,
+  /// because the integral can be zero.
+  Set<IntegrationRule> _reliableRules(
+    Map<IntegrationRule, double> values, {
+    required List<double> samples,
+    required double width,
+  }) {
+    final adaptive = values[IntegrationRule.adaptive];
+    if (adaptive == null) {
+      return const {};
+    }
+
+    final sampleWidth = width / samples.length;
+    final estimate = samples.fold<double>(
+      0,
+      (sum, value) => sum + value * sampleWidth,
+    );
+    final area = samples.fold<double>(
+      0,
+      (sum, value) => sum + (value * sampleWidth).abs(),
+    );
+    if ((adaptive - estimate).abs() > area * _maxEstimateGap) {
+      return const {};
+    }
+
+    final tolerance = area * _maxRuleGap;
+    return values.keys
+        .where((rule) => (values[rule]! - adaptive).abs() <= tolerance)
+        .toSet();
   }
 
   Map<IntegrationRule, double> _fixedRules(
