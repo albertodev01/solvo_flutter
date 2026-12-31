@@ -1,5 +1,6 @@
 export 'equal_height_grid.dart';
 export 'eyebrow.dart';
+export 'lazy_page_scroll_view.dart';
 export 'limited_width.dart';
 export 'page_scroll_view.dart';
 export 'scroll_panel.dart';

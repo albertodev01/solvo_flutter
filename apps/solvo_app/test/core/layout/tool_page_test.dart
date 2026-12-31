@@ -21,6 +21,26 @@ void main() {
     );
   }
 
+  Future<void> pumpSections(
+    WidgetTester tester,
+    AppDestination destination,
+    Size size,
+  ) {
+    tester.setWindowSize(size);
+
+    return tester.pumpWidget(
+      TestMaterialApp(
+        child: ToolPage.sections(
+          destination: destination,
+          sections: List.generate(
+            4,
+            (index) => SizedBox(key: Key('$index'), height: 600),
+          ),
+        ),
+      ),
+    );
+  }
+
   group('ToolPage', () {
     testWidgets('shows the group and the title above the child', (
       tester,
@@ -124,6 +144,40 @@ void main() {
       expect(child.width, LimitedWidth.maxWidth);
       expect(child.left, size.width - child.right);
       expect(child.bottom, size.height - 24);
+    });
+
+    testWidgets('only builds the sections near the screen on phones', (
+      tester,
+    ) async {
+      await pumpSections(tester, AppDestination.polynomial, phoneSize);
+
+      expect(tester.getRect(find.byKey(const Key('0'))).top, 16);
+      expect(tester.getRect(find.byKey(const Key('1'))).top, 16 + 600 + 16);
+      expect(
+        find.byKey(const Key('2'), skipOffstage: false),
+        findsNothing,
+      );
+
+      await tester.scrollUntilVisible(find.byKey(const Key('3')), 300);
+      expect(find.byKey(const Key('3')), findsOneWidget);
+    });
+
+    testWidgets('has the title above the sections on phones', (tester) async {
+      await pumpSections(tester, AppDestination.integral, phoneSize);
+
+      final title = tester.getRect(find.text(tester.l10n.integralTitle));
+      final first = tester.getRect(find.byKey(const Key('0')));
+      expect(title.top, 16);
+      expect(first.top, title.bottom + 16);
+    });
+
+    testWidgets('builds every section in larger windows', (tester) async {
+      await pumpSections(tester, AppDestination.matrix, desktopSize);
+
+      final first = tester.getRect(find.byKey(const Key('0')));
+      final second = tester.getRect(find.byKey(const Key('1')));
+      expect(second.top, first.bottom + 16);
+      expect(find.byKey(const Key('3')), findsOneWidget);
     });
   });
 }
