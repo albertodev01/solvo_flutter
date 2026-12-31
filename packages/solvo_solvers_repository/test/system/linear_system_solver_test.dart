@@ -394,6 +394,20 @@ void main() {
       expect(solution.residualText, '0');
     });
 
+    test('keeps small values that are not rounding errors', () {
+      for (final method in direct) {
+        final solution = solveSystem(
+          rows: [
+            ['1', '1', '1.00000001'],
+            ['0', '1', '1'],
+          ],
+          method: method,
+        );
+
+        expect(solution.values.first.real, closeTo(1e-8, 1e-15));
+      }
+    });
+
     test('hides the last changes of the iterative methods', () {
       for (final method in iterative) {
         final solution = solveSystem(

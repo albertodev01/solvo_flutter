@@ -44,6 +44,12 @@ void main() {
       expect((below.bottom, below.top), (-3, 0));
     });
 
+    test('finds a narrow peak in a wide interval', () {
+      final bounds = solve('e^(-x^2)', '-100', '100').bounds;
+
+      expect(bounds.top, closeTo(1, 0.01));
+    });
+
     test('changes sign when the bounds are swapped', () {
       final solution = solve('x', '2', '0');
 
@@ -60,6 +66,12 @@ void main() {
 
       expect(values, hasLength(IntegrationRule.values.length));
       expect(values.values, everyElement(0));
+    });
+
+    test('keeps a small integral that is not a rounding error', () {
+      final values = solve('x + 1e-10', '-1', '1').values;
+
+      expect(values.values, everyElement(closeTo(2e-10, 1e-14)));
     });
 
     test('leaves out the rules without a finite result', () {

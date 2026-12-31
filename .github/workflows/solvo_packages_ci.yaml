@@ -3,6 +3,9 @@ name: solvo_packages_ci
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   verify_packages:
     strategy:
@@ -27,16 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: kuhnroyal/flutter-fvm-config-action@v3
-        id: fvm-config-action
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ steps.fvm-config-action.outputs.FLUTTER_VERSION }}
-          channel: ${{ steps.fvm-config-action.outputs.FLUTTER_CHANNEL }}
-          cache: true
-          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
-          cache-path: "${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:"
-          pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-:hash:"
+      - name: Installing Flutter
+        uses: ./.github/actions/setup-flutter
 
       - name: Installing dependencies
         working-directory: ${{ matrix.folder }}
