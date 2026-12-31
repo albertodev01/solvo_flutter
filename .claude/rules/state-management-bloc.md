@@ -9,7 +9,7 @@
 7. **Exception:** Sealed components (e.g. dialogs, bottom sheets) and sections may access bloc when tightly coupled to the view.
 8. **One bloc per view or section** — Each view or section listens to a single bloc.
 9. **No viewless bloc** — Every bloc is owned by a view or section.
-10. **Formatting in bloc** — Date, currency, etc. in bloc state; view only does localization.
+10. **Formatting outside views** — `solvo_solvers_repository` formats numbers and expressions, next to the values they come from. Views show those texts and only add localized words. Any other formatting goes in the bloc state.
 12. **State = ready-to-use** — State exposes plain parameters for the UI.
 13. **Native in packages** — Platform code in separate packages.
 14. **Avoid unnecessary interfaces** — Add interfaces only for testing or multiple implementations.
