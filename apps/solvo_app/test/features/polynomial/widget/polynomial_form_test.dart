@@ -137,6 +137,17 @@ void main() {
       expect(fields, [true, false, false]);
       expect(find.text(tester.l10n.polynomialInputHint), findsNothing);
       expect(find.text(tester.l10n.polynomialInvalidTitle), findsOneWidget);
+      expect(find.text(tester.l10n.polynomialInvalidMessage), findsOneWidget);
+    });
+
+    testWidgets('explains an ambiguous comma', (tester) async {
+      await pumpForm(tester, texts: {2: '1,000'}, invalidPowers: {2});
+      final field = tester.widget<SolvoCompactTextField>(
+        find.byType(SolvoCompactTextField).first,
+      );
+
+      expect(field.errorText, tester.l10n.ambiguousCommaError);
+      expect(find.text(tester.l10n.ambiguousCommaMessage), findsOneWidget);
     });
   });
 }

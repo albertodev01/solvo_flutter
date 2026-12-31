@@ -10,19 +10,35 @@ const maxStepsLimit = 100;
 
 /// Extension methods on [String].
 extension StringExtension on String {
+  static final _ambiguousComma = RegExp(
+    r'(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?!\d)',
+  );
+
+  /// Whether this text has a number such as `1,000`, which is a thousand for
+  /// some people and one for others.
+  ///
+  /// Numbers such as `1,5`, `0,125` and `1234,567` can only have a decimal
+  /// separator.
+  bool get hasAmbiguousComma => contains(_ambiguousComma);
+
   /// Rewrites this text in the syntax of the `equations` package, without
   /// checking that it is valid.
   ///
   /// It accepts what people type or paste from a document: `|x|`, `.5`, a
   /// comma as the decimal separator, `π` and the typographic signs for minus,
   /// times and divided by.
+  ///
+  /// When [hasAmbiguousComma] is true the commas stay, so the text isn't valid:
+  /// an error is better than the result of another number.
   String toExpression() {
-    return trim()
+    final text = hasAmbiguousComma ? this : replaceAll(',', '.');
+
+    return text
+        .trim()
         .replaceAll(RegExp('[-–−]'), '-')
         .replaceAll(RegExp('[×·]'), '*')
         .replaceAll('÷', '/')
         .replaceAll('π', 'pi')
-        .replaceAll(',', '.')
         .replaceAllMapped(RegExp(r'(?<!\d)\.(?=\d)'), (_) => '0.')
         .replaceAllMapped(
           RegExp(r'\|([^|]+)\|'),

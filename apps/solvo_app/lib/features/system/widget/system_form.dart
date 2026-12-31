@@ -94,7 +94,7 @@ class SystemForm extends StatelessWidget {
             }).toList(),
           ),
           MatrixInputMessage(
-            hasInvalidCells: invalidCells.isNotEmpty,
+            invalidTexts: invalidCells.map((cell) => cells[cell] ?? ''),
             hasButtons: hasButtons,
           ),
         ],

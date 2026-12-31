@@ -30,6 +30,7 @@ void main() {
     SystemMethod method = SystemMethod.gauss,
     Set<SystemField> invalidFields = const {},
     Set<int> invalidStarts = const {},
+    String start = '7',
     SystemFailure? failure,
     double? height,
   }) {
@@ -45,7 +46,7 @@ void main() {
               size: 2,
               method: method,
               texts: const SystemState().texts,
-              starts: const {1: '7'},
+              starts: {1: start},
               invalidFields: invalidFields,
               invalidStarts: invalidStarts,
               failure: failure,
@@ -144,6 +145,25 @@ void main() {
       );
       expect(cells.map((cell) => cell.errorText != null), [false, true]);
       expect(cells.map((cell) => cell.text), ['', '7']);
+    });
+
+    testWidgets('explains the ambiguous commas', (tester) async {
+      const invalidFields = {SystemField.tolerance};
+      await pumpForm(tester, method: SystemMethod.jacobi);
+      await tester.enterText(find.byType(TextField).first, '1,000');
+      await pumpForm(
+        tester,
+        method: SystemMethod.jacobi,
+        invalidFields: invalidFields,
+        invalidStarts: const {1},
+        start: '1,000',
+      );
+
+      expect(find.text(tester.l10n.ambiguousCommaError), findsOneWidget);
+      final cell = tester.widget<SolvoCompactTextField>(
+        find.byType(SolvoCompactTextField).last,
+      );
+      expect(cell.errorText, tester.l10n.ambiguousCommaError);
     });
 
     testWidgets('says why the method failed', (tester) async {

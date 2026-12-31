@@ -73,6 +73,16 @@ void main() {
       expect(error, findsOneWidget);
     });
 
+    testWidgets('explains an ambiguous comma', (tester) async {
+      await pumpField(
+        tester,
+        PlotFunction(id: 0, text: '1,000x', colorIndex: 0),
+      );
+
+      expect(find.text(tester.l10n.ambiguousCommaError), findsOneWidget);
+      expect(find.text(tester.l10n.plotInvalidFunction), findsNothing);
+    });
+
     testWidgets('takes the focus only when it appears empty', (tester) async {
       await pumpField(tester, PlotFunction(id: 0, text: 'x', colorIndex: 0));
       expect(tester.testTextInput.hasAnyClients, isFalse);

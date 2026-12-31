@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/features/nonlinear/nonlinear.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
@@ -195,7 +196,12 @@ class _FormField extends StatelessWidget {
       hintText: hintText,
       prefix: prefix,
       suffix: suffix,
-      errorText: form.invalidFields.contains(field) ? errorText : null,
+      errorText: form.invalidFields.contains(field)
+          ? context.l10n.inputErrorOf(
+              controller?.text ?? '',
+              otherwise: errorText,
+            )
+          : null,
       controller: controller,
       textInputAction: TextInputAction.done,
       onChanged: (text) => form.onEdited(field, text),

@@ -26,6 +26,55 @@ void main() {
       expect('1,5x'.toExpression(), '1.5x');
     });
 
+    test('hasAmbiguousComma finds what can be a thousands separator', () {
+      for (final text in [
+        '1,000',
+        '-12,345',
+        '999,999',
+        '12,500,000',
+        '1,000.5',
+        '2x + 1,000',
+        '1,000x',
+        'sin(3,142)',
+      ]) {
+        expect(text.hasAmbiguousComma, isTrue, reason: text);
+      }
+    });
+
+    test('hasAmbiguousComma ignores what is only a decimal separator', () {
+      for (final text in [
+        '1000',
+        '1.000',
+        '1,5',
+        '1,25',
+        '1,0000',
+        '0,125',
+        '1234,567',
+        ',125',
+      ]) {
+        expect(text.hasAmbiguousComma, isFalse, reason: text);
+      }
+    });
+
+    test('nothing reads a number with an ambiguous comma', () {
+      for (final text in ['1,000', '12,500,000', '1,5 + 1,000']) {
+        expect(text.toNumber(), isNull, reason: text);
+        expect(text.toComplex(), isNull, reason: text);
+        expect(text.toCellValue(), isNull, reason: text);
+        expect(text.toTolerance(), isNull, reason: text);
+        expect(ExpressionEvaluator.tryParse(text), isNull, reason: text);
+      }
+      expect('1,000+2i'.toComplex(), isNull);
+      expect(ExpressionEvaluator.tryParse('1,000x'), isNull);
+    });
+
+    test('toNumber reads decimals with a comma or a point', () {
+      expect('1.000'.toNumber(), 1);
+      expect('0,125'.toNumber(), 0.125);
+      expect('1234,567'.toNumber(), 1234.567);
+      expect('1.000,5'.toNumber(), isNull);
+    });
+
     test('toExpression replaces the bars of absolute values', () {
       expect('2|x - 1| + |x|'.toExpression(), '2abs(x - 1) + abs(x)');
       expect('|x'.toExpression(), '|x');

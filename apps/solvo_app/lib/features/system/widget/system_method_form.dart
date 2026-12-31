@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/core/layout/layout.dart';
 import 'package:solvo_app/features/system/system.dart';
 import 'package:solvo_app/l10n/l10n.dart';
@@ -330,7 +331,12 @@ class _FormFieldState extends State<_FormField> {
     return SolvoTextField(
       label: widget.label,
       hintText: widget.hintText,
-      errorText: form.invalidFields.contains(field) ? widget.errorText : null,
+      errorText: form.invalidFields.contains(field)
+          ? context.l10n.inputErrorOf(
+              _controller.text,
+              otherwise: widget.errorText,
+            )
+          : null,
       controller: _controller,
       textInputAction: TextInputAction.done,
       onChanged: (text) => form.onFieldEdited(field, text),
@@ -358,15 +364,20 @@ class _Starts extends StatelessWidget {
         Row(
           spacing: SolvoSpacing.s8,
           children: List.generate(form.size, (index) {
+            final text = form.starts[index] ?? '';
+
             return Expanded(
               child: SolvoCompactTextField(
                 label: l10n.systemStartLabel(formatUnknown(index)),
-                text: form.starts[index] ?? '',
+                text: text,
                 showLabel: false,
                 isNarrow: true,
                 hintText: '0',
                 errorText: form.invalidStarts.contains(index)
-                    ? l10n.matrixInvalidCell
+                    ? l10n.inputErrorOf(
+                        text,
+                        otherwise: l10n.matrixInvalidCell,
+                      )
                     : null,
                 onChanged: (text) => form.onStartEdited(index, text),
                 onSubmitted: (_) => form.onSubmitted(),

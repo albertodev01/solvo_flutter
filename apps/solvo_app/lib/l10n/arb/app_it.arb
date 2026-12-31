@@ -1,5 +1,7 @@
 {
   "@@locale": "it",
+  "ambiguousCommaError": "Togli la virgola o usa il punto",
+  "ambiguousCommaMessage": "Nei numeri come 1,000 la virgola è ambigua: toglila o usa il punto.",
   "appName": "Solvo",
   "darkMode": "Modalità scura",
   "destinationHome": "Home",

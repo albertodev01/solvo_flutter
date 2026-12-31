@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/core/matrices/matrix_entry_bar.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
@@ -87,6 +88,7 @@ class _MatrixCellButtonState extends State<MatrixCellButton>
   @override
   Widget build(BuildContext context) {
     final MatrixCellButton(:text, :isSelected, :isInvalid) = widget;
+    final l10n = context.l10n;
     final colors = context.colors;
     final borderColor = switch ((isInvalid, isSelected)) {
       (true, _) => colors.error,
@@ -100,7 +102,9 @@ class _MatrixCellButtonState extends State<MatrixCellButton>
       selected: isSelected,
       label: widget.label,
       value: text.isEmpty ? '0' : text,
-      hint: isInvalid ? context.l10n.matrixInvalidCell : null,
+      hint: isInvalid
+          ? l10n.inputErrorOf(text, otherwise: l10n.matrixInvalidCell)
+          : null,
       onTap: widget.onPressed,
       excludeSemantics: true,
       child: Material(
