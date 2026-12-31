@@ -141,5 +141,36 @@ void main() {
       expect(visible(tester).top, closeTo(tall.top, 1e-6));
       expect(visible(tester).bottom, closeTo(tall.bottom, 1e-6));
     });
+
+    testWidgets('keeps its view when a lazy list scrolls away from it', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        TestMaterialApp(
+          child: ListView.builder(
+            itemCount: 10,
+            itemBuilder: (context, index) => SizedBox(
+              height: 500,
+              child: index == 0
+                  ? const FittedGraph(bounds: bounds, semanticsLabel: 'graph')
+                  : null,
+            ),
+          ),
+        ),
+      );
+      final controller = graph(tester).controller!..zoomIn();
+      final moved = controller.value;
+      final position = tester
+          .state<ScrollableState>(find.byType(Scrollable))
+          .position;
+
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pump();
+      expect(find.byType(EquationsGraph), findsNothing);
+
+      position.jumpTo(0);
+      await tester.pump();
+      expect(viewport(tester), moved);
+    });
   });
 }

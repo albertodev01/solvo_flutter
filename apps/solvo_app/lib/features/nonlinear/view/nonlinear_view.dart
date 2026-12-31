@@ -45,21 +45,44 @@ class NonlinearViewWidget extends StatelessWidget {
   /// {@macro nonlinear_view_widget}
   const new({super.key});
 
+  static const _compactGraphHeight = 300.0;
+
   @override
   Widget build(BuildContext context) {
     final isCompact = WindowSize.of(context) == WindowSize.compact;
 
-    return ToolPage(
-      destination: AppDestination.nonlinear,
-      child: BlocSelector<NonlinearBloc, NonlinearState, NonlinearSolution?>(
-        selector: (state) => state.solution,
-        builder: (_, solution) {
-          if (isCompact) {
-            return _CompactLayout(solution: solution);
-          }
-          return _WideLayout(solution: solution);
-        },
-      ),
+    // The selector is above the whole page because the results change how many
+    // sections it has.
+    return BlocSelector<NonlinearBloc, NonlinearState, NonlinearSolution?>(
+      selector: (state) => state.solution,
+      builder: (context, solution) {
+        final guesses = solution?.guesses ?? const [];
+
+        return ToolPage.sections(
+          destination: AppDestination.nonlinear,
+          sections: [
+            // One column on phones. The guesses are at the end and don't scroll
+            // on their own: a list that scrolls inside a page that scrolls is
+            // hard to use with a finger.
+            if (isCompact) ...[
+              const _FormSection(),
+              SolvoSectionCard(
+                child: NonlinearResult(solution: solution),
+              ),
+              SizedBox(
+                height: _compactGraphHeight,
+                child: NonlinearGraph(solution: solution),
+              ),
+              if (guesses.isNotEmpty)
+                SolvoSectionCard(
+                  title: context.l10n.nonlinearGuessesTitle,
+                  child: GuessTable(guesses: guesses),
+                ),
+            ] else
+              _WideLayout(solution: solution),
+          ],
+        );
+      },
     );
   }
 }
@@ -94,43 +117,6 @@ class _FormSection extends StatelessWidget {
           const NonlinearSubmitted(),
         ),
       ),
-    );
-  }
-}
-
-/// Everything in one column, on phones.
-///
-/// The guesses are at the end and don't scroll on their own: a list that
-/// scrolls inside a page that scrolls is hard to use with a finger.
-class _CompactLayout extends StatelessWidget {
-  const new({required this.solution});
-
-  static const _graphHeight = 300.0;
-
-  final NonlinearSolution? solution;
-
-  @override
-  Widget build(BuildContext context) {
-    final guesses = solution?.guesses ?? const [];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: SolvoSpacing.s16,
-      children: [
-        const _FormSection(),
-        SolvoSectionCard(
-          child: NonlinearResult(solution: solution),
-        ),
-        SizedBox(
-          height: _graphHeight,
-          child: NonlinearGraph(solution: solution),
-        ),
-        if (guesses.isNotEmpty)
-          SolvoSectionCard(
-            title: context.l10n.nonlinearGuessesTitle,
-            child: GuessTable(guesses: guesses),
-          ),
-      ],
     );
   }
 }

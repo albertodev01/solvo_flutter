@@ -37,16 +37,6 @@ void main() {
     await tapVisible(tester, find.text(tester.l10n.matrixSubmitAction));
   }
 
-  /// Also finds the cards that aren't built yet, unlike [tapVisible].
-  Future<void> scrollTo(WidgetTester tester, Finder finder) async {
-    await tester.scrollUntilVisible(
-      finder,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-  }
-
   Future<void> analyzeOnPhone(WidgetTester tester) async {
     final form = tester.widget<MatrixForm>(find.byType(MatrixForm));
     for (final (index, text) in ['4', '1', '1', '3'].indexed) {
@@ -199,7 +189,7 @@ void main() {
         same(form),
       );
 
-      await scrollTo(tester, find.byType(MatrixRelated));
+      await tester.scrollPageTo(find.byType(MatrixRelated));
       expect(find.byType(MatrixRelated), findsOneWidget);
     });
 
@@ -210,7 +200,7 @@ void main() {
       await analyzeOnPhone(tester);
       await tester.tap(find.byType(MatrixCellButton).first);
       await tester.pumpAndSettle();
-      await scrollTo(tester, find.byType(MatrixRelated));
+      await tester.scrollPageTo(find.byType(MatrixRelated));
       expect(find.byType(MatrixCellButton).hitTestable(), findsNothing);
 
       await tester.tap(find.byIcon(Icons.chevron_right_rounded));
@@ -265,12 +255,12 @@ void main() {
         }
         await tapVisible(tester, find.text(tester.l10n.matrixSubmitAction));
 
-        await scrollTo(tester, find.byType(MatrixDecompositions));
+        await tester.scrollPageTo(find.byType(MatrixDecompositions));
         for (final decomposition in Decomposition.values) {
           await tapVisible(tester, find.text(decomposition.label(tester.l10n)));
         }
         expect(find.byType(MatrixDecompositions), findsOneWidget);
-        await scrollTo(tester, find.byType(MatrixRelated));
+        await tester.scrollPageTo(find.byType(MatrixRelated));
         expect(tester.takeException(), isNull);
 
         // Starts the next iteration with a new bloc.

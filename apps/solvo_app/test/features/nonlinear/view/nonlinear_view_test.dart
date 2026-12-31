@@ -26,6 +26,7 @@ void main() {
 
   Future<void> tapText(WidgetTester tester, String text) async {
     await tester.ensureVisible(find.text(text));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(text));
     await tester.pumpAndSettle();
   }
@@ -102,19 +103,62 @@ void main() {
     testWidgets('has every guess below the graph on phones', (tester) async {
       await pumpView(tester, phoneSize);
       await bisect(tester);
-      final tops = [
-        NonlinearForm,
-        NonlinearResult,
-        NonlinearGraph,
-        GuessTable,
-      ].map((type) => rectOf(tester, type).top);
+      final result = rectOf(tester, NonlinearResult);
+      final graph = rectOf(tester, NonlinearGraph);
+      expect(rectOf(tester, NonlinearForm).bottom, lessThan(result.top));
+      expect(result.bottom, lessThan(graph.top));
 
-      expect(tops, [...tops]..sort());
+      await tester.scrollPageTo(find.byType(GuessTable));
+      expect(
+        tester.getRect(find.byType(NonlinearGraph, skipOffstage: false)).bottom,
+        lessThan(rectOf(tester, GuessTable).top),
+      );
       expect(
         tester.widget<GuessTable>(find.byType(GuessTable)).scrollable,
         isFalse,
       );
       expect(rectOf(tester, GuessTable).height, greaterThan(34 * 20));
+    });
+
+    testWidgets('only builds the guesses when scrolling on phones', (
+      tester,
+    ) async {
+      await pumpView(tester, phoneSize);
+      await tester.tap(find.text(tester.l10n.nonlinearBisectionMethod));
+      await tester.pumpAndSettle();
+      for (final (index, text) in ['cos(x) - x', '0', '1'].indexed) {
+        await tester.enterText(find.byType(TextField).at(index), text);
+      }
+      // The page is still at the top, unlike after `bisect`.
+      await tester.tap(find.text(tester.l10n.nonlinearSubmitAction));
+      await tester.pumpAndSettle();
+      expect(find.text('0.7390851332'), findsWidgets);
+      expect(find.byType(GuessTable, skipOffstage: false), findsNothing);
+
+      await tester.scrollPageTo(find.byType(GuessTable));
+      expect(find.byType(GuessTable), findsOneWidget);
+    });
+
+    testWidgets('keeps the view of the graph after scrolling away on phones', (
+      tester,
+    ) async {
+      await pumpView(tester, phoneSize);
+      await bisect(tester);
+      await tester.scrollPageTo(find.byType(EquationsGraph));
+      final controller = graph(tester).controller!..zoomIn();
+      final moved = controller.value;
+
+      await tester.scrollPageTo(find.text('34'));
+      expect(find.byType(EquationsGraph), findsNothing);
+
+      tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .jumpTo(0);
+      await tester.pumpAndSettle();
+      await tester.scrollPageTo(find.byType(EquationsGraph));
+      expect(graph(tester).controller, same(controller));
+      expect(controller.value, moved);
     });
 
     testWidgets('has no table before the first calculation', (tester) async {
@@ -138,6 +182,7 @@ void main() {
 
       final field = tester.widget<TextField>(find.byType(TextField).first);
       expect(field.controller?.text, 'cos(x) - x');
+      await tester.scrollPageTo(find.byType(GuessTable));
       expect(find.byType(GuessTable), findsOneWidget);
     });
 
@@ -173,8 +218,9 @@ void main() {
 
         final form = widgetOf(NonlinearForm);
         await tapText(tester, tester.l10n.nonlinearSubmitAction);
-        expect(find.byType(GuessTable), findsOneWidget);
         expect(widgetOf(NonlinearForm), same(form));
+        await tester.scrollPageTo(find.byType(GuessTable));
+        expect(find.byType(GuessTable), findsOneWidget);
 
         // Starts the next iteration with a new bloc.
         await tester.pumpWidget(const SizedBox.shrink());
@@ -200,7 +246,9 @@ void main() {
         await pumpView(tester, size);
         await bisect(tester, function: '1/x', lower: '-1', upper: '2');
 
+        await tester.scrollPageTo(find.byType(SolvoFeedback));
         expect(find.byType(SolvoFeedback), findsOneWidget);
+        await tester.scrollPageTo(find.byType(GuessTable));
         expect(find.byType(GuessTable), findsOneWidget);
         expect(tester.takeException(), isNull);
 

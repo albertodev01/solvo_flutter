@@ -33,9 +33,11 @@ has no flavors, and starts from `lib/main.dart`.
   phones the three solvers share one item and switch with `SolverHeader`.
   `PageScrollView`, in `HomeView` and `ToolPage`, centers the content and
   scrolls only when it doesn't fit; tool pages start from the top on phones.
-  `ToolPage.sections`, in `MatrixView`, uses `LazyPageScrollView` on phones: it
-  builds the form and the cards near the screen, and the other cards when the
-  user scrolls to them. Cards far from the screen lose their state.
+  `ToolPage.sections`, in `MatrixView` and `NonlinearView`, uses
+  `LazyPageScrollView` on phones: it builds the form and the cards near the
+  screen, and the other cards when the user scrolls to them. Cards far from the
+  screen lose their state, except for `FittedGraph`, which keeps the view of the
+  user.
   `LimitedWidth` stops the content of every page at the same width.
 - **Theme** — `AppThemeBloc`, a hydrated bloc created by `SolvoAppView`,
   follows the device until the user flips `ThemeModeToggle`. The toggle is at
