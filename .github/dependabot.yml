@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # The root has the workflows, but not the actions of this repository.
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # The root has the workspace, with the dependencies of every member.
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore"
+    groups:
+      pub:
+        patterns:
+          - "*"

@@ -175,6 +175,8 @@ void main() {
         ('1/x', ['-1', '2']),
         ('tan(x)', ['1', '2']),
         ('abs(x)/x', ['-1', '2']),
+        ('3*abs(x)/x + 2', ['-1', '2']),
+        ('3*abs(x)/x - 2', ['-1', '2']),
       ]) {
         final solution = solveEquation(
           function: function,

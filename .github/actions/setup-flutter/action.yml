@@ -1,0 +1,17 @@
+name: "Set up Flutter"
+description: "Installs the Flutter version in .fvmrc, with a cache. The repository must already be checked out."
+
+runs:
+  using: "composite"
+  steps:
+    # Without /config, it would run another action that isn't pinned.
+    - uses: kuhnroyal/flutter-fvm-config-action/config@c378498f1d1962d33039c3989411093ef8a17b2c # v3.3
+      id: fvm-config-action
+    - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+      with:
+        flutter-version: ${{ steps.fvm-config-action.outputs.FLUTTER_VERSION }}
+        channel: ${{ steps.fvm-config-action.outputs.FLUTTER_CHANNEL }}
+        cache: true
+        cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
+        cache-path: "${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:"
+        pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-:hash:"

@@ -185,6 +185,14 @@ void main() {
       }
     });
 
+    test('breaks a steep line where it has a step', () {
+      final polylines = sample((x) => x < 0.025 ? 20 * x : 20 * x + 4);
+
+      expect(polylines, hasLength(2));
+      expect(polylines.first.last.dx, 200);
+      expect(polylines.last.first.dx, 201);
+    });
+
     test('breaks where the function is undefined between samples', () {
       double withHole(double x) {
         if (x < 0.01) {
