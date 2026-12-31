@@ -1,6 +1,40 @@
 # Solvo
 
-The Solvo application runs on Android, iOS, macOS, Windows and the web. It is made to solve equations and systems, plot functions, analyse matrices and evaluate integrals. Run it from this folder with:
+Solvo solves equations and systems, plots functions, analyses matrices and evaluates integrals. It runs on **Android**, **iOS**, **macOS**, **Windows** and the **web**, with a light and a dark theme.
+
+<div align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../.github/images/integral_desktop_dark.png" />
+<img src="../../.github/images/integral_desktop.png" width="800px" alt="The integral of x·sin(x) from 0 to π on a desktop, with the results of the four rules and the area on the graph" />
+</picture>
+</div>
+
+It has six tools:
+
+| Tool | What it does |
+|------|--------------|
+| Polynomials | Finds the real and complex roots of polynomials up to degree 8, also with complex coefficients |
+| Nonlinear | Finds a root of a function of x with 8 methods, such as Newton, Brent and bisection, and shows every step |
+| Linear systems | Solves systems of up to 5 equations with direct methods (Gauss, LU and Cholesky) or iterative ones (Jacobi, Gauss–Seidel and SOR) |
+| Function plot | Plots any number of functions on an interactive graph, and traces their points |
+| Matrices | Calculates the determinant, rank, eigenvalues and inverse of matrices up to 5 x 5, and their LU, QR, Cholesky, SVD and eigen decompositions |
+| Integrals | Evaluates definite integrals with the Simpson, midpoint, trapezoid and adaptive rules, and compares the results |
+
+The home page keeps the 10 most recent calculations, to open them again.
+
+<div align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../.github/images/plot_desktop_dark.png" />
+<img src="../../.github/images/plot_desktop.png" width="800px" alt="The graph of x² - 3 and sin(x) on a desktop, beside the list of functions" />
+</picture>
+</div>
+
+<div align="center">
+<img src="../../.github/images/home_phone.png" width="250px" alt="The home page on a phone, with the six tools and the history" />
+<img src="../../.github/images/nonlinear_phone.png" width="250px" alt="The root of cos(x) - x on a phone, found with the Newton method" />
+</div>
+
+Run it from this folder with:
 
 ```bash
 fvm flutter run
@@ -14,7 +48,7 @@ The code in `lib/` has three layers, and each imports only the ones after it:
 - `features/`: the home page and the six tools (`polynomial`, `nonlinear`, `system`, `plot`, `matrix` and `integral`). Each has its own folder, with a barrel file that exports its content, and never imports another one.
 - `core/`: what the features share, such as the theme bloc, the layout of the pages, the graphs and the matrices.
 
-The user interface is built with the components of [`solvo_ui`](../../packages/solvo_ui/README.md).
+The user interface is built with the components of [`solvo_ui`](../../packages/solvo_ui/README.md), which you can see in a web browser in its [showcase](https://albertodev01.github.io/solvo_flutter/).
 
 ## Languages
 
