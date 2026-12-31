@@ -59,6 +59,18 @@ void main() {
       expect(build().copyWith(solution: () => null).solution, isNull);
     });
 
+    test('has an input without the results', () {
+      expect(
+        build().input,
+        PolynomialState(
+          degree: 3,
+          isAnyDegree: true,
+          texts: {3: '1', 2: '-2', 0: '3+2i'},
+          invalidPowers: {1},
+        ),
+      );
+    });
+
     test('starts from an empty quadratic equation', () {
       final state = PolynomialState();
 

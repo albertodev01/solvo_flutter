@@ -151,6 +151,13 @@ class SystemState extends Equatable {
     });
   }
 
+  /// This state without the result: all that the forms show, except for why the
+  /// method failed.
+  ///
+  /// It is equal to the one of another state when the form doesn't change, so
+  /// the page can select it to not build the form again.
+  SystemState get input => copyWith(result: () => null);
+
   /// The input of the user, in a form that can go in a link.
   ///
   /// The settings are there only when the method needs them.

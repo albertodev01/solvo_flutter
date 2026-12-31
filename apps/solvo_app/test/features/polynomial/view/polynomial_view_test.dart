@@ -88,6 +88,25 @@ void main() {
       );
     });
 
+    testWidgets('only builds the sections that change', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      await pumpView(tester);
+      final emptyResult = widgetOf(PolynomialResult);
+      final emptyGraph = widgetOf(PolynomialGraph);
+      for (final (index, text) in ['1', '', '-4'].indexed) {
+        await tester.enterText(find.byType(TextField).at(index), text);
+      }
+      await tester.pumpAndSettle();
+      expect(widgetOf(PolynomialResult), same(emptyResult));
+      expect(widgetOf(PolynomialGraph), same(emptyGraph));
+
+      final form = widgetOf(PolynomialForm);
+      await tap(tester, find.text(tester.l10n.polynomialSubmitAction));
+      expect(find.text('x₂ = 2'), findsOneWidget);
+      expect(widgetOf(PolynomialForm), same(form));
+    });
+
     testWidgets('clears everything when the degree changes', (tester) async {
       await pumpView(tester, coefficients: longEquation);
 

@@ -33,78 +33,67 @@ class PlotViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final compact = WindowSize.of(context) == WindowSize.compact;
+    if (WindowSize.of(context) == WindowSize.compact) {
+      return const _CompactLayout();
+    }
 
+    return const ToolPage(
+      destination: AppDestination.plot,
+      minFillHeight: _WideLayout.minHeight,
+      child: _WideLayout(),
+    );
+  }
+}
+
+/// The curves with the traced point: a tap on them only builds this section.
+class _GraphSection extends StatelessWidget {
+  const new({required this.compact});
+
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    // It shows the whole state, except for the identifier of the next function.
     return BlocBuilder<PlotBloc, PlotState>(
-      builder: (context, state) {
-        final list = FunctionList(
-          functions: state.functions,
-          onChanged: (id, text) {
-            context.read<PlotBloc>().add(
-              PlotFunctionEdited(id: id, text: text),
-            );
-          },
-          onVisibilityToggled: (id) {
-            context.read<PlotBloc>().add(
-              PlotFunctionVisibilityToggled(id: id),
-            );
-          },
-          onRemoved: (id) => context.read<PlotBloc>().add(
-            PlotFunctionRemoved(id: id),
-          ),
-        );
+      builder: (context, state) => PlotGraph(
+        functions: state.functions,
+        trace: state.trace,
+        compact: compact,
+        bottomInset: compact ? FunctionsSheet.cornerRadius : 0,
+        onTap: (position, tolerance) => context.read<PlotBloc>().add(
+          PlotTapped(position: position, tolerance: tolerance),
+        ),
+      ),
+    );
+  }
+}
 
-        final graph = PlotGraph(
-          functions: state.functions,
-          trace: state.trace,
-          compact: compact,
-          bottomInset: compact ? FunctionsSheet.cornerRadius : 0,
-          onTap: (position, tolerance) {
-            context.read<PlotBloc>().add(
-              PlotTapped(position: position, tolerance: tolerance),
-            );
-          },
-        );
+class _ListSection extends StatelessWidget {
+  const new();
 
-        if (compact) {
-          return _CompactLayout(
-            graph: graph,
-            sheet: FunctionsSheet(
-              list: list,
-              onAdd: () => context.read<PlotBloc>().add(
-                const PlotFunctionAdded(),
-              ),
-            ),
-          );
-        }
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<PlotBloc>();
 
-        return ToolPage(
-          destination: AppDestination.plot,
-          minFillHeight: _WideLayout.minHeight,
-          child: _WideLayout(
-            graph: graph,
-            card: FunctionsCard(
-              list: list,
-              onAdded: (text) => context.read<PlotBloc>().add(
-                PlotFunctionAdded(text: text),
-              ),
-            ),
-          ),
-        );
-      },
+    return BlocSelector<PlotBloc, PlotState, List<PlotFunction>>(
+      selector: (state) => state.functions,
+      builder: (context, functions) => FunctionList(
+        functions: functions,
+        onChanged: (id, text) => bloc.add(
+          PlotFunctionEdited(id: id, text: text),
+        ),
+        onVisibilityToggled: (id) => bloc.add(
+          PlotFunctionVisibilityToggled(id: id),
+        ),
+        onRemoved: (id) => bloc.add(PlotFunctionRemoved(id: id)),
+      ),
     );
   }
 }
 
 /// The graph with the functions in a sheet below, on phones.
 class _CompactLayout extends StatelessWidget {
-  const new({
-    required this.graph,
-    required this.sheet,
-  });
-
-  final PlotGraph graph;
-  final FunctionsSheet sheet;
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -117,14 +106,19 @@ class _CompactLayout extends StatelessWidget {
           children: [
             Positioned.fill(
               bottom: sheetHeight - FunctionsSheet.cornerRadius,
-              child: graph,
+              child: const _GraphSection(compact: true),
             ),
             const Positioned(
               left: SolvoSpacing.s12,
               top: SolvoSpacing.s12,
               child: _CompactTitle(),
             ),
-            sheet,
+            FunctionsSheet(
+              list: const _ListSection(),
+              onAdd: () => context.read<PlotBloc>().add(
+                const PlotFunctionAdded(),
+              ),
+            ),
           ],
         );
       },
@@ -163,13 +157,7 @@ class _CompactTitle extends StatelessWidget {
 
 /// The functions beside the graph or, when there isn't enough width, below it.
 class _WideLayout extends StatelessWidget {
-  const new({
-    required this.graph,
-    required this.card,
-  });
-
-  final PlotGraph graph;
-  final FunctionsCard card;
+  const new();
 
   /// The smallest height at which both parts are still usable.
   static const minHeight = 640.0;
@@ -178,7 +166,13 @@ class _WideLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final framedGraph = GraphFrame(child: graph);
+    const framedGraph = GraphFrame(child: _GraphSection(compact: false));
+    final card = FunctionsCard(
+      list: const _ListSection(),
+      onAdded: (text) => context.read<PlotBloc>().add(
+        PlotFunctionAdded(text: text),
+      ),
+    );
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -188,7 +182,7 @@ class _WideLayout extends StatelessWidget {
             spacing: SolvoSpacing.s16,
             children: [
               SizedBox(width: _cardWidth, child: card),
-              Expanded(child: framedGraph),
+              const Expanded(child: framedGraph),
             ],
           );
         }
@@ -196,7 +190,7 @@ class _WideLayout extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: SolvoSpacing.s16,
           children: [
-            Expanded(flex: 3, child: framedGraph),
+            const Expanded(flex: 3, child: framedGraph),
             Expanded(flex: 2, child: card),
           ],
         );

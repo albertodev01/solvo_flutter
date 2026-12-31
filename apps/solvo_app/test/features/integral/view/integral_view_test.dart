@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/features/integral/integral.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 import '../../../utils/test_material_app.dart';
@@ -111,6 +112,23 @@ void main() {
       expect(find.text('≈ 3.1415926536'), findsOneWidget);
     });
 
+    testWidgets('selects a rule from the list on phones', (tester) async {
+      await pumpView(tester, phoneSize);
+      final rule = find.descendant(
+        of: find.byType(RuleList),
+        matching: find.text(tester.l10n.integralAdaptiveRule),
+      );
+
+      await tester.ensureVisible(rule);
+      await tester.tap(rule);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<RuleList>(find.byType(RuleList)).selected,
+        IntegrationRule.adaptive,
+      );
+    });
+
     testWidgets('warns until a reliable rule is selected', (tester) async {
       await pumpView(tester, desktopSize);
       await integrate(tester, function: 'sin(x)^2', upper: '100');
@@ -153,6 +171,58 @@ void main() {
         tester.widget<EquationsGraph>(find.byType(EquationsGraph)).functions,
         isEmpty,
       );
+    });
+
+    testWidgets('only builds the form while the slider moves', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      for (final size in [phoneSize, tabletSize, desktopSize]) {
+        await pumpView(tester, size);
+        final form = widgetOf(IntegralForm);
+        final result = widgetOf(IntegralResult);
+        final graph = widgetOf(IntegralGraph);
+
+        await tester.ensureVisible(find.byType(Slider));
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.byType(Slider)),
+        );
+        for (var step = 0; step < 5; step++) {
+          await gesture.moveBy(const Offset(20, 0));
+          await tester.pump();
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+
+        expect(widgetOf(IntegralForm), isNot(same(form)));
+        expect(widgetOf(IntegralResult), same(result));
+        expect(widgetOf(IntegralGraph), same(graph));
+
+        // Starts the next iteration with a new bloc.
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
+    testWidgets('does not build the form for a result, nor the graph for a '
+        'rule', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      await pumpView(tester, desktopSize);
+      await integrate(tester);
+      final form = widgetOf(IntegralForm);
+      final graph = widgetOf(IntegralGraph);
+
+      await tester.tap(find.text(tester.l10n.integralAdaptiveRule).first);
+      await tester.pumpAndSettle();
+      expect(widgetOf(IntegralGraph), same(graph));
+      expect(widgetOf(IntegralForm), same(form));
+
+      await tester.enterText(find.byType(TextField).first, 'x');
+      await tester.pumpAndSettle();
+      final editedForm = widgetOf(IntegralForm);
+      await tester.tap(find.text(tester.l10n.integralSubmitAction));
+      await tester.pumpAndSettle();
+      expect(find.byType(RuleTable), findsOneWidget);
+      expect(widgetOf(IntegralForm), same(editedForm));
     });
 
     testWidgets('shows what is not valid', (tester) async {

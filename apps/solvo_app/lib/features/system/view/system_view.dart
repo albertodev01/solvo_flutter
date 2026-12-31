@@ -48,104 +48,180 @@ class SystemViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Column(
+      children: [
+        const Expanded(
+          child: ToolPage(
+            destination: AppDestination.system,
+            child: _Sections(),
+          ),
+        ),
+        if (WindowSize.of(context) == WindowSize.compact) const _EntryBar(),
+      ],
+    );
+  }
+}
+
+/// The forms above the results.
+class _Sections extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final isCompact = WindowSize.of(context) == WindowSize.compact;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final hasRows = constraints.maxWidth >= SectionPair.minWidth;
+        // It is outside of the selector, so a new result doesn't build it
+        // again.
+        final forms = _Pair(
+          first: const _FormSection(),
+          second: _MethodSection(fillsHeight: hasRows),
+        );
+
+        return BlocSelector<SystemBloc, SystemState, SystemSolution?>(
+          selector: (state) => switch (state.result) {
+            final SystemSolution solution => solution,
+            _ => null,
+          },
+          builder: (context, solution) {
+            final plot = solution?.plot;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: SolvoSpacing.s16,
+              children: [
+                forms,
+                _Pair(
+                  first: SystemSolutionCard(solution: solution),
+                  second: SystemWorkCard(
+                    solution: solution,
+                    layout: switch ((hasRows, isCompact)) {
+                      (true, _) => SystemWorkLayout.besideSolution,
+                      (_, true) => SystemWorkLayout.phone,
+                      _ => SystemWorkLayout.belowSolution,
+                    },
+                  ),
+                ),
+                if (plot != null) WideGraphBox(child: SystemGraph(plot: plot)),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _FormSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
     final bloc = context.read<SystemBloc>();
     final isCompact = WindowSize.of(context) == WindowSize.compact;
 
-    void editCell(MatrixPosition position, String text) {
-      bloc.add(SystemCellEdited(position: position, text: text));
-    }
+    return BlocSelector<SystemBloc, SystemState, SystemState>(
+      selector: (state) => state.input,
+      builder: (context, input) => SystemForm(
+        size: input.size,
+        positions: input.positions,
+        cells: input.cells,
+        invalidCells: input.invalidCells,
+        selectedCell: input.selectedCell,
+        onSizeChanged: (size) => bloc.add(SystemSizeChanged(size: size)),
+        onCellEdited: (position, text) => bloc.add(
+          SystemCellEdited(position: position, text: text),
+        ),
+        onCellSelected: isCompact
+            ? (position) => bloc.add(SystemCellSelected(position: position))
+            : null,
+        onSubmitted: () => bloc.add(const SystemSubmitted()),
+      ),
+    );
+  }
+}
+
+class _MethodSection extends StatelessWidget {
+  const new({required this.fillsHeight});
+
+  final bool fillsHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<SystemBloc>();
+
+    return BlocSelector<
+      SystemBloc,
+      SystemState,
+      ({SystemState input, SystemFailure? failure})
+    >(
+      selector: (state) => (
+        input: state.input,
+        failure: switch (state.result) {
+          final SystemFailure failure => failure,
+          _ => null,
+        },
+      ),
+      builder: (context, selected) {
+        final (:input, :failure) = selected;
+
+        return SystemMethodForm(
+          size: input.size,
+          method: input.method,
+          texts: input.texts,
+          starts: input.starts,
+          invalidFields: input.invalidFields,
+          invalidStarts: input.invalidStarts,
+          failure: failure,
+          fillsHeight: fillsHeight,
+          onMethodSelected: (method) => bloc.add(
+            SystemMethodSelected(method: method),
+          ),
+          onFieldEdited: (field, text) => bloc.add(
+            SystemFieldEdited(field: field, text: text),
+          ),
+          onStartEdited: (index, text) => bloc.add(
+            SystemStartEdited(index: index, text: text),
+          ),
+          onSubmitted: () => bloc.add(const SystemSubmitted()),
+        );
+      },
+    );
+  }
+}
+
+/// The [MatrixEntryBar] of the selected cell, on phones.
+class _EntryBar extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<SystemBloc>();
 
     void selectCell(MatrixPosition? position) {
       bloc.add(SystemCellSelected(position: position));
     }
 
-    void submit() => bloc.add(const SystemSubmitted());
+    return BlocSelector<SystemBloc, SystemState, SystemState>(
+      selector: (state) => state.input,
+      builder: (context, input) {
+        final selectedCell = input.selectedCell;
+        if (selectedCell == null) {
+          return const SizedBox.shrink();
+        }
 
-    return BlocBuilder<SystemBloc, SystemState>(
-      builder: (context, state) {
-        final SystemState(:result, :selectedCell) = state;
-        final solution = result is SystemSolution ? result : null;
-        final plot = solution?.plot;
-
-        return Column(
-          children: [
-            Expanded(
-              child: ToolPage(
-                destination: AppDestination.system,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final hasRows =
-                        constraints.maxWidth >= SectionPair.minWidth;
-
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: SolvoSpacing.s16,
-                      children: [
-                        _Pair(
-                          first: SystemForm(
-                            size: state.size,
-                            positions: state.positions,
-                            cells: state.cells,
-                            invalidCells: state.invalidCells,
-                            selectedCell: selectedCell,
-                            onSizeChanged: (size) => bloc.add(
-                              SystemSizeChanged(size: size),
-                            ),
-                            onCellEdited: editCell,
-                            onCellSelected: isCompact ? selectCell : null,
-                            onSubmitted: submit,
-                          ),
-                          second: SystemMethodForm(
-                            size: state.size,
-                            method: state.method,
-                            texts: state.texts,
-                            starts: state.starts,
-                            invalidFields: state.invalidFields,
-                            invalidStarts: state.invalidStarts,
-                            failure: result is SystemFailure ? result : null,
-                            fillsHeight: hasRows,
-                            onMethodSelected: (method) => bloc.add(
-                              SystemMethodSelected(method: method),
-                            ),
-                            onFieldEdited: (field, text) => bloc.add(
-                              SystemFieldEdited(field: field, text: text),
-                            ),
-                            onStartEdited: (index, text) => bloc.add(
-                              SystemStartEdited(index: index, text: text),
-                            ),
-                            onSubmitted: submit,
-                          ),
-                        ),
-                        _Pair(
-                          first: SystemSolutionCard(solution: solution),
-                          second: SystemWorkCard(
-                            solution: solution,
-                            layout: switch ((hasRows, isCompact)) {
-                              (true, _) => SystemWorkLayout.besideSolution,
-                              (_, true) => SystemWorkLayout.phone,
-                              _ => SystemWorkLayout.belowSolution,
-                            },
-                          ),
-                        ),
-                        if (plot != null)
-                          WideGraphBox(child: SystemGraph(plot: plot)),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ),
-            if (isCompact && selectedCell != null)
-              MatrixEntryBar(
-                cells: state.positions,
-                position: selectedCell,
-                label: SystemForm.labelOf(context.l10n, selectedCell),
-                text: state.cells[selectedCell] ?? '',
-                onEdited: (text) => editCell(selectedCell, text),
-                onSelected: selectCell,
-                onDone: () => selectCell(null),
-              ),
-          ],
+        return MatrixEntryBar(
+          cells: input.positions,
+          position: selectedCell,
+          label: SystemForm.labelOf(context.l10n, selectedCell),
+          text: input.cells[selectedCell] ?? '',
+          onEdited: (text) => bloc.add(
+            SystemCellEdited(position: selectedCell, text: text),
+          ),
+          onSelected: selectCell,
+          onDone: () => selectCell(null),
         );
       },
     );

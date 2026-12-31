@@ -47,90 +47,119 @@ class PolynomialViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ToolPage(
+      destination: AppDestination.polynomial,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final hasRow = width >= SectionPair.minWidth;
+          final formWidth = hasRow ? (width - SolvoSpacing.s16) / 2 : width;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: SolvoSpacing.s16,
+            children: [
+              SectionPair(
+                first: _FormSection(
+                  isWide: formWidth >= PolynomialForm.wideWidth,
+                ),
+                second: _ResultSection(fillsHeight: hasRow),
+              ),
+              const _GraphSection(),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _FormSection extends StatelessWidget {
+  const new({required this.isWide});
+
+  final bool isWide;
+
+  @override
+  Widget build(BuildContext context) {
     final bloc = context.read<PolynomialBloc>();
 
-    return BlocBuilder<PolynomialBloc, PolynomialState>(
-      builder: (context, state) {
-        return ToolPage(
-          destination: AppDestination.polynomial,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final width = constraints.maxWidth;
-              final hasRow = width >= SectionPair.minWidth;
-              final formWidth = hasRow ? (width - SolvoSpacing.s16) / 2 : width;
+    return BlocSelector<PolynomialBloc, PolynomialState, PolynomialState>(
+      selector: (state) => state.input,
+      builder: (context, input) => PolynomialForm(
+        degree: input.degree,
+        isAnyDegree: input.isAnyDegree,
+        equation: input.equation,
+        texts: input.texts,
+        invalidPowers: input.invalidPowers,
+        isWide: isWide,
+        onDegreeChanged: (degree, {required isAnyDegree}) => bloc.add(
+          PolynomialDegreeChanged(degree: degree, isAnyDegree: isAnyDegree),
+        ),
+        onCoefficientEdited: (power, text) => bloc.add(
+          PolynomialCoefficientEdited(power: power, text: text),
+        ),
+        onCleared: () => bloc.add(const PolynomialCleared()),
+        onSubmitted: () => bloc.add(const PolynomialSubmitted()),
+      ),
+    );
+  }
+}
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: SolvoSpacing.s16,
-                children: [
-                  SectionPair(
-                    first: PolynomialForm(
-                      degree: state.degree,
-                      isAnyDegree: state.isAnyDegree,
-                      equation: state.equation,
-                      texts: state.texts,
-                      invalidPowers: state.invalidPowers,
-                      isWide: formWidth >= PolynomialForm.wideWidth,
-                      onDegreeChanged: (degree, {required isAnyDegree}) {
-                        bloc.add(
-                          PolynomialDegreeChanged(
-                            degree: degree,
-                            isAnyDegree: isAnyDegree,
-                          ),
-                        );
-                      },
-                      onCoefficientEdited: (power, text) {
-                        bloc.add(
-                          PolynomialCoefficientEdited(power: power, text: text),
-                        );
-                      },
-                      onCleared: () => bloc.add(const PolynomialCleared()),
-                      onSubmitted: () => bloc.add(const PolynomialSubmitted()),
-                    ),
-                    second: PolynomialResult(
-                      solution: state.solution,
-                      hasFailed: state.hasFailed,
-                      fillsHeight: hasRow,
-                    ),
-                  ),
-                  _GraphSection(solution: state.solution),
-                ],
-              );
-            },
-          ),
-        );
-      },
+class _ResultSection extends StatelessWidget {
+  const new({required this.fillsHeight});
+
+  final bool fillsHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<
+      PolynomialBloc,
+      PolynomialState,
+      ({PolynomialSolution? solution, bool hasFailed})
+    >(
+      selector: (state) => (
+        solution: state.solution,
+        hasFailed: state.hasFailed,
+      ),
+      builder: (context, result) => PolynomialResult(
+        solution: result.solution,
+        hasFailed: result.hasFailed,
+        fillsHeight: fillsHeight,
+      ),
     );
   }
 }
 
 /// The graph, or why there isn't one.
 class _GraphSection extends StatelessWidget {
-  const new({required this.solution});
+  const new();
 
   static const _compactHeight = 300.0;
 
-  final PolynomialSolution? solution;
-
   @override
   Widget build(BuildContext context) {
-    final solution = this.solution;
+    final isCompact = WindowSize.of(context) == WindowSize.compact;
 
-    if (solution != null && solution.plot == null) {
-      return SolvoSectionCard(
-        child: SolvoNote(
-          context.l10n.polynomialGraphMissing,
-          textAlign: TextAlign.center,
-        ),
-      );
-    }
+    return BlocSelector<PolynomialBloc, PolynomialState, PolynomialSolution?>(
+      selector: (state) => state.solution,
+      builder: (context, solution) {
+        if (solution != null && solution.plot == null) {
+          return SolvoSectionCard(
+            child: SolvoNote(
+              context.l10n.polynomialGraphMissing,
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
 
-    final graph = PolynomialGraph(
-      equation: solution?.equationText ?? '',
-      plot: solution?.plot,
+        final graph = PolynomialGraph(
+          equation: solution?.equationText ?? '',
+          plot: solution?.plot,
+        );
+        return isCompact
+            ? SizedBox(height: _compactHeight, child: graph)
+            : WideGraphBox(child: graph);
+      },
     );
-    return WindowSize.of(context) == WindowSize.compact
-        ? SizedBox(height: _compactHeight, child: graph)
-        : WideGraphBox(child: graph);
   }
 }

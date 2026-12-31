@@ -19,8 +19,8 @@ class FunctionsSheet extends StatelessWidget {
     super.key,
   });
 
-  /// {@macro function_list}
-  final FunctionList list;
+  /// The [FunctionList].
+  final Widget list;
 
   /// Called when the user wants to type a new function.
   final VoidCallback onAdd;

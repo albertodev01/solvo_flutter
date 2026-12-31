@@ -46,62 +46,12 @@ class IntegralViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bloc = context.read<IntegralBloc>();
-    final windowSize = WindowSize.of(context);
-
-    void selectRule(IntegrationRule rule) {
-      bloc.add(IntegralRuleSelected(rule: rule));
-    }
-
-    return BlocBuilder<IntegralBloc, IntegralState>(
-      builder: (context, state) {
-        final IntegralState(:solution, :rule) = state;
-        final form = IntegralForm(
-          functionText: state.functionText,
-          lowerText: state.lowerText,
-          upperText: state.upperText,
-          invalidFields: state.invalidFields,
-          intervals: state.intervals,
-          onEdited: (field, text) {
-            bloc.add(IntegralFieldEdited(field: field, text: text));
-          },
-          onIntervalsChanged: (intervals) {
-            bloc.add(IntegralIntervalsChanged(intervals: intervals));
-          },
-          onSubmitted: () => bloc.add(const IntegralSubmitted()),
-          ruleSelector: windowSize == WindowSize.expanded
-              ? RuleSelector(selected: rule, onSelected: selectRule)
-              : null,
-        );
-        final graph = IntegralGraph(solution: solution);
-        final ruleList = RuleList(
-          solution: solution,
-          selected: rule,
-          onSelected: selectRule,
-        );
-
-        return ToolPage(
-          destination: AppDestination.integral,
-          child: switch (windowSize) {
-            WindowSize.compact => _CompactLayout(
-              form: form,
-              result: IntegralResult(solution: solution, rule: rule),
-              graph: graph,
-              ruleList: ruleList,
-            ),
-            WindowSize.medium => _MediumLayout(
-              form: form,
-              result: IntegralResult(solution: solution, rule: rule),
-              graph: graph,
-              ruleList: ruleList,
-            ),
-            WindowSize.expanded => _ExpandedLayout(
-              form: form,
-              results: _ResultsCard(solution: solution, rule: rule),
-              graph: graph,
-            ),
-          },
-        );
+    return ToolPage(
+      destination: AppDestination.integral,
+      child: switch (WindowSize.of(context)) {
+        WindowSize.compact => const _CompactLayout(),
+        WindowSize.medium => const _MediumLayout(),
+        WindowSize.expanded => const _ExpandedLayout(),
       },
     );
   }
@@ -109,30 +59,20 @@ class IntegralViewWidget extends StatelessWidget {
 
 /// Everything in one column, on phones.
 class _CompactLayout extends StatelessWidget {
-  const new({
-    required this.form,
-    required this.result,
-    required this.graph,
-    required this.ruleList,
-  });
+  const new();
 
   static const _graphHeight = 300.0;
 
-  final IntegralForm form;
-  final IntegralResult result;
-  final IntegralGraph graph;
-  final RuleList ruleList;
-
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s16,
       children: [
-        form,
-        result,
-        SizedBox(height: _graphHeight, child: graph),
-        ruleList,
+        _FormSection(),
+        _ResultSection(),
+        SizedBox(height: _graphHeight, child: _GraphSection()),
+        _RulesSection(),
       ],
     );
   }
@@ -140,22 +80,12 @@ class _CompactLayout extends StatelessWidget {
 
 /// The result and the graph above the input and the rules, on tablets.
 class _MediumLayout extends StatelessWidget {
-  const new({
-    required this.form,
-    required this.result,
-    required this.graph,
-    required this.ruleList,
-  });
+  const new();
 
   static const _graphHeight = 460.0;
 
   /// The smallest width with the input and the rules side by side.
   static const _rowMinWidth = 600.0;
-
-  final IntegralForm form;
-  final IntegralResult result;
-  final IntegralGraph graph;
-  final RuleList ruleList;
 
   @override
   Widget build(BuildContext context) {
@@ -163,8 +93,8 @@ class _MediumLayout extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s16,
       children: [
-        result,
-        SizedBox(height: _graphHeight, child: graph),
+        const _ResultSection(),
+        const SizedBox(height: _graphHeight, child: _GraphSection()),
         LayoutBuilder(
           builder: (context, constraints) {
             final hasRow = constraints.maxWidth >= _rowMinWidth;
@@ -177,8 +107,8 @@ class _MediumLayout extends StatelessWidget {
                   : CrossAxisAlignment.stretch,
               spacing: SolvoSpacing.s16,
               children: [
-                Flexible(flex: hasRow ? 1 : 0, child: form),
-                Flexible(flex: hasRow ? 1 : 0, child: ruleList),
+                Flexible(flex: hasRow ? 1 : 0, child: const _FormSection()),
+                Flexible(flex: hasRow ? 1 : 0, child: const _RulesSection()),
               ],
             );
           },
@@ -190,59 +120,158 @@ class _MediumLayout extends StatelessWidget {
 
 /// The input and the results side by side above the graph, on desktops.
 class _ExpandedLayout extends StatelessWidget {
-  const new({
-    required this.form,
-    required this.results,
-    required this.graph,
-  });
-
-  final IntegralForm form;
-  final _ResultsCard results;
-  final IntegralGraph graph;
+  const new();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: SolvoSpacing.s16,
       children: [
         EqualHeightGrid(
           columns: 2,
           gap: SolvoSpacing.s16,
-          children: [form, results],
+          children: [
+            _FormSection(ruleSelector: _RuleSelectorSection()),
+            _ResultsCard(),
+          ],
         ),
-        WideGraphBox(child: graph),
+        WideGraphBox(child: _GraphSection()),
       ],
+    );
+  }
+}
+
+class _FormSection extends StatelessWidget {
+  const new({this.ruleSelector});
+
+  final Widget? ruleSelector;
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<IntegralBloc>();
+
+    return BlocSelector<IntegralBloc, IntegralState, IntegralState>(
+      selector: (state) => state.input,
+      builder: (context, input) => IntegralForm(
+        functionText: input.functionText,
+        lowerText: input.lowerText,
+        upperText: input.upperText,
+        invalidFields: input.invalidFields,
+        intervals: input.intervals,
+        onEdited: (field, text) => bloc.add(
+          IntegralFieldEdited(field: field, text: text),
+        ),
+        onIntervalsChanged: (intervals) => bloc.add(
+          IntegralIntervalsChanged(intervals: intervals),
+        ),
+        onSubmitted: () => bloc.add(const IntegralSubmitted()),
+        ruleSelector: ruleSelector,
+      ),
+    );
+  }
+}
+
+class _RuleSelectorSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<IntegralBloc, IntegralState, IntegrationRule>(
+      selector: (state) => state.rule,
+      builder: (context, rule) => RuleSelector(
+        selected: rule,
+        onSelected: (rule) => context.read<IntegralBloc>().add(
+          IntegralRuleSelected(rule: rule),
+        ),
+      ),
+    );
+  }
+}
+
+class _GraphSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<IntegralBloc, IntegralState, IntegralSolution?>(
+      selector: (state) => state.solution,
+      builder: (context, solution) => IntegralGraph(solution: solution),
+    );
+  }
+}
+
+/// Builds what depends on the solution and on the selected rule.
+class _SolutionSelector extends StatelessWidget {
+  const new({required this.builder});
+
+  final Widget Function(IntegralSolution? solution, IntegrationRule rule)
+  builder;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<
+      IntegralBloc,
+      IntegralState,
+      (IntegralSolution?, IntegrationRule)
+    >(
+      selector: (state) => (state.solution, state.rule),
+      builder: (context, selected) => builder(selected.$1, selected.$2),
+    );
+  }
+}
+
+class _ResultSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return _SolutionSelector(
+      builder: (solution, rule) => IntegralResult(
+        solution: solution,
+        rule: rule,
+      ),
+    );
+  }
+}
+
+class _RulesSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return _SolutionSelector(
+      builder: (solution, rule) => RuleList(
+        solution: solution,
+        selected: rule,
+        onSelected: (rule) => context.read<IntegralBloc>().add(
+          IntegralRuleSelected(rule: rule),
+        ),
+      ),
     );
   }
 }
 
 /// The main result with the table that compares the rules.
 class _ResultsCard extends StatelessWidget {
-  const new({
-    required this.solution,
-    required this.rule,
-  });
-
-  final IntegralSolution? solution;
-  final IntegrationRule rule;
+  const new();
 
   @override
   Widget build(BuildContext context) {
-    final solution = this.solution;
-
     return SolvoSectionCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: SolvoSpacing.s12,
-        children: [
-          IntegralResult(
-            solution: solution,
-            rule: rule,
-            size: SolvoValueTileSize.large,
-          ),
-          if (solution != null) RuleTable(solution: solution, selected: rule),
-        ],
+      child: _SolutionSelector(
+        builder: (solution, rule) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: SolvoSpacing.s12,
+          children: [
+            IntegralResult(
+              solution: solution,
+              rule: rule,
+              size: SolvoValueTileSize.large,
+            ),
+            if (solution != null) RuleTable(solution: solution, selected: rule),
+          ],
+        ),
       ),
     );
   }
