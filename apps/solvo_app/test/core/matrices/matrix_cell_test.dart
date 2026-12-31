@@ -17,12 +17,16 @@ void main() {
     submissions = 0;
   });
 
-  Future<void> pumpCell(WidgetTester tester, {required bool isButton}) {
+  Future<void> pumpCell(
+    WidgetTester tester, {
+    required bool isButton,
+    String text = '7',
+  }) {
     return tester.pumpWidget(
       TestMaterialApp(
         child: MatrixCell(
           label: 'Row 1, column 1',
-          text: '7',
+          text: text,
           isSelected: true,
           isInvalid: true,
           onEdited: edits.add,
@@ -57,6 +61,15 @@ void main() {
       );
       expect(edits, ['2']);
       expect(submissions, 1);
+    });
+
+    testWidgets('explains an ambiguous comma', (tester) async {
+      await pumpCell(tester, isButton: false, text: '1,000');
+
+      final field = tester.widget<SolvoCompactTextField>(
+        find.byType(SolvoCompactTextField),
+      );
+      expect(field.errorText, tester.l10n.ambiguousCommaError);
     });
 
     testWidgets('is a button when the user can select it', (tester) async {

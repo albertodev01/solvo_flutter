@@ -12,6 +12,13 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get ambiguousCommaError => 'Remove the comma or use a point';
+
+  @override
+  String get ambiguousCommaMessage =>
+      'In numbers such as 1,000 the comma is ambiguous: remove it or use a point.';
+
+  @override
   String get appName => 'Solvo';
 
   @override

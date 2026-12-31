@@ -1,5 +1,13 @@
 {
   "@@locale": "en",
+  "ambiguousCommaError": "Remove the comma or use a point",
+  "@ambiguousCommaError": {
+    "description": "Error below a field with a number such as 1,000, whose comma could separate either the thousands or the decimals. The field can be narrow"
+  },
+  "ambiguousCommaMessage": "In numbers such as 1,000 the comma is ambiguous: remove it or use a point.",
+  "@ambiguousCommaMessage": {
+    "description": "Explains how to fix the highlighted cells when some have a number such as 1,000, whose comma could separate either the thousands or the decimals"
+  },
   "appName": "Solvo",
   "@appName": {
     "description": "The name of the app"

@@ -114,6 +114,17 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('announces an ambiguous comma', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpCell(tester, text: '1,000', isInvalid: true);
+
+      expect(
+        tester.getSemantics(find.byType(MatrixCellButton)),
+        isSemantics(hint: tester.l10n.ambiguousCommaError),
+      );
+      handle.dispose();
+    });
+
     testWidgets('scrolls into view when it is selected', (tester) async {
       tester.setWindowSize(const Size(390, 400));
       await pumpCell(tester, offset: 900);

@@ -70,6 +70,8 @@ has no flavors, and starts from `lib/main.dart`.
   `ResultTile` and `PropertyTile` are the rows of a result. `MatrixGrid`,
   `MatrixCell`, `MatrixEntryBar` and `MatrixFactors` type and draw matrices,
   also augmented ones, with a line before the last column.
+- **Input errors** — `inputErrorOf` and `inputMessageOf`, in `core/input/`,
+  explain numbers such as `1,000`, and otherwise use the error of the field.
 - **Polynomial equations** — `PolynomialBloc` keeps the text of each
   coefficient by its power, also of those above the current degree, and removes
   the solution on every change. "Any" changes the degree one at a time, from 1

@@ -8,13 +8,13 @@ import '../../utils/tester_extension.dart';
 void main() {
   Future<void> pumpMessage(
     WidgetTester tester, {
-    bool hasInvalidCells = false,
+    List<String> invalidTexts = const [],
     bool hasButtons = false,
   }) {
     return tester.pumpWidget(
       TestMaterialApp(
         child: MatrixInputMessage(
-          hasInvalidCells: hasInvalidCells,
+          invalidTexts: invalidTexts,
           hasButtons: hasButtons,
         ),
       ),
@@ -32,11 +32,18 @@ void main() {
     });
 
     testWidgets('says how to fix the cells that are not valid', (tester) async {
-      await pumpMessage(tester, hasInvalidCells: true);
+      await pumpMessage(tester, invalidTexts: ['foo']);
 
       expect(find.text(tester.l10n.matrixInvalidTitle), findsOneWidget);
       expect(find.text(tester.l10n.matrixInvalidMessage), findsOneWidget);
       expect(find.text(tester.l10n.matrixInputHint), findsNothing);
+    });
+
+    testWidgets('explains the ambiguous commas', (tester) async {
+      await pumpMessage(tester, invalidTexts: ['foo', '1,000']);
+
+      expect(find.text(tester.l10n.ambiguousCommaMessage), findsOneWidget);
+      expect(find.text(tester.l10n.matrixInvalidMessage), findsNothing);
     });
   });
 }
