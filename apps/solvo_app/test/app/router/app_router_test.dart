@@ -127,6 +127,30 @@ void main() {
       expect(find.text('Polynomial equations'), findsOneWidget);
     });
 
+    testWidgets('does not build the hidden home page after a calculation', (
+      tester,
+    ) async {
+      tester.setWindowSize(desktopSize);
+      await tester.pumpSolvoApp();
+
+      await goTo(tester, tester.l10n.destinationMatrix);
+      final history = find.byType(HistoryList, skipOffstage: false);
+      final before = tester.widget(history);
+
+      for (final (index, text) in ['4', '1', '1', '3'].indexed) {
+        await tester.enterText(find.byType(TextField).at(index), text);
+      }
+
+      await tester.tap(find.text(tester.l10n.matrixSubmitAction));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MatrixDecompositions), findsOneWidget);
+      expect(tester.widget(history), same(before));
+
+      await goTo(tester, tester.l10n.destinationHome);
+      expect(find.text('[4, 1; 1, 3]'), findsOneWidget);
+    });
+
     testWidgets('shows on the home page what the tools calculate, also after a '
         'restart', (tester) async {
       final storage = MemoryStorage();

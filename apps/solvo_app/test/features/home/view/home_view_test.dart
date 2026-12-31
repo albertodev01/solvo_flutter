@@ -77,6 +77,40 @@ void main() {
       expect(find.byType(ClearHistoryButton), findsOneWidget);
     });
 
+    testWidgets('builds the new calculations only once it is visible', (
+      tester,
+    ) async {
+      final historyRepository = await createHistory(count: 1);
+      Future<void> pumpVisibility({required bool isVisible}) async {
+        await tester.pumpWidget(
+          TestMaterialApp(
+            historyRepository: historyRepository,
+            child: TickerMode(
+              enabled: isVisible,
+              child: HomeView(
+                onToolSelected: (_) {},
+                onHistoryItemOpened: (_) {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      tester.setWindowSize(desktopSize);
+      await pumpVisibility(isVisible: true);
+      await pumpVisibility(isVisible: false);
+      final list = tester.widget(find.byType(HistoryList));
+
+      final entry = createHistoryEntry(1);
+      await historyRepository.add(entry);
+      await tester.pumpAndSettle();
+      expect(tester.widget(find.byType(HistoryList)), same(list));
+
+      await pumpVisibility(isVisible: true);
+      expect(find.text(entry.input), findsOneWidget);
+    });
+
     testWidgets('reports the calculation to open', (tester) async {
       final opened = <HistoryItem>[];
       await pumpHome(

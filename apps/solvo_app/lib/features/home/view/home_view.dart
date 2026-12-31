@@ -82,28 +82,58 @@ class HomeViewWidget extends StatelessWidget {
               onToolSelected: onToolSelected,
             ),
           ),
-          BlocBuilder<HistoryBloc, HistoryState>(
-            builder: (context, state) {
-              final trailing = state.items.isEmpty
-                  ? null
-                  : ClearHistoryButton(
-                      onCleared: () => context.read<HistoryBloc>().add(
-                        const HistoryCleared(),
-                      ),
-                    );
-
-              return _HomeSection(
-                title: l10n.homeHistoryTitle,
-                trailing: trailing,
-                child: HistoryList(
-                  items: state.items,
-                  onOpened: onHistoryItemOpened,
-                ),
-              );
-            },
+          _HistorySection(
+            onOpened: onHistoryItemOpened,
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The most recent calculations, which only change while the page is visible.
+class _HistorySection extends StatefulWidget {
+  const new({required this.onOpened});
+
+  final ValueChanged<HistoryItem> onOpened;
+
+  @override
+  State<_HistorySection> createState() => _HistorySectionState();
+}
+
+class _HistorySectionState extends State<_HistorySection> {
+  /// What was built last. Flutter skips a widget when it gets the same instance
+  /// again.
+  Widget? _section;
+
+  @override
+  Widget build(BuildContext context) {
+    // The router disables the tickers of the hidden pages. Reading them here
+    // builds the section again when the page is back.
+    final isVisible = TickerMode.valuesOf(context).enabled;
+
+    return BlocBuilder<HistoryBloc, HistoryState>(
+      builder: (context, state) {
+        final section = _section;
+        if (section != null && !isVisible) {
+          return section;
+        }
+
+        return _section = _HomeSection(
+          title: context.l10n.homeHistoryTitle,
+          trailing: state.items.isEmpty
+              ? null
+              : ClearHistoryButton(
+                  onCleared: () => context.read<HistoryBloc>().add(
+                    const HistoryCleared(),
+                  ),
+                ),
+          child: HistoryList(
+            items: state.items,
+            onOpened: widget.onOpened,
+          ),
+        );
+      },
     );
   }
 }

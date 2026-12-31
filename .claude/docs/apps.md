@@ -42,6 +42,8 @@ has no flavors, and starts from `lib/main.dart`.
   numbered from the newest, with `ClearHistoryButton`, which asks for
   confirmation. A mouse highlights the row below it, but only the button of
   the row opens the calculation.
+  The list doesn't change while the page is hidden, because it would slow down
+  the frame that shows the results of a tool.
 - **History** — `IntegralBloc`, `MatrixBloc`, `NonlinearBloc`,
   `PolynomialBloc` and `SystemBloc` add a `HistoryEntry` to the
   `HistoryRepository` after each successful calculation, except for integrals
