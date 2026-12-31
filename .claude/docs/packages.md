@@ -43,6 +43,9 @@ reads and formats numbers and expressions, and has what the graphs need.
 - Results store the values, which aren't rounded, and calculate their texts from
   them: `discriminant` and `discriminantText`. In matrices, only the texts hide
   the rounding errors.
+- A comma is a decimal separator, except in numbers such as `1,000`, which are
+  errors in every language because they could also be a thousand:
+  `String.hasAmbiguousComma` finds them.
 - The names of the values of `IntegrationRule`, `RootMethod` and `SystemMethod`
   are in saved calculations and must not change.
 

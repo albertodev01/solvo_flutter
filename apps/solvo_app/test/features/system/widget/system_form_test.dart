@@ -25,13 +25,14 @@ void main() {
     WidgetTester tester, {
     bool hasButtons = false,
     Set<MatrixPosition> invalidCells = const {},
+    String text = '7',
   }) {
     return tester.pumpWidget(
       TestMaterialApp(
         child: SystemForm(
           size: 2,
           positions: const SystemState().positions,
-          cells: const {known: '7'},
+          cells: {known: text},
           invalidCells: invalidCells,
           selectedCell: hasButtons ? known : null,
           onSizeChanged: sizes.add,
@@ -118,6 +119,12 @@ void main() {
         true,
       ]);
       expect(find.text(tester.l10n.matrixInvalidTitle), findsOneWidget);
+    });
+
+    testWidgets('explains an ambiguous comma', (tester) async {
+      await pumpForm(tester, invalidCells: const {known}, text: '1,000');
+
+      expect(find.text(tester.l10n.ambiguousCommaMessage), findsOneWidget);
     });
   });
 }

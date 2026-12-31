@@ -127,5 +127,14 @@ void main() {
       expect(find.text(l10n.nonlinearInvalidTolerance), findsOneWidget);
       expect(find.text(l10n.nonlinearInvalidMaxSteps(100)), findsOneWidget);
     });
+
+    testWidgets('explains an ambiguous comma', (tester) async {
+      await pumpForm(tester, invalidFields: {NonlinearField.firstStart});
+      await tester.enterText(find.byType(TextField).at(1), '1,000');
+      await pumpForm(tester, invalidFields: {NonlinearField.firstStart});
+
+      expect(find.text(tester.l10n.ambiguousCommaError), findsOneWidget);
+      expect(find.text(tester.l10n.nonlinearInvalidNumber), findsNothing);
+    });
   });
 }

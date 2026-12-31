@@ -96,6 +96,18 @@ abstract class AppLocalizations {
     Locale('it'),
   ];
 
+  /// Error below a field with a number such as 1,000, whose comma could separate either the thousands or the decimals. The field can be narrow
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the comma or use a point'**
+  String get ambiguousCommaError;
+
+  /// Explains how to fix the highlighted cells when some have a number such as 1,000, whose comma could separate either the thousands or the decimals
+  ///
+  /// In en, this message translates to:
+  /// **'In numbers such as 1,000 the comma is ambiguous: remove it or use a point.'**
+  String get ambiguousCommaMessage;
+
   /// The name of the app
   ///
   /// In en, this message translates to:

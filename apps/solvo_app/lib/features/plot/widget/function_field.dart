@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
@@ -99,7 +100,12 @@ class _FunctionFieldState extends State<FunctionField> {
                 controller: _controller,
                 focusNode: _focusNode,
                 textInputAction: TextInputAction.done,
-                errorText: showError ? l10n.plotInvalidFunction : null,
+                errorText: showError
+                    ? l10n.inputErrorOf(
+                        function.text,
+                        otherwise: l10n.plotInvalidFunction,
+                      )
+                    : null,
                 onChanged: widget.onChanged,
               );
             },

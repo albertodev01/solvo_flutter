@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
@@ -9,13 +10,13 @@ import 'package:solvo_ui/solvo_ui.dart';
 class MatrixInputMessage extends StatelessWidget {
   /// {@macro matrix_input_message}
   const new({
-    required this.hasInvalidCells,
+    required this.invalidTexts,
     required this.hasButtons,
     super.key,
   });
 
-  /// Whether some of the cells couldn't be read.
-  final bool hasInvalidCells;
+  /// What the user typed in the cells that couldn't be read.
+  final Iterable<String> invalidTexts;
 
   /// Whether the user taps a cell to edit it, as on phones, instead of typing
   /// in it.
@@ -25,11 +26,14 @@ class MatrixInputMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    if (hasInvalidCells) {
+    if (invalidTexts.isNotEmpty) {
       return SolvoFeedback(
         variant: SolvoFeedbackVariant.error,
         title: l10n.matrixInvalidTitle,
-        message: l10n.matrixInvalidMessage,
+        message: l10n.inputMessageOf(
+          invalidTexts,
+          otherwise: l10n.matrixInvalidMessage,
+        ),
       );
     }
 

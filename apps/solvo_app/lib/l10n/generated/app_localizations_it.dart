@@ -12,6 +12,13 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String get ambiguousCommaError => 'Togli la virgola o usa il punto';
+
+  @override
+  String get ambiguousCommaMessage =>
+      'Nei numeri come 1,000 la virgola è ambigua: toglila o usa il punto.';
+
+  @override
   String get appName => 'Solvo';
 
   @override

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/core/layout/layout.dart';
 import 'package:solvo_app/features/polynomial/polynomial.dart';
 import 'package:solvo_app/l10n/l10n.dart';
@@ -103,7 +104,10 @@ class PolynomialForm extends StatelessWidget {
             SolvoFeedback(
               variant: SolvoFeedbackVariant.error,
               title: l10n.polynomialInvalidTitle,
-              message: l10n.polynomialInvalidMessage,
+              message: l10n.inputMessageOf(
+                invalidPowers.map((power) => texts[power] ?? ''),
+                otherwise: l10n.polynomialInvalidMessage,
+              ),
             ),
           Row(
             spacing: SolvoSpacing.s8,
@@ -194,14 +198,18 @@ class _Coefficients extends StatelessWidget {
       gap: SolvoSpacing.s8,
       children: List.generate(degree + 1, (index) {
         final power = degree - index;
+        final text = texts[power] ?? '';
 
         return SolvoCompactTextField(
           label: power == 0 ? l10n.polynomialConstantLabel : formatPower(power),
-          text: texts[power] ?? '',
+          text: text,
           // The first coefficient can't be zero.
           hintText: index == 0 ? '1' : '0',
           errorText: invalidPowers.contains(power)
-              ? l10n.polynomialInvalidCoefficient
+              ? l10n.inputErrorOf(
+                  text,
+                  otherwise: l10n.polynomialInvalidCoefficient,
+                )
               : null,
           onChanged: (text) => form.onCoefficientEdited(power, text),
           onSubmitted: (_) => form.onSubmitted(),

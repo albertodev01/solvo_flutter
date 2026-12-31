@@ -78,7 +78,7 @@ class MatrixForm extends StatelessWidget {
             }),
           ),
           MatrixInputMessage(
-            hasInvalidCells: invalidCells.isNotEmpty,
+            invalidTexts: invalidCells.map((cell) => cells[cell] ?? ''),
             hasButtons: hasButtons,
           ),
           SolvoButton(

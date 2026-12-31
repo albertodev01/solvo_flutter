@@ -22,13 +22,14 @@ void main() {
     WidgetTester tester, {
     Set<IntegralField> invalidFields = const {},
     RuleSelector? ruleSelector,
+    String upperText = '3',
   }) {
     return tester.pumpWidget(
       TestMaterialApp(
         child: IntegralForm(
           functionText: 'x^2',
           lowerText: '1',
-          upperText: '3',
+          upperText: upperText,
           invalidFields: invalidFields,
           intervals: 32,
           onEdited: (field, text) => edits.add((field, text)),
@@ -93,6 +94,17 @@ void main() {
       await pumpForm(tester, invalidFields: IntegralField.values.toSet());
       expect(find.text(l10n.integralInvalidFunction), findsOneWidget);
       expect(find.text(l10n.integralInvalidBound), findsNWidgets(2));
+    });
+
+    testWidgets('explains an ambiguous comma', (tester) async {
+      await pumpForm(
+        tester,
+        upperText: '1,000',
+        invalidFields: {IntegralField.upperBound},
+      );
+
+      expect(find.text(tester.l10n.ambiguousCommaError), findsOneWidget);
+      expect(find.text(tester.l10n.integralInvalidBound), findsNothing);
     });
 
     testWidgets('has the button below the slider without rules', (

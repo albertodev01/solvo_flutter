@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:solvo_app/core/input/input.dart';
 import 'package:solvo_app/core/matrices/matrix_cell_button.dart';
 import 'package:solvo_app/core/matrices/matrix_entry_bar.dart';
 import 'package:solvo_app/core/matrices/matrix_grid.dart';
@@ -52,6 +53,7 @@ class MatrixCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final onSelected = this.onSelected;
 
     if (onSelected == null) {
@@ -61,7 +63,9 @@ class MatrixCell extends StatelessWidget {
         showLabel: false,
         isNarrow: true,
         hintText: '0',
-        errorText: isInvalid ? context.l10n.matrixInvalidCell : null,
+        errorText: isInvalid
+            ? l10n.inputErrorOf(text, otherwise: l10n.matrixInvalidCell)
+            : null,
         fillColor: fillColor,
         onChanged: onEdited,
         onSubmitted: (_) => onSubmitted(),
