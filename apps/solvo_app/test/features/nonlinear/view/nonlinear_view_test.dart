@@ -159,6 +159,28 @@ void main() {
       expect(graph(tester).functions, isEmpty);
     });
 
+    testWidgets('only builds the sections that change', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      for (final size in [phoneSize, const Size(700, 1112), desktopSize]) {
+        await pumpView(tester, size);
+        final emptyResult = widgetOf(NonlinearResult);
+        for (final (index, text) in ['cos(x) - x', '1'].indexed) {
+          await tester.enterText(find.byType(TextField).at(index), text);
+        }
+        await tester.pumpAndSettle();
+        expect(widgetOf(NonlinearResult), same(emptyResult));
+
+        final form = widgetOf(NonlinearForm);
+        await tapText(tester, tester.l10n.nonlinearSubmitAction);
+        expect(find.byType(GuessTable), findsOneWidget);
+        expect(widgetOf(NonlinearForm), same(form));
+
+        // Starts the next iteration with a new bloc.
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
     testWidgets('shows what is not valid', (tester) async {
       await pumpView(tester, phoneSize);
       await bisect(tester, function: 'foo(', upper: '');

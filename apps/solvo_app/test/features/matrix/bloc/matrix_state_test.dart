@@ -76,6 +76,18 @@ void main() {
       expect(state.analysis, isNull);
     });
 
+    test('has an input without the results', () {
+      expect(
+        build().input,
+        MatrixState(
+          size: 3,
+          cells: {position: '2'},
+          invalidCells: {position},
+          selectedCell: position,
+        ),
+      );
+    });
+
     test('converts the visible cells to parameters and back', () {
       const cells = {(row: 0, column: 1): '2,5', (row: 1, column: 0): '1/2'};
       final state = MatrixState(

@@ -106,6 +106,30 @@ void main() {
       expect(find.text('Lᵀ ='), findsOneWidget);
     });
 
+    testWidgets('only builds the sections that change', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      await pumpView(tester, desktopSize);
+      final emptyProperties = widgetOf(MatrixProperties);
+      for (final (index, text) in ['4', '1', '1', '3'].indexed) {
+        await tester.enterText(find.byType(TextField).at(index), text);
+      }
+      await tester.pumpAndSettle();
+      expect(widgetOf(MatrixProperties), same(emptyProperties));
+
+      final form = widgetOf(MatrixForm);
+      await tapVisible(tester, find.text(tester.l10n.matrixSubmitAction));
+      final properties = widgetOf(MatrixProperties);
+      expect(properties, isNot(same(emptyProperties)));
+      expect(widgetOf(MatrixForm), same(form));
+
+      final related = widgetOf(MatrixRelated);
+      await tapVisible(tester, find.text('Cholesky'));
+      expect(widgetOf(MatrixProperties), same(properties));
+      expect(widgetOf(MatrixRelated), same(related));
+      expect(widgetOf(MatrixForm), same(form));
+    });
+
     testWidgets('shows which cells are not valid', (tester) async {
       await pumpView(tester, desktopSize);
       await analyze(tester, ['4', '3+']);

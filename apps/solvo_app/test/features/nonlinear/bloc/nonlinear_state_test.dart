@@ -60,6 +60,17 @@ void main() {
       expect(build().copyWith(solution: () => null).solution, isNull);
     });
 
+    test('has an input without the solution', () {
+      expect(
+        build().input,
+        NonlinearState(
+          texts: texts,
+          method: RootMethod.brent,
+          invalidFields: {NonlinearField.function},
+        ),
+      );
+    });
+
     test('only has a precision at the beginning', () {
       final state = NonlinearState();
 
