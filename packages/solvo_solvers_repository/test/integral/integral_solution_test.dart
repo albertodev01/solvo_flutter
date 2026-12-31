@@ -21,10 +21,12 @@ void main() {
       IntegrationRule.trapezoid: 3.13906895091,
       IntegrationRule.adaptive: 3.14159427683 + 1e-15,
     },
+    Set<IntegrationRule> reliableRules = const {IntegrationRule.simpson},
   ]) => IntegralSolution(
     integral: integral,
     intervals: 32,
     values: values,
+    reliableRules: reliableRules,
     noise: 1e-14,
     bounds: PlaneBounds(left: 0, right: 2, bottom: 0, top: 2),
   );
@@ -33,6 +35,7 @@ void main() {
     test('supports value equality', () {
       expect(build(), equals(build()));
       expect(build(), isNot(build(const {})));
+      expect(build(const {}), isNot(build(const {}, const {})));
     });
 
     test('props are correct', () {
@@ -40,6 +43,7 @@ void main() {
         integral,
         32,
         {IntegrationRule.simpson: 2.0},
+        {IntegrationRule.simpson},
         1e-14,
         PlaneBounds(left: 0, right: 2, bottom: 0, top: 2),
       ]);
@@ -94,9 +98,9 @@ void main() {
       );
     });
 
-    test('is reliable only when the adaptive rule found a value', () {
-      expect(build().isReliable, isTrue);
-      expect(build(const {IntegrationRule.midpoint: 1}).isReliable, isFalse);
+    test('is reliable only for some rules', () {
+      expect(build().isReliableFor(IntegrationRule.simpson), isTrue);
+      expect(build().isReliableFor(IntegrationRule.midpoint), isFalse);
     });
   });
 }

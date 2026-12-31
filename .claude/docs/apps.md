@@ -100,8 +100,10 @@ has no flavors, and starts from `lib/main.dart`.
   Editing a text or moving the slider removes the solution, and only the button
   (or submitting a field) calculates a new one. The adaptive rule has a limit
   on how many times it evaluates the function, because those that oscillate too
-  much would freeze the application; without its result, the page warns that
-  the others may be wrong. Desktops have `RuleSelector` and `RuleTable`,
+  much would freeze the application. The solver trusts it only when it is close
+  to an estimate from samples of the function, and trusts the others only when
+  they are close to it: `isReliableFor` tells which ones. The page warns when
+  the selected rule isn't reliable, and the history skips it. Desktops have `RuleSelector` and `RuleTable`,
   smaller windows have `RuleList`. `IntegralGraph` moves the view to the area
   of each new integral.
 - **Matrices** — `MatrixBloc` keeps the text of each cell, also of those hidden

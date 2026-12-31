@@ -111,6 +111,16 @@ void main() {
       expect(find.text('≈ 3.1415926536'), findsOneWidget);
     });
 
+    testWidgets('warns until a reliable rule is selected', (tester) async {
+      await pumpView(tester, desktopSize);
+      await integrate(tester, function: 'sin(x)^2', upper: '100');
+      expect(find.byType(SolvoFeedback), findsOneWidget);
+
+      await tester.tap(find.text(tester.l10n.integralAdaptiveRule).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(SolvoFeedback), findsNothing);
+    });
+
     testWidgets('removes the results when the slider moves, until the next '
         'calculation', (tester) async {
       await pumpView(tester, desktopSize);
