@@ -22,10 +22,10 @@ extension DoubleExtension on double {
   /// [digits], or more when they are needed for the whole part and two
   /// decimals.
   ///
-  /// It hides rounding errors, so `3.0000000000000004` becomes `3`, and uses a
-  /// real minus sign. Values that are very large or very small are written as
-  /// `1.5×10⁻⁷`. The decimal separator is a point in every language, as in
-  /// scientific software.
+  /// It hides rounding errors, so `3.0000000000000004` becomes `3`. Values
+  /// that are very large or very small are written as `1.5×10⁻⁷`. The minus
+  /// sign is a hyphen, as people type it, and the decimal separator is a point
+  /// in every language, as in scientific software.
   String format({int digits = resultDigits}) {
     if (isNaN) {
       return missingValue;

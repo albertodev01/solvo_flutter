@@ -58,7 +58,7 @@ melos:
         dart pub upgrade --tighten
 
     workspace-checks:
-      description: "Upgrades all workspace dependencies to their latest resolvable versions and updates the pubspec.yaml constraints"
+      description: "Checks that the workspace, the READMEs, the CI and the ARB files are complete and up to date"
       run: |
         dart run tools/workspace_checks.dart
         dart run tools/arb_sorter.dart --check .

@@ -1,6 +1,7 @@
 name: solvo_equations_painter
 description: "A Flutter package for drawing equations on the Cartesian plane"
 version: 1.0.0
+publish_to: "none"
 
 environment:
   sdk: ^3.14.3
