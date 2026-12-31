@@ -189,11 +189,15 @@
   },
   "integralInaccurateMessage": "The function may be undefined between the bounds, or change too quickly.",
   "@integralInaccurateMessage": {
-    "description": "Explains why the results of an integral may be wrong"
+    "description": "Explains why no rule can be trusted for an integral"
   },
-  "integralInaccurateTitle": "These results may be wrong",
+  "integralInaccurateRuleMessage": "This rule is not accurate enough here. Try more intervals or the adaptive rule.",
+  "@integralInaccurateRuleMessage": {
+    "description": "Explains what to do when only the selected rule is far from the result of an integral"
+  },
+  "integralInaccurateTitle": "This result may be wrong",
   "@integralInaccurateTitle": {
-    "description": "Title of the warning shown when the results of an integral may be wrong"
+    "description": "Title of the warning shown when the result of an integral may be wrong"
   },
   "integralIntervalsLabel": "Intervals n",
   "@integralIntervalsLabel": {

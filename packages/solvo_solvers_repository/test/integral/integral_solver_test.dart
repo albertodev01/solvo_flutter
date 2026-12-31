@@ -32,7 +32,7 @@ void main() {
         IntegrationRule.values.map(solution.valueOf),
         ['3.1415942768', '3.142854657', '3.1390689509', '3.1415926536'],
       );
-      expect(solution.isReliable, isTrue);
+      expect(solution.reliableRules, IntegrationRule.values.toSet());
     });
 
     test('finds the part of the plane with the area', () {
@@ -66,13 +66,14 @@ void main() {
       final solution = solve('1/x', '-1', '1');
 
       expect(solution.values.keys, [IntegrationRule.midpoint]);
-      expect(solution.isReliable, isFalse);
+      expect(solution.reliableRules, isEmpty);
     });
 
     test('has no result where the function is undefined', () {
       final solution = solve('ln(x)', '-2', '-1');
 
       expect(solution.values, isEmpty);
+      expect(solution.reliableRules, isEmpty);
       expect((solution.bounds.bottom, solution.bounds.top), (0, 0));
     });
 
@@ -88,7 +89,7 @@ void main() {
         final solution = solve(function, lower, upper);
         final reason = '$function from $lower to $upper';
 
-        expect(solution.isReliable, isFalse, reason: reason);
+        expect(solution.reliableRules, isEmpty, reason: reason);
         expect(solution.values, hasLength(3), reason: reason);
       }
     });
@@ -99,6 +100,71 @@ void main() {
       expect(
         solution.values[IntegrationRule.adaptive],
         closeTo(100, 1e-9),
+      );
+    });
+
+    test('trusts only the adaptive rule when the others are far from it', () {
+      for (final (function, lower, upper, expected) in const [
+        ('sin(x)^2', '0', '100', 50.2183),
+        ('e^(-x)', '0', '1000', 1.0),
+        // The other rules only look at the points where it is zero.
+        ('sin(32*pi*x)^2', '0', '1', 0.5),
+      ]) {
+        final solution = solve(function, lower, upper);
+        final reason = '$function from $lower to $upper';
+
+        expect(
+          solution.reliableRules,
+          {IntegrationRule.adaptive},
+          reason: reason,
+        );
+        expect(
+          solution.values[IntegrationRule.adaptive],
+          closeTo(expected, 1e-4),
+          reason: reason,
+        );
+      }
+    });
+
+    test('trusts no rule when the adaptive one misses a narrow peak', () {
+      final solution = solve('e^(-x^2)', '-1000', '1000');
+
+      expect(solution.values, hasLength(IntegrationRule.values.length));
+      expect(solution.reliableRules, isEmpty);
+    });
+
+    test('trusts the other rules only with enough intervals', () {
+      const others = [IntegrationRule.midpoint, IntegrationRule.trapezoid];
+      final few = solve('x^2', '0', '3', intervals: 2);
+      final many = solve('x^2', '0', '3');
+
+      expect(others.map(few.isReliableFor), everyElement(isFalse));
+      expect(others.map(many.isReliableFor), everyElement(isTrue));
+    });
+
+    test('trusts every rule when the integral is zero', () {
+      for (final (function, lower, upper) in const [
+        ('0', '0', '1'),
+        ('x', '1', '1'),
+        ('x^3', '-2', '2'),
+        ('sin(x)', '0', '2pi'),
+      ]) {
+        expect(
+          solve(function, lower, upper).reliableRules,
+          IntegrationRule.values.toSet(),
+          reason: '$function from $lower to $upper',
+        );
+      }
+    });
+
+    test('trusts the same rules when the bounds are swapped', () {
+      expect(
+        solve('x * sin(x)', 'pi', '0').reliableRules,
+        IntegrationRule.values.toSet(),
+      );
+      expect(
+        solve('sin(x)^2', '100', '0').reliableRules,
+        {IntegrationRule.adaptive},
       );
     });
 

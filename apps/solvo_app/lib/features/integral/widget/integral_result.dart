@@ -53,11 +53,13 @@ class IntegralResult extends StatelessWidget {
           size: size,
           highlighted: true,
         ),
-        if (!solution.isReliable)
+        if (!solution.isReliableFor(rule))
           SolvoFeedback(
             variant: SolvoFeedbackVariant.warning,
             title: l10n.integralInaccurateTitle,
-            message: l10n.integralInaccurateMessage,
+            message: solution.isReliableFor(IntegrationRule.adaptive)
+                ? l10n.integralInaccurateRuleMessage
+                : l10n.integralInaccurateMessage,
           ),
       ],
     );

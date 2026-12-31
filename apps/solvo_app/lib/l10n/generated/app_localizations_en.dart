@@ -155,7 +155,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The function may be undefined between the bounds, or change too quickly.';
 
   @override
-  String get integralInaccurateTitle => 'These results may be wrong';
+  String get integralInaccurateRuleMessage =>
+      'This rule is not accurate enough here. Try more intervals or the adaptive rule.';
+
+  @override
+  String get integralInaccurateTitle => 'This result may be wrong';
 
   @override
   String get integralIntervalsLabel => 'Intervals n';

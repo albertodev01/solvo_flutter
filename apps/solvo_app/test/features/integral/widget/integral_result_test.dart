@@ -35,13 +35,32 @@ void main() {
       expect(find.byType(SolvoFeedback), findsNothing);
     });
 
-    testWidgets('warns when the value may be wrong', (tester) async {
+    testWidgets('warns when no rule can be trusted', (tester) async {
       await pumpResult(
         tester,
         solveIntegral(function: '1/x', lower: '-1', upper: '1'),
       );
 
       expect(find.text(tester.l10n.integralInaccurateTitle), findsOneWidget);
+      expect(find.text(tester.l10n.integralInaccurateMessage), findsOneWidget);
     });
+
+    testWidgets(
+      'suggests what to do when only the selected rule may be wrong',
+      (
+        tester,
+      ) async {
+        await pumpResult(
+          tester,
+          solveIntegral(function: 'sin(x)^2', upper: '100'),
+        );
+
+        expect(find.text(tester.l10n.integralInaccurateTitle), findsOneWidget);
+        expect(
+          find.text(tester.l10n.integralInaccurateRuleMessage),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }

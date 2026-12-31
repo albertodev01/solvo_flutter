@@ -16,8 +16,8 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 /// always belong to the current input. Changing the rule keeps it, because it
 /// already has the results of every rule.
 ///
-/// Every integral that is solved goes in the history, unless the result may be
-/// wrong.
+/// Every integral that is solved goes in the history, unless the result of the
+/// selected rule may be wrong.
 /// {@endtemplate}
 class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
   /// {@macro integral_bloc}
@@ -122,9 +122,7 @@ class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
   /// What to save of [state], or null when there is no result to trust.
   static HistoryEntry? _historyEntryOf(IntegralState state) {
     final IntegralState(:rule, :solution) = state;
-    if (solution == null ||
-        !solution.isReliable ||
-        !solution.values.containsKey(rule)) {
+    if (solution == null || !solution.isReliableFor(rule)) {
       return null;
     }
 

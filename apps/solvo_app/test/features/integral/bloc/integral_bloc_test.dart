@@ -142,20 +142,18 @@ void main() {
       },
     );
 
-    for (final (description, values) in [
+    for (final (description, reliableRules) in const [
+      ('when no result can be trusted', <IntegrationRule>{}),
       (
-        'when the result may be wrong',
-        {IntegrationRule.simpson: 1.0},
-      ),
-      (
-        'when the selected rule has no result',
-        {IntegrationRule.adaptive: 1.0},
+        'when the result of the selected rule may be wrong',
+        {IntegrationRule.adaptive},
       ),
     ]) {
-      final incomplete = IntegralSolution(
+      final unreliable = IntegralSolution(
         integral: solution.integral,
         intervals: solution.intervals,
-        values: values,
+        values: solution.values,
+        reliableRules: reliableRules,
         noise: solution.noise,
         bounds: solution.bounds,
       );
@@ -165,12 +163,12 @@ void main() {
         setUp: () {
           when(
             () => solver.solve(solution.integral, intervals: 32),
-          ).thenReturn(incomplete);
+          ).thenReturn(unreliable);
         },
         build: createBloc,
         seed: () => typed,
         act: (bloc) => bloc.add(const IntegralSubmitted()),
-        expect: () => [typed.copyWith(solution: () => incomplete)],
+        expect: () => [typed.copyWith(solution: () => unreliable)],
         verify: (_) {
           verify(
             () => solver.solve(solution.integral, intervals: 32),

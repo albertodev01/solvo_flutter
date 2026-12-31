@@ -155,8 +155,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'La funzione potrebbe non essere definita tra gli estremi, o variare troppo rapidamente.';
 
   @override
+  String get integralInaccurateRuleMessage =>
+      'Questa regola non è abbastanza precisa qui. Prova con più intervalli o con la regola adattiva.';
+
+  @override
   String get integralInaccurateTitle =>
-      'Questi risultati potrebbero essere errati';
+      'Questo risultato potrebbe essere errato';
 
   @override
   String get integralIntervalsLabel => 'Intervalli n';

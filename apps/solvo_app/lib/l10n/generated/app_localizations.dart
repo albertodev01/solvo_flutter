@@ -354,16 +354,22 @@ abstract class AppLocalizations {
   /// **'Graph of {function} with the area of the integral'**
   String integralGraphLabel(String function);
 
-  /// Explains why the results of an integral may be wrong
+  /// Explains why no rule can be trusted for an integral
   ///
   /// In en, this message translates to:
   /// **'The function may be undefined between the bounds, or change too quickly.'**
   String get integralInaccurateMessage;
 
-  /// Title of the warning shown when the results of an integral may be wrong
+  /// Explains what to do when only the selected rule is far from the result of an integral
   ///
   /// In en, this message translates to:
-  /// **'These results may be wrong'**
+  /// **'This rule is not accurate enough here. Try more intervals or the adaptive rule.'**
+  String get integralInaccurateRuleMessage;
+
+  /// Title of the warning shown when the result of an integral may be wrong
+  ///
+  /// In en, this message translates to:
+  /// **'This result may be wrong'**
   String get integralInaccurateTitle;
 
   /// Label of the slider with the number of intervals
