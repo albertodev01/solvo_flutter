@@ -27,7 +27,7 @@ GitHub Actions, four workflows in `.github/workflows/`:
 | `solvo_ci.yaml` | Pull requests | Calls the next two, then builds the app and runs its integration tests |
 | `solvo_apps_ci.yaml` | Called by `solvo_ci.yaml` | The app and the example apps |
 | `solvo_packages_ci.yaml` | Called by `solvo_ci.yaml` | The packages |
-| `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
+| `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and deploys it to GitHub Pages |
 
 The apps and packages workflows run one job per member. They have
 `fail-fast: true`: the first failure cancels the other jobs of the same
@@ -40,12 +40,18 @@ macOS, without starting it. At the same time, "Integration tests" runs
 `flutter test integration_test -d macos` on the app. A new push to a pull
 request cancels the previous run.
 
-The workflows can only read the repository, except for the deployment, which
-pushes a branch: a new one needs its own `permissions`. They all install Flutter
-with `.github/actions/setup-flutter`, whose actions aren't from GitHub and are
-pinned to a commit, with the version in a comment, because a tag can be moved to
-other code. Dependabot (`.github/dependabot.yml`) opens a pull request each month
-to update the actions, and another for the Dart packages.
+The workflows can only read the repository: a new one needs its own
+`permissions`. Only the `deploy` job of the showcase can publish to GitHub
+Pages. It is separate from the build, and must not run any code of the
+repository or of its dependencies. The source of GitHub Pages, in the settings
+of the repository, must be "GitHub Actions".
+
+They all install Flutter with `.github/actions/setup-flutter`, and packages with
+`flutter pub get --enforce-lockfile`, which fails when `pubspec.lock` isn't up to
+date. Every external action is pinned to a commit, with the version in a
+comment, because a tag can be moved to other code. Dependabot
+(`.github/dependabot.yml`) opens a pull request each month to update the actions,
+and another for the Dart packages.
 
 Before the gates of each member, the apps and packages workflows run the
 programs in `tools/` on the whole repository, from its root:

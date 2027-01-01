@@ -34,6 +34,15 @@ void main() {
       }
     });
 
+    test('tryParse returns null when the text is too long', () {
+      final longest = 'x${'+x' * ((maxExpressionLength - 1) ~/ 2)}';
+      expect(ExpressionEvaluator.tryParse(longest), isNotNull);
+
+      for (final text in ['$longest+x', '${'(' * 20000}x${')' * 20000}']) {
+        expect(ExpressionEvaluator.tryParse(text), isNull);
+      }
+    });
+
     test('supports value equality', () {
       expect(ExpressionEvaluator('x'), equals(ExpressionEvaluator('x')));
       expect(ExpressionEvaluator('x').props, ['x']);

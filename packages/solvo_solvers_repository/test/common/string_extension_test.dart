@@ -68,6 +68,33 @@ void main() {
       expect(ExpressionEvaluator.tryParse('1,000x'), isNull);
     });
 
+    test('isTooLong is true only above the limit', () {
+      expect(('1' * maxExpressionLength).isTooLong, isFalse);
+      expect(('1' * (maxExpressionLength + 1)).isTooLong, isTrue);
+    });
+
+    test('nothing reads a text that is too long', () {
+      // The second one would overflow the stack of the parser.
+      for (final text in [
+        '1'.padLeft(maxExpressionLength + 1, '0'),
+        '${'(' * 20000}1${')' * 20000}',
+      ]) {
+        expect(text.toNumber(), isNull);
+        expect(text.toComplex(), isNull);
+        expect(text.toCellValue(), isNull);
+        expect(text.toTolerance(), isNull);
+      }
+    });
+
+    test('reads the deepest expression within the limit', () {
+      const depth = (maxExpressionLength - 1) ~/ 2;
+      final text = '${'(' * depth}1${')' * depth}';
+
+      expect(text.toNumber(), 1);
+      expect(text.toComplex(), const Complex(1, 0));
+      expect(('(' * maxExpressionLength).toNumber(), isNull);
+    });
+
     test('toNumber reads decimals with a comma or a point', () {
       expect('1.000'.toNumber(), 1);
       expect('0,125'.toNumber(), 0.125);
