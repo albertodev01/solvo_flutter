@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,6 +74,18 @@ void main() {
         expect(style?.color, colors.textHeading);
       }
       expect(theme.textTheme.bodyMedium?.color, colors.textPrimary);
+    });
+
+    test('has a tap effect without shaders on every platform', () {
+      for (final platform in TargetPlatform.values) {
+        debugDefaultTargetPlatformOverride = platform;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+        expect(
+          const SolvoTheme().toThemeData().splashFactory,
+          InkRipple.splashFactory,
+        );
+      }
     });
 
     test('greys out disabled filled buttons with the disabled role', () {

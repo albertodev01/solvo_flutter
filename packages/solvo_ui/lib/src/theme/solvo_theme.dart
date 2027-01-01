@@ -60,6 +60,7 @@ final class SolvoTheme {
       textTheme: textTheme,
       scaffoldBackgroundColor: colors.background,
       extensions: [colors],
+      splashFactory: InkRipple.splashFactory,
       appBarTheme: _appBarTheme(textTheme),
       filledButtonTheme: FilledButtonThemeData(
         style: _filledButtonStyle(textTheme),

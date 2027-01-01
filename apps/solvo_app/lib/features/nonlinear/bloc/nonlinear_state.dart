@@ -70,6 +70,12 @@ class NonlinearState extends Equatable {
   /// What the user typed in [field].
   String textOf(NonlinearField field) => texts[field] ?? '';
 
+  /// This state without the solution: all that the form shows.
+  ///
+  /// It is equal to the one of another state when the form doesn't change, so
+  /// the page can select it to not build the form again.
+  NonlinearState get input => copyWith(solution: () => null);
+
   /// The input of the user, in a form that can go in a link.
   ///
   /// The second starting point is there only when the method needs it.

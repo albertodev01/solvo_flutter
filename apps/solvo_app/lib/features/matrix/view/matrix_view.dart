@@ -6,6 +6,7 @@ import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
+import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template matrix_view}
@@ -46,79 +47,131 @@ class MatrixViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isCompact = WindowSize.of(context) == WindowSize.compact;
+
+    return Column(
+      children: [
+        const Expanded(
+          child: ToolPage(
+            destination: AppDestination.matrix,
+            child: _Sections(),
+          ),
+        ),
+        if (isCompact) const _EntryBar(),
+      ],
+    );
+  }
+}
+
+/// The form with the results, once there are some.
+///
+/// The form is constant, so new results don't build it again.
+class _Sections extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<MatrixBloc, MatrixState, MatrixAnalysis?>(
+      selector: (state) => state.analysis,
+      builder: (context, analysis) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: SolvoSpacing.s16,
+        children: [
+          SectionPair(
+            first: const _FormSection(),
+            second: MatrixProperties(analysis: analysis),
+          ),
+          if (analysis != null) ...[
+            _DecompositionsSection(analysis: analysis),
+            MatrixRelated(analysis: analysis),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _FormSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
     final bloc = context.read<MatrixBloc>();
     final isCompact = WindowSize.of(context) == WindowSize.compact;
 
-    void editCell(MatrixPosition position, String text) {
-      bloc.add(MatrixCellEdited(position: position, text: text));
-    }
+    return BlocSelector<MatrixBloc, MatrixState, MatrixState>(
+      selector: (state) => state.input,
+      builder: (context, input) => MatrixForm(
+        size: input.size,
+        cells: input.cells,
+        invalidCells: input.invalidCells,
+        selectedCell: input.selectedCell,
+        onSizeChanged: (size) => bloc.add(MatrixSizeChanged(size: size)),
+        onCellEdited: (position, text) => bloc.add(
+          MatrixCellEdited(position: position, text: text),
+        ),
+        onCellSelected: isCompact
+            ? (position) => bloc.add(MatrixCellSelected(position: position))
+            : null,
+        onSubmitted: () => bloc.add(const MatrixSubmitted()),
+      ),
+    );
+  }
+}
+
+class _DecompositionsSection extends StatelessWidget {
+  const new({required this.analysis});
+
+  final MatrixAnalysis analysis;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<MatrixBloc, MatrixState, Decomposition>(
+      selector: (state) => state.decomposition,
+      builder: (context, selected) => MatrixDecompositions(
+        analysis: analysis,
+        selected: selected,
+        onSelected: (decomposition) => context.read<MatrixBloc>().add(
+          MatrixDecompositionSelected(decomposition: decomposition),
+        ),
+      ),
+    );
+  }
+}
+
+/// The [MatrixEntryBar] of the selected cell, on phones.
+class _EntryBar extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = context.read<MatrixBloc>();
 
     void selectCell(MatrixPosition? position) {
       bloc.add(MatrixCellSelected(position: position));
     }
 
-    return BlocBuilder<MatrixBloc, MatrixState>(
-      builder: (context, state) {
-        final MatrixState(:analysis, :selectedCell) = state;
+    return BlocSelector<MatrixBloc, MatrixState, MatrixState>(
+      selector: (state) => state.input,
+      builder: (context, input) {
+        final selectedCell = input.selectedCell;
+        if (selectedCell == null) {
+          return const SizedBox.shrink();
+        }
 
-        return Column(
-          children: [
-            Expanded(
-              child: ToolPage(
-                destination: AppDestination.matrix,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: SolvoSpacing.s16,
-                  children: [
-                    SectionPair(
-                      first: MatrixForm(
-                        size: state.size,
-                        cells: state.cells,
-                        invalidCells: state.invalidCells,
-                        selectedCell: selectedCell,
-                        onSizeChanged: (size) => bloc.add(
-                          MatrixSizeChanged(size: size),
-                        ),
-                        onCellEdited: editCell,
-                        onCellSelected: isCompact ? selectCell : null,
-                        onSubmitted: () => bloc.add(const MatrixSubmitted()),
-                      ),
-                      second: MatrixProperties(analysis: analysis),
-                    ),
-                    if (analysis != null) ...[
-                      MatrixDecompositions(
-                        analysis: analysis,
-                        selected: state.decomposition,
-                        onSelected: (decomposition) {
-                          bloc.add(
-                            MatrixDecompositionSelected(
-                              decomposition: decomposition,
-                            ),
-                          );
-                        },
-                      ),
-                      MatrixRelated(
-                        analysis: analysis,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-            if (isCompact && selectedCell != null)
-              MatrixEntryBar(
-                cells: state.positions,
-                position: selectedCell,
-                label: context.l10n.matrixCellLabel(
-                  selectedCell.row + 1,
-                  selectedCell.column + 1,
-                ),
-                text: state.cells[selectedCell] ?? '',
-                onEdited: (text) => editCell(selectedCell, text),
-                onSelected: selectCell,
-                onDone: () => selectCell(null),
-              ),
-          ],
+        return MatrixEntryBar(
+          cells: input.positions,
+          position: selectedCell,
+          label: context.l10n.matrixCellLabel(
+            selectedCell.row + 1,
+            selectedCell.column + 1,
+          ),
+          text: input.cells[selectedCell] ?? '',
+          onEdited: (text) => bloc.add(
+            MatrixCellEdited(position: selectedCell, text: text),
+          ),
+          onSelected: selectCell,
+          onDone: () => selectCell(null),
         );
       },
     );

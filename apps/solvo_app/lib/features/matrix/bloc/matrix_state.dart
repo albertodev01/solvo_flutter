@@ -85,6 +85,15 @@ class MatrixState extends Equatable {
     );
   }
 
+  /// This state without the results: all that the form shows.
+  ///
+  /// It is equal to the one of another state when the form doesn't change, so
+  /// the page can select it to not build the form again.
+  MatrixState get input => copyWith(
+    decomposition: const MatrixState().decomposition,
+    analysis: () => null,
+  );
+
   /// The matrix typed by the user, row by row, in a form that can go in a link.
   Map<String, String> toParameters() {
     final texts = positions.map((position) => cells[position] ?? '');

@@ -4,7 +4,7 @@
 2. **No bloc-to-bloc** — Do not call one bloc from another. A bloc constructor should never ask for another bloc. Share data via repositories.
 3. **Repositories for shared data** — Fetch, cache, and share data in repositories; blocs use repositories.
 4. **Routes create providers** — Instantiate repositories and blocs at route level.
-5. **Views create, content uses builders** — The widget a route opens, `<Feature>View`, only creates the bloc with `BlocProvider`, above `<Feature>ViewWidget`. The content reacts to state with `BlocBuilder` or `BlocConsumer` and never creates the bloc. When only one state member is relevant for a rebuild, prefer `BlocSelector`.
+5. **Views create, content uses builders** — The widget a route opens, `<Feature>View`, only creates the bloc with `BlocProvider`, above `<Feature>ViewWidget`. The content reacts to state with `BlocBuilder` or `BlocConsumer` and never creates the bloc. When only one state member is relevant for a rebuild, prefer `BlocSelector`. In a form, select a getter of the state without the results, such as `MatrixState.input`, and not a record: records compare the sets and maps inside them by identity, so an equal set still causes a rebuild. Keep the widgets that must not rebuild constant.
 6. **Only the page or section entry widget knows bloc** — Child views/widgets receive data and callbacks as parameters (property drilling), not the bloc. They must not call `context.read`/`context.watch` on the feature bloc.
 7. **Exception:** Sealed components (e.g. dialogs, bottom sheets) and sections may access bloc when tightly coupled to the view.
 8. **One bloc per view or section** — Each view or section listens to a single bloc.
