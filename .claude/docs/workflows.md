@@ -10,7 +10,7 @@ Melos scripts, CI gates and deployment. The basic commands are in
 | `melos run test-all` | `test-apps` then `test-packages` |
 | `melos run test-apps` | Tests the app and the example apps |
 | `melos run test-packages` | Tests the packages |
-| `melos run workspace-checks` | Runs the programs in `tools/`, listed below |
+| `melos run workspace-checks` | Runs the programs in `tools/`, listed below, then checks their format and analyzes them |
 | `melos run upgrade-deps` | Bumps deps to the latest resolvable versions |
 
 The test scripts run `dart run solvo_test_optimizer:test --no-pub
@@ -29,10 +29,11 @@ GitHub Actions, four workflows in `.github/workflows/`:
 | `solvo_packages_ci.yaml` | Called by `solvo_ci.yaml` | The packages |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and pushes it to the `web_deployment` branch, for GitHub Pages |
 
-The apps and packages workflows run one job per member, and a failure doesn't
-stop the others. `solvo_ci.yaml` turns their results into a single job each,
-"Apps CI passed" and "Packages CI passed": the branch ruleset requires them by
-name, so don't rename them.
+The apps and packages workflows run one job per member. They have
+`fail-fast: true`: the first failure cancels the other jobs of the same
+workflow, but not those of the other one. `solvo_ci.yaml` turns their results
+into a single job each, "Apps CI passed" and "Packages CI passed": the branch
+ruleset requires them by name, so don't rename them.
 
 When both pass, "Build solvo_app" builds the app in release mode for the web and
 macOS, without starting it. At the same time, "Integration tests" runs
@@ -55,7 +56,9 @@ programs in `tools/` on the whole repository, from its root:
 | `arb_sorter.dart --check .` | The keys of the ARB files are sorted; without `--check`, it sorts them |
 | `arb_validator.dart .` | Every language has the same messages as English, whose messages all have a description. The other languages don't need the `@` entries |
 
-Run them with `fvm dart run tools/<program>`.
+Run them with `fvm dart run tools/<program>`. The `tools/` folder isn't a member
+of the workspace, so the same workflows also run `dart format` and `dart analyze`
+on it, right after these programs.
 
 Gates every member must pass:
 

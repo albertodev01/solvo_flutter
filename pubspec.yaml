@@ -58,8 +58,10 @@ melos:
         dart pub upgrade --tighten
 
     workspace-checks:
-      description: "Checks that the workspace, the READMEs, the CI and the ARB files are complete and up to date"
-      run: |
-        dart run tools/workspace_checks.dart
-        dart run tools/arb_sorter.dart --check .
-        dart run tools/arb_validator.dart .
+      description: "Checks that the workspace, the READMEs, the CI and the ARB files are complete and up to date, and the code in tools/"
+      run: >-
+        dart run tools/workspace_checks.dart &&
+        dart run tools/arb_sorter.dart --check . &&
+        dart run tools/arb_validator.dart . &&
+        dart format --output=none --set-exit-if-changed tools &&
+        dart analyze --fatal-infos tools
