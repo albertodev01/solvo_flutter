@@ -46,7 +46,7 @@ class SolvoTextField extends StatelessWidget {
     super.key,
   });
 
-  static const _defaultFontSize = SolvoFontSizes.f18;
+  static const double _defaultFontSize = SolvoFontSizes.f18;
 
   /// What the field is for. Screen readers always announce it.
   final String label;
