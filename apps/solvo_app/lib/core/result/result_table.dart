@@ -150,7 +150,9 @@ class _Cell extends StatelessWidget {
           text,
           style: context.textTheme.titleSmall?.copyWith(
             color: emphasized ? context.colors.textHeading : null,
-            fontSize: isHeader || dense ? 12 : 15,
+            fontSize: isHeader || dense
+                ? SolvoFontSizes.f12
+                : SolvoFontSizes.f15,
             fontWeight: isStrong ? FontWeight.w800 : FontWeight.w700,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),

@@ -162,19 +162,29 @@ class _EquationsGraphState extends State<EquationsGraph> {
     _controller.value = viewport;
   }
 
+  /// How much [event] zooms, or null when it doesn't.
+  ///
+  /// Browsers send trackpad pinches as [PointerScaleEvent]s, and not as the
+  /// gestures that the other platforms have.
+  double? _zoomFactorOf(PointerSignalEvent event) {
+    return switch (event) {
+      PointerScaleEvent(:final scale) => scale,
+      PointerScrollEvent(:final scrollDelta) when scrollDelta.dy != 0 =>
+        math.pow(EquationsGraph.scrollZoomBase, -scrollDelta.dy).toDouble(),
+      _ => null,
+    };
+  }
+
   void _handlePointerSignal(PointerSignalEvent event) {
-    if (event is! PointerScrollEvent || event.scrollDelta.dy == 0) {
+    final factor = _zoomFactorOf(event);
+    if (factor == null) {
       return;
     }
 
     GestureBinding.instance.pointerSignalResolver.register(event, (_) {
-      final factor = math.pow(
-        EquationsGraph.scrollZoomBase,
-        -event.scrollDelta.dy,
-      );
       _controller.value = _controller.value.zoomAt(
         event.localPosition,
-        factor.toDouble(),
+        factor,
         _size,
       );
     });

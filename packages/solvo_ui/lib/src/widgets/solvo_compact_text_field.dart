@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_ui/src/tokens/solvo_font_sizes.dart';
 import 'package:solvo_ui/src/widgets/solvo_text_field.dart';
 
 /// {@template solvo_compact_text_field}
@@ -77,9 +78,9 @@ class _SolvoCompactTextFieldState extends State<SolvoCompactTextField> {
     final length = widget.text.length + (widget.isNarrow ? 1 : 0);
 
     return switch (length) {
-      <= 5 => 18,
-      <= 8 => 15,
-      _ => 12,
+      <= 5 => SolvoFontSizes.f18,
+      <= 8 => SolvoFontSizes.f15,
+      _ => SolvoFontSizes.f12,
     };
   }
 

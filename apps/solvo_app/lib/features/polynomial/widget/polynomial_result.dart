@@ -164,7 +164,7 @@ class _MultiplicityPill extends StatelessWidget {
           text,
           style: context.textTheme.labelMedium?.copyWith(
             color: colors.textHeading,
-            fontSize: 13,
+            fontSize: SolvoFontSizes.f13,
             fontWeight: FontWeight.w800,
           ),
         ),

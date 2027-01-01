@@ -87,7 +87,7 @@ class _Tile extends StatelessWidget {
   static TextStyle? valueStyleOf(BuildContext context) {
     return context.textTheme.titleMedium?.copyWith(
       color: context.colors.textHeading,
-      fontSize: 18,
+      fontSize: SolvoFontSizes.f18,
       fontWeight: FontWeight.w800,
       fontFeatures: const [FontFeature.tabularFigures()],
     );

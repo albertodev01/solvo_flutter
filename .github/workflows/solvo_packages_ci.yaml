@@ -47,6 +47,11 @@ jobs:
           dart run tools/arb_sorter.dart --check .
           dart run tools/arb_validator.dart .
 
+      - name: Format and analyzer of the tools folder
+        run: |
+          dart format --set-exit-if-changed tools
+          dart analyze --fatal-infos tools
+
       - name: Format
         working-directory: ${{ matrix.folder }}
         run: dart format --set-exit-if-changed .

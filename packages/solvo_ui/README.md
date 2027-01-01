@@ -12,6 +12,7 @@ Design tokens are the primitive values that make up the visual language of the d
 
 - **`SolvoPalette`** — the raw color palette (sand, stone, sage, gold, terracotta and a few accents). Widgets should not use it directly: read the semantic roles of `SolvoColors` instead.
 - **`SolvoSpacing`** — spacing constants (`s2` to `s64`) used for padding, margins, and gaps.
+- **`SolvoFontSizes`** — font sizes (`f12` to `f26`) for texts that need another size than the one in the text theme.
 - **`SolvoRadius`** — corner radii as plain `double`s (`r4` to `r24`, plus `rFull` for pills).
 - **`SolvoBorderRadius`** — the same steps as ready-made `const` `BorderRadius` values.
 - **`SolvoDurations`** — animation durations (`fast`, `medium`, `slow`).
