@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -28,6 +30,24 @@ extension TesterExtension on WidgetTester {
       ..devicePixelRatio = 1
       ..physicalSize = size;
     addTearDown(view.reset);
+  }
+
+  /// Scrolls the page down to [finder], also when it isn't built yet.
+  ///
+  /// It doesn't drag, because a graph below the finger would move instead.
+  Future<void> scrollPageTo(Finder finder) async {
+    final page = state<ScrollableState>(find.byType(Scrollable).first);
+    final position = page.position;
+    while (finder.evaluate().isEmpty &&
+        position.pixels < position.maxScrollExtent) {
+      position.jumpTo(
+        math.min(position.pixels + 300, position.maxScrollExtent),
+      );
+      await pump();
+    }
+
+    await ensureVisible(finder);
+    await pumpAndSettle();
   }
 
   /// Starts the whole application at [location].

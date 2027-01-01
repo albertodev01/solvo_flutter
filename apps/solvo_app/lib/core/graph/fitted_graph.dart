@@ -18,7 +18,8 @@ const _heightMargin = 1.4;
 /// its size is.
 ///
 /// New bounds move the view. When the size changes, the same part is shown
-/// again unless the user has moved the view.
+/// again unless the user has moved the view. A lazy list doesn't dispose it
+/// when it is far from the screen, because it would forget that view.
 /// {@endtemplate}
 class FittedGraph extends StatefulWidget {
   /// {@macro fitted_graph}
@@ -65,7 +66,8 @@ class FittedGraph extends StatefulWidget {
   State<FittedGraph> createState() => _FittedGraphState();
 }
 
-class _FittedGraphState extends State<FittedGraph> {
+class _FittedGraphState extends State<FittedGraph>
+    with AutomaticKeepAliveClientMixin {
   final _controller = EquationsGraphController();
 
   /// The bounds that the view was last moved to.
@@ -118,6 +120,9 @@ class _FittedGraphState extends State<FittedGraph> {
   }
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -125,6 +130,8 @@ class _FittedGraphState extends State<FittedGraph> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
+
     return GraphFrame(
       child: LayoutBuilder(
         builder: (context, constraints) {

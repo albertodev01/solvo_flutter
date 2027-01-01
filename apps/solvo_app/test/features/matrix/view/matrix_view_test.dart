@@ -1,6 +1,7 @@
 // A constant would never run the constructor, which coverage counts.
 // ignore_for_file: prefer_const_constructors
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/core/matrices/matrices.dart';
@@ -32,6 +33,14 @@ void main() {
   Future<void> analyze(WidgetTester tester, List<String> texts) async {
     for (final (index, text) in texts.indexed) {
       await tester.enterText(find.byType(TextField).at(index), text);
+    }
+    await tapVisible(tester, find.text(tester.l10n.matrixSubmitAction));
+  }
+
+  Future<void> analyzeOnPhone(WidgetTester tester) async {
+    final form = tester.widget<MatrixForm>(find.byType(MatrixForm));
+    for (final (index, text) in ['4', '1', '1', '3'].indexed) {
+      form.onCellEdited((row: index ~/ 2, column: index % 2), text);
     }
     await tapVisible(tester, find.text(tester.l10n.matrixSubmitAction));
   }
@@ -162,6 +171,59 @@ void main() {
       );
     });
 
+    testWidgets('only builds what is needed on phones', (
+      tester,
+    ) async {
+      await pumpView(tester, phoneSize);
+      await analyzeOnPhone(tester);
+      expect(find.byType(MatrixRelated, skipOffstage: false), findsNothing);
+
+      final form = tester.widget(find.byType(MatrixForm, skipOffstage: false));
+      tester
+          .element(find.byType(MatrixForm, skipOffstage: false))
+          .read<MatrixBloc>()
+          .add(MatrixSubmitted());
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget(find.byType(MatrixForm, skipOffstage: false)),
+        same(form),
+      );
+
+      await tester.scrollPageTo(find.byType(MatrixRelated));
+      expect(find.byType(MatrixRelated), findsOneWidget);
+    });
+
+    testWidgets('scrolls to the next cell from the end of the page', (
+      tester,
+    ) async {
+      await pumpView(tester, phoneSize);
+      await analyzeOnPhone(tester);
+      await tester.tap(find.byType(MatrixCellButton).first);
+      await tester.pumpAndSettle();
+      await tester.scrollPageTo(find.byType(MatrixRelated));
+      expect(find.byType(MatrixCellButton).hitTestable(), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.chevron_right_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MatrixCellButton).at(1).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('keeps the results when a phone rotates', (tester) async {
+      await pumpView(tester, phoneSize);
+      await analyzeOnPhone(tester);
+
+      tester.setWindowSize(phoneSize.flipped);
+      await tester.pumpAndSettle();
+      expect(find.byType(MatrixRelated, skipOffstage: false), findsOneWidget);
+      expect(find.widgetWithText(SolvoCompactTextField, '4'), findsOneWidget);
+
+      tester.setWindowSize(phoneSize);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(MatrixCellButton, '4'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('keeps the matrix when the layout changes', (tester) async {
       await pumpView(tester, desktopSize);
       await analyze(tester, ['4', '1', '1', '3']);
@@ -193,10 +255,12 @@ void main() {
         }
         await tapVisible(tester, find.text(tester.l10n.matrixSubmitAction));
 
+        await tester.scrollPageTo(find.byType(MatrixDecompositions));
         for (final decomposition in Decomposition.values) {
           await tapVisible(tester, find.text(decomposition.label(tester.l10n)));
         }
         expect(find.byType(MatrixDecompositions), findsOneWidget);
+        await tester.scrollPageTo(find.byType(MatrixRelated));
         expect(tester.takeException(), isNull);
 
         // Starts the next iteration with a new bloc.

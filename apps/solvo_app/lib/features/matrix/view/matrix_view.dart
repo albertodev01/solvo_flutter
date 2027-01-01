@@ -7,7 +7,6 @@ import 'package:solvo_app/features/matrix/matrix.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_history_repository/solvo_history_repository.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
-import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template matrix_view}
 /// The page of the matrix analysis tool.
@@ -51,12 +50,7 @@ class MatrixViewWidget extends StatelessWidget {
 
     return Column(
       children: [
-        const Expanded(
-          child: ToolPage(
-            destination: AppDestination.matrix,
-            child: _Sections(),
-          ),
-        ),
+        const Expanded(child: _Page()),
         if (isCompact) const _EntryBar(),
       ],
     );
@@ -65,28 +59,37 @@ class MatrixViewWidget extends StatelessWidget {
 
 /// The form with the results, once there are some.
 ///
-/// The form is constant, so new results don't build it again.
-class _Sections extends StatelessWidget {
+/// The form is constant, so new results don't build it again. The selector is
+/// above the whole page because the results change how many sections it has.
+class _Page extends StatelessWidget {
   const new();
 
   @override
   Widget build(BuildContext context) {
+    final isCompact = WindowSize.of(context) == WindowSize.compact;
+    const form = _FormSection();
+
     return BlocSelector<MatrixBloc, MatrixState, MatrixAnalysis?>(
       selector: (state) => state.analysis,
-      builder: (context, analysis) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: SolvoSpacing.s16,
-        children: [
-          SectionPair(
-            first: const _FormSection(),
-            second: MatrixProperties(analysis: analysis),
-          ),
-          if (analysis != null) ...[
-            _DecompositionsSection(analysis: analysis),
-            MatrixRelated(analysis: analysis),
+      builder: (context, analysis) {
+        final properties = MatrixProperties(analysis: analysis);
+
+        return ToolPage.sections(
+          destination: AppDestination.matrix,
+          sections: [
+            // Separate on phones, to only build the ones near the screen.
+            if (isCompact) ...[
+              form,
+              properties,
+            ] else
+              SectionPair(first: form, second: properties),
+            if (analysis != null) ...[
+              _DecompositionsSection(analysis: analysis),
+              MatrixRelated(analysis: analysis),
+            ],
           ],
-        ],
-      ),
+        );
+      },
     );
   }
 }
