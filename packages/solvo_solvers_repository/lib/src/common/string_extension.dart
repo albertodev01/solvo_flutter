@@ -8,6 +8,13 @@ const maxCellValue = 1e50;
 /// The largest number of steps that the user can ask a method to make.
 const maxStepsLimit = 100;
 
+/// The largest number of characters in a text with a number or an expression.
+///
+/// The text can come from a link that anyone can edit. The parser calls itself
+/// for every parenthesis, so a text with too many of them would crash it, and a
+/// very long function would freeze the application.
+const maxExpressionLength = 200;
+
 /// Extension methods on [String].
 extension StringExtension on String {
   static final _ambiguousComma = RegExp(
@@ -20,6 +27,10 @@ extension StringExtension on String {
   /// Numbers such as `1,5`, `0,125` and `1234,567` can only have a decimal
   /// separator.
   bool get hasAmbiguousComma => contains(_ambiguousComma);
+
+  /// Whether this text has more than [maxExpressionLength] characters, and must
+  /// not be given to a parser.
+  bool get isTooLong => length > maxExpressionLength;
 
   /// Rewrites this text in the syntax of the `equations` package, without
   /// checking that it is valid.
@@ -49,9 +60,13 @@ extension StringExtension on String {
   /// Reads a number typed by the user, which can also be an expression such as
   /// `pi/2`.
   ///
-  /// Returns null when this text isn't a number, or when the number isn't
-  /// finite.
+  /// Returns null when this text isn't a number or [isTooLong], or when the
+  /// number isn't finite.
   double? toNumber() {
+    if (isTooLong) {
+      return null;
+    }
+
     final expression = toExpression();
     if (!expression.isNumericalExpression) {
       return null;
@@ -64,9 +79,13 @@ extension StringExtension on String {
   /// Reads a complex number typed by the user, such as `3+2i` or `1/2`.
   ///
   /// Real numbers can also be expressions such as `sqrt(2)`, as in [toNumber].
-  /// Returns null when this text isn't a number, or when the number isn't
-  /// finite.
+  /// Returns null when this text isn't a number or [isTooLong], or when the
+  /// number isn't finite.
   Complex? toComplex() {
+    if (isTooLong) {
+      return null;
+    }
+
     final complex = Complex.tryParse(toExpression());
     if (complex == null) {
       final number = toNumber();

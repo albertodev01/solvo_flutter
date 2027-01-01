@@ -20,11 +20,15 @@ class ExpressionEvaluator extends Equatable {
   double evaluate(double x) => _parser.evaluateOn(expression, x);
 
   /// Reads a function of `x` typed by the user, or returns null when [text]
-  /// isn't one.
+  /// isn't one or is longer than [maxExpressionLength].
   ///
   /// See [StringExtension.toExpression] for what it accepts besides the syntax
   /// of [ExpressionParser].
   static ExpressionEvaluator? tryParse(String text) {
+    if (text.isTooLong) {
+      return null;
+    }
+
     final expression = text.toExpression();
     return expression.isRealFunction ? ExpressionEvaluator(expression) : null;
   }
