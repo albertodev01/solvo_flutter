@@ -106,6 +106,15 @@ class PolynomialState extends Equatable {
   /// What the user typed for the coefficient of `x` to the [power].
   String textOf(int power) => texts[power] ?? '';
 
+  /// This state without the results: all that the form shows.
+  ///
+  /// It is equal to the one of another state when the form doesn't change, so
+  /// the page can select it to not build the form again.
+  PolynomialState get input => copyWith(
+    hasFailed: false,
+    solution: () => null,
+  );
+
   /// The coefficients typed by the user, from the highest degree, in a form
   /// that can go in a link.
   Map<String, String> toParameters() {

@@ -68,6 +68,11 @@ void main() {
       );
     });
 
+    test('has an input without the result', () {
+      expect(build().input, build().copyWith(result: () => null));
+      expect(build().input.result, isNull);
+    });
+
     test('copyWith can remove the selected cell and the result', () {
       final state = build().copyWith(
         selectedCell: () => null,

@@ -169,6 +169,35 @@ void main() {
       expect(find.byType(StepTable), findsNothing);
     });
 
+    testWidgets('solves the system from the keyboard', (tester) async {
+      await pumpView(tester, desktopSize);
+      await enterRows(tester, symmetricRows);
+
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.text('x₁ = 1'), findsOneWidget);
+    });
+
+    testWidgets('only builds the sections that change', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      await pumpView(tester, desktopSize);
+      final emptySolution = widgetOf(SystemSolutionCard);
+      final emptyWork = widgetOf(SystemWorkCard);
+      await enterRows(tester, symmetricRows);
+      await tester.pumpAndSettle();
+      expect(widgetOf(SystemSolutionCard), same(emptySolution));
+      expect(widgetOf(SystemWorkCard), same(emptyWork));
+
+      final form = widgetOf(SystemForm);
+      final methodForm = widgetOf(SystemMethodForm);
+      await solve(tester);
+      expect(find.byType(SystemGraph), findsOneWidget);
+      expect(widgetOf(SystemForm), same(form));
+      expect(widgetOf(SystemMethodForm), same(methodForm));
+    });
+
     testWidgets('says why a method can not solve the system', (tester) async {
       final l10n = tester.l10n;
       await pumpView(tester, desktopSize);

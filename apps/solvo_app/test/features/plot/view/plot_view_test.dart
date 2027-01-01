@@ -120,10 +120,14 @@ void main() {
       await pumpView(tester, desktopSize);
       await addFunction(tester, 'sin(x)');
 
+      final list = tester.widget(find.byType(FunctionList));
+
       await tester.tapAt(tester.getCenter(find.byType(PlotGraph)));
       await tester.pumpAndSettle();
 
       expect(graph(tester).points.single.label, '(0 ; 0)');
+      // The functions are still the same, so their list isn't built again.
+      expect(tester.widget(find.byType(FunctionList)), same(list));
     });
   });
 }

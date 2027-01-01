@@ -51,11 +51,11 @@ class IntegralForm extends StatefulWidget {
   /// Called when the user asks for the result.
   final VoidCallback onSubmitted;
 
-  /// {@macro rule_selector}
+  /// The [RuleSelector], on desktops.
   ///
   /// When null, the form is for smaller windows, where the rules are in a
   /// [RuleList] and the button is below the slider.
-  final RuleSelector? ruleSelector;
+  final Widget? ruleSelector;
 
   @override
   State<IntegralForm> createState() => _IntegralFormState();

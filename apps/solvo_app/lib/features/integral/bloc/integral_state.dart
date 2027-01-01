@@ -84,6 +84,16 @@ class IntegralState extends Equatable {
   /// texts or to the number of intervals.
   final IntegralSolution? solution;
 
+  /// This state without the solution and the rule, which has its own selector:
+  /// all that the form shows.
+  ///
+  /// It is equal to the one of another state when the form doesn't change, so
+  /// the page can select it to not build the form again.
+  IntegralState get input => copyWith(
+    rule: const IntegralState().rule,
+    solution: () => null,
+  );
+
   /// The input of the user, in a form that can go in a link.
   Map<String, String> toParameters() => {
     _functionKey: functionText,

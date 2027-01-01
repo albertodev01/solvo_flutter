@@ -14,8 +14,8 @@ class FunctionsCard extends StatelessWidget {
     super.key,
   });
 
-  /// {@macro function_list}
-  final FunctionList list;
+  /// The [FunctionList].
+  final Widget list;
 
   /// Called with the text of a new function.
   final ValueChanged<String> onAdded;

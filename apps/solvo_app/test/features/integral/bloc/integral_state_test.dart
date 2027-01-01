@@ -62,6 +62,19 @@ void main() {
       expect(build().copyWith(solution: () => null).solution, isNull);
     });
 
+    test('has an input without the rule and the solution', () {
+      expect(
+        build().input,
+        IntegralState(
+          functionText: 'x',
+          lowerText: '0',
+          upperText: '1',
+          invalidFields: {IntegralField.function},
+          intervals: 8,
+        ),
+      );
+    });
+
     test('converts the input to parameters and back', () {
       final parameters = build().toParameters();
 
