@@ -192,6 +192,32 @@ void main() {
         expect(viewportOf(tester).range, greaterThan(10));
       });
 
+      testWidgets('a trackpad pinch on the web zooms around the pointer', (
+        tester,
+      ) async {
+        await pumpGraph(tester, const EquationsGraph());
+
+        const position = Offset(600, 150);
+        final local = localOf(tester, position);
+        final size = tester.getSize(find.byType(EquationsGraph));
+        final anchor = viewportOf(tester).toLogical(local, size);
+        final pointer = TestPointer(1, PointerDeviceKind.mouse);
+
+        await tester.sendEventToBinding(pointer.hover(position));
+        await tester.sendEventToBinding(pointer.scale(2));
+        await tester.pump();
+
+        final zoomedIn = viewportOf(tester);
+        expect(zoomedIn.range, closeTo(5, 1e-9));
+        expect(zoomedIn.toLogical(local, size).dx, closeTo(anchor.dx, 1e-9));
+        expect(zoomedIn.toLogical(local, size).dy, closeTo(anchor.dy, 1e-9));
+
+        await tester.sendEventToBinding(pointer.scale(0.25));
+        await tester.pump();
+
+        expect(viewportOf(tester).range, closeTo(20, 1e-9));
+      });
+
       testWidgets('horizontal scrolling does not zoom', (tester) async {
         await pumpGraph(tester, const EquationsGraph());
         final pointer = TestPointer(1, PointerDeviceKind.mouse);
