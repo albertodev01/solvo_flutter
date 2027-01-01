@@ -47,7 +47,7 @@ class IntervalsSlider extends StatelessWidget {
                   '$intervals',
                   style: SolvoFieldLabel.styleOf(context)?.copyWith(
                     color: colors.textHeading,
-                    fontSize: 15,
+                    fontSize: SolvoFontSizes.f15,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),

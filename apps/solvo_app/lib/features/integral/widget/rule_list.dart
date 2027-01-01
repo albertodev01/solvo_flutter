@@ -100,7 +100,7 @@ class _RuleTile extends StatelessWidget {
                   label,
                   style: textTheme.titleSmall?.copyWith(
                     color: colors.textHeading,
-                    fontSize: 15,
+                    fontSize: SolvoFontSizes.f15,
                     fontWeight: FontWeight.w800,
                   ),
                 ),

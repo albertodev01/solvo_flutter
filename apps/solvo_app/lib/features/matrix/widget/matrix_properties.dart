@@ -119,7 +119,7 @@ class _EigenvalueTile extends StatelessWidget {
             maxLines: 1,
             style: context.textTheme.titleMedium?.copyWith(
               color: context.colors.textHeading,
-              fontSize: 18,
+              fontSize: SolvoFontSizes.f18,
               fontWeight: FontWeight.w900,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
@@ -153,7 +153,7 @@ class _Polynomial extends StatelessWidget {
             polynomial,
             style: textTheme.titleMedium?.copyWith(
               color: context.colors.textHeading,
-              fontSize: 18,
+              fontSize: SolvoFontSizes.f18,
               fontWeight: FontWeight.w800,
             ),
           ),

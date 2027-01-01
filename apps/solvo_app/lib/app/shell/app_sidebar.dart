@@ -192,7 +192,7 @@ class _SidebarItem extends StatelessWidget {
                     child: Text(
                       destination.label(context.l10n),
                       style: context.textTheme.titleSmall?.copyWith(
-                        fontSize: 15,
+                        fontSize: SolvoFontSizes.f15,
                         color: selected
                             ? colors.textHeading
                             : colors.textPrimary,

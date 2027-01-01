@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/src/theme/solvo_colors.dart';
+import 'package:solvo_ui/src/tokens/solvo_font_sizes.dart';
 import 'package:solvo_ui/src/tokens/solvo_palette.dart';
 import 'package:solvo_ui/src/tokens/solvo_radius.dart';
 import 'package:solvo_ui/src/tokens/solvo_spacing.dart';
@@ -143,7 +144,7 @@ final class SolvoTheme {
       titleSmall: base.titleSmall?.copyWith(fontWeight: FontWeight.w700),
       bodySmall: base.bodySmall?.copyWith(color: colors.textSecondary),
       labelLarge: base.labelLarge?.copyWith(
-        fontSize: 16,
+        fontSize: SolvoFontSizes.f16,
         fontWeight: FontWeight.w800,
       ),
       labelMedium: base.labelMedium?.copyWith(fontWeight: FontWeight.w700),
