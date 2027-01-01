@@ -10,41 +10,54 @@ on:
       - ".github/workflows/flutter_web_showcase_deploy.yaml"
       - ".github/actions/setup-flutter/**"
 
-# The last step pushes to the web_deployment branch.
 permissions:
-  contents: write
+  contents: read
 
-defaults:
-  run:
-    working-directory: packages/solvo_ui/example
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  flutter_web_deployment:
-    name: Flutter web deployment
+  # It runs the code of the dependencies, so it can't write anywhere.
+  build:
+    name: Flutter web build
     runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: packages/solvo_ui/example
+
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Installing Flutter
         uses: ./.github/actions/setup-flutter
 
       - name: Installing dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Building for the web
         run: flutter build web --csp --wasm
 
-      - name: Setting the git username
-        run: git config user.name github-actions
+      - name: Uploading the website
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: packages/solvo_ui/example/build/web
 
-      - name: Setting the git email
-        run: git config user.email github-actions@github.com
+  # The only job that can publish: it must not run any code of the repository.
+  deploy:
+    name: Flutter web deployment
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-      - name: Adding web source
-        run: git --work-tree build/web add --all
-
-      - name: Adding a commit message
-        run: git commit -m "Automatic deployment by github-actions"
-
-      - name: Automatic web deployment
-        run: git push origin HEAD:web_deployment --force
+    steps:
+      - name: Deploying to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

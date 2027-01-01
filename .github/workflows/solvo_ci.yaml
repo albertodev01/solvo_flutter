@@ -65,13 +65,15 @@ jobs:
         working-directory: apps/solvo_app
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Installing Flutter
         uses: ./.github/actions/setup-flutter
 
       - name: Installing dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Running the integration tests
         run: flutter test integration_test -d macos
@@ -96,13 +98,15 @@ jobs:
         working-directory: apps/solvo_app
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Installing Flutter
         uses: ./.github/actions/setup-flutter
 
       - name: Installing dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Building the app
         run: flutter build ${{ matrix.build }}
