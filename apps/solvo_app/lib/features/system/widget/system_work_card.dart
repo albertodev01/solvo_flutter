@@ -114,7 +114,7 @@ class _DirectContent extends StatelessWidget {
                   line,
                   style: context.textTheme.titleSmall?.copyWith(
                     color: context.colors.textHeading,
-                    fontSize: 15,
+                    fontSize: SolvoFontSizes.f15,
                     fontWeight: FontWeight.w800,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),

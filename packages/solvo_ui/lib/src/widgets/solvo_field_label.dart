@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/src/extensions/build_context_theme.dart';
+import 'package:solvo_ui/src/tokens/solvo_font_sizes.dart';
 
 /// {@template solvo_field_label}
 /// The name above an input, such as a text field, a slider or a group of
@@ -21,7 +22,7 @@ class SolvoFieldLabel extends StatelessWidget {
   /// The style of the label, for texts beside it that must match.
   static TextStyle? styleOf(BuildContext context) {
     return context.textTheme.labelMedium?.copyWith(
-      fontSize: 13,
+      fontSize: SolvoFontSizes.f13,
       fontWeight: FontWeight.w800,
     );
   }

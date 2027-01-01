@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_ui/src/extensions/build_context_theme.dart';
+import 'package:solvo_ui/src/tokens/solvo_font_sizes.dart';
 import 'package:solvo_ui/src/tokens/solvo_radius.dart';
 import 'package:solvo_ui/src/tokens/solvo_spacing.dart';
 import 'package:solvo_ui/src/widgets/solvo_field_label.dart';
@@ -45,7 +46,7 @@ class SolvoTextField extends StatelessWidget {
     super.key,
   });
 
-  static const _defaultFontSize = 18.0;
+  static const double _defaultFontSize = SolvoFontSizes.f18;
 
   /// What the field is for. Screen readers always announce it.
   final String label;
@@ -237,7 +238,7 @@ class _Affix extends StatelessWidget {
         text,
         style: context.textTheme.titleMedium?.copyWith(
           color: enabled ? colors.textPrimary : colors.textDisabled,
-          fontSize: 18,
+          fontSize: SolvoFontSizes.f18,
           fontWeight: FontWeight.w800,
         ),
       ),

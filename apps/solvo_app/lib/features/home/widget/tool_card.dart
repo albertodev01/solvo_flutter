@@ -67,7 +67,7 @@ class ToolCard extends StatelessWidget {
                   tool.label(l10n),
                   style: context.textTheme.titleMedium?.copyWith(
                     color: colors.textHeading,
-                    fontSize: compact ? 16 : 19,
+                    fontSize: compact ? SolvoFontSizes.f16 : SolvoFontSizes.f19,
                     fontWeight: FontWeight.w800,
                   ),
                 ),

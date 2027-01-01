@@ -14,7 +14,7 @@ class Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fontSize = 13.0;
+    const fontSize = SolvoFontSizes.f13;
 
     return Text(
       text.toUpperCase(),

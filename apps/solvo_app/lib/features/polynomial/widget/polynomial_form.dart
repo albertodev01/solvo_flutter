@@ -69,9 +69,9 @@ class PolynomialForm extends StatelessWidget {
   double get _equationFontSize {
     final isShort = degree <= PolynomialState.maxNamedDegree;
     if (isWide) {
-      return isShort ? 26 : 20;
+      return isShort ? SolvoFontSizes.f26 : SolvoFontSizes.f20;
     }
-    return isShort ? 22 : 18;
+    return isShort ? SolvoFontSizes.f22 : SolvoFontSizes.f18;
   }
 
   @override
