@@ -1,12 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_equations_painter_example/src/models/models.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template equations_panel}
-/// The side panel that lists the plotted equations, lets the user add or
-/// remove them, and shows or hides their notable points. The panel keeps no
-/// state: the parent owns [equations] and [showPoints] and updates them with
-/// [onAdd], [onRemove] and [onShowPointsChanged].
+/// The content of the bottom sheet that lists the plotted equations, lets the
+/// user add or remove them, and shows or hides their notable points.
+///
+/// The panel keeps no state: the parent owns [equations] and [showPoints] and
+/// updates them with [onAdd], [onRemove] and [onShowPointsChanged].
 /// {@endtemplate}
 class EquationsPanel extends StatelessWidget {
   /// {@macro equations_panel}
@@ -17,6 +20,7 @@ class EquationsPanel extends StatelessWidget {
     required this.onRemove,
     required this.showPoints,
     required this.onShowPointsChanged,
+    required this.onDone,
     super.key,
   });
 
@@ -38,40 +42,91 @@ class EquationsPanel extends StatelessWidget {
   /// Called with the new value when the user flips the points toggle.
   final ValueChanged<bool> onShowPointsChanged;
 
+  /// Called when the user wants to go back to the graph.
+  final VoidCallback onDone;
+
+  /// The part of the window that the panel can cover.
+  static const maxHeightFraction = 0.55;
+
+  /// The height the panel can always have, if the window is tall enough.
+  static const _minMaxHeight = 240.0;
+
+  /// Shows the panel returned by [builder] in a bottom sheet.
+  ///
+  /// The graph behind it stays bright, because the curves change while the
+  /// panel is open. The sheet can't be dragged, because the same gesture
+  /// scrolls the equations.
+  static Future<void> show(
+    BuildContext context, {
+    required WidgetBuilder builder,
+  }) {
+    final colors = context.colors;
+
+    return showModalBottomSheet<void>(
+      context: context,
+      builder: builder,
+      isScrollControlled: true,
+      enableDrag: false,
+      barrierColor: Colors.transparent,
+      barrierLabel: 'Done',
+      backgroundColor: colors.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.border),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(SolvoRadius.r24),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final panelContent = equations.isEmpty
-        ? const _EmptyEquations()
-        : _EquationsList(
-            equations: equations,
-            onRemove: onRemove,
-          );
+    final height = MediaQuery.sizeOf(context).height;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: SolvoBorderRadius.r16,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: math.max(height * maxHeightFraction, _minMaxHeight),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(SolvoSpacing.s16),
+      child: SafeArea(
+        top: false,
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: SolvoSpacing.s16,
           children: [
-            Text(
-              'Equations',
-              style: context.textTheme.titleLarge,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                SolvoSpacing.s16,
+                SolvoSpacing.s16,
+                SolvoSpacing.s16,
+                SolvoSpacing.s12,
+              ),
+              child: _Header(
+                available: available,
+                onAdd: onAdd,
+                onDone: onDone,
+              ),
             ),
-            Expanded(
-              child: panelContent,
-            ),
-            _ShowPointsToggle(
-              value: showPoints,
-              onChanged: onShowPointsChanged,
-            ),
-            _AddEquationButton(
-              available: available,
-              onAdd: onAdd,
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  SolvoSpacing.s16,
+                  0,
+                  SolvoSpacing.s16,
+                  SolvoSpacing.s16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: SolvoSpacing.s16,
+                  children: [
+                    _EquationsList(equations: equations, onRemove: onRemove),
+                    _ShowPointsToggle(
+                      value: showPoints,
+                      onChanged: onShowPointsChanged,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
@@ -80,23 +135,49 @@ class EquationsPanel extends StatelessWidget {
   }
 }
 
-class _EmptyEquations extends StatelessWidget {
-  const new();
+/// The buttons go below the title when there is no room for them.
+class _Header extends StatelessWidget {
+  const new({
+    required this.available,
+    required this.onAdd,
+    required this.onDone,
+  });
+
+  final List<EquationPreset> available;
+  final ValueChanged<EquationPreset> onAdd;
+  final VoidCallback onDone;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        'No equations selected.',
-        textAlign: TextAlign.center,
-        style: context.textTheme.bodyMedium?.copyWith(
-          color: context.colors.textSecondary,
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: SolvoSpacing.s8,
+      runSpacing: SolvoSpacing.s8,
+      children: [
+        Semantics(
+          header: true,
+          child: Text('Equations', style: context.textTheme.titleLarge),
         ),
-      ),
+        Wrap(
+          spacing: SolvoSpacing.s8,
+          runSpacing: SolvoSpacing.s8,
+          children: [
+            _AddEquationButton(available: available, onAdd: onAdd),
+            SolvoButton(
+              label: 'Done',
+              variant: SolvoButtonVariant.accent,
+              onPressed: onDone,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
+/// The plotted equations, with a short message when there are none or no more
+/// can be added.
 class _EquationsList extends StatelessWidget {
   const new({required this.equations, required this.onRemove});
 
@@ -105,18 +186,31 @@ class _EquationsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      itemCount: equations.length,
-      separatorBuilder: (_, _) => const SizedBox(
-        height: SolvoSpacing.s8,
-      ),
-      itemBuilder: (context, index) {
-        final equation = equations[index];
-        return _EquationTile(
-          equation: equation,
-          onRemove: () => onRemove(equation),
-        );
-      },
+    final message = switch (equations.length) {
+      0 => 'No equations selected.',
+      >= PlottedEquation.maxCount =>
+        'You can plot up to ${PlottedEquation.maxCount} equations.',
+      _ => null,
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: SolvoSpacing.s8,
+      children: [
+        ...equations.map(
+          (equation) => _EquationTile(
+            equation: equation,
+            onRemove: () => onRemove(equation),
+          ),
+        ),
+        if (message != null)
+          Text(
+            message,
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+      ],
     );
   }
 }
@@ -146,7 +240,7 @@ class _EquationTile extends StatelessWidget {
         child: Row(
           spacing: SolvoSpacing.s12,
           children: [
-            _ColorSwatch(color: equation.color),
+            _ColorSwatch(color: equation.colorOf(context.colors)),
             Expanded(
               child: Text(
                 'y = $label',
@@ -240,9 +334,9 @@ class _AddEquationButton extends StatelessWidget {
           .toList(),
       builder: (context, controller, _) {
         return SolvoButton(
-          label: 'Add equation',
+          label: 'Add',
           icon: Icons.add_rounded,
-          variant: SolvoButtonVariant.accent,
+          variant: SolvoButtonVariant.outline,
           onPressed: available.isEmpty ? null : () => _toggle(controller),
         );
       },
