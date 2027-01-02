@@ -1,25 +1,25 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
-import 'package:solvo_equations_painter_example/src/models/models.dart';
 import 'package:solvo_equations_painter_example/src/widgets/widgets.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 void main() {
   const colors = SolvoColors.light();
-  final palette = EquationsPage.curveColorsOf(colors);
+  const phone = Size(390, 844);
+  const desktop = Size(1440, 900);
+  final themeButton = find.byTooltip('Switch theme');
   late ValueNotifier<ThemeMode> themeMode;
 
   setUp(() => themeMode = ValueNotifier(ThemeMode.light));
   tearDown(() => themeMode.dispose());
 
-  // The equations panel has icon buttons too, so look only in the app bar.
-  final themeButton = find.descendant(
-    of: find.byType(AppBar),
-    matching: find.byType(IconButton),
-  );
+  Future<void> pumpPage(WidgetTester tester, {Size size = phone}) {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
 
-  Future<void> pumpPage(WidgetTester tester) {
     return tester.pumpWidget(
       MaterialApp(
         theme: const SolvoTheme().toThemeData(),
@@ -30,12 +30,13 @@ void main() {
     );
   }
 
-  List<GraphFunction> plotted(WidgetTester tester) {
-    return tester.widget<EquationsGraph>(find.byType(EquationsGraph)).functions;
+  Future<void> openPanel(WidgetTester tester) async {
+    await tester.tap(find.textContaining('Equations ('));
+    await tester.pumpAndSettle();
   }
 
-  List<GraphPoint> marked(WidgetTester tester) {
-    return tester.widget<EquationsGraph>(find.byType(EquationsGraph)).points;
+  EquationsGraph graph(WidgetTester tester) {
+    return tester.widget<EquationsGraph>(find.byType(EquationsGraph));
   }
 
   EquationsPanel panel(WidgetTester tester) {
@@ -45,10 +46,7 @@ void main() {
   /// The icon the theme button shows, or is fading to.
   IconData? themeIcon(WidgetTester tester) {
     final fade = tester.widget<AnimatedCrossFade>(
-      find.descendant(
-        of: themeButton,
-        matching: find.byType(AnimatedCrossFade),
-      ),
+      find.byType(AnimatedCrossFade),
     );
     final icon = fade.crossFadeState == CrossFadeState.showFirst
         ? fade.firstChild
@@ -58,162 +56,147 @@ void main() {
   }
 
   group('EquationsPage', () {
-    test('curve colors come from the theme roles', () {
-      expect(palette, [
-        colors.accent,
-        colors.primary,
-        colors.success,
-        colors.warning,
-        colors.error,
-        colors.secondary,
-      ]);
-    });
+    for (final size in const [phone, desktop]) {
+      testWidgets('the graph fills a window of $size, also below the panel', (
+        tester,
+      ) async {
+        await pumpPage(tester, size: size);
+
+        expect(tester.getSize(find.byType(EquationsGraph)), size);
+        expect(find.byType(EquationsPanel), findsNothing);
+
+        await openPanel(tester);
+
+        expect(tester.getSize(find.byType(EquationsGraph)), size);
+        expect(
+          tester.getBottomLeft(find.byType(EquationsPanel)).dy,
+          size.height,
+        );
+      });
+    }
 
     testWidgets('starts with the initial equations plotted', (tester) async {
       await pumpPage(tester);
 
       expect(
-        panel(tester).equations.map((equation) => equation.preset),
-        EquationsPage.initialEquations,
+        graph(tester).functions.map((function) => function.evaluator),
+        EquationsPage.initialEquations.map((preset) => preset.evaluator),
       );
-      expect(plotted(tester).map((function) => function.color), [
-        palette[0],
-        palette[1],
+      expect(graph(tester).functions.map((function) => function.color), [
+        colors.accent,
+        colors.primary,
       ]);
     });
 
-    testWidgets('marks the points of every plotted equation', (tester) async {
+    testWidgets('the done button closes the panel', (tester) async {
       await pumpPage(tester);
+      await openPanel(tester);
 
-      final expected = panel(
-        tester,
-      ).equations.expand((equation) => equation.toGraphPoints()).toList();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
 
-      expect(panel(tester).showPoints, isTrue);
-      expect(marked(tester), isNotEmpty);
-      expect(marked(tester), expected);
+      expect(find.byType(EquationsPanel), findsNothing);
     });
 
     testWidgets('the points toggle hides and shows the points', (
       tester,
     ) async {
       await pumpPage(tester);
-      final points = marked(tester);
-
-      await tester.tap(find.byType(SolvoToggle));
-      await tester.pump();
-
-      expect(panel(tester).showPoints, isFalse);
-      expect(marked(tester), isEmpty);
-
-      await tester.tap(find.byType(SolvoToggle));
-      await tester.pump();
-
-      expect(marked(tester), points);
-    });
-
-    testWidgets('removing an equation takes its points off the graph', (
-      tester,
-    ) async {
-      await pumpPage(tester);
-
-      await tester.tap(find.byTooltip('Remove cos(x)'));
-      await tester.pump();
+      await openPanel(tester);
+      final points = graph(tester).points;
 
       expect(
-        marked(tester),
-        PlottedEquation(
-          preset: EquationsPage.initialEquations.first,
-          color: palette[0],
-        ).toGraphPoints(),
-      );
-    });
-
-    testWidgets('only offers presets that are not plotted', (tester) async {
-      await pumpPage(tester);
-
-      expect(
-        panel(tester).available,
-        isNot(containsAll(EquationsPage.initialEquations)),
-      );
-      expect(
-        panel(tester).available,
-        hasLength(
-          EquationPreset.all.length - EquationsPage.initialEquations.length,
+        points,
+        panel(tester).equations.expand(
+          (equation) => equation.toGraphPoints(colors),
         ),
       );
+
+      await tester.tap(find.byType(SolvoToggle));
+      await tester.pumpAndSettle();
+
+      expect(panel(tester).showPoints, isFalse);
+      expect(graph(tester).points, isEmpty);
+
+      await tester.tap(find.byType(SolvoToggle));
+      await tester.pumpAndSettle();
+
+      expect(graph(tester).points, points);
     });
 
     testWidgets('adding a preset plots it in the next free color', (
       tester,
     ) async {
       await pumpPage(tester);
+      await openPanel(tester);
 
-      await tester.tap(find.text('Add equation'));
+      await tester.tap(find.text('Add'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('y = sin(x)'));
       await tester.pumpAndSettle();
 
       expect(find.text('y = sin(x)'), findsOneWidget);
-      expect(plotted(tester), hasLength(3));
-      expect(plotted(tester).last.color, palette[2]);
+      expect(find.text('Equations (3)'), findsOneWidget);
+      expect(graph(tester).functions, hasLength(3));
+      expect(graph(tester).functions.last.color, colors.success);
     });
 
-    testWidgets('removing an equation takes it off the graph', (
+    testWidgets('a removed equation can be added again, in a free color', (
       tester,
     ) async {
       await pumpPage(tester);
+      await openPanel(tester);
+      final removed = EquationsPage.initialEquations.first;
+
+      expect(panel(tester).available, isNot(contains(removed)));
 
       await tester.tap(find.byTooltip('Remove x^2'));
       await tester.pump();
 
       expect(find.text('y = x^2'), findsNothing);
-      expect(plotted(tester), hasLength(1));
-      expect(
-        panel(tester).available,
-        contains(EquationsPage.initialEquations.first),
-      );
+      expect(graph(tester).functions, hasLength(1));
+      expect(panel(tester).available, contains(removed));
+
+      panel(tester).onAdd(removed);
+      await tester.pump();
+
+      expect(graph(tester).functions.last.color, colors.accent);
     });
 
-    testWidgets('a removed color is reused by the next equation', (
+    testWidgets('plots up to 8 equations, each in its own color', (
       tester,
     ) async {
       await pumpPage(tester);
-
-      await tester.tap(find.byTooltip('Remove x^2'));
-      await tester.pump();
-      panel(tester).onAdd(panel(tester).available.first);
-      await tester.pump();
-
-      expect(plotted(tester).last.color, palette[0]);
-    });
-
-    testWidgets('colors repeat once every one is taken', (tester) async {
-      await pumpPage(tester);
+      await openPanel(tester);
 
       while (panel(tester).available.isNotEmpty) {
         panel(tester).onAdd(panel(tester).available.first);
         await tester.pump();
       }
 
-      final functions = plotted(tester);
+      final functions = graph(tester).functions;
 
-      expect(functions, hasLength(EquationPreset.all.length));
-      expect(functions[palette.length].color, palette[0]);
+      expect(functions, hasLength(8));
+      expect(
+        functions.map((function) => function.color).toSet(),
+        hasLength(8),
+      );
     });
 
     testWidgets('removing every equation leaves an empty graph', (
       tester,
     ) async {
       await pumpPage(tester);
+      await openPanel(tester);
 
       await tester.tap(find.byTooltip('Remove x^2'));
       await tester.pump();
       await tester.tap(find.byTooltip('Remove cos(x)'));
       await tester.pump();
 
-      expect(plotted(tester), isEmpty);
+      expect(graph(tester).functions, isEmpty);
       expect(find.text('No equations selected.'), findsOneWidget);
+      expect(find.text('Add equation'), findsOneWidget);
     });
 
     testWidgets('the theme button switches between light and dark', (
@@ -221,28 +204,18 @@ void main() {
     ) async {
       await pumpPage(tester);
 
+      expect(themeIcon(tester), Icons.dark_mode);
+
       await tester.tap(themeButton);
       await tester.pumpAndSettle();
 
       expect(themeMode.value, ThemeMode.dark);
+      expect(themeIcon(tester), Icons.light_mode);
 
       await tester.tap(themeButton);
       await tester.pumpAndSettle();
 
       expect(themeMode.value, ThemeMode.light);
-    });
-
-    testWidgets('the theme button shows the mode it switches to', (
-      tester,
-    ) async {
-      await pumpPage(tester);
-
-      expect(themeIcon(tester), Icons.dark_mode);
-
-      themeMode.value = ThemeMode.dark;
-      await tester.pumpAndSettle();
-
-      expect(themeIcon(tester), Icons.light_mode);
     });
   });
 }

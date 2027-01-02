@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
 import 'package:solvo_equations_painter_example/src/models/models.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 void main() {
   EquationPreset presetOf(String label) {
@@ -59,17 +59,31 @@ void main() {
   });
 
   group('PlottedEquation', () {
-    const color = Color(0xFF112233);
+    const colors = SolvoColors.light();
+
+    test('every color is different, in both themes', () {
+      for (final theme in const [SolvoColors.light(), SolvoColors.dark()]) {
+        final curveColors = List.generate(
+          PlottedEquation.maxCount,
+          (index) => PlottedEquation(
+            preset: EquationPreset.all.first,
+            colorIndex: index,
+          ).colorOf(theme),
+        );
+
+        expect(curveColors.toSet(), hasLength(PlottedEquation.maxCount));
+      }
+    });
 
     test('toGraphFunction draws the preset in its color', () {
       final preset = presetOf('x^2');
       final function = PlottedEquation(
         preset: preset,
-        color: color,
-      ).toGraphFunction();
+        colorIndex: 1,
+      ).toGraphFunction(colors);
 
       expect(function.evaluator, preset.evaluator);
-      expect(function.color, color);
+      expect(function.color, colors.primary);
       expect(function.strokeWidth, 3);
     });
 
@@ -77,11 +91,11 @@ void main() {
       final preset = presetOf('cos(x)');
       final points = PlottedEquation(
         preset: preset,
-        color: color,
-      ).toGraphPoints();
+        colorIndex: 1,
+      ).toGraphPoints(colors);
 
       expect(points, hasLength(preset.points.length));
-      expect(points.map((point) => point.color), everyElement(color));
+      expect(points.map((point) => point.color), everyElement(colors.primary));
       expect(
         points.map((point) => (point.x, point.y, point.label, point.style)),
         preset.points.map(
@@ -94,8 +108,8 @@ void main() {
       final preset = presetOf('sin(x)');
 
       expect(
-        PlottedEquation(preset: preset, color: color).toGraphFunction(),
-        PlottedEquation(preset: preset, color: color).toGraphFunction(),
+        PlottedEquation(preset: preset, colorIndex: 0).toGraphFunction(colors),
+        PlottedEquation(preset: preset, colorIndex: 0).toGraphFunction(colors),
       );
     });
   });

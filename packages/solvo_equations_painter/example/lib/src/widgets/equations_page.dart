@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
 import 'package:solvo_equations_painter_example/src/models/models.dart';
@@ -5,9 +7,8 @@ import 'package:solvo_equations_painter_example/src/widgets/equations_panel.dart
 import 'package:solvo_ui/solvo_ui.dart';
 
 /// {@template equations_page}
-/// The only screen of the example: the [EquationsPanel] on the left and the
-/// [EquationsGraph] that plots its equations, and their notable points, on
-/// the right.
+/// The only screen of the example: an [EquationsGraph] that fills the window,
+/// with a button that opens the [EquationsPanel] over it.
 /// {@endtemplate}
 class EquationsPage extends StatefulWidget {
   /// {@macro equations_page}
@@ -16,146 +17,126 @@ class EquationsPage extends StatefulWidget {
   /// The [ThemeMode] configuration.
   final ValueNotifier<ThemeMode> themeMode;
 
-  /// The width of the [EquationsPanel].
-  static const panelWidth = 280.0;
-
   /// The equations on the graph when the page opens.
   static final List<EquationPreset> initialEquations = [
     EquationPreset.all.firstWhere((preset) => preset.label == 'x^2'),
     EquationPreset.all.firstWhere((preset) => preset.label == 'cos(x)'),
   ];
 
-  /// The colors new curves are drawn in, tried in order.
-  ///
-  /// They come from the theme's color roles so the curves match the rest of
-  /// the design system.
-  static List<Color> curveColorsOf(SolvoColors colors) {
-    return [
-      colors.accent,
-      colors.primary,
-      colors.success,
-      colors.warning,
-      colors.error,
-      colors.secondary,
-    ];
-  }
-
   @override
   State<EquationsPage> createState() => _EquationsPageState();
 }
 
 class _EquationsPageState extends State<EquationsPage> {
-  final _equations = <PlottedEquation>[];
-  var _seeded = false;
-  var _showPoints = true;
+  final _showPoints = ValueNotifier<bool>(true);
+  final _equations = ValueNotifier<List<PlottedEquation>>(
+    EquationsPage.initialEquations.indexed.map((entry) {
+      final (index, preset) = entry;
+      return PlottedEquation(
+        preset: preset,
+        colorIndex: index,
+      );
+    }).toList(),
+  );
 
+  late final _changes = Listenable.merge([
+    _equations,
+    _showPoints,
+  ]);
+
+  /// The space on each side of the button for those of the graph.
+  static const double _buttonMargin = SolvoSpacing.s64;
+
+  /// The presets that are not plotted, or none when the graph is full.
   List<EquationPreset> get _available {
-    final plotted = _equations.map((equation) => equation.preset).toSet();
+    final plotted = _equations.value.map((equation) => equation.preset).toSet();
+    if (plotted.length >= PlottedEquation.maxCount) {
+      return const [];
+    }
 
     return EquationPreset.all
         .where((preset) => !plotted.contains(preset))
         .toList();
   }
 
-  /// The first curve color no plotted equation uses, so that curves on the
-  /// graph stay distinguishable. Once every color is taken, they repeat.
-  Color _nextColor() {
-    final palette = EquationsPage.curveColorsOf(context.colors);
-    final used = _equations.map((equation) => equation.color).toSet();
-
-    for (final color in palette) {
-      if (!used.contains(color)) {
-        return color;
-      }
+  /// Plots [preset] in the first color that no other equation uses.
+  void _add(EquationPreset preset) {
+    final equations = _equations.value;
+    final used = equations.map((equation) => equation.colorIndex).toSet();
+    var colorIndex = 0;
+    while (used.contains(colorIndex)) {
+      colorIndex++;
     }
 
-    return palette[_equations.length % palette.length];
-  }
-
-  void _add(EquationPreset preset) {
-    setState(() {
-      _equations.add(
-        PlottedEquation(
-          preset: preset,
-          color: _nextColor(),
-        ),
-      );
-    });
-  }
-
-  void _setShowPoints(bool value) {
-    setState(() => _showPoints = value);
+    _equations.value = [
+      ...equations,
+      PlottedEquation(preset: preset, colorIndex: colorIndex),
+    ];
   }
 
   void _remove(PlottedEquation equation) {
-    setState(
-      () => _equations.remove(equation),
+    _equations.value = _equations.value
+        .where((other) => other != equation)
+        .toList();
+  }
+
+  void _openPanel() {
+    unawaited(
+      EquationsPanel.show(
+        context,
+        builder: (context) => ListenableBuilder(
+          listenable: _changes,
+          builder: (context, _) => EquationsPanel(
+            equations: _equations.value,
+            available: _available,
+            onAdd: _add,
+            onRemove: _remove,
+            showPoints: _showPoints.value,
+            onShowPointsChanged: (value) => _showPoints.value = value,
+            onDone: () => Navigator.pop(context),
+          ),
+        ),
+      ),
     );
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    if (_seeded) {
-      return;
-    }
-    _seeded = true;
-
-    for (final preset in EquationsPage.initialEquations) {
-      _equations.add(
-        PlottedEquation(
-          preset: preset,
-          color: _nextColor(),
-        ),
-      );
-    }
+  void dispose() {
+    _equations.dispose();
+    _showPoints.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final functions = _equations
-        .map((equation) => equation.toGraphFunction())
-        .toList();
-    final points = _showPoints
-        ? _equations.expand((equation) => equation.toGraphPoints()).toList()
-        : const <GraphPoint>[];
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('solvo_equations_painter'),
-        actions: [
-          _DarkModeToggle(
-            themeMode: widget.themeMode,
-          ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          SolvoSpacing.s16,
-          0,
-          SolvoSpacing.s16,
-          SolvoSpacing.s16,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: SolvoSpacing.s16,
+      body: SafeArea(
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            SizedBox(
-              width: EquationsPage.panelWidth,
-              child: EquationsPanel(
-                equations: _equations,
-                available: _available,
-                onAdd: _add,
-                onRemove: _remove,
-                showPoints: _showPoints,
-                onShowPointsChanged: _setShowPoints,
+            ListenableBuilder(
+              listenable: _changes,
+              builder: (context, _) => _Graph(
+                equations: _equations.value,
+                showPoints: _showPoints.value,
               ),
             ),
-            Expanded(
-              child: _GraphFrame(
-                functions: functions,
-                points: points,
+            Positioned(
+              left: SolvoSpacing.s12,
+              right: SolvoSpacing.s12,
+              top: SolvoSpacing.s12,
+              child: _TopBar(themeMode: widget.themeMode),
+            ),
+            Positioned(
+              left: _buttonMargin,
+              right: _buttonMargin,
+              bottom: SolvoSpacing.s12,
+              child: ValueListenableBuilder<List<PlottedEquation>>(
+                valueListenable: _equations,
+                builder: (context, equations, _) => _EquationsButton(
+                  count: equations.length,
+                  onPressed: _openPanel,
+                ),
               ),
             ),
           ],
@@ -165,24 +146,98 @@ class _EquationsPageState extends State<EquationsPage> {
   }
 }
 
-/// The rounded, bordered area the graph is drawn in.
-class _GraphFrame extends StatelessWidget {
-  const new({required this.functions, required this.points});
+class _Graph extends StatelessWidget {
+  const new({required this.equations, required this.showPoints});
 
-  final List<GraphFunction> functions;
-  final List<GraphPoint> points;
+  final List<PlottedEquation> equations;
+  final bool showPoints;
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      position: DecorationPosition.foreground,
-      decoration: BoxDecoration(
-        borderRadius: SolvoBorderRadius.r16,
-        border: Border.all(color: context.colors.border, width: 2),
+    final colors = context.colors;
+
+    return EquationsGraph(
+      functions: equations
+          .map((equation) => equation.toGraphFunction(colors))
+          .toList(),
+      points: showPoints
+          ? equations
+                .expand((equation) => equation.toGraphPoints(colors))
+                .toList()
+          : const [],
+    );
+  }
+}
+
+/// Opens the [EquationsPanel], and shows how many equations it has.
+class _EquationsButton extends StatelessWidget {
+  const new({required this.count, required this.onPressed});
+
+  final int count;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final isEmpty = count == 0;
+
+    // With a large text, it is wider than its space.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: SolvoButton(
+        label: isEmpty ? 'Add equation' : 'Equations ($count)',
+        icon: isEmpty ? Icons.add_rounded : null,
+        variant: SolvoButtonVariant.accent,
+        onPressed: onPressed,
       ),
-      child: ClipRRect(
-        borderRadius: SolvoBorderRadius.r16,
-        child: EquationsGraph(functions: functions, points: points),
+    );
+  }
+}
+
+/// The title and the theme button, floating over the graph.
+class _TopBar extends StatelessWidget {
+  const new({required this.themeMode});
+
+  final ValueNotifier<ThemeMode> themeMode;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      spacing: SolvoSpacing.s12,
+      children: [
+        const Flexible(child: _FloatingTitle()),
+        _DarkModeToggle(themeMode: themeMode),
+      ],
+    );
+  }
+}
+
+class _FloatingTitle extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: context.colors.surface,
+          borderRadius: SolvoBorderRadius.r12,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: SolvoSpacing.s16,
+            vertical: SolvoSpacing.s8,
+          ),
+          child: Semantics(
+            header: true,
+            child: Text(
+              'solvo_equations_painter',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.titleLarge,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -205,25 +260,21 @@ class _DarkModeToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        right: SolvoSpacing.s16,
-      ),
-      child: IconButton(
-        onPressed: _toggleThemeMode,
-        icon: ValueListenableBuilder<ThemeMode>(
-          valueListenable: themeMode,
-          builder: (context, value, _) {
-            return AnimatedCrossFade(
-              duration: SolvoDurations.fast,
-              firstChild: const Icon(Icons.dark_mode),
-              secondChild: const Icon(Icons.light_mode),
-              crossFadeState: value == ThemeMode.dark
-                  ? CrossFadeState.showSecond
-                  : CrossFadeState.showFirst,
-            );
-          },
-        ),
+    return IconButton.filledTonal(
+      onPressed: _toggleThemeMode,
+      tooltip: 'Switch theme',
+      icon: ValueListenableBuilder<ThemeMode>(
+        valueListenable: themeMode,
+        builder: (context, value, _) {
+          return AnimatedCrossFade(
+            duration: SolvoDurations.fast,
+            firstChild: const Icon(Icons.dark_mode),
+            secondChild: const Icon(Icons.light_mode),
+            crossFadeState: value == ThemeMode.dark
+                ? CrossFadeState.showSecond
+                : CrossFadeState.showFirst,
+          );
+        },
       ),
     );
   }

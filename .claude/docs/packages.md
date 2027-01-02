@@ -71,7 +71,8 @@ melos treat them as apps.
   `*_showcase.dart` per component in `lib/src/widgets/`. Deployed to GitHub
   Pages, in `showcase/`. Its web icons and favicon are rendered from
   `packages/solvo_ui/assets/svg/logo.svg`.
-- **`solvo_equations_painter_example`** (macOS, web) — plots equations picked
-  from `EquationPreset.all`, in `lib/src/models/`, because there is no expression
-  parser. Styled with `solvo_ui`. Deployed to GitHub Pages,
+- **`solvo_equations_painter_example`** (macOS, web) — plots up to 8 equations
+  picked from `EquationPreset.all`, in `lib/src/models/`, because there is no
+  expression parser. The graph always fills the window, and `EquationsPanel`
+  opens over it in a bottom sheet. Styled with `solvo_ui`. Deployed to GitHub Pages,
   in `plot/`.

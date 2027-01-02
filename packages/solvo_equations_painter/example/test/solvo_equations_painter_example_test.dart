@@ -6,11 +6,7 @@ import 'package:solvo_equations_painter_example/src/widgets/widgets.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
 void main() {
-  // The equations panel has icon buttons too, so look only in the app bar.
-  final themeButton = find.descendant(
-    of: find.byType(AppBar),
-    matching: find.byType(IconButton),
-  );
+  final themeButton = find.byTooltip('Switch theme');
 
   SolvoColors colorsOf(WidgetTester tester) {
     return tester.element(find.byType(EquationsGraph)).colors;
@@ -68,18 +64,24 @@ void main() {
       await tester.pumpWidget(
         const SolvoEquationsPainterExample(),
       );
-      List<GraphFunction> plotted() =>
-          tester.widget<EquationsGraph>(find.byType(EquationsGraph)).functions;
+      GraphFunction plotted() => tester
+          .widget<EquationsGraph>(find.byType(EquationsGraph))
+          .functions
+          .single;
 
+      await tester.tap(find.text('Equations (2)'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Remove cos(x)'));
-      await tester.pump();
-      final functions = plotted();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      final function = plotted();
 
       await tester.tap(themeButton);
       await tester.pumpAndSettle();
 
-      expect(functions, hasLength(1));
-      expect(plotted(), functions);
+      expect(function.color, const SolvoColors.light().accent);
+      expect(plotted().evaluator, function.evaluator);
+      expect(plotted().color, const SolvoColors.dark().accent);
     });
   });
 }

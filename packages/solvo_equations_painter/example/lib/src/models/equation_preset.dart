@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
 import 'package:solvo_equations_painter_example/src/models/equation_point.dart';
 
@@ -117,35 +116,4 @@ final class EquationPreset {
 
   /// The notable points of the equation, such as its roots and extrema.
   final List<EquationPoint> points;
-}
-
-/// {@template plotted_equation}
-/// An [EquationPreset] that is on the graph, drawn in [color].
-/// {@endtemplate}
-final class PlottedEquation {
-  /// {@macro plotted_equation}
-  const new({
-    required this.preset,
-    required this.color,
-  });
-
-  /// The equation being plotted.
-  final EquationPreset preset;
-
-  /// The color of the curve and of its swatch in the equations list.
-  final Color color;
-
-  /// The function the graph draws for this equation.
-  GraphFunction toGraphFunction() {
-    return GraphFunction(
-      evaluator: preset.evaluator,
-      color: color,
-      strokeWidth: 3,
-    );
-  }
-
-  /// The notable points of the equation, drawn in the color of its curve.
-  List<GraphPoint> toGraphPoints() {
-    return preset.points.map((point) => point.toGraphPoint(color)).toList();
-  }
 }
