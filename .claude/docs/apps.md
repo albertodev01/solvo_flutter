@@ -8,23 +8,20 @@ has no flavors, and starts from `lib/main.dart`.
   which uses the same storage, above `SolvoAppView`. When the storage can't be
   opened, for example because a second window of the desktop app is using it,
   `MemoryStorage` takes its place.
-- **Folders** — three layers in `lib/`: `app/` puts the application together,
-  with the router and the shell, `features/` has the home page and the tools,
-  and `core/` what they share. Each imports only the ones after it, and a
-  feature never imports another one.
+- **Folders** — three layers in `lib/`: `app/` has the router and the shell,
+  `features/` the home page and the tools, and `core/` what they share. What
+  each can import is in [flutter-widgets.md](../rules/flutter-widgets.md).
   - Each feature has a barrel file and, as needed, the `bloc/`, `extensions/`,
     `model/`, `view/` and `widget/` subfolders.
-  - `core/` has one barrel file for each folder: `graph/`, `layout/`,
-    `matrices/`, `navigation/`, `result/` and `theme/`. There is no barrel file
-    for the whole of it, on purpose.
+  - `core/` has one barrel file for each folder, but none for the whole of it,
+    on purpose.
 - **Solvers** — they are all in `solvo_solvers_repository`, which has no
   localized strings and no Flutter types. The app adds what it needs with
   extensions, such as `IntegrationRuleExtension.label`,
   `SystemFailureExtension.message` and `PlaneBoundsExtension.toRect`. It
   imports `Complex` from there, and never `equations`.
-- **Pages** — `<Feature>View` creates the bloc, with the repositories it reads
-  from the context, above `<Feature>ViewWidget`, which has the content and is
-  only public for the tests.
+- **Pages** — `<Feature>View` reads the repositories of its bloc from the
+  context. `<Feature>ViewWidget` is only public for the tests.
 - **Navigation** — `AppDestination` lists every page, and the router has one
   `StatefulShellRoute` branch for each value, in the same order. Branches stay
   alive, so a tool keeps its input while another one is open.

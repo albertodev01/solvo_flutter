@@ -22,6 +22,7 @@ jobs:
   build:
     name: Flutter web build
     runs-on: macos-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: packages/solvo_ui/example
@@ -50,6 +51,7 @@ jobs:
     name: Flutter web deployment
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
