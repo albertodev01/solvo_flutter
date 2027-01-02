@@ -1,0 +1,74 @@
+name: solvo_app_web_deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Solvo web app - Build
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installing Flutter
+        uses: ./.github/actions/setup-flutter
+
+      - name: Installing dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Building the app
+        working-directory: apps/solvo_app
+        run: flutter build web --wasm --no-web-resources-cdn
+
+      - name: Uploading the website
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: solvo-web
+          path: apps/solvo_app/build/web
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Solvo web app - Deployment
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: firebase-hosting
+      url: https://solvo-app-219ce.web.app
+
+    steps:
+      - name: Downloading the website
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: solvo-web
+          path: apps/solvo_app/build/web
+
+      - name: Creating the Firebase config
+        env:
+          FIREBASE_JSON: ${{ secrets.FIREBASE_JSON }}
+        run: printf '%s' "$FIREBASE_JSON" > apps/solvo_app/firebase.json
+
+      - name: Deploying to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SOLVO_APP_219CE }}
+          projectId: solvo-app-219ce
+          channelId: live
+          entryPoint: apps/solvo_app
+          firebaseToolsVersion: 15.34.0
