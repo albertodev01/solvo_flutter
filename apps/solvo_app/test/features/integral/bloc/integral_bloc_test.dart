@@ -120,7 +120,7 @@ void main() {
     );
 
     blocTest<IntegralBloc, IntegralState>(
-      'solves the initial integral immediately',
+      'solves the initial integral without saving it',
       setUp: () {
         when(
           () => solver.solve(solution.integral, intervals: 32),
@@ -138,7 +138,7 @@ void main() {
         verify(
           () => solver.solve(solution.integral, intervals: 32),
         ).called(1);
-        verify(() => historyRepository.add(entry)).called(1);
+        verifyZeroInteractions(historyRepository);
       },
     );
 

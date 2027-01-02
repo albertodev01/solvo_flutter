@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/system/bloc/system_event.dart';
@@ -13,7 +11,7 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 ///
 /// Every change of the system, of the method or of its settings removes the
 /// result, so the one on screen always belongs to the input above it. Every
-/// system that is solved goes in the history.
+/// system that the user submits and is solved goes in the history.
 /// {@endtemplate}
 class SystemBloc extends Bloc<SystemEvent, SystemState> {
   /// {@macro system_bloc}
@@ -21,6 +19,9 @@ class SystemBloc extends Bloc<SystemEvent, SystemState> {
   /// When [initialState] isn't null, its system is solved immediately. The
   /// first state already has the result, instead of getting it from an event,
   /// because the page would appear without it for one frame.
+  ///
+  /// It only goes in the history when the user asks to solve it: opening a
+  /// link or a past calculation must not change the history.
   new({
     required this._historyRepository,
     this._solver = const LinearSystemSolver(),
@@ -37,10 +38,6 @@ class SystemBloc extends Bloc<SystemEvent, SystemState> {
     on<SystemFieldEdited>(_onFieldEdited);
     on<SystemStartEdited>(_onStartEdited);
     on<SystemSubmitted>(_onSubmitted);
-
-    if (initialState != null) {
-      unawaited(_save());
-    }
   }
 
   final HistoryRepository _historyRepository;

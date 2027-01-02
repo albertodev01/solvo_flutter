@@ -48,8 +48,9 @@ has no flavors, and starts from `lib/main.dart`.
   the frame that shows the results of a tool.
 - **History** — `IntegralBloc`, `MatrixBloc`, `NonlinearBloc`,
   `PolynomialBloc` and `SystemBloc` add a `HistoryEntry` to the
-  `HistoryRepository` after each successful calculation, except for integrals
-  that may be wrong.
+  `HistoryRepository` after each successful calculation that the user submits,
+  except for integrals that may be wrong. Opening a link or a past calculation
+  shows its results without changing the history.
   `HistoryBloc`, on the home page, follows the repository and turns the name
   of the tool into an `AppDestination`, skipping unknown tools: renaming a
   value of `AppDestination` hides its saved entries. The texts must not have

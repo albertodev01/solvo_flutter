@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/core/matrices/matrix_position.dart';
 import 'package:solvo_app/core/navigation/app_destination.dart';
@@ -12,8 +10,8 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 /// Reads a square matrix typed by the user and analyzes it.
 ///
 /// Editing a cell or changing the size removes the analysis, so the results on
-/// screen always belong to the matrix above them. Every matrix that is
-/// analyzed goes in the history.
+/// screen always belong to the matrix above them. Every matrix that the
+/// user submits goes in the history.
 /// {@endtemplate}
 class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
   /// {@macro matrix_bloc}
@@ -21,6 +19,9 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
   /// When [initialState] isn't null, its matrix is analyzed immediately. The
   /// first state already has the analysis, instead of getting it from an event,
   /// because the page would appear without it for one frame.
+  ///
+  /// It only goes in the history when the user asks to analyze it: opening a
+  /// link or a past calculation must not change the history.
   new({
     required this._historyRepository,
     this._analyzer = const MatrixAnalyzer(),
@@ -35,10 +36,6 @@ class MatrixBloc extends Bloc<MatrixEvent, MatrixState> {
     on<MatrixCellSelected>(_onCellSelected);
     on<MatrixDecompositionSelected>(_onDecompositionSelected);
     on<MatrixSubmitted>(_onSubmitted);
-
-    if (initialState != null) {
-      unawaited(_save());
-    }
   }
 
   final HistoryRepository _historyRepository;

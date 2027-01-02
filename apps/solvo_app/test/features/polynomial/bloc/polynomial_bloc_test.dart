@@ -138,7 +138,7 @@ void main() {
     );
 
     blocTest<PolynomialBloc, PolynomialState>(
-      'solves the initial equation immediately',
+      'solves the initial equation without saving it',
       build: () => PolynomialBloc(
         historyRepository: historyRepository,
         solver: solver,
@@ -149,7 +149,7 @@ void main() {
       verify: (bloc) {
         expect(bloc.state, solved);
         verify(() => solver.solve(values)).called(1);
-        verify(() => historyRepository.add(entry)).called(1);
+        verifyZeroInteractions(historyRepository);
       },
     );
 

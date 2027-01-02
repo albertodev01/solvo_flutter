@@ -144,7 +144,7 @@ void main() {
     );
 
     blocTest<NonlinearBloc, NonlinearState>(
-      'solves the initial equation immediately',
+      'solves the initial equation without saving it',
       setUp: () {
         when(() => solver.solve(solution.equation)).thenReturn(solution);
       },
@@ -158,7 +158,7 @@ void main() {
       verify: (bloc) {
         expect(bloc.state, typed.copyWith(solution: () => solution));
         verify(() => solver.solve(solution.equation)).called(1);
-        verify(() => historyRepository.add(entry)).called(1);
+        verifyZeroInteractions(historyRepository);
       },
     );
 
