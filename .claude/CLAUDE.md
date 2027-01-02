@@ -39,6 +39,7 @@ melos run test-all                    # app + packages
 fvm flutter test --no-pub             # single package, from its directory
 fvm flutter test --no-pub test/path/file.dart
 fvm flutter test integration_test -d macos  # from apps/solvo_app
+fvm dart test tools                   # programs in tools/
 ```
 
 Flutter version is pinned in `.fvmrc`. Melos scripts and the workspace member
@@ -84,10 +85,7 @@ and `bloc_test`.
 
 ## Lint rules
 
-Strict analysis (`strict-casts`, `strict-inference`, `strict-raw-types`).
-Notable rules: `prefer_single_quotes`, `require_trailing_commas`,
-`prefer_const_constructors`, `public_member_api_docs`,
-`lines_longer_than_80_chars`, `always_use_package_imports`, `avoid_print`.
-Full config in the root `analysis_options.yaml`; the `analysis_options.yaml`
-of each member only includes it, with a relative path
-(`../../analysis_options.yaml`, or one level more for example apps).
+Strict analysis, with most of the lints on, `public_member_api_docs` and
+`lines_longer_than_80_chars` included: run `fvm dart analyze --fatal-infos`
+after every change. The config is in the root `analysis_options.yaml`, and the
+one of each member only includes it.

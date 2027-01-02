@@ -20,6 +20,7 @@ environment:
 dev_dependencies:
   melos: ^8.11.1
   path: ^1.9.1
+  test: ^1.32.0
   yaml: ^3.1.4
 
 melos:
@@ -58,10 +59,11 @@ melos:
         dart pub upgrade --tighten
 
     workspace-checks:
-      description: "Checks that the workspace, the READMEs, the CI and the ARB files are complete and up to date, and the code in tools/"
+      description: "Checks that the workspace, the READMEs, the CI and the ARB files are complete and up to date, and checks and tests the code in tools/"
       run: >-
         dart run tools/workspace_checks.dart &&
         dart run tools/arb_sorter.dart --check . &&
         dart run tools/arb_validator.dart . &&
         dart format --output=none --set-exit-if-changed tools &&
-        dart analyze --fatal-infos tools
+        dart analyze --fatal-infos tools &&
+        dart test tools

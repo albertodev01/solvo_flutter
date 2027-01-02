@@ -26,6 +26,7 @@ jobs:
       fail-fast: true
     name: "${{ matrix.name }}"
     runs-on: macos-latest
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,9 +38,7 @@ jobs:
 
       - name: Installing dependencies
         working-directory: ${{ matrix.folder }}
-        run: |
-          flutter pub get --enforce-lockfile
-          dart pub global activate coverde 0.5.0
+        run: flutter pub get --enforce-lockfile
 
       - name: Workspace and ARB files checks
         run: |
@@ -47,10 +46,11 @@ jobs:
           dart run tools/arb_sorter.dart --check .
           dart run tools/arb_validator.dart .
 
-      - name: Format and analyzer of the tools folder
+      - name: Format, analyzer and tests of the tools folder
         run: |
           dart format --set-exit-if-changed tools
           dart analyze --fatal-infos tools
+          dart test tools
 
       - name: Format
         working-directory: ${{ matrix.folder }}
@@ -65,5 +65,4 @@ jobs:
         run: dart run solvo_test_optimizer:test --no-pub --no-track-widget-creation --fail-fast --coverage
 
       - name: Making sure that code coverage is 100
-        working-directory: ${{ matrix.folder }}
-        run: coverde check 100 -i coverage/lcov.info
+        run: dart run tools/coverage_check.dart ${{ matrix.folder }}/coverage/lcov.info

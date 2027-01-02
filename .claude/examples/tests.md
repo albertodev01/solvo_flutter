@@ -13,8 +13,7 @@ theme bloc and a `HistoryRepository`, empty unless you pass one.
 ```dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_ui/theme/solvo_theme.dart';
-import 'package:solvo_ui/widgets/solvo_toggle.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 void main() {
   Future<void> pumpToggle(
@@ -54,7 +53,7 @@ equality, and `copyWith` as plain `test()` calls.
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/tokens/solvo_spacing.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 void main() {
   group('SolvoSpacing', () {
@@ -75,8 +74,7 @@ Used for theme data, color sets, bloc state, and anything that extends
 ```dart
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:solvo_ui/theme/solvo_colors.dart';
-import 'package:solvo_ui/tokens/solvo_palette.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 void main() {
   const light = SolvoColors.light();

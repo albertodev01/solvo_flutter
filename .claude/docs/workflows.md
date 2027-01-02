@@ -10,7 +10,7 @@ Melos scripts, CI gates and deployment. The basic commands are in
 | `melos run test-all` | `test-apps` then `test-packages` |
 | `melos run test-apps` | Tests the app and the example apps |
 | `melos run test-packages` | Tests the packages |
-| `melos run workspace-checks` | Runs the programs in `tools/`, listed below, then checks their format and analyzes them |
+| `melos run workspace-checks` | Runs the programs in `tools/`, listed below, then checks their format, analyzes and tests them |
 | `melos run upgrade-deps` | Bumps deps to the latest resolvable versions |
 
 The test scripts run `dart run solvo_test_optimizer:test --no-pub
@@ -40,6 +40,9 @@ macOS, without starting it. At the same time, "Integration tests" runs
 `flutter test integration_test -d macos` on the app. A new push to a pull
 request cancels the previous run.
 
+Every job that runs code has `timeout-minutes`, because the default of GitHub is
+6 hours and an endless loop in a test would use all of them.
+
 The workflows can only read the repository: a new one needs its own
 `permissions`. Only the `deploy` job of the showcase can publish to GitHub
 Pages. It is separate from the build, and must not run any code of the
@@ -63,8 +66,12 @@ programs in `tools/` on the whole repository, from its root:
 | `arb_validator.dart .` | Every language has the same messages as English, whose messages all have a description. The other languages don't need the `@` entries |
 
 Run them with `fvm dart run tools/<program>`. The `tools/` folder isn't a member
-of the workspace, so the same workflows also run `dart format` and `dart analyze`
-on it, right after these programs.
+of the workspace, so the same workflows also run `dart format`, `dart analyze`
+and `dart test` on it, right after these programs.
+
+Every program has its tests in `tools/test/`. They run it as a separate process
+in a `Sandbox`, a temporary folder, and check its exit code and what it prints.
+Run them from the root with `fvm dart test tools`.
 
 Gates every member must pass:
 
@@ -73,9 +80,16 @@ dart format --set-exit-if-changed .
 flutter analyze --fatal-infos --fatal-warnings
 ```
 
-Coverage is enforced with `coverde` at **100%** for all members. Its version is
-pinned in both workflows. CI filters nothing out of the report, so generated
-files must opt out with `// coverage:ignore-file`. The `l10n.yaml` of
+Coverage is enforced at **100%** for all members by `tools/coverage_check.dart`,
+which reads the report of the tests and lists the lines that aren't covered. To
+run it from the root, after the tests of a member with `--coverage`:
+
+```bash
+fvm dart run tools/coverage_check.dart apps/solvo_app/coverage/lcov.info
+```
+
+Nothing is filtered out of the report, so generated files must opt out with
+`// coverage:ignore-file`. The `l10n.yaml` of
 `solvo_app` already adds it to the localization files.
 
 ## Adding a new package

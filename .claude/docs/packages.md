@@ -12,8 +12,6 @@ needed. The tests of a package can, and their folders don't have `src/`.
 The theme, the design tokens, the `BuildContext` theme extensions and the shared
 widgets, all named `Solvo*`. The Nunito font is bundled in `assets/fonts/`, with
 its license, which the pubspec adds to the licenses of the apps.
-`solvo_ui.dart` hides `SolvoPalette`: only the showcase needs it, and imports it
-from `solvo_palette.dart`.
 `SolvoIcons` renders the SVGs in `assets/svg/`: the logo, the tools and the
 navigation.
 

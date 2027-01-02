@@ -1,8 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(fvm dart *)",
-      "Bash(fvm flutter *)",
+      "Bash(fvm dart analyze *)",
+      "Bash(fvm dart format *)",
+      "Bash(fvm dart test *)",
+      "Bash(fvm flutter test *)",
       "Bash(fvm --version)",
       "Bash(melos bootstrap)",
       "Bash(melos run test-all)",
