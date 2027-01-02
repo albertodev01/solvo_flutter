@@ -1,7 +1,9 @@
+/// @docImport 'package:solvo_app/features/plot/bloc/plot_bloc.dart';
+library;
+
 import 'dart:ui' show Offset;
 
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/plot/bloc/plot_bloc.dart';
 
 /// {@template plot_event}
 /// Base event class for the [PlotBloc] bloc.

@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_app/features/home/bloc/history_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/home/bloc/history_bloc.dart';
 
 /// {@template history_event}
 /// Base event class for the [HistoryBloc] bloc.

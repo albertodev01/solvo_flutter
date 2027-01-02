@@ -1,3 +1,6 @@
+/// @docImport 'package:solvo_solvers_repository/src/common/string_extension.dart';
+library;
+
 import 'package:equations/equations.dart'
     show
         Complex,
@@ -7,7 +10,6 @@ import 'package:equations/equations.dart'
         SystemSolverException;
 import 'package:solvo_solvers_repository/src/common/complex_matrix_extension.dart';
 import 'package:solvo_solvers_repository/src/common/matrix_factor.dart';
-import 'package:solvo_solvers_repository/src/common/string_extension.dart';
 import 'package:solvo_solvers_repository/src/matrix/decomposition.dart';
 import 'package:solvo_solvers_repository/src/matrix/matrix_analysis.dart';
 import 'package:solvo_solvers_repository/src/matrix/matrix_formatter.dart';

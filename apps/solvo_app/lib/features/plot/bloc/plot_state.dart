@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_app/features/plot/bloc/plot_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/plot/bloc/plot_bloc.dart';
 import 'package:solvo_app/features/plot/model/plot_function.dart';
 import 'package:solvo_app/features/plot/model/plot_trace.dart';
 

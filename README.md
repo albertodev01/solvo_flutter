@@ -5,7 +5,7 @@
 
 ---
 
-# Overview 
+# Overview
 
 The content of this monorepo is split between the `apps/` folder, which contains all Flutter projects of the Solvo project, and the `packages/` folder, which contains a series of independent packages shared across the monorepo. We use the modular Dart [workspaces](https://dart.dev/tools/pub/workspaces) feature and the [melos](https://melos.invertase.dev/) tool to simplify CLI commands. The following diagram shows the main structure and core folders of the monorepo:
 
@@ -63,6 +63,19 @@ After `melos` has been activated, run `melos bootstrap` and you're done. From no
  - `melos run upgrade-deps`: Upgrades all dependencies to their latest resolvable versions.
 
 All commands are defined in the top-level `pubspec.yaml` file (under the `melos` section), which you can use to add new commands or update existing ones.
+
+## Solvo Application 
+
+Solvo is an application that solves equations and systems, plots functions, analyses matrices and evaluates integrals. It runs on **Android**, **iOS**, **macOS**, **Windows** and the **web**.
+
+<div align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/images/integral_desktop_dark.png" />
+<img src=".github/images/integral_desktop.png" width="800px" alt="The integral of x·sin(x) from 0 to π on a desktop, with the results of the four rules and the area on the graph" />
+</picture>
+</div>
+
+See the [README of the application](apps/solvo_app/README.md) for its six tools and more screenshots. The [function plot](https://albertodev01.github.io/solvo_flutter/plot/) and the [design system](https://albertodev01.github.io/solvo_flutter/showcase/) also have a demo that runs in a web browser.
 
 # License
 

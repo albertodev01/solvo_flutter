@@ -1,6 +1,8 @@
+/// @docImport 'package:solvo_app/core/theme/app_theme_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solvo_app/core/theme/app_theme_bloc.dart';
 
 /// {@template app_theme_event}
 /// Base event class for the [AppThemeBloc] bloc.

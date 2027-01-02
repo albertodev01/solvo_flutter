@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_ui/solvo_ui.dart';
+library;
+
 import 'package:flutter/painting.dart';
-import 'package:solvo_ui/solvo_ui.dart';
 
 /// The raw colors of the Solvo UI design system.
 ///
