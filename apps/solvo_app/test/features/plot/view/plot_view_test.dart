@@ -3,6 +3,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solvo_app/core/graph/graph.dart';
 import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
 
@@ -42,6 +43,23 @@ void main() {
       expect(find.text(tester.l10n.plotTitle), findsOneWidget);
       expect(card.right, lessThan(plot.left));
       expect(card.height, plot.height);
+    });
+
+    testWidgets('gives the graph all the space of a large window', (
+      tester,
+    ) async {
+      const size = Size(2560, 1440);
+      await pumpView(tester, desktopSize);
+      final cardWidth = tester.getSize(find.byType(FunctionsCard)).width;
+
+      await pumpView(tester, size);
+      final card = tester.getRect(find.byType(FunctionsCard));
+      final frame = tester.getRect(find.byType(GraphFrame));
+
+      expect(card.left, 24);
+      expect(card.width, cardWidth);
+      expect(frame.right, size.width - 24);
+      expect(frame.bottom, size.height - 24);
     });
 
     testWidgets('has the functions below the graph on tablets', (tester) async {

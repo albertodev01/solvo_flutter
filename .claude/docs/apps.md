@@ -35,7 +35,8 @@ has no flavors, and starts from `lib/main.dart`.
   screen, and the other cards when the user scrolls to them. Cards far from the
   screen lose their state, except for `FittedGraph`, which keeps the view of the
   user.
-  `LimitedWidth` stops the content of every page at the same width.
+  `LimitedWidth` stops the content of every page at the same width, except for
+  the function plot, which fills the window.
 - **Theme** — `AppThemeBloc`, a hydrated bloc created by `SolvoAppView`,
   follows the device until the user flips `ThemeModeToggle`. The toggle is at
   the bottom of `AppSidebar` and `AppNavigationRail`, and in `HomeView` on
