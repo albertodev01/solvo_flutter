@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/integral/bloc/integral_event.dart';
@@ -16,8 +14,8 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 /// always belong to the current input. Changing the rule keeps it, because it
 /// already has the results of every rule.
 ///
-/// Every integral that is solved goes in the history, unless the result of the
-/// selected rule may be wrong.
+/// Every integral that the user submits goes in the history, unless the result
+/// of the selected rule may be wrong.
 /// {@endtemplate}
 class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
   /// {@macro integral_bloc}
@@ -25,6 +23,9 @@ class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
   /// When [initialState] isn't null, its integral is calculated immediately.
   /// The first state already has the solution, instead of getting it from an
   /// event, because the page would appear without it for one frame.
+  ///
+  /// It only goes in the history when the user asks to calculate it: opening a
+  /// link or a past calculation must not change the history.
   new({
     required this._historyRepository,
     this._solver = const IntegralSolver(),
@@ -38,10 +39,6 @@ class IntegralBloc extends Bloc<IntegralEvent, IntegralState> {
     on<IntegralRuleSelected>(_onRuleSelected);
     on<IntegralIntervalsChanged>(_onIntervalsChanged);
     on<IntegralSubmitted>(_onSubmitted);
-
-    if (initialState != null) {
-      unawaited(_save());
-    }
   }
 
   final HistoryRepository _historyRepository;

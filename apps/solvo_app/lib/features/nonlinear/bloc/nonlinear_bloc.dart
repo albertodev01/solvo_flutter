@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solvo_app/core/navigation/app_destination.dart';
 import 'package:solvo_app/features/nonlinear/bloc/nonlinear_event.dart';
@@ -15,7 +13,7 @@ import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 /// the method removes the solution, so the results on screen always belong to
 /// the current input.
 ///
-/// Every root that is found goes in the history.
+/// Every root that is found when the user submits goes in the history.
 /// {@endtemplate}
 class NonlinearBloc extends Bloc<NonlinearEvent, NonlinearState> {
   /// {@macro nonlinear_bloc}
@@ -23,6 +21,9 @@ class NonlinearBloc extends Bloc<NonlinearEvent, NonlinearState> {
   /// When [initialState] isn't null, its equation is solved immediately. The
   /// first state already has the solution, instead of getting it from an
   /// event, because the page would appear without it for one frame.
+  ///
+  /// It only goes in the history when the user asks to solve it: opening a
+  /// link or a past calculation must not change the history.
   new({
     required this._historyRepository,
     this._solver = const NonlinearSolver(),
@@ -35,10 +36,6 @@ class NonlinearBloc extends Bloc<NonlinearEvent, NonlinearState> {
     on<NonlinearFieldEdited>(_onFieldEdited);
     on<NonlinearMethodSelected>(_onMethodSelected);
     on<NonlinearSubmitted>(_onSubmitted);
-
-    if (initialState != null) {
-      unawaited(_save());
-    }
   }
 
   static const Set<NonlinearField> _startFields = {

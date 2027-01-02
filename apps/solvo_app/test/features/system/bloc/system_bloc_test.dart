@@ -196,7 +196,7 @@ void main() {
     );
 
     blocTest<SystemBloc, SystemState>(
-      'solves the initial system immediately',
+      'solves the initial system without saving it',
       build: () => SystemBloc(
         historyRepository: historyRepository,
         initialState: const SystemState(cells: cells),
@@ -205,7 +205,7 @@ void main() {
       expect: () => <SystemState>[],
       verify: (bloc) {
         expect(bloc.state.result, solution);
-        verify(() => historyRepository.add(any())).called(1);
+        verifyZeroInteractions(historyRepository);
       },
     );
 

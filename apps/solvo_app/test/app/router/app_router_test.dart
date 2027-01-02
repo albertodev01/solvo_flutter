@@ -372,6 +372,84 @@ void main() {
       expect(find.text('≈ 4'), findsOneWidget);
     });
 
+    testWidgets('saves a calculation opened from a link only when the user '
+        'submits it', (tester) async {
+      tester.setWindowSize(desktopSize);
+
+      for (final (location, results, submitAction) in [
+        (
+          '$integralPagePath?f=x%2B1&a=0&b=2',
+          find.byType(RuleTable),
+          tester.l10n.integralSubmitAction,
+        ),
+        (
+          '$matrixPagePath?size=2&cells=1;2;3;4',
+          find.byType(MatrixDecompositions),
+          tester.l10n.matrixSubmitAction,
+        ),
+        (
+          '$nonlinearPagePath?f=x-1&a=3',
+          find.byType(GuessTable),
+          tester.l10n.nonlinearSubmitAction,
+        ),
+        (
+          '$polynomialPagePath?c=1;;1',
+          find.text('x₁ = i'),
+          tester.l10n.polynomialSubmitAction,
+        ),
+        (
+          '$systemPagePath?size=2&cells=4;1;5;1;3;4',
+          find.text('x₁ = 1'),
+          tester.l10n.systemSubmitAction,
+        ),
+      ]) {
+        final storage = MemoryStorage();
+        await tester.pumpSolvoApp(location: location, storage: storage);
+        expect(results, findsOneWidget, reason: location);
+        expect(storage.read('history'), isNull, reason: location);
+
+        final submit = find.text(submitAction);
+        await tester.ensureVisible(submit);
+        await tester.pumpAndSettle();
+        await tester.tap(submit);
+        await tester.pumpAndSettle();
+        expect(storage.read('history'), hasLength(1), reason: location);
+
+        // Starts the next iteration with a new application and router.
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
+    testWidgets('keeps the order of the history when a past calculation is '
+        'opened', (tester) async {
+      const newest = HistoryEntry(
+        tool: 'polynomial',
+        input: 'x² + 1 = 0',
+        result: 'i, -i',
+        parameters: {'c': '1;;1'},
+      );
+      final storage = MemoryStorage();
+      final repository = HistoryRepository(
+        storage: storage,
+        onSaveError: Error.throwWithStackTrace,
+      );
+      await repository.add(integral);
+      await repository.add(newest);
+      tester.setWindowSize(desktopSize);
+      await tester.pumpSolvoApp(storage: storage);
+
+      final button = find.byIcon(Icons.arrow_forward_rounded).last;
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.text(integral.result), findsOneWidget);
+
+      await goTo(tester, tester.l10n.destinationHome);
+      final items = tester.widget<HistoryList>(find.byType(HistoryList)).items;
+      expect(items.map((item) => item.entry), [newest, integral]);
+    });
+
     testWidgets('shows the error page for an unknown link', (tester) async {
       await tester.pumpSolvoApp(location: '/unknown');
 

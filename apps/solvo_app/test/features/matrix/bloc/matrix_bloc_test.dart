@@ -128,7 +128,7 @@ void main() {
     );
 
     blocTest<MatrixBloc, MatrixState>(
-      'analyzes the initial matrix immediately',
+      'analyzes the initial matrix without saving it',
       build: () => MatrixBloc(
         historyRepository: historyRepository,
         initialState: const MatrixState(
@@ -144,7 +144,7 @@ void main() {
       expect: () => <MatrixState>[],
       verify: (bloc) {
         expect(bloc.state.analysis, analysis);
-        verify(() => historyRepository.add(any())).called(1);
+        verifyZeroInteractions(historyRepository);
       },
     );
 
