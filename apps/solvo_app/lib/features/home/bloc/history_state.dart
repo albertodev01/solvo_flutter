@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_app/features/home/bloc/history_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/home/bloc/history_bloc.dart';
 import 'package:solvo_app/features/home/model/history_item.dart';
 
 /// {@template history_state}

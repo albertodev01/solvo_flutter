@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_app/features/polynomial/bloc/polynomial_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/polynomial/bloc/polynomial_bloc.dart';
 
 /// {@template polynomial_event}
 /// Base event class for the [PolynomialBloc] bloc.

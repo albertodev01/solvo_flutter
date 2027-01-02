@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_app/features/nonlinear/bloc/nonlinear_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/nonlinear/bloc/nonlinear_bloc.dart';
 import 'package:solvo_app/features/nonlinear/model/nonlinear_field.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 

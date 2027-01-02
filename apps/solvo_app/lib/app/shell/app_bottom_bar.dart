@@ -1,6 +1,8 @@
+/// @docImport 'package:solvo_app/app/shell/solver_header.dart';
+library;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/app/shell/navigation_pill.dart';
-import 'package:solvo_app/app/shell/solver_header.dart';
 import 'package:solvo_app/core/navigation/navigation.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';

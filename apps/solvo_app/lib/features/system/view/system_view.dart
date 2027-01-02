@@ -123,7 +123,7 @@ class _FormSection extends StatelessWidget {
     final isCompact = WindowSize.of(context) == WindowSize.compact;
 
     return BlocSelector<SystemBloc, SystemState, SystemState>(
-      selector: (state) => state.input,
+      selector: (state) => state.matrixInput,
       builder: (context, input) => SystemForm(
         size: input.size,
         positions: input.positions,
@@ -158,7 +158,7 @@ class _MethodSection extends StatelessWidget {
       ({SystemState input, SystemFailure? failure})
     >(
       selector: (state) => (
-        input: state.input,
+        input: state.methodInput,
         failure: switch (state.result) {
           final SystemFailure failure => failure,
           _ => null,
@@ -205,7 +205,7 @@ class _EntryBar extends StatelessWidget {
     }
 
     return BlocSelector<SystemBloc, SystemState, SystemState>(
-      selector: (state) => state.input,
+      selector: (state) => state.matrixInput,
       builder: (context, input) {
         final selectedCell = input.selectedCell;
         if (selectedCell == null) {

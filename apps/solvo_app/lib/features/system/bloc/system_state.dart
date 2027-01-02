@@ -1,6 +1,8 @@
+/// @docImport 'package:solvo_app/features/system/bloc/system_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/core/matrices/matrix_position.dart';
-import 'package:solvo_app/features/system/bloc/system_bloc.dart';
 import 'package:solvo_app/features/system/model/system_field.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
@@ -151,12 +153,29 @@ class SystemState extends Equatable {
     });
   }
 
-  /// This state without the result: all that the forms show, except for why the
+  /// This state with only what the form of the matrix shows.
+  ///
+  /// It is equal to the one of another state when that form doesn't change, so
+  /// the page can select it to not build the form again.
+  SystemState get matrixInput => SystemState(
+    size: size,
+    cells: cells,
+    invalidCells: invalidCells,
+    selectedCell: selectedCell,
+  );
+
+  /// This state with only what the form of the method shows, except for why the
   /// method failed.
   ///
-  /// It is equal to the one of another state when the form doesn't change, so
-  /// the page can select it to not build the form again.
-  SystemState get input => copyWith(result: () => null);
+  /// Like [matrixInput], it only changes with its form.
+  SystemState get methodInput => SystemState(
+    size: size,
+    method: method,
+    texts: texts,
+    starts: starts,
+    invalidFields: invalidFields,
+    invalidStarts: invalidStarts,
+  );
 
   /// The input of the user, in a form that can go in a link.
   ///

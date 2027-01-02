@@ -1,5 +1,7 @@
+/// @docImport 'package:solvo_app/features/polynomial/bloc/polynomial_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
-import 'package:solvo_app/features/polynomial/bloc/polynomial_bloc.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template polynomial_state}

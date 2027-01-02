@@ -198,6 +198,29 @@ void main() {
       expect(widgetOf(SystemMethodForm), same(methodForm));
     });
 
+    testWidgets('only builds the form that the user edits', (tester) async {
+      Widget widgetOf(Type type) => tester.widget(find.byType(type));
+
+      await pumpView(tester, desktopSize);
+      await tapText(tester, SystemMethod.jacobi.label);
+
+      final methodForm = widgetOf(SystemMethodForm);
+      final oldForm = widgetOf(SystemForm);
+      await enterRows(tester, symmetricRows);
+      await tester.pumpAndSettle();
+      expect(widgetOf(SystemMethodForm), same(methodForm));
+      expect(widgetOf(SystemForm), isNot(same(oldForm)));
+
+      // After the six cells: the tolerance, the steps and the first start.
+      final form = widgetOf(SystemForm);
+      for (final index in [6, 7, 8]) {
+        await tester.enterText(find.byType(TextField).at(index), '1');
+      }
+      await tester.pumpAndSettle();
+      expect(widgetOf(SystemForm), same(form));
+      expect(widgetOf(SystemMethodForm), isNot(same(methodForm)));
+    });
+
     testWidgets('says why a method can not solve the system', (tester) async {
       final l10n = tester.l10n;
       await pumpView(tester, desktopSize);

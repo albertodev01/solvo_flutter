@@ -4,12 +4,12 @@ import 'dart:io';
 /// every `*_test.dart` file under `test/` so they can run once and share the
 /// setup.
 ///
-/// Returns the path of the generated file.
+/// Returns the path of the generated file, or throws a [FileSystemException]
+/// when there is no `test/` directory or the file can't be written.
 Future<String> generate() async {
   final testDir = Directory('test');
   if (!testDir.existsSync()) {
-    stderr.writeln('Error: test directory not found');
-    throw Exception();
+    throw FileSystemException('Test directory not found', testDir.path);
   }
 
   final testFiles =

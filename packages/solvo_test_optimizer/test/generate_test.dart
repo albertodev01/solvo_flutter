@@ -22,7 +22,16 @@ void main() {
     });
 
     test('throws when test/ directory is missing', () async {
-      await expectLater(generate(), throwsA(isA<Exception>()));
+      await expectLater(
+        generate(),
+        throwsA(
+          isA<FileSystemException>().having(
+            (error) => error.path,
+            'path',
+            'test',
+          ),
+        ),
+      );
     });
 
     test('aggregates *_test.dart files in deterministic order', () async {
