@@ -68,9 +68,30 @@ void main() {
       );
     });
 
-    test('has an input without the result', () {
-      expect(build().input, build().copyWith(result: () => null));
-      expect(build().input.result, isNull);
+    test('has an input with only what the form of the matrix shows', () {
+      expect(
+        build().matrixInput,
+        SystemState(
+          size: 3,
+          cells: {position: '2'},
+          invalidCells: {position},
+          selectedCell: position,
+        ),
+      );
+    });
+
+    test('has an input with only what the form of the method shows', () {
+      expect(
+        build().methodInput,
+        SystemState(
+          size: 3,
+          method: SystemMethod.sor,
+          texts: {SystemField.relaxation: '1.5'},
+          starts: {0: '4'},
+          invalidFields: {SystemField.tolerance},
+          invalidStarts: {1},
+        ),
+      );
     });
 
     test('copyWith can remove the selected cell and the result', () {
