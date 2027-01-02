@@ -21,10 +21,12 @@ Future<int> program(List<String> args) async {
   String? tempFilePath;
   try {
     tempFilePath = await lib.generate();
-  } on Object {
-    stderr.writeln(
-      'solvo_test_optimizer failed to generate the optimized file',
-    );
+  } on Object catch (error, stackTrace) {
+    stderr
+      ..writeln(
+        'solvo_test_optimizer failed to generate the optimized file: $error',
+      )
+      ..writeln(stackTrace);
     return 1;
   }
 

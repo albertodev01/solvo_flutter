@@ -1,6 +1,8 @@
+/// @docImport 'package:solvo_app/features/matrix/bloc/matrix_bloc.dart';
+library;
+
 import 'package:equatable/equatable.dart';
 import 'package:solvo_app/core/matrices/matrix_position.dart';
-import 'package:solvo_app/features/matrix/bloc/matrix_bloc.dart';
 import 'package:solvo_solvers_repository/solvo_solvers_repository.dart';
 
 /// {@template matrix_state}

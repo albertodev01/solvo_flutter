@@ -1,6 +1,8 @@
+/// @docImport 'package:solvo_app/core/matrices/matrix_entry_bar.dart';
+library;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/core/input/input.dart';
-import 'package:solvo_app/core/matrices/matrix_entry_bar.dart';
 import 'package:solvo_app/l10n/l10n.dart';
 import 'package:solvo_ui/solvo_ui.dart';
 
