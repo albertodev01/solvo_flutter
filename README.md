@@ -29,7 +29,7 @@ solvo_workspace
 
 All applications and packages share the same `analysis_options.yaml` file at the root to ensure consistency across the monorepo. Packages in `packages/` never depend on the applications in `apps/`, and only share test helpers (`solvo_test_utils`) with each other. `solvo_ui` and `solvo_equations_painter` also have an example application in their `example/` folder. All CI-related configurations live in the root `.github/` folder.
 
-> When a Pull Request that changes `packages/solvo_ui` is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
+> When a Pull Request that changes `packages/solvo_ui` or `packages/solvo_equations_painter` is merged into `main`, the web builds of their example applications are deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/), behind a landing page (`.github/pages/`). This is useful for checking our [design system](https://albertodev01.github.io/solvo_flutter/showcase/) and the [function plot](https://albertodev01.github.io/solvo_flutter/plot/) from a web browser, without having to download or install anything.
 
 Please follow the default template when creating a new pull request, to ensure consistency and clarity.
 
@@ -66,4 +66,4 @@ All commands are defined in the top-level `pubspec.yaml` file (under the `melos`
 
 # License
 
-The code is under the [MIT license](LICENSE). The Nunito font, in `packages/solvo_ui/assets/fonts/`, is under the [SIL Open Font License](packages/solvo_ui/assets/fonts/OFL.txt).
+The code is under the [MIT license](LICENSE). The Nunito font, in `packages/solvo_ui/assets/fonts/`, is under the [SIL Open Font License](packages/solvo_ui/assets/fonts/OFL.txt), like the characters of [Noto Sans](packages/solvo_ui/assets/fonts/OFL-NotoSans.txt) in the same folder.

@@ -794,11 +794,11 @@
   "@polynomialDerivativeLabel": {
     "description": "Label of the derivative of the polynomial"
   },
-  "polynomialDescription": "Roots of any degree, real or complex coefficients.",
+  "polynomialDescription": "Roots up to degree 8, real or complex coefficients.",
   "@polynomialDescription": {
     "description": "Description of the polynomials tool on its home card"
   },
-  "polynomialDescriptionShort": "Any degree",
+  "polynomialDescriptionShort": "Up to degree 8",
   "@polynomialDescriptionShort": {
     "description": "Description of the polynomials tool on its home card, on phones"
   },

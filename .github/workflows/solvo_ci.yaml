@@ -86,7 +86,7 @@ jobs:
       matrix:
         include:
           - platform: "web"
-            build: web --wasm
+            build: web --wasm --no-web-resources-cdn
           - platform: "macos"
             build: macos --release
       fail-fast: true

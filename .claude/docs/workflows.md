@@ -27,7 +27,7 @@ GitHub Actions, four workflows in `.github/workflows/`:
 | `solvo_ci.yaml` | Pull requests | Calls the next two, then builds the app and runs its integration tests |
 | `solvo_apps_ci.yaml` | Called by `solvo_ci.yaml` | The app and the example apps |
 | `solvo_packages_ci.yaml` | Called by `solvo_ci.yaml` | The packages |
-| `flutter_web_showcase_deploy.yaml` | Push to `main` when `packages/solvo_ui/**` changes, or manual | Builds `solvo_ui_example` and deploys it to GitHub Pages |
+| `flutter_web_showcase_deploy.yaml` | Push to `main` when `solvo_ui`, `solvo_equations_painter` or `.github/pages/` change, or manual | Builds the two example apps and deploys them to GitHub Pages, in `showcase/` and `plot/`, with the landing page of `.github/pages/` |
 
 The apps and packages workflows run one job per member. They have
 `fail-fast: true`: the first failure cancels the other jobs of the same
@@ -46,7 +46,9 @@ Every job that runs code has `timeout-minutes`, because the default of GitHub is
 The workflows can only read the repository: a new one needs its own
 `permissions`. Only the `deploy` job of the showcase can publish to GitHub
 Pages. It is separate from the build, and must not run any code of the
-repository or of its dependencies. The source of GitHub Pages, in the settings
+repository or of its dependencies. The landing page takes its logo, icons and
+fonts from the build of the showcase. The web builds use `--no-web-resources-cdn`,
+which serves the engine with the app instead of loading it from Google. The source of GitHub Pages, in the settings
 of the repository, must be "GitHub Actions".
 
 They all install Flutter with `.github/actions/setup-flutter`, and packages with

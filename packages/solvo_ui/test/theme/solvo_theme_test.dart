@@ -49,6 +49,9 @@ void main() {
       const family =
           'packages/${SolvoTheme.fontPackage}/'
           '${SolvoTheme.fontFamily}';
+      final fallback = SolvoTheme.fontFamilyFallback
+          .map((font) => 'packages/${SolvoTheme.fontPackage}/$font')
+          .toList();
       final styles = [
         theme.textTheme.displayLarge,
         theme.textTheme.headlineMedium,
@@ -59,6 +62,7 @@ void main() {
 
       for (final style in styles) {
         expect(style?.fontFamily, family);
+        expect(style?.fontFamilyFallback, fallback);
       }
     });
 
@@ -142,16 +146,20 @@ void main() {
     });
   });
 
-  group('Nunito font assets', () {
-    test('bundles all 8 weights and every file loads', () async {
+  group('Font assets', () {
+    test('bundles the fonts and every file loads', () async {
       final manifest = jsonDecode(
         await rootBundle.loadString('FontManifest.json'),
       );
-      final assets = _nunitoAssets(manifest);
+      final nunito = _assetsOf(SolvoTheme.fontFamily, manifest);
+      final fallback = SolvoTheme.fontFamilyFallback
+          .expand((family) => _assetsOf(family, manifest))
+          .toList();
 
-      expect(assets, hasLength(8));
+      expect(nunito, hasLength(8));
+      expect(fallback, hasLength(2));
 
-      for (final asset in assets) {
+      for (final asset in [...nunito, ...fallback]) {
         final data = await rootBundle.load(asset);
 
         expect(data.lengthInBytes, greaterThan(0), reason: asset);
@@ -160,16 +168,16 @@ void main() {
   });
 }
 
-/// Extracts the asset paths of the Nunito family from a font manifest.
-List<String> _nunitoAssets(Object? manifest) => [
+/// Extracts the asset paths of a font [family] from a font manifest.
+List<String> _assetsOf(String family, Object? manifest) => [
   if (manifest case final List<Object?> families)
-    for (final family in families)
-      if (family
+    for (final entry in families)
+      if (entry
           case {
             'family': final String name,
             'fonts': final List<Object?> fonts,
           }
-          when name.endsWith(SolvoTheme.fontFamily))
+          when name.endsWith(family))
         for (final font in fonts)
           if (font case {'asset': final String asset}) asset,
 ];
