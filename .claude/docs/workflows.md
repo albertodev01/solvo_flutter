@@ -20,7 +20,7 @@ is.
 
 ## CI
 
-GitHub Actions, four workflows in `.github/workflows/`:
+GitHub Actions, five workflows in `.github/workflows/`:
 
 | Workflow | Trigger | What it covers |
 |----------|---------|----------------|
@@ -28,6 +28,7 @@ GitHub Actions, four workflows in `.github/workflows/`:
 | `solvo_apps_ci.yaml` | Called by `solvo_ci.yaml` | The app and the example apps |
 | `solvo_packages_ci.yaml` | Called by `solvo_ci.yaml` | The packages |
 | `flutter_web_showcase_deploy.yaml` | Push to `main` when `solvo_ui`, `solvo_equations_painter` or `.github/pages/` change, or manual | Builds the two example apps and deploys them to GitHub Pages, in `showcase/` and `plot/`, with the landing page of `.github/pages/` |
+| `solvo_app_web_deploy.yaml` | Push to `main`, or manual from `main` | Builds the app for the web and deploys it to Firebase Hosting, at <https://solvo-app-219ce.web.app> |
 
 The apps and packages workflows run one job per member. They have
 `fail-fast: true`: the first failure cancels the other jobs of the same
@@ -51,7 +52,17 @@ fonts from the build of the showcase. The web builds use `--no-web-resources-cdn
 which serves the engine with the app instead of loading it from Google. The source of GitHub Pages, in the settings
 of the repository, must be "GitHub Actions".
 
-They all install Flutter with `.github/actions/setup-flutter`, and packages with
+The app is deployed in the same way: only the `deploy` job of
+`solvo_app_web_deploy.yaml` uses the key of Firebase. It needs two secrets of
+the repository:
+
+- `FIREBASE_SERVICE_ACCOUNT_SOLVO_APP_219CE`, the key that can publish, created
+  by `firebase init hosting:github`.
+- `FIREBASE_JSON`, the content of `apps/solvo_app/firebase.json`, which Git
+  ignores. After changing that file, update the secret from the root with
+  `gh secret set FIREBASE_JSON < apps/solvo_app/firebase.json`.
+
+The workflows install Flutter with `.github/actions/setup-flutter`, and packages with
 `flutter pub get --enforce-lockfile`, which fails when `pubspec.lock` isn't up to
 date. Every external action is pinned to a commit, with the version in a
 comment, because a tag can be moved to other code. Dependabot
