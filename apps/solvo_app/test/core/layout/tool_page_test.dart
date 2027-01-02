@@ -125,7 +125,7 @@ void main() {
       expect(tester.getRect(find.text('child')).top, 16);
     });
 
-    testWidgets('has a limited width also when it fills the height', (
+    testWidgets('gives the child the whole width when it fills the height', (
       tester,
     ) async {
       const size = Size(2400, 1400);
@@ -141,8 +141,8 @@ void main() {
       );
 
       final child = tester.getRect(find.byKey(const Key('child')));
-      expect(child.width, LimitedWidth.maxWidth);
-      expect(child.left, size.width - child.right);
+      expect(child.left, 24);
+      expect(child.right, size.width - 24);
       expect(child.bottom, size.height - 24);
     });
 

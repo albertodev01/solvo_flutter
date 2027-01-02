@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:solvo_app/core/layout/eyebrow.dart';
 import 'package:solvo_app/core/layout/lazy_page_scroll_view.dart';
-import 'package:solvo_app/core/layout/limited_width.dart';
 import 'package:solvo_app/core/layout/page_scroll_view.dart';
 import 'package:solvo_app/core/layout/window_size.dart';
 import 'package:solvo_app/core/navigation/navigation.dart';
@@ -50,10 +49,10 @@ class ToolPage extends StatelessWidget {
   /// There is at least one, and the first is usually the form.
   final List<Widget> sections;
 
-  /// When set, the page is as tall as the window and [child] gets the height
+  /// When set, the page is as large as the window and [child] gets the space
   /// left below the title. The page only scrolls in windows shorter than this.
   ///
-  /// When null, the page is as tall as its content.
+  /// When null, the page is as tall as its content and has a limited width.
   final double? minFillHeight;
 
   @override
@@ -102,7 +101,7 @@ class ToolPage extends StatelessWidget {
           height: math.max(constraints.maxHeight, minFillHeight),
           child: Padding(
             padding: padding,
-            child: LimitedWidth(child: content),
+            child: content,
           ),
         ),
       ),
