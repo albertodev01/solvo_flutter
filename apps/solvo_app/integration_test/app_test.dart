@@ -8,9 +8,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:solvo_app/core/theme/theme.dart';
 import 'package:solvo_app/features/home/home.dart';
 import 'package:solvo_app/features/integral/integral.dart';
+import 'package:solvo_app/features/plot/plot.dart';
 import 'package:solvo_app/l10n/generated/app_localizations.dart';
 import 'package:solvo_app/main.dart' as app;
 import 'package:solvo_equations_painter/solvo_equations_painter.dart';
+import 'package:solvo_ui/solvo_ui.dart';
 
 import 'utils/tester_extension.dart';
 
@@ -106,6 +108,7 @@ void main() {
       testWidgets('solves with every tool in "$locale"', (tester) async {
         tester.platformDispatcher.localesTestValue = [locale];
         addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
         await tester.startApp(folder);
         expect(tester.l10n.localeName, locale.languageCode);
 
@@ -115,10 +118,16 @@ void main() {
         }
 
         await tester.openTool(plotCard);
-        await tester.submit(['sin(x)'], label: tester.l10n.plotAddAction);
+        await tester.scrollAndTap(
+          find.widgetWithText(SolvoButton, tester.l10n.plotAddAction),
+        );
+        await tester.submit(['sin(x)'], label: tester.l10n.plotDoneAction);
+
+        expect(find.byType(FunctionsPanel), findsNothing);
         final graph = tester.widget<EquationsGraph>(
           find.byType(EquationsGraph),
         );
+
         expect(graph.functions, hasLength(1));
         await tester.goHome();
 
@@ -144,13 +153,15 @@ void main() {
       tester,
     ) async {
       final calculation = calculations.first;
+
       await tester.startApp(folder);
       expect(find.text(tester.l10n.homeHistoryEmpty), findsOneWidget);
+
       await tester.scrollAndTap(find.byType(ThemeModeToggle));
       final theme = themeOf(tester);
       expect(theme, isNot(ThemeMode.system));
-      await solve(tester, calculation);
 
+      await solve(tester, calculation);
       await tester.closeApp();
       await tester.startApp(folder);
 
@@ -164,9 +175,11 @@ void main() {
       tester,
     ) async {
       final calculation = calculations.first;
+
       await tester.startApp(folder);
       await solve(tester, calculation);
       await tester.closeApp();
+
       final files = folder.listSync().whereType<File>().where(
         (file) => file.path.endsWith('.hive'),
       );
@@ -174,10 +187,11 @@ void main() {
 
       await tester.startApp(folder);
       expect(find.text(tester.l10n.homeHistoryEmpty), findsOneWidget);
+
       await solve(tester, calculation);
       await tester.closeApp();
-
       await tester.startApp(folder);
+
       expect(find.text(calculation.result), findsOneWidget);
       await tester.closeApp();
     });

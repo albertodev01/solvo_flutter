@@ -16,7 +16,7 @@ It has six tools:
 | Polynomials | Finds the real and complex roots of polynomials up to degree 8, also with complex coefficients |
 | Nonlinear | Finds a root of a function of x with 8 methods, such as Newton, Brent and bisection, and shows every step |
 | Linear systems | Solves systems of up to 5 equations with direct methods (Gauss, LU and Cholesky) or iterative ones (Jacobi, Gauss–Seidel and SOR) |
-| Function plot | Plots any number of functions on an interactive graph, and traces their points |
+| Function plot | Plots up to 8 functions on an interactive graph, and traces their points |
 | Matrices | Calculates the determinant, rank, eigenvalues and inverse of matrices up to 5 x 5, and their LU, QR, Cholesky, SVD and eigen decompositions |
 | Integrals | Evaluates definite integrals with the Simpson, midpoint, trapezoid and adaptive rules, and compares the results |
 

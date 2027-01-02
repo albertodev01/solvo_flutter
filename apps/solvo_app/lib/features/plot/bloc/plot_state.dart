@@ -25,6 +25,9 @@ class PlotState extends Equatable {
   /// The point the user is reading, or null when there is none.
   final PlotTrace? trace;
 
+  /// Whether there is no room for another function.
+  bool get isFull => functions.length >= PlotFunction.maxCount;
+
   /// Creates a copy of this object with the given fields replaced.
   ///
   /// [trace] is a function so that it can be replaced with null.

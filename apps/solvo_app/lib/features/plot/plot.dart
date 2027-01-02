@@ -7,6 +7,7 @@ export 'view/plot_view.dart';
 export 'widget/function_adder.dart';
 export 'widget/function_field.dart';
 export 'widget/function_list.dart';
+export 'widget/functions_button.dart';
 export 'widget/functions_card.dart';
-export 'widget/functions_sheet.dart';
+export 'widget/functions_panel.dart';
 export 'widget/plot_graph.dart';

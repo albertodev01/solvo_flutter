@@ -17,10 +17,15 @@ class PlotBloc extends Bloc<PlotEvent, PlotState> {
     on<PlotFunctionEdited>(_onFunctionEdited);
     on<PlotFunctionVisibilityToggled>(_onFunctionVisibilityToggled);
     on<PlotFunctionRemoved>(_onFunctionRemoved);
+    on<PlotEmptyFunctionsRemoved>(_onEmptyFunctionsRemoved);
     on<PlotTapped>(_onTapped);
   }
 
   void _onFunctionAdded(PlotFunctionAdded event, Emitter<PlotState> emit) {
+    if (state.isFull) {
+      return;
+    }
+
     final function = PlotFunction(
       id: state.nextId,
       text: event.text,
@@ -69,6 +74,19 @@ class PlotBloc extends Bloc<PlotEvent, PlotState> {
     );
   }
 
+  void _onEmptyFunctionsRemoved(
+    PlotEmptyFunctionsRemoved event,
+    Emitter<PlotState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        functions: state.functions
+            .where((function) => function.text.trim().isNotEmpty)
+            .toList(),
+      ),
+    );
+  }
+
   void _onTapped(PlotTapped event, Emitter<PlotState> emit) {
     emit(
       state.copyWith(
@@ -94,15 +112,13 @@ class PlotBloc extends Bloc<PlotEvent, PlotState> {
     return state.trace?.functionId == id ? null : state.trace;
   }
 
-  /// The first color that no function has or, when they are all taken, the
-  /// next one in order.
+  /// The first color that no function has. There is always one, because there
+  /// are as many colors as functions.
   int _nextColorIndex() {
     final used = state.functions.map((function) => function.colorIndex).toSet();
-    for (var index = 0; index < PlotFunction.colorCount; index++) {
-      if (!used.contains(index)) {
-        return index;
-      }
-    }
-    return state.functions.length % PlotFunction.colorCount;
+
+    return Iterable<int>.generate(
+      PlotFunction.maxCount,
+    ).firstWhere((index) => !used.contains(index));
   }
 }

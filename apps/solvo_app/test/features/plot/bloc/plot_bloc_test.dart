@@ -51,17 +51,20 @@ void main() {
     );
 
     blocTest<PlotBloc, PlotState>(
-      'repeats the colors when they are all taken',
+      'stops adding functions when every color is taken',
       build: PlotBloc.new,
       act: (bloc) {
-        for (var i = 0; i < PlotFunction.colorCount + 2; i++) {
+        for (var i = 0; i < PlotFunction.maxCount + 2; i++) {
           bloc.add(const PlotFunctionAdded(text: 'x'));
         }
       },
-      verify: (bloc) => expect(
-        bloc.state.functions.map((function) => function.colorIndex),
-        [0, 1, 2, 3, 4, 5, 0, 1],
-      ),
+      verify: (bloc) {
+        expect(
+          bloc.state.functions.map((function) => function.colorIndex),
+          [0, 1, 2, 3, 4, 5, 6, 7],
+        );
+        expect(bloc.state.nextId, PlotFunction.maxCount);
+      },
     );
 
     blocTest<PlotBloc, PlotState>(
@@ -71,6 +74,31 @@ void main() {
       act: (bloc) => bloc.add(const PlotFunctionEdited(id: 1, text: '2x')),
       expect: () => [
         PlotState(functions: [sine, line.withText('2x')]),
+      ],
+    );
+
+    blocTest<PlotBloc, PlotState>(
+      'removes only the functions without any text',
+      build: PlotBloc.new,
+      seed: () => PlotState(
+        functions: [
+          sine,
+          PlotFunction(id: 2, text: ' ', colorIndex: 2),
+          PlotFunction(id: 3, text: 'foo(', colorIndex: 3),
+        ],
+        trace: trace,
+      ),
+      act: (bloc) => bloc
+        ..add(const PlotEmptyFunctionsRemoved())
+        ..add(const PlotEmptyFunctionsRemoved()),
+      expect: () => [
+        PlotState(
+          functions: [
+            sine,
+            PlotFunction(id: 3, text: 'foo(', colorIndex: 3),
+          ],
+          trace: trace,
+        ),
       ],
     );
 

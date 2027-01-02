@@ -16,7 +16,13 @@ extension TesterExtension on WidgetTester {
   AppLocalizations get l10n => element(find.byType(AppShell)).l10n;
 
   /// Starts the application, which saves its data in [folder].
+  ///
+  /// The size is always the default one of the macOS window, because on some
+  /// computers it opens narrower, and the pages have the layout for phones.
   Future<void> startApp(Directory folder) async {
+    view.physicalSize = const Size(800, 600) * view.devicePixelRatio;
+    addTearDown(view.resetPhysicalSize);
+
     await bootstrap(
       openStorage: () => HydratedStorage.build(
         storageDirectory: HydratedStorageDirectory(folder.path),

@@ -79,6 +79,18 @@ class PlotFunctionRemoved extends PlotEvent {
   List<Object?> get props => [id];
 }
 
+/// {@template plot_empty_functions_removed}
+/// Event called when the user stops editing, to remove the functions without
+/// any text.
+/// {@endtemplate}
+class PlotEmptyFunctionsRemoved extends PlotEvent {
+  /// {@macro plot_empty_functions_removed}
+  const new();
+
+  @override
+  List<Object?> get props => [];
+}
+
 /// {@template plot_tapped}
 /// Event called when the user taps the graph to read the value of a curve.
 /// {@endtemplate}

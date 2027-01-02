@@ -139,6 +139,13 @@ class _PaletteSection extends StatelessWidget {
       ],
     ),
     (
+      'Cool · curves',
+      [
+        ('blue500', SolvoPalette.blue500),
+        ('plum500', SolvoPalette.plum500),
+      ],
+    ),
+    (
       'Base',
       [
         ('white', SolvoPalette.white),

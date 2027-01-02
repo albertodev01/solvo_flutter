@@ -69,6 +69,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     required this.tintGold,
     required this.tintSage,
     required this.onTint,
+    required this.curveBlue,
+    required this.curvePlum,
   });
 
   /// The roles of the light theme.
@@ -116,6 +118,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         tintGold: SolvoPalette.gold100,
         tintSage: SolvoPalette.sage100,
         onTint: SolvoPalette.stone800,
+        curveBlue: SolvoPalette.blue500,
+        curvePlum: SolvoPalette.plum500,
       );
 
   /// The roles of the dark theme.
@@ -166,6 +170,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
         tintGold: SolvoPalette.gold100,
         tintSage: SolvoPalette.sage100,
         onTint: SolvoPalette.stone800,
+        curveBlue: SolvoPalette.blue500,
+        curvePlum: SolvoPalette.plum500,
       );
 
   /// The color behind every screen.
@@ -301,6 +307,13 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
   /// The color of icons and text on every tint, such as [tintSand].
   final Color onTint;
 
+  /// A cool color for the curves of a graph, to tell them apart when there are
+  /// many. It is the same in both themes.
+  final Color curveBlue;
+
+  /// Like [curveBlue], in plum.
+  final Color curvePlum;
+
   @override
   SolvoColors copyWith({
     Color? background,
@@ -345,6 +358,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     Color? tintGold,
     Color? tintSage,
     Color? onTint,
+    Color? curveBlue,
+    Color? curvePlum,
   }) {
     return SolvoColors(
       background: background ?? this.background,
@@ -390,6 +405,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       tintGold: tintGold ?? this.tintGold,
       tintSage: tintSage ?? this.tintSage,
       onTint: onTint ?? this.onTint,
+      curveBlue: curveBlue ?? this.curveBlue,
+      curvePlum: curvePlum ?? this.curvePlum,
     );
   }
 
@@ -450,6 +467,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
       tintGold: blend(tintGold, other.tintGold),
       tintSage: blend(tintSage, other.tintSage),
       onTint: blend(onTint, other.onTint),
+      curveBlue: blend(curveBlue, other.curveBlue),
+      curvePlum: blend(curvePlum, other.curvePlum),
     );
   }
 
@@ -498,6 +517,8 @@ final class SolvoColors extends ThemeExtension<SolvoColors> {
     tintGold,
     tintSage,
     onTint,
+    curveBlue,
+    curvePlum,
   ];
 
   @override
