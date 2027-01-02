@@ -67,21 +67,31 @@ void main() {
     await tester.pumpSolvoApp(location: location, storage: storage);
   }
 
-  /// Phones add an empty function to type in, the other windows have a field
-  /// for the new one.
-  Future<void> addFunction(WidgetTester tester, String text) async {
-    final isPhone = find.byType(FunctionsSheet).evaluate().isNotEmpty;
-    if (isPhone) {
-      await tester.tap(find.text(tester.l10n.plotAddActionShort));
+  /// Adds functions with the field for the new one or, on phones and
+  /// tablets, in the panel, which stays open.
+  Future<void> addFunctions(WidgetTester tester, List<String> texts) async {
+    final hasPanel = find.byType(FunctionsButton).evaluate().isNotEmpty;
+    if (hasPanel) {
+      await tester.tap(find.byType(FunctionsButton));
       await tester.pumpAndSettle();
     }
 
-    await tester.enterText(find.byType(TextField).last, text);
-    await tester.pump();
-
-    if (!isPhone) {
-      await tester.tap(find.text(tester.l10n.plotAddAction));
+    for (final (index, text) in texts.indexed) {
+      // The panel opens with an empty function.
+      if (hasPanel && index > 0) {
+        await tester.tap(find.text(tester.l10n.plotAddActionShort));
+        await tester.pumpAndSettle();
+      }
+      await tester.enterText(find.byType(TextField).last, text);
+      await tester.pump();
+      if (!hasPanel) {
+        await tester.tap(find.text(tester.l10n.plotAddAction));
+      }
+      await tester.pumpAndSettle();
     }
+
+    // The cursor of a focused field blinks.
+    FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
   }
 
@@ -106,15 +116,26 @@ void main() {
 
       testWidgets('plot on a $windowName', (tester) async {
         await pumpPage(tester, location: '/plot', window: window);
-        for (final function in const ['x^2 - 3', 'sin(x)']) {
-          await addFunction(tester, function);
+        await addFunctions(tester, const ['x^2 - 3', 'sin(x)']);
+        final done = find.text(tester.l10n.plotDoneAction);
+        if (done.evaluate().isNotEmpty) {
+          await tester.tap(done);
+          await tester.pumpAndSettle();
         }
 
-        // The cursor of a focused field blinks.
-        FocusManager.instance.primaryFocus?.unfocus();
-        await tester.pumpAndSettle();
-
         await expectGolden(tester, 'plot_$windowName');
+      });
+    }
+
+    for (final (name, window) in [
+      ('phone', phoneSize),
+      ('tablet', tabletSize),
+    ]) {
+      testWidgets('plot with the functions open on a $name', (tester) async {
+        await pumpPage(tester, location: '/plot', window: window);
+        await addFunctions(tester, const ['x^2 - 3', 'sin(x)', 'x']);
+
+        await expectGolden(tester, 'plot_${name}_functions');
       });
     }
 

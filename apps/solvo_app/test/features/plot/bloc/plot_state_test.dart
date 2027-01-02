@@ -29,6 +29,22 @@ void main() {
       ]);
     });
 
+    test('is full when it has the most functions', () {
+      List<PlotFunction> create(int count) => List.generate(
+        count,
+        (index) => PlotFunction(id: index, text: 'x', colorIndex: index),
+      );
+
+      expect(
+        PlotState(functions: create(PlotFunction.maxCount - 1)).isFull,
+        isFalse,
+      );
+      expect(
+        PlotState(functions: create(PlotFunction.maxCount)).isFull,
+        isTrue,
+      );
+    });
+
     test('copyWith without arguments returns an equal copy', () {
       final state = PlotState(functions: functions, nextId: 1, trace: trace);
 

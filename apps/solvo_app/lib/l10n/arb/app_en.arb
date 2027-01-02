@@ -656,19 +656,23 @@
   },
   "plotAddAction": "Add function",
   "@plotAddAction": {
-    "description": "Button that adds the typed function to the plot"
+    "description": "Button that adds the typed function to the plot or, on phones and tablets, opens the panel to type the first one"
   },
   "plotAddActionShort": "Add",
   "@plotAddActionShort": {
-    "description": "Button that adds an empty function to the plot, on phones"
+    "description": "Button that adds an empty function to the plot, on phones and tablets"
   },
-  "plotDescription": "Plot, trace and compare any number of curves.",
+  "plotDescription": "Plot, trace and compare several curves.",
   "@plotDescription": {
     "description": "Description of the function plot tool on its home card"
   },
   "plotDescriptionShort": "Trace curves",
   "@plotDescriptionShort": {
     "description": "Description of the function plot tool on its home card, on phones"
+  },
+  "plotDoneAction": "Done",
+  "@plotDoneAction": {
+    "description": "Button that closes the panel with the functions, on phones and tablets"
   },
   "plotEmptyMessage": "Add a function to see its graph.",
   "@plotEmptyMessage": {
@@ -679,6 +683,15 @@
     "description": "What screen readers announce for the field of a function",
     "placeholders": {
       "number": {
+        "type": "int"
+      }
+    }
+  },
+  "plotFunctionsAction": "Functions ({count})",
+  "@plotFunctionsAction": {
+    "description": "Button that opens the panel with the functions, on phones and tablets",
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -708,6 +721,15 @@
   "plotInvalidFunction": "Not a valid function of x",
   "@plotInvalidFunction": {
     "description": "Shown below a function that cannot be read"
+  },
+  "plotLimitMessage": "You can plot up to {count} functions.",
+  "@plotLimitMessage": {
+    "description": "Shown below the functions of the plot when no more can be added",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "plotNewFunctionHint": "type a function",
   "@plotNewFunctionHint": {

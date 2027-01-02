@@ -21,8 +21,9 @@ class PlotFunction extends Equatable {
     required this.evaluator,
   });
 
-  /// How many colors there are before they repeat.
-  static const colorCount = 6;
+  /// The most functions that a plot can have. Each one has its own color, and
+  /// more than these would be hard to tell apart.
+  static const maxCount = 8;
 
   /// Tells this function apart from the others, even when the text is equal.
   final int id;
@@ -30,7 +31,7 @@ class PlotFunction extends Equatable {
   /// What the user typed.
   final String text;
 
-  /// The position of the color of the curve, below [colorCount].
+  /// The position of the color of the curve, below [maxCount].
   final int colorIndex;
 
   /// Whether the user wants to see the curve.

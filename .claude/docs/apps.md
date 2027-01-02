@@ -96,11 +96,15 @@ has no flavors, and starts from `lib/main.dart`.
   are all below the graph. `NonlinearGraph` links the guesses with dashed
   lines.
 - **Function plot** — `PlotBloc` keeps the functions and the traced point.
+  There are at most `PlotFunction.maxCount` functions, one for each color of
+  `PlotGraph.colorOf`.
   `ExpressionEvaluator.tryParse`, in `solvo_solvers_repository`, reads what
   people type, which `String.toExpression` first rewrites in the syntax of the
   `equations` package. Tapping the graph traces the closest curve. The
-  functions are in `FunctionsCard` beside or below the graph, and in
-  `FunctionsSheet` on phones. The visible part of the plane is not in the bloc:
+  functions are in `FunctionsCard` beside the graph. On phones and tablets,
+  `FunctionsButton` opens them in `FunctionsPanel`, which can't be dragged
+  because the same gesture scrolls the functions. Those left empty are removed
+  when it closes. The visible part of the plane is not in the bloc:
   `PlotGraph` owns it.
 - **Integrals** — `IntegralBloc` keeps the texts, the rule and the number of
   intervals. `IntegralSolver`, in `solvo_solvers_repository`, calculates every

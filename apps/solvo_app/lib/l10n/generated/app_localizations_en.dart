@@ -504,10 +504,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plotAddActionShort => 'Add';
 
   @override
-  String get plotDescription => 'Plot, trace and compare any number of curves.';
+  String get plotDescription => 'Plot, trace and compare several curves.';
 
   @override
   String get plotDescriptionShort => 'Trace curves';
+
+  @override
+  String get plotDoneAction => 'Done';
 
   @override
   String get plotEmptyMessage => 'Add a function to see its graph.';
@@ -515,6 +518,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String plotFunctionLabel(int number) {
     return 'Function $number';
+  }
+
+  @override
+  String plotFunctionsAction(int count) {
+    return 'Functions ($count)';
   }
 
   @override
@@ -539,6 +547,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plotInvalidFunction => 'Not a valid function of x';
+
+  @override
+  String plotLimitMessage(int count) {
+    return 'You can plot up to $count functions.';
+  }
 
   @override
   String get plotNewFunctionHint => 'type a function';

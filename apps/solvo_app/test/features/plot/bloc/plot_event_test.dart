@@ -55,6 +55,19 @@ void main() {
     });
   });
 
+  group('PlotEmptyFunctionsRemoved', () {
+    test('supports value equality', () {
+      expect(
+        PlotEmptyFunctionsRemoved(),
+        equals(PlotEmptyFunctionsRemoved()),
+      );
+    });
+
+    test('props are correct', () {
+      expect(PlotEmptyFunctionsRemoved().props, isEmpty);
+    });
+  });
+
   group('PlotTapped', () {
     test('supports value equality', () {
       expect(

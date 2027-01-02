@@ -15,7 +15,6 @@ void main() {
     List<PlotFunction> functions = const [],
     PlotTrace? trace,
     bool compact = false,
-    double bottomInset = 0,
   }) async {
     final taps = <(Offset, double)>[];
     tester.setWindowSize(size);
@@ -25,7 +24,6 @@ void main() {
           functions: functions,
           trace: trace,
           compact: compact,
-          bottomInset: bottomInset,
           onTap: (position, tolerance) => taps.add((position, tolerance)),
         ),
       ),
@@ -122,24 +120,15 @@ void main() {
       expect(graph(tester).controller?.value.range, 3.6);
     });
 
-    testWidgets('keeps the buttons above the bottom inset', (tester) async {
-      await pumpGraph(tester, bottomInset: 100);
-
-      expect(
-        tester.getBottomLeft(find.byType(EquationsGraphControls)).dy,
-        size.height - 100,
-      );
-    });
-
     test('has a different color for each index', () {
       const themes = [SolvoColors.light(), SolvoColors.dark()];
 
       for (final colors in themes) {
         final palette = List.generate(
-          PlotFunction.colorCount,
+          PlotFunction.maxCount,
           (index) => PlotGraph.colorOf(colors, index),
         );
-        expect(palette.toSet(), hasLength(PlotFunction.colorCount));
+        expect(palette.toSet(), hasLength(PlotFunction.maxCount));
       }
     });
   });

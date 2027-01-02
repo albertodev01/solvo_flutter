@@ -94,6 +94,12 @@ abstract final class SolvoPalette {
   /// Value: #4C281E
   static const terracotta900 = Color(0xFF4C281E);
 
+  /// Value: #5B8DB8
+  static const blue500 = Color(0xFF5B8DB8);
+
+  /// Value: #9A6596
+  static const plum500 = Color(0xFF9A6596);
+
   /// Value: #FFFFFF
   static const white = Color(0xFFFFFFFF);
 

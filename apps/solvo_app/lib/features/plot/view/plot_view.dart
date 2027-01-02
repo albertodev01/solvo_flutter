@@ -33,8 +33,8 @@ class PlotViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (WindowSize.of(context) == WindowSize.compact) {
-      return const _CompactLayout();
+    if (WindowSize.of(context) != WindowSize.expanded) {
+      return const _PanelLayout();
     }
 
     return const ToolPage(
@@ -59,7 +59,6 @@ class _GraphSection extends StatelessWidget {
         functions: state.functions,
         trace: state.trace,
         compact: compact,
-        bottomInset: compact ? FunctionsSheet.cornerRadius : 0,
         onTap: (position, tolerance) => context.read<PlotBloc>().add(
           PlotTapped(position: position, tolerance: tolerance),
         ),
@@ -91,42 +90,106 @@ class _ListSection extends StatelessWidget {
   }
 }
 
-/// The graph with the functions in a sheet below, on phones.
-class _CompactLayout extends StatelessWidget {
+/// The graph with a button that opens the functions, on phones and tablets.
+class _PanelLayout extends StatelessWidget {
   const new();
+
+  /// The space on each side of the button for those of the graph.
+  static const double _buttonMargin = SolvoSpacing.s64;
+
+  /// Opens the functions over the graph, with an empty one to type in when
+  /// there are none, and removes those left empty when the user has finished.
+  Future<void> _openPanel(BuildContext context) async {
+    final bloc = context.read<PlotBloc>();
+    if (bloc.state.functions.isEmpty) {
+      bloc.add(const PlotFunctionAdded());
+    }
+
+    // On phones, the closest navigator would leave the bottom bar below the
+    // panel. On tablets, the other one would center the panel in the window
+    // instead of the graph, over the navigation rail.
+    final navigator = Navigator.of(
+      context,
+      rootNavigator: WindowSize.of(context) == WindowSize.compact,
+    );
+    final route = FunctionsPanel.createRoute(
+      context,
+      builder: (_) => BlocProvider<PlotBloc>.value(
+        value: bloc,
+        child: _PanelSection(onDone: navigator.pop),
+      ),
+    );
+    navigator.push(route);
+
+    // Without waiting for the animation, the panel would shrink as it closes.
+    await route.completed;
+    // The route also completes when the page is removed with the panel open.
+    if (!bloc.isClosed) {
+      bloc.add(const PlotEmptyFunctionsRemoved());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final sheetHeight = constraints.maxHeight * FunctionsSheet.minSize;
-
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            Positioned.fill(
-              bottom: sheetHeight - FunctionsSheet.cornerRadius,
-              child: const _GraphSection(compact: true),
-            ),
-            const Positioned(
-              left: SolvoSpacing.s12,
-              top: SolvoSpacing.s12,
-              child: _CompactTitle(),
-            ),
-            FunctionsSheet(
-              list: const _ListSection(),
-              onAdd: () => context.read<PlotBloc>().add(
-                const PlotFunctionAdded(),
-              ),
-            ),
-          ],
-        );
-      },
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        _GraphSection(compact: WindowSize.of(context) == WindowSize.compact),
+        const Positioned(
+          left: SolvoSpacing.s12,
+          top: SolvoSpacing.s12,
+          child: _FloatingTitle(),
+        ),
+        Positioned(
+          left: _buttonMargin,
+          right: _buttonMargin,
+          bottom: SolvoSpacing.s12,
+          child: _ButtonSection(onPressed: () => _openPanel(context)),
+        ),
+      ],
     );
   }
 }
 
-class _CompactTitle extends StatelessWidget {
+class _PanelSection extends StatelessWidget {
+  const new({required this.onDone});
+
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<PlotBloc, PlotState, bool>(
+      selector: (state) => state.isFull,
+      builder: (context, isFull) => FunctionsPanel(
+        list: const _ListSection(),
+        onAdd: isFull
+            ? null
+            : () => context.read<PlotBloc>().add(const PlotFunctionAdded()),
+        onDone: onDone,
+      ),
+    );
+  }
+}
+
+class _ButtonSection extends StatelessWidget {
+  const new({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<PlotBloc, PlotState, int>(
+      selector: (state) => state.functions.length,
+      // On small phones, or with a large text, it is wider than its space.
+      builder: (context, count) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: FunctionsButton(count: count, onPressed: onPressed),
+      ),
+    );
+  }
+}
+
+class _FloatingTitle extends StatelessWidget {
   const new();
 
   @override
@@ -155,46 +218,44 @@ class _CompactTitle extends StatelessWidget {
   }
 }
 
-/// The functions beside the graph or, when there isn't enough width, below it.
+/// The functions beside the graph, on desktops.
 class _WideLayout extends StatelessWidget {
   const new();
 
   /// The smallest height at which both parts are still usable.
   static const minHeight = 640.0;
-  static const _rowMinWidth = 840.0;
   static const _cardWidth = 340.0;
 
   @override
   Widget build(BuildContext context) {
-    const framedGraph = GraphFrame(child: _GraphSection(compact: false));
-    final card = FunctionsCard(
-      list: const _ListSection(),
-      onAdded: (text) => context.read<PlotBloc>().add(
-        PlotFunctionAdded(text: text),
-      ),
+    return const Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: SolvoSpacing.s16,
+      children: [
+        SizedBox(width: _cardWidth, child: _CardSection()),
+        Expanded(
+          child: GraphFrame(child: _GraphSection(compact: false)),
+        ),
+      ],
     );
+  }
+}
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth >= _rowMinWidth) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: SolvoSpacing.s16,
-            children: [
-              SizedBox(width: _cardWidth, child: card),
-              const Expanded(child: framedGraph),
-            ],
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: SolvoSpacing.s16,
-          children: [
-            const Expanded(flex: 3, child: framedGraph),
-            Expanded(flex: 2, child: card),
-          ],
-        );
-      },
+class _CardSection extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<PlotBloc, PlotState, bool>(
+      selector: (state) => state.isFull,
+      builder: (context, isFull) => FunctionsCard(
+        list: const _ListSection(),
+        onAdded: isFull
+            ? null
+            : (text) => context.read<PlotBloc>().add(
+                PlotFunctionAdded(text: text),
+              ),
+      ),
     );
   }
 }

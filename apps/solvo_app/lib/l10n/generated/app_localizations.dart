@@ -966,13 +966,13 @@ abstract class AppLocalizations {
   /// **'Upper bound b'**
   String get nonlinearUpperBoundLabel;
 
-  /// Button that adds the typed function to the plot
+  /// Button that adds the typed function to the plot or, on phones and tablets, opens the panel to type the first one
   ///
   /// In en, this message translates to:
   /// **'Add function'**
   String get plotAddAction;
 
-  /// Button that adds an empty function to the plot, on phones
+  /// Button that adds an empty function to the plot, on phones and tablets
   ///
   /// In en, this message translates to:
   /// **'Add'**
@@ -981,7 +981,7 @@ abstract class AppLocalizations {
   /// Description of the function plot tool on its home card
   ///
   /// In en, this message translates to:
-  /// **'Plot, trace and compare any number of curves.'**
+  /// **'Plot, trace and compare several curves.'**
   String get plotDescription;
 
   /// Description of the function plot tool on its home card, on phones
@@ -989,6 +989,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trace curves'**
   String get plotDescriptionShort;
+
+  /// Button that closes the panel with the functions, on phones and tablets
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get plotDoneAction;
 
   /// Shown in place of the functions of the plot when there are none
   ///
@@ -1001,6 +1007,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Function {number}'**
   String plotFunctionLabel(int number);
+
+  /// Button that opens the panel with the functions, on phones and tablets
+  ///
+  /// In en, this message translates to:
+  /// **'Functions ({count})'**
+  String plotFunctionsAction(int count);
 
   /// Heading above the functions of the plot
   ///
@@ -1025,6 +1037,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not a valid function of x'**
   String get plotInvalidFunction;
+
+  /// Shown below the functions of the plot when no more can be added
+  ///
+  /// In en, this message translates to:
+  /// **'You can plot up to {count} functions.'**
+  String plotLimitMessage(int count);
 
   /// Hint inside the empty field for a new function
   ///

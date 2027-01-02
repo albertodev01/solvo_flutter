@@ -139,6 +139,17 @@ void main() {
         ),
         'onTint on tintGold': (colors.tintGold, colors.onTint, bodyText),
         'onTint on tintSage': (colors.tintSage, colors.onTint, bodyText),
+        // WCAG asks for the same contrast for large texts and graphics.
+        'curveBlue on background': (
+          colors.background,
+          colors.curveBlue,
+          largeText,
+        ),
+        'curvePlum on background': (
+          colors.background,
+          colors.curvePlum,
+          largeText,
+        ),
         'onError on error': (colors.error, colors.onError, largeText),
         'onErrorContainer on errorContainer': (
           colors.errorContainer,

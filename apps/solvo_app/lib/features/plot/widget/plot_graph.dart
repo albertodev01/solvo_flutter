@@ -20,7 +20,6 @@ class PlotGraph extends StatefulWidget {
     required this.trace,
     required this.compact,
     required this.onTap,
-    this.bottomInset = 0,
     super.key,
   });
 
@@ -37,10 +36,6 @@ class PlotGraph extends StatefulWidget {
   /// {@macro plot_tapped}
   final PlotTapCallback onTap;
 
-  /// The height covered by another widget at the bottom, where the buttons
-  /// must not be.
-  final double bottomInset;
-
   /// How far from a curve, in logical pixels, a tap still finds it.
   static const tapTolerance = 32.0;
 
@@ -49,13 +44,17 @@ class PlotGraph extends StatefulWidget {
   static const _curveWidth = 3.0;
 
   /// The color for [PlotFunction.colorIndex].
+  ///
+  /// The last one is the most similar to another, the first.
   static Color colorOf(SolvoColors colors, int index) => switch (index) {
     0 => colors.accent,
     1 => colors.primary,
     2 => colors.success,
-    3 => colors.warning,
-    4 => colors.error,
-    _ => colors.onSuccessContainer,
+    3 => colors.curveBlue,
+    4 => colors.curvePlum,
+    5 => colors.warning,
+    6 => colors.onSuccessContainer,
+    _ => colors.error,
   };
 
   @override
@@ -140,7 +139,7 @@ class _PlotGraphState extends State<PlotGraph> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: widget.bottomInset,
+              bottom: 0,
               child: EquationsGraphControls(
                 onZoomIn: _controller.zoomIn,
                 onZoomOut: _controller.zoomOut,
