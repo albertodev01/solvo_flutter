@@ -11,7 +11,10 @@ needed. The tests of a package can, and their folders don't have `src/`.
 
 The theme, the design tokens, the `BuildContext` theme extensions and the shared
 widgets, all named `Solvo*`. The Nunito font is bundled in `assets/fonts/`, with
-its license, which the pubspec adds to the licenses of the apps.
+its license, which the pubspec adds to the licenses of the apps. The
+`NotoSans-*.ttf` files next to it only contain the few characters that Nunito
+doesn't have, listed in `SolvoTheme.fontFamilyFallback`. When the apps need a new
+one, add it to the files, or the web downloads a font from Google to show it.
 `SolvoIcons` renders the SVGs in `assets/svg/`: the logo, the tools and the
 navigation.
 
@@ -66,8 +69,9 @@ melos treat them as apps.
 
 - **`solvo_ui_example`** (web) — showcase of the tokens and widgets, with one
   `*_showcase.dart` per component in `lib/src/widgets/`. Deployed to GitHub
-  Pages. Its web icons and favicon are rendered from
+  Pages, in `showcase/`. Its web icons and favicon are rendered from
   `packages/solvo_ui/assets/svg/logo.svg`.
 - **`solvo_equations_painter_example`** (macOS, web) — plots equations picked
   from `EquationPreset.all`, in `lib/src/models/`, because there is no expression
-  parser. Styled with `solvo_ui`. Not deployed.
+  parser. Styled with `solvo_ui`. Deployed to GitHub Pages,
+  in `plot/`.

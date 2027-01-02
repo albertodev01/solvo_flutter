@@ -597,10 +597,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get polynomialDescription =>
-      'Roots of any degree, real or complex coefficients.';
+      'Roots up to degree 8, real or complex coefficients.';
 
   @override
-  String get polynomialDescriptionShort => 'Any degree';
+  String get polynomialDescriptionShort => 'Up to degree 8';
 
   @override
   String get polynomialDiscriminantLabel => 'Discriminant';

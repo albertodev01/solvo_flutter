@@ -605,10 +605,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get polynomialDescription =>
-      'Radici di qualsiasi grado, con coefficienti reali o complessi.';
+      'Radici fino al grado 8, con coefficienti reali o complessi.';
 
   @override
-  String get polynomialDescriptionShort => 'Qualsiasi grado';
+  String get polynomialDescriptionShort => 'Fino al grado 8';
 
   @override
   String get polynomialDiscriminantLabel => 'Discriminante';

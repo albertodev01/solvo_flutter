@@ -2,7 +2,7 @@
 
 This is the component library of the Solvo monorepo and implements its design system. All exported widgets are inside the `lib/src/widgets/` folder and the token definitions are inside `lib/src/tokens/`. If you want to see a preview of the current components and the design system status, visit this repository's GitHub Pages website or run the Showcase application (at `example/`) using `fvm flutter run -d chrome`.
 
-> When a Pull Request that changes `packages/solvo_ui` is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
+> When a Pull Request that changes `packages/solvo_ui` is merged into `main`, a Flutter web build of the Showcase application (`packages/solvo_ui/example`) is generated and deployed to [GitHub Pages](https://albertodev01.github.io/solvo_flutter/showcase/). This is useful for checking our design system and component library from a web browser, without having to download or install anything.
 
 The default font for our component library is `Nunito`. We define some extensions on `BuildContext` to dynamically access the design tokens from anywhere in the widget tree.
 
@@ -21,7 +21,7 @@ Design tokens are the primitive values that make up the visual language of the d
 The theme lives in `lib/src/theme/`:
 
 - **`SolvoColors`** — the semantic color roles (`background`, `surface`, `textHeading`, `inverseSurface`, `primary`, `accent`, `success`, `warning`, `error`, their `on*` and container variants, the tints behind icons, and so on), mapped onto `SolvoPalette` by `SolvoColors.light()` and `SolvoColors.dark()`. It is a `ThemeExtension`, so a palette change only touches those mappings.
-- **`SolvoTheme`** — comes in a light (`SolvoTheme()`) and a dark (`SolvoTheme.dark()`) version. It maps `SolvoColors` onto a Material `ThemeData`: the `ColorScheme`, a Nunito `TextTheme`, and themes for buttons, dialogs, cards, switches, progress indicators and snack bars, so stock Material widgets match the design system without per-widget styling. Use `SolvoTheme.fontFamily` and `SolvoTheme.fontPackage` when building a `TextStyle` by hand.
+- **`SolvoTheme`** — comes in a light (`SolvoTheme()`) and a dark (`SolvoTheme.dark()`) version. It maps `SolvoColors` onto a Material `ThemeData`: the `ColorScheme`, a Nunito `TextTheme`, and themes for buttons, dialogs, cards, switches, progress indicators and snack bars, so stock Material widgets match the design system without per-widget styling. Use `SolvoTheme.fontFamily`, `SolvoTheme.fontFamilyFallback` and `SolvoTheme.fontPackage` when building a `TextStyle` by hand.
 - **`SolvoIcons`** — the catalog of bundled SVG icons (the logo, one icon per tool, and the navigation icons); call `toWidget()` to render one. Line icons follow the ambient `IconTheme` unless you pass a `color`.
 
 Pass both themes to `MaterialApp` once, at the root of the app. It follows the system setting unless you also set `themeMode`:

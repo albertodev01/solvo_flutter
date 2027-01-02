@@ -1,0 +1,132 @@
+:root {
+    color-scheme: light dark;
+    --background: #FAF8F0;
+    --text: #3F342B;
+    --text-muted: #756452;
+    --border: #DBD5C5;
+    --accent: #F58E5A;
+    --on-accent: #3F342B;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #1F1915;
+        --text: #FAF8F0;
+        --text-muted: #BDAC97;
+        --border: #594B3F;
+    }
+}
+
+@font-face {
+    font-family: "Nunito";
+    font-weight: 700;
+    font-display: swap;
+    src: url("showcase/assets/packages/solvo_ui/assets/fonts/Nunito-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Nunito";
+    font-weight: 800;
+    font-display: swap;
+    src: url("showcase/assets/packages/solvo_ui/assets/fonts/Nunito-ExtraBold.ttf");
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 24px;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Nunito", system-ui, sans-serif;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    margin: 24px 0 32px;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+hr {
+    align-self: stretch;
+    margin: 0 0 32px;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+nav span {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+a {
+    box-sizing: border-box;
+    min-width: 176px;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 120ms ease-out;
+}
+
+a:active {
+    transform: scale(0.97);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+.accent {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.outline {
+    border-color: var(--border);
+}
+
+.accent:hover {
+    filter: brightness(1.05);
+}
+
+.outline:hover {
+    border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a {
+        transition: none;
+    }
+}

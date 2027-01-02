@@ -48,7 +48,7 @@ The code in `lib/` has three layers, and each imports only the ones after it:
 - `features/`: the home page and the six tools (`polynomial`, `nonlinear`, `system`, `plot`, `matrix` and `integral`). Each has its own folder, with a barrel file that exports its content, and never imports another one.
 - `core/`: what the features share, such as the theme bloc, the layout of the pages, the graphs and the matrices.
 
-The user interface is built with the components of [`solvo_ui`](../../packages/solvo_ui/README.md), which you can see in a web browser in its [showcase](https://albertodev01.github.io/solvo_flutter/).
+The user interface is built with the components of [`solvo_ui`](../../packages/solvo_ui/README.md), which you can see in a web browser in its [showcase](https://albertodev01.github.io/solvo_flutter/showcase/).
 
 ## Languages
 
@@ -63,6 +63,14 @@ A new language must also be added to `CFBundleLocalizations` in the `Info.plist`
 ## Release
 
 The version is in `pubspec.yaml`. Increase the number after the `+` for every upload to a store.
+
+Build the web version with:
+
+```bash
+fvm flutter build web --wasm --no-web-resources-cdn
+```
+
+The last option serves the engine with the app, instead of loading it from Google.
 
 Android releases are signed with your own key, which must never be in the repository. Without it, release builds use the debug key and the Play Store rejects them. To set it up:
 

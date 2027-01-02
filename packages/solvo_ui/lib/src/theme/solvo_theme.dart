@@ -38,10 +38,17 @@ final class SolvoTheme {
   /// The name of the bundled font family.
   static const fontFamily = 'Nunito';
 
-  /// The package that bundles [fontFamily].
+  /// The bundled fonts for the characters that [fontFamily] doesn't have.
   ///
-  /// Pass it alongside [fontFamily] when building a [TextStyle] by hand, or
-  /// Flutter will look for the font in the app instead of this package.
+  /// Without them, the web downloads a font from Google when one of these
+  /// characters is on screen. The files only contain `λ`, `ω`, `ᴴ`, `ᵀ`, `‖`,
+  /// `⁻`, `₋`, `ₙ`, `→` and the word joiner.
+  static const fontFamilyFallback = ['NotoSans'];
+
+  /// The package that bundles [fontFamily] and [fontFamilyFallback].
+  ///
+  /// Pass it alongside them when building a [TextStyle] by hand, or Flutter
+  /// will look for the fonts in the app instead of this package.
   static const fontPackage = 'solvo_ui';
 
   /// The color roles the theme is built from.
@@ -56,6 +63,7 @@ final class SolvoTheme {
 
     return ThemeData(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       package: fontPackage,
       colorScheme: _colorScheme(),
       textTheme: textTheme,
@@ -119,6 +127,7 @@ final class SolvoTheme {
   TextTheme _textTheme() {
     final base = Typography.material2021().englishLike.apply(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       package: fontPackage,
       bodyColor: colors.textPrimary,
       displayColor: colors.textHeading,

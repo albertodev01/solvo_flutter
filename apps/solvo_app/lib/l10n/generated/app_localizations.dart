@@ -1119,13 +1119,13 @@ abstract class AppLocalizations {
   /// Description of the polynomials tool on its home card
   ///
   /// In en, this message translates to:
-  /// **'Roots of any degree, real or complex coefficients.'**
+  /// **'Roots up to degree 8, real or complex coefficients.'**
   String get polynomialDescription;
 
   /// Description of the polynomials tool on its home card, on phones
   ///
   /// In en, this message translates to:
-  /// **'Any degree'**
+  /// **'Up to degree 8'**
   String get polynomialDescriptionShort;
 
   /// Label of the discriminant of the polynomial

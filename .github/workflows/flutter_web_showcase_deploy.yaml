@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "packages/solvo_ui/**"
+      - "packages/solvo_equations_painter/**"
+      - ".github/pages/**"
       - ".github/workflows/flutter_web_showcase_deploy.yaml"
       - ".github/actions/setup-flutter/**"
 
@@ -18,14 +20,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # It runs the code of the dependencies, so it can't write anywhere.
   build:
     name: Flutter web build
     runs-on: macos-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: packages/solvo_ui/example
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,13 +36,27 @@ jobs:
       - name: Installing dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Building for the web
-        run: flutter build web --csp --wasm
+      - name: Building the UI showcase
+        working-directory: packages/solvo_ui/example
+        run: >-
+          flutter build web --wasm --no-web-resources-cdn
+          --base-href /solvo_flutter/showcase/
+          --output "$GITHUB_WORKSPACE/build/pages/showcase"
+
+      - name: Building the function plot
+        working-directory: packages/solvo_equations_painter/example
+        run: >-
+          flutter build web --wasm --no-web-resources-cdn
+          --base-href /solvo_flutter/plot/
+          --output "$GITHUB_WORKSPACE/build/pages/plot"
+
+      - name: Adding the landing page
+        run: cp .github/pages/* build/pages/
 
       - name: Uploading the website
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: packages/solvo_ui/example/build/web
+          path: build/pages
 
   # The only job that can publish: it must not run any code of the repository.
   deploy:
